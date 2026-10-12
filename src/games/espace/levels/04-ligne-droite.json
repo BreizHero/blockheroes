@@ -1,0 +1,16 @@
+{
+  "carte": [
+    "###########",
+    "#V.......R#",
+    "###########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "tourner_gauche",
+    "tourner_droite",
+    "repeter"
+  ],
+  "meilleur": 2,
+  "max": 3
+}

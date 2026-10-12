@@ -16,4 +16,5 @@ export const SOLUTIONS = {
   "04-le-tour-de-la-montagne": [until([siSinon("devant", [V], [D])])],
   "05-lanternes-cachees": [until([G, si("lanterne", [F]), D, V])],
   "06-la-grande-tournee": [until([si("lanterne", [F]), siSinon("devant", [V], [D])])],
+  "07-la-torche-capricieuse": [until([G, si("lanterne", [F]), D, V])],
 };

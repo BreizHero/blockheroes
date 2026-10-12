@@ -23,6 +23,7 @@ export function parseLevel(data, id, rules) {
     tools: data.blocs,
     best: data.meilleur,
     max: data.max ?? null,
+    depart: data.depart ?? null, // programme bogué de départ (niveaux de débogage)
     targets: [],
     start: null,
     goal: null,

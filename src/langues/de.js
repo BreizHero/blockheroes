@@ -38,6 +38,8 @@ export default {
       : `Gelöst mit ${n} Blöcken. Es geht auch mit ${best} Blöcken: Findest du heraus, wie? Hier ist dein Code in JavaScript:`,
     emptyCode: "// Dein Programm ist noch leer.\n",
     emptyPython: "# Dein Programm ist noch leer.\n",
+    departBtn: "Startprogramm",
+    departRestored: "Das Programm mit dem Fehler ist zurück. Starte es und finde heraus, was nicht stimmt.",
     homeEyebrow: "Programmieren lernen mit Blöcken",
     homeIntro: "Wähle deinen Helden. In jedem Spiel setzt du Blöcke zusammen, um ihm Befehle zu geben: gehen, drehen, wiederholen, entscheiden.",
     play: "Spielen",
@@ -56,7 +58,7 @@ export default {
     winParcours: "Weg geschafft, super gemacht!",
     stepDone: "geschafft",
     start: "Los geht’s",
-    notions: { sequence: "Reihenfolge", orientation: "Drehen", duree: "Notenlängen", boucle: "Schleife", motif: "Wiederholtes Muster", action: "Handeln", condition: "Bedingung", imbrication: "Verschachtelte Bedingungen", parallele: "Gleichzeitig", etat: "Instrumente", creation: "Freies Gestalten" },
+    notions: { sequence: "Reihenfolge", orientation: "Drehen", duree: "Notenlängen", boucle: "Schleife", motif: "Wiederholtes Muster", action: "Handeln", condition: "Bedingung", imbrication: "Verschachtelte Bedingungen", parallele: "Gleichzeitig", etat: "Instrumente", creation: "Freies Gestalten", debogage: "Fehlersuche" },
     credit: "BlockHeroes · Block-Editor: Blockly (Apache-2.0-Lizenz), unverändert. Eigene Grafiken, Level und eigener Code.",
   },
   // blocs communs à tous les jeux
@@ -170,6 +172,38 @@ export default {
         targets: (left) => `Tor! Aber ${left} ${left > 1 ? "Mitspieler haben" : "Mitspieler hat"} keinen Pass bekommen.`,
       },
     },
+    espace: {
+      titre: "Kosmos-Mission",
+      accroche: "Steuere das kleine Raumschiff zwischen den Asteroiden hindurch zum Roboter, sammle Kristalle ein und weiche den Minen aus.",
+      notions: ["Reihenfolgen", "Schleifen", "Bedingungen", "Fehlersuche"],
+      page: {
+        eyebrow: "Kosmos-Mission · Programmier-Mission",
+        headline: "Programmiere das Raumschiff",
+        intro: "Setze Blöcke unter die grüne Flagge: Das kleine Raumschiff fliegt, dreht sich und sammelt Kristalle ein, um den wartenden Roboter zu erreichen – ohne einen Asteroiden oder eine Mine zu berühren.",
+        canvasLabel: "Der Weltraum: das Raumschiff, die Asteroiden, die Minen, die Kristalle und der Roboter",
+      },
+      blocks: {
+        avancer: "fliegen",
+        avancerAide: "Das Raumschiff fliegt ein Feld vorwärts.",
+        jusqua: "wiederhole bis zum Andocken",
+        conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Kristall hier", "cristal"], ["Mine voraus", "mine"]],
+        actions: { ramasser: { label: "Kristall einsammeln", tooltip: "Sammelt den Kristall auf dem Feld des Raumschiffs ein." } },
+      },
+      code: {
+        appels: { avancer: "flyForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "collectCrystal();" },
+        arrivee: "isDocked()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", cristal: "crystalHere()", mine: "mineAhead()" },
+      },
+      messages: {
+        running: "Das Raumschiff folgt deinem Programm…",
+        reset: "Das Raumschiff ist wieder am Start.",
+        win: "Super, der Roboter ist gerettet!",
+        crash: "Bumm! Das Raumschiff ist gegen einen Asteroiden oder eine Mine geflogen. Schau, wo es stehen geblieben ist.",
+        actionfail: "Auf diesem Feld gibt es keinen Kristall zum Einsammeln.",
+        short: "Das Raumschiff ist stehen geblieben, bevor es den Roboter erreicht hat. Es fehlen Blöcke oder sie sind in der falschen Reihenfolge.",
+        targets: (left) => `Der Roboter ist gerettet, aber ${left} ${left > 1 ? "Kristalle liegen" : "Kristall liegt"} noch da.`,
+      },
+    },
     musique: {
       titre: "Musikstudio",
       accroche: "Komponiere Musik mit Blöcken: Noten, Schlagzeug, Instrumente und mehrere Spuren, die zusammen spielen.",
@@ -255,6 +289,10 @@ export default {
         titre: "Die Schatzsuche",
         consigne: "Der Strudel ist zurück, mit versteckten Muscheln. Auf jedem Feld muss die Krabbe nachsehen, ob eine unter ihren Scheren liegt.",
       },
+      "10-le-programme-deraille": {
+        titre: "Das Programm entgleist",
+        consigne: "Das Programm der Krabbe ist schon da, aber es scheitert unterwegs: Es versucht, eine Muschel aufzuheben, wo keine liegt. Starte es, finde den fehlenden Schritt in der Schleife und repariere es.",
+      },
     },
     dragon: {
       "01-premier-envol": {
@@ -281,31 +319,93 @@ export default {
         titre: "Die große Runde",
         consigne: "Wieder rund um den Berg, mit einer Laterne an jeder Ecke. Der Drache muss jede Laterne, die er vor sich findet, anzünden, bevor er sich dreht.",
       },
+      "07-la-torche-capricieuse": {
+        titre: "Die launische Fackel",
+        consigne: "Der Drache speit auf jedem Feld Feuer, sogar dort, wo keine Laterne ist! Starte das Programm und repariere es so, dass der Drache nur Feuer speit, wenn eine Laterne da ist.",
+      },
     },
     football: {
       "01-coup-d-envoi": {
         titre: "Anstoß",
         consigne: "Der Spieler kann nicht ins Tor laufen: Er muss schießen, wenn das Tor direkt vor ihm ist. Dribble bis zur Ecke, dreh dich zum Tor und schieß!",
       },
-      "02-le-une-deux": {
+      "02-le-contournement": {
+        titre: "Kurve auf Kurve",
+        consigne: "Der Weg biegt zweimal ab: erst rechts, dann links, und dann aufs Tor schießen. Achtung: Links und rechts hängen davon ab, in welche Richtung der Spieler schaut.",
+      },
+      "03-la-course": {
+        titre: "Der Sprint",
+        consigne: "Ein langer Lauf an der Seitenlinie! Statt denselben Block immer wieder zu stapeln, benutze „wiederhole“, dreh dich dann und schieße.",
+      },
+      "04-le-une-deux": {
         titre: "Der Doppelpass",
         consigne: "Ein Mitspieler wartet auf den Ball. Ein Pass geht in gerader Linie, so weit wie nötig: Spiel ihm den Ball zu und schieß dann ein Tor.",
       },
-      "03-le-slalom": {
+      "05-le-slalom": {
         titre: "Der Slalom",
         consigne: "Überall Verteidiger! Der Weg wiederholt sich: Finde das Muster und steck es in ein „wiederhole“. Höchstens 6 Blöcke.",
       },
-      "04-l-echauffement": {
+      "06-l-echauffement": {
         titre: "Das Aufwärmen",
         consigne: "Drei lange Treppenstufen. Selbst mit einem „wiederhole“ ist es zu lang: Steck ein „wiederhole“ in ein anderes „wiederhole“. Höchstens 7 Blöcke.",
       },
-      "05-voir-le-but": {
+      "07-voir-le-but": {
         titre: "Das Tor im Blick",
         consigne: "Der Spieler kennt den Weg nicht. Bei jedem Schritt schaut er: Wenn er das Tor sieht, schießt er; sonst geht er vorwärts oder dreht sich, wenn der Weg versperrt ist.",
       },
-      "06-la-grande-finale": {
+      "08-la-passe-decisive": {
+        titre: "Der entscheidende Pass",
+        consigne: "Mitspieler warten oben am Spielfeldrand, aber nicht überall! Schau auf jedem Feld nach oben: Spiele nur ab, wenn dort einer steht. Dann lauf weiter und schieße.",
+      },
+      "09-la-grande-finale": {
         titre: "Das große Finale",
         consigne: "Zwei Mitspieler und das Tor, ohne zu wissen, wo sie sind. Vor jedem Schritt: Pass, wenn du einen Mitspieler siehst, schieß, wenn du das Tor siehst, sonst geh vorwärts oder dreh dich.",
+      },
+      "10-le-tir-manque": {
+        titre: "Der verfehlte Schuss",
+        consigne: "Der Spieler dribbelt im Slalom, schießt aber zu früh, und der Ball fliegt geradewegs auf einen Verteidiger. Starte das Programm, finde den Fehler in der Schleife und repariere ihn.",
+      },
+    },
+    espace: {
+      "01-decollage": {
+        titre: "Start",
+        consigne: "Das kleine Raumschiff möchte zum Roboter, der an seiner Andockstation wartet. Ziehe den Block „fliegen“ so oft wie nötig unter den gelben Block und klicke dann auf Start.",
+      },
+      "02-virage-serre": {
+        titre: "Enge Kurve",
+        consigne: "Der Weg biegt zwischen den Asteroiden ab! Das Raumschiff dreht sich auf der Stelle. Achtung: Links und rechts hängen davon ab, in welche Richtung es schaut.",
+      },
+      "03-demi-tour": {
+        titre: "Kehrtwende",
+        consigne: "Zwei Kurven hintereinander schicken das Raumschiff in die andere Richtung zurück. Plane die ganze Strecke, bevor du dein Programm baust.",
+      },
+      "04-ligne-droite": {
+        titre: "Gerade Strecke",
+        consigne: "Der Roboter ist weit weg! Statt denselben Block immer wieder zu stapeln, benutze „wiederhole“.",
+      },
+      "05-escalier-d-asteroides": {
+        titre: "Asteroiden-Treppe",
+        consigne: "Dieselbe kleine Bewegung kommt immer wieder, wie bei einer Treppe. Finde das Muster und packe es in eine Schleife.",
+      },
+      "06-premiers-cristaux": {
+        titre: "Erste Kristalle",
+        consigne: "Auf dem Weg schweben Kristalle. Halte auf jedem an und benutze „Kristall einsammeln“, bevor du weiterfliegst. Finde das Muster!",
+      },
+      "07-le-tourbillon-spatial": {
+        titre: "Weltraumwirbel",
+        consigne: "Du musst die Felder nicht zählen: Wiederhole „wenn der Weg vorne frei ist, fliegen, sonst nach rechts drehen“, bis das Raumschiff andockt.",
+      },
+      "08-champ-de-mines": {
+        titre: "Minenfeld",
+        consigne: "Mal blockiert ein Asteroid die Kurve, mal eine Mine, und du musst nicht immer in dieselbe Richtung abbiegen. Teste „Mine voraus“.",
+      },
+      "09-la-ceinture-de-cristaux": {
+        titre: "Der Kristallgürtel",
+        consigne: "Kristalle, Asteroiden und Minen auf einmal! Nutze alles, was du kannst: einsammeln, fliegen, in die richtige Richtung drehen.",
+      },
+      "10-navigation-en-panne": {
+        titre: "Navigationsfehler",
+        consigne: "Der Bordcomputer hat einen Fehler: Sein Programm ist schon da, aber das Raumschiff stürzt am Ende ab. Starte es, sieh, wo es schiefgeht, und repariere dann die Blöcke. Mit dem Knopf „Startprogramm“ kommt es zurück.",
       },
     },
     musique: {
@@ -352,6 +452,10 @@ export default {
     "le-grand-voyage": {
       titre: "Die große Reise",
       description: "Der ganze Weg, von den ersten Befehlen bis zu Spuren, die gleichzeitig spielen. Jede Idee einmal, in der richtigen Reihenfolge.",
+    },
+    "la-chasse-aux-bugs": {
+      titre: "Die Fehlerjagd",
+      description: "Jedes Programm ist schon geschrieben, enthält aber einen Fehler. Starte es, finde die Stelle, an der es schiefgeht, und repariere die Blöcke. Krabbe, Drache, Fußball und Weltraum wechseln sich ab.",
     },
   },
   // liens extérieurs de l'accueil

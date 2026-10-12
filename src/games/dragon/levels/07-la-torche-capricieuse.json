@@ -1,0 +1,39 @@
+{
+  "carte": [
+    "#############",
+    "##L#L##L#L###",
+    "#D.........N#",
+    "#############"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "tourner_gauche",
+    "tourner_droite",
+    "souffler",
+    "jusqua",
+    "si",
+    "si_sinon"
+  ],
+  "meilleur": 6,
+  "max": 7,
+  "depart": [
+    {
+      "type": "jusqua",
+      "body": [
+        {
+          "type": "tourner_gauche"
+        },
+        {
+          "type": "souffler"
+        },
+        {
+          "type": "tourner_droite"
+        },
+        {
+          "type": "avancer"
+        }
+      ]
+    }
+  ]
+}

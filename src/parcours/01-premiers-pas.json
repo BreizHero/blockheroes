@@ -1,15 +1,17 @@
 {
   "etapes": [
-    { "jeu": "crabe", "niveau": "01-premiers-pas", "notion": "sequence" },
-    { "jeu": "musique", "niveau": "01-premieres-notes", "notion": "sequence" },
-    { "jeu": "crabe", "niveau": "02-le-virage", "notion": "orientation" },
-    { "jeu": "musique", "niveau": "02-au-clair-de-la-lune", "notion": "duree" },
-    { "jeu": "crabe", "niveau": "03-zigzag", "notion": "sequence" },
-    { "jeu": "crabe", "niveau": "04-repeter", "notion": "boucle" },
-    { "jeu": "musique", "niveau": "03-le-rythme", "notion": "boucle" },
-    { "jeu": "dragon", "niveau": "02-premiere-lanterne", "notion": "action" },
-    { "jeu": "football", "niveau": "01-coup-d-envoi", "notion": "action" },
-    { "jeu": "dragon", "niveau": "03-l-allee-des-lanternes", "notion": "motif" },
-    { "jeu": "musique", "niveau": "04-frere-jacques", "notion": "motif" }
+    {"jeu": "crabe", "niveau": "01-premiers-pas", "notion": "sequence"},
+    {"jeu": "musique", "niveau": "01-premieres-notes", "notion": "sequence"},
+    {"jeu": "crabe", "niveau": "02-le-virage", "notion": "orientation"},
+    {"jeu": "espace", "niveau": "02-virage-serre", "notion": "orientation"},
+    {"jeu": "musique", "niveau": "02-au-clair-de-la-lune", "notion": "duree"},
+    {"jeu": "crabe", "niveau": "03-zigzag", "notion": "sequence"},
+    {"jeu": "crabe", "niveau": "04-repeter", "notion": "boucle"},
+    {"jeu": "musique", "niveau": "03-le-rythme", "notion": "boucle"},
+    {"jeu": "dragon", "niveau": "02-premiere-lanterne", "notion": "action"},
+    {"jeu": "football", "niveau": "01-coup-d-envoi", "notion": "action"},
+    {"jeu": "espace", "niveau": "06-premiers-cristaux", "notion": "action"},
+    {"jeu": "dragon", "niveau": "03-l-allee-des-lanternes", "notion": "motif"},
+    {"jeu": "musique", "niveau": "04-frere-jacques", "notion": "motif"}
   ]
 }

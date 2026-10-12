@@ -37,6 +37,15 @@ for (const id of games) {
       walk(SOLUTIONS[l.id]);
       for (const t of used) assert.ok(l.tools.includes(t), `bloc « ${t} » absent de la palette`);
     });
+    if (l.depart) {
+      test(`${id} / ${l.id} : le programme de départ est bogué mais n'utilise que les blocs proposés`, () => {
+        assert.notEqual(simulate(l, l.depart, rules).outcome, "win", "le programme de départ ne doit pas déjà gagner");
+        const used = new Set();
+        const walk = (p = []) => p.forEach((n) => { used.add(n.type); walk(n.body); walk(n.else); });
+        walk(l.depart);
+        for (const t of used) assert.ok(l.tools.includes(t), `bloc « ${t} » absent de la palette`);
+      });
+    }
   }
 }
 
@@ -103,7 +112,7 @@ test("football : on ne peut pas entrer dans le but", async () => {
 
 test("football : marquer sans faire la passe", async () => {
   const { rules, levels } = await loadGame("football");
-  const l = levels.find((x) => x.id === "02-le-une-deux");
+  const l = levels.find((x) => x.id === "04-le-une-deux");
   const r = simulate(l, [{ type: "tourner_droite" }, { type: "avancer" }, { type: "avancer" }, { type: "tourner_gauche" }, { type: "tirer" }], rules);
   assert.equal(r.outcome, "targets");
   assert.equal(r.left, 1);
@@ -111,7 +120,7 @@ test("football : marquer sans faire la passe", async () => {
 
 test("football : une seule boucle ne suffit pas pour l'échauffement", async () => {
   const { levels } = await loadGame("football");
-  const l = levels.find((x) => x.id === "04-l-echauffement");
+  const l = levels.find((x) => x.id === "06-l-echauffement");
   const plat = [{ type: "repeter", n: 3, body: [{ type: "avancer" }, { type: "avancer" }, { type: "avancer" }, { type: "tourner_droite" }, { type: "avancer" }, { type: "tourner_gauche" }] }, { type: "tirer" }];
   assert.ok(countNodes(plat) > l.max);
 });

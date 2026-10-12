@@ -38,6 +38,8 @@ export default {
       : `Réussi avec ${n} blocs. On peut le faire en ${best} blocs : sauras-tu trouver comment ? Voici ton code écrit en JavaScript :`,
     emptyCode: "// Ton programme est vide pour l’instant.\n",
     emptyPython: "# Ton programme est vide pour l’instant.\n",
+    departBtn: "Programme de départ",
+    departRestored: "Le programme avec le bug est revenu. Lance-le et cherche ce qui cloche.",
     // accueil
     homeEyebrow: "Apprendre à coder avec des blocs",
     homeIntro: "Choisis ton héros. Dans chaque jeu, tu assembles des blocs pour lui donner des instructions : avancer, tourner, répéter, décider.",
@@ -58,7 +60,7 @@ export default {
     winParcours: "Parcours terminé, bravo !",
     stepDone: "réussie",
     start: "Commencer",
-    notions: { sequence: "séquence", orientation: "s’orienter", duree: "durées", boucle: "boucle", motif: "motif qui se répète", action: "agir", condition: "condition", imbrication: "conditions imbriquées", parallele: "en même temps", etat: "instruments", creation: "création libre" },
+    notions: { sequence: "séquence", orientation: "s’orienter", duree: "durées", boucle: "boucle", motif: "motif qui se répète", action: "agir", condition: "condition", imbrication: "conditions imbriquées", parallele: "en même temps", etat: "instruments", creation: "création libre", debogage: "débogage" },
     credit: "BlockHeroes · Éditeur de blocs : Blockly (licence Apache 2.0), non modifié. Dessins, niveaux et code des jeux originaux.",
   },
   // blocs communs à tous les jeux
@@ -172,6 +174,38 @@ export default {
         targets: (left) => `But ! Mais ${left} coéquipier${left > 1 ? "s n’ont" : " n’a"} pas reçu de passe.`,
       },
     },
+    espace: {
+      titre: "Mission Cosmos",
+      accroche: "Guide le petit vaisseau entre les astéroïdes pour rejoindre le robot, en ramassant les cristaux et en évitant les mines.",
+      notions: ["séquences", "boucles", "conditions", "débogage"],
+      page: {
+        eyebrow: "Mission Cosmos · Mission de code",
+        headline: "Programme le vaisseau",
+        intro: "Assemble des blocs sous le drapeau vert : le petit vaisseau vole, tourne et ramasse des cristaux pour rejoindre le robot qui l’attend, sans toucher un astéroïde ni une mine.",
+        canvasLabel: "L’espace : le vaisseau, les astéroïdes, les mines, les cristaux et le robot",
+      },
+      blocks: {
+        avancer: "voler",
+        avancerAide: "Le vaisseau avance d’une case.",
+        jusqua: "répéter jusqu’à l’amarrage",
+        conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["cristal ici", "cristal"], ["mine devant", "mine"]],
+        actions: { ramasser: { label: "ramasser le cristal", tooltip: "Ramasse le cristal sur la case du vaisseau." } },
+      },
+      code: {
+        appels: { avancer: "voler();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", ramasser: "ramasserCristal();" },
+        arrivee: "amarrageAtteint()",
+        conditions: { devant: "cheminDevant()", gauche: "cheminAGauche()", droite: "cheminADroite()", cristal: "cristalIci()", mine: "mineDevant()" },
+      },
+      messages: {
+        running: "Le vaisseau suit ton programme…",
+        reset: "Le vaisseau est revenu au départ.",
+        win: "Bravo, le robot est sauvé !",
+        crash: "Boum ! Le vaisseau a heurté un astéroïde ou une mine. Regarde où il était quand il s’est arrêté.",
+        actionfail: "Il n’y a pas de cristal à ramasser sur cette case.",
+        short: "Le vaisseau s’est arrêté avant d’atteindre le robot. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
+        targets: (left) => `Le robot est sauvé, mais il reste ${left} cristal${left > 1 ? "aux" : ""} à ramasser.`,
+      },
+    },
     musique: {
       titre: "Studio musique",
       accroche: "Compose ta musique avec des blocs : notes, batterie, instruments, et plusieurs pistes qui jouent ensemble.",
@@ -257,6 +291,10 @@ export default {
         titre: "La chasse aux trésors",
         consigne: "Le tourbillon revient, avec des coquillages cachés. À chaque case, le crabe doit vérifier s’il y en a un sous ses pattes.",
       },
+      "10-le-programme-deraille": {
+        titre: "Le programme déraille",
+        consigne: "Le programme du crabe est déjà là, mais il échoue en route : il essaie de ramasser un coquillage là où il n’y en a pas. Lance-le, trouve l’étape qui manque dans la boucle, puis corrige-le.",
+      },
     },
     dragon: {
       "01-premier-envol": {
@@ -283,31 +321,93 @@ export default {
         titre: "La grande tournée",
         consigne: "Le tour de la montagne, avec une lanterne à chaque virage. Le dragon doit allumer chaque lanterne qu’il trouve devant lui avant de tourner.",
       },
+      "07-la-torche-capricieuse": {
+        titre: "La torche capricieuse",
+        consigne: "Le dragon souffle du feu sur chaque case, même là où il n’y a pas de lanterne ! Lance le programme, puis corrige-le pour qu’il ne souffle que s’il y a une lanterne.",
+      },
     },
     football: {
       "01-coup-d-envoi": {
         titre: "Coup d’envoi",
         consigne: "Le joueur ne peut pas entrer dans le but : il doit tirer quand le but est droit devant lui. Dribble jusqu’au virage, tourne-toi vers le but, puis tire !",
       },
-      "02-le-une-deux": {
+      "02-le-contournement": {
+        titre: "Virage sur virage",
+        consigne: "Le chemin tourne deux fois : tourne à droite, puis à gauche, avant de tirer au but. Attention : la gauche et la droite dépendent de la direction où regarde le joueur.",
+      },
+      "03-la-course": {
+        titre: "La course",
+        consigne: "Une longue course le long de la ligne ! Au lieu d’empiler le même bloc encore et encore, utilise « répéter », puis tourne et tire.",
+      },
+      "04-le-une-deux": {
         titre: "Le une-deux",
         consigne: "Un coéquipier attend le ballon. La passe part en ligne droite, aussi loin qu’il faut : fais-lui une passe, puis va marquer.",
       },
-      "03-le-slalom": {
+      "05-le-slalom": {
         titre: "Le slalom",
         consigne: "Des défenseurs partout ! Le chemin se répète : trouve le motif et mets-le dans un « répéter ». 6 blocs maximum.",
       },
-      "04-l-echauffement": {
+      "06-l-echauffement": {
         titre: "L’échauffement",
         consigne: "Trois longues marches d’escalier. Même avec un « répéter », c’est trop long : mets un « répéter » dans un autre « répéter ». 7 blocs maximum.",
       },
-      "05-voir-le-but": {
+      "07-voir-le-but": {
         titre: "Voir le but",
         consigne: "Le joueur ne connaît pas le chemin. À chaque pas, il regarde : s’il voit le but, il tire ; sinon il avance, ou il tourne si le chemin est bloqué.",
       },
-      "06-la-grande-finale": {
+      "08-la-passe-decisive": {
+        titre: "La passe décisive",
+        consigne: "Des coéquipiers attendent en haut du terrain, mais pas partout ! À chaque case, regarde vers le haut : ne passe que s’il y en a un. Puis continue et tire.",
+      },
+      "09-la-grande-finale": {
         titre: "La grande finale",
         consigne: "Deux coéquipiers et le but, sans savoir où ils sont. Avant chaque pas : passe au coéquipier si tu le vois, tire si tu vois le but, sinon avance ou tourne.",
+      },
+      "10-le-tir-manque": {
+        titre: "Le tir manqué",
+        consigne: "Le joueur dribble en slalom, mais il tire trop tôt et le ballon file droit sur un défenseur. Lance le programme, trouve ce qui cloche dans la boucle, puis corrige-le.",
+      },
+    },
+    espace: {
+      "01-decollage": {
+        titre: "Décollage",
+        consigne: "Le petit vaisseau veut rejoindre le robot qui l’attend à sa baie. Glisse le bloc « voler » sous le bloc jaune, autant de fois qu’il faut, puis clique sur Exécuter.",
+      },
+      "02-virage-serre": {
+        titre: "Virage serré",
+        consigne: "Le chemin tourne entre les astéroïdes ! Le vaisseau tourne sur place. Attention : sa gauche et sa droite dépendent de la direction où il regarde.",
+      },
+      "03-demi-tour": {
+        titre: "Demi-tour",
+        consigne: "Deux virages de suite ramènent le vaisseau dans l’autre sens. Prépare tout le trajet avant de construire ton programme.",
+      },
+      "04-ligne-droite": {
+        titre: "Ligne droite",
+        consigne: "Le robot est loin ! Au lieu d’empiler le même bloc encore et encore, utilise « répéter ».",
+      },
+      "05-escalier-d-asteroides": {
+        titre: "Escalier d’astéroïdes",
+        consigne: "Le même petit mouvement revient encore et encore, comme un escalier. Trouve le motif et mets-le dans une boucle.",
+      },
+      "06-premiers-cristaux": {
+        titre: "Premiers cristaux",
+        consigne: "Des cristaux flottent sur le chemin. Arrête-toi sur chacun et utilise « ramasser le cristal » avant de repartir. Cherche le motif !",
+      },
+      "07-le-tourbillon-spatial": {
+        titre: "Tourbillon spatial",
+        consigne: "Pas besoin de compter les cases : répète « si le chemin est devant, voler, sinon tourner à droite » jusqu’à l’amarrage.",
+      },
+      "08-champ-de-mines": {
+        titre: "Champ de mines",
+        consigne: "Les virages sont bloqués tantôt par un astéroïde, tantôt par une mine, et il ne faut pas toujours tourner du même côté. Teste « mine devant ».",
+      },
+      "09-la-ceinture-de-cristaux": {
+        titre: "La ceinture de cristaux",
+        consigne: "Des cristaux, des astéroïdes et des mines en même temps ! Rassemble tout ce que tu sais : ramasser, voler, tourner du bon côté.",
+      },
+      "10-navigation-en-panne": {
+        titre: "Navigation en panne",
+        consigne: "L’ordinateur de bord a un bug : son programme est déjà là, mais le vaisseau finit par se crasher. Lance-le, regarde où ça déraille, puis corrige les blocs. Le bouton « Programme de départ » le remet comme au début.",
       },
     },
     musique: {
@@ -354,6 +454,10 @@ export default {
     "le-grand-voyage": {
       titre: "Le grand voyage",
       description: "Le parcours complet, des premières instructions jusqu’aux pistes qui jouent en même temps. Chaque notion une seule fois, dans le bon ordre.",
+    },
+    "la-chasse-aux-bugs": {
+      titre: "La chasse aux bugs",
+      description: "Chaque programme est déjà écrit, mais il contient un bug. Lance-le, repère où ça déraille et corrige les blocs. Le crabe, le dragon, le football et l’espace se relaient.",
     },
   },
   // liens extérieurs de l'accueil

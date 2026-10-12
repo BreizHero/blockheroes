@@ -30,6 +30,7 @@ export const gameTemplate = (M) => `
       </div>
       <p class="bh-feedback" data-ref="feedback" role="status"></p>
       <div class="bh-controls">
+        <button class="bh-btn" data-ref="depart" hidden>${M.departBtn}</button>
         <button class="bh-btn" data-ref="reset">${ICON_RESET}${M.reset}</button>
         <button class="bh-btn go" data-ref="run">${ICON_PLAY}<span>${M.run}</span></button>
       </div>

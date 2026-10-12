@@ -20,4 +20,5 @@ export const SOLUTIONS = {
   "07-le-tourbillon": [until([siSinon("devant", [A], [D])])],
   "08-le-labyrinthe": [until([siSinon("devant", [A], [siSinon("gauche", [G], [D])])])],
   "09-la-chasse-aux-tresors": [until([si("coquillage", [R]), siSinon("devant", [A], [D])])],
+  "10-le-programme-deraille": [rep(3, [A, R, A, A])],
 };

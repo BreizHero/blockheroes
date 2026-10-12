@@ -9,6 +9,7 @@ Jeux inclus :
 | Jeu | Héros | Notions |
 |---|---|---|
 | Crabe Codeur / Coder Crab (9 niveaux) | un crabe qui ramasse des coquillages | séquences, boucles, conditions |
+| Mission Cosmos / Cosmic Mission (10 niveaux) | un vaisseau qui guide un robot entre astéroïdes et mines, en ramassant des cristaux | séquences, boucles, conditions, débogage |
 | Le petit dragon / The Little Dragon (6 niveaux) | un dragon qui allume des lanternes en soufflant du feu | séquences, boucles, conditions, agir devant soi |
 | Football (6 niveaux) | un joueur qui dribble, fait des passes à ses coéquipiers et tire au but | séquences, boucles imbriquées, conditions, agir à distance |
 | Studio musique / Music Studio (7 niveaux) | on compose : notes, batterie, instruments, pistes jouées ensemble | séquences, boucles, parallélisme |
@@ -118,12 +119,13 @@ des noms de fichiers (d'où les préfixes `01-`, `02-`…).
 
 - `carte` : `#` obstacle, `.` case libre, puis les lettres du jeu (dragon : `D` départ, `N` nid,
   `L` lanterne ; crabe : `C` départ, `G` arrivée, `*` coquillage ; football : `J` joueur, `B` but,
-  `T` coéquipier, `D` défenseur).
+  `T` coéquipier, `D` défenseur ; espace : `V` départ, `R` robot, `*` cristal, `x` mine).
 - Pas de `titre` ni de `consigne` dans le JSON : ils s'écrivent dans chaque `src/langues/<code>.js` (partie `niveaux.<jeu>.<niveau>`), et `npm test` signale ceux qui manquent.
 - `direction` : `nord`, `est`, `sud` ou `ouest`.
 - `blocs` : les blocs proposés dans ce niveau.
 - `meilleur` : nombre de blocs de la solution la plus courte (3 étoiles).
 - `max` (facultatif) : limite de blocs.
+- `depart` (facultatif) : programme bogué posé en blocs au départ (niveau de débogage), au format des solutions de `tests/solutions` ; le bouton « Programme de départ » le remet. `npm test` vérifie qu'il ne gagne pas.
 
 Ajouter ensuite la solution dans `tests/solutions/<jeu>.js` et lancer `npm test` :
 le test vérifie qu'elle gagne, qu'elle utilise `meilleur` blocs et seulement les blocs proposés.

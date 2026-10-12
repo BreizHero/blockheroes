@@ -38,6 +38,8 @@ export default {
       : `Solved with ${n} blocks. It can be done in ${best} blocks: can you find how? Here is your code written in JavaScript:`,
     emptyCode: "// Your program is empty for now.\n",
     emptyPython: "# Your program is empty for now.\n",
+    departBtn: "Starting program",
+    departRestored: "The program with the bug is back. Run it and find what is wrong.",
     homeEyebrow: "Learn to code with blocks",
     homeIntro: "Pick your hero. In each game, you put blocks together to give it instructions: move, turn, repeat, decide.",
     play: "Play",
@@ -56,7 +58,7 @@ export default {
     winParcours: "Path complete, well done!",
     stepDone: "completed",
     start: "Start",
-    notions: { sequence: "sequence", orientation: "turning", duree: "note lengths", boucle: "loop", motif: "repeating pattern", action: "acting", condition: "condition", imbrication: "nested conditions", parallele: "at the same time", etat: "instruments", creation: "free creation" },
+    notions: { sequence: "sequence", orientation: "turning", duree: "note lengths", boucle: "loop", motif: "repeating pattern", action: "acting", condition: "condition", imbrication: "nested conditions", parallele: "at the same time", etat: "instruments", creation: "free creation", debogage: "debugging" },
     credit: "BlockHeroes · Block editor: Blockly (Apache 2.0 license), unmodified. Original game artwork, levels and code.",
   },
   // blocs communs à tous les jeux
@@ -170,6 +172,38 @@ export default {
         targets: (left) => `Goal! But ${left} teammate${left > 1 ? "s" : ""} didn’t get a pass.`,
       },
     },
+    espace: {
+      titre: "Cosmic Mission",
+      accroche: "Guide the little ship between the asteroids to reach the robot, collecting crystals and avoiding mines.",
+      notions: ["sequences", "loops", "conditions", "debugging"],
+      page: {
+        eyebrow: "Cosmic Mission · Coding mission",
+        headline: "Program the ship",
+        intro: "Put blocks under the green flag: the little ship flies, turns and collects crystals to reach the waiting robot, without touching an asteroid or a mine.",
+        canvasLabel: "Space: the ship, the asteroids, the mines, the crystals and the robot",
+      },
+      blocks: {
+        avancer: "fly",
+        avancerAide: "The ship flies forward one square.",
+        jusqua: "repeat until docked",
+        conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["crystal here", "cristal"], ["mine ahead", "mine"]],
+        actions: { ramasser: { label: "collect the crystal", tooltip: "Collects the crystal on the ship’s square." } },
+      },
+      code: {
+        appels: { avancer: "flyForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "collectCrystal();" },
+        arrivee: "isDocked()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", cristal: "crystalHere()", mine: "mineAhead()" },
+      },
+      messages: {
+        running: "The ship is following your program…",
+        reset: "The ship is back at the start.",
+        win: "Well done, the robot is rescued!",
+        crash: "Boom! The ship hit an asteroid or a mine. Look where it was when it stopped.",
+        actionfail: "There is no crystal to collect on this square.",
+        short: "The ship stopped before reaching the robot. Some blocks are missing, or they are in the wrong order.",
+        targets: (left) => `The robot is safe, but ${left} crystal${left > 1 ? "s are" : " is"} still floating there.`,
+      },
+    },
     musique: {
       titre: "Music Studio",
       accroche: "Compose music with blocks: notes, drums, instruments, and several tracks playing together.",
@@ -255,6 +289,10 @@ export default {
         titre: "Treasure hunt",
         consigne: "The whirlpool is back, with hidden shells. On every square, the crab must check whether there is one under its claws.",
       },
+      "10-le-programme-deraille": {
+        titre: "The program goes off the rails",
+        consigne: "The crab’s program is already there, but it fails along the way: it tries to pick up a shell where there is none. Run it, find the missing step in the loop and fix it.",
+      },
     },
     dragon: {
       "01-premier-envol": {
@@ -281,31 +319,93 @@ export default {
         titre: "The grand tour",
         consigne: "Around the mountain again, with a lantern at every corner. The dragon must light each lantern it finds in front of it before turning.",
       },
+      "07-la-torche-capricieuse": {
+        titre: "The temperamental torch",
+        consigne: "The dragon breathes fire on every square, even where there is no lantern! Run the program, then fix it so the dragon only breathes fire when there is a lantern.",
+      },
     },
     football: {
       "01-coup-d-envoi": {
         titre: "Kick-off",
         consigne: "The player can’t walk into the goal: they must shoot when the goal is straight ahead. Dribble to the corner, turn towards the goal, then shoot!",
       },
-      "02-le-une-deux": {
+      "02-le-contournement": {
+        titre: "Turn and turn again",
+        consigne: "The path bends twice: turn right, then left, before shooting at the goal. Careful: left and right depend on which way the player is facing.",
+      },
+      "03-la-course": {
+        titre: "The sprint",
+        consigne: "A long run along the touchline! Instead of stacking the same block over and over, use “repeat”, then turn and shoot.",
+      },
+      "04-le-une-deux": {
         titre: "The one-two",
         consigne: "A teammate is waiting for the ball. A pass goes in a straight line, as far as needed: pass to them, then go and score.",
       },
-      "03-le-slalom": {
+      "05-le-slalom": {
         titre: "The slalom",
         consigne: "Defenders everywhere! The path repeats: find the pattern and put it inside a “repeat”. 6 blocks at most.",
       },
-      "04-l-echauffement": {
+      "06-l-echauffement": {
         titre: "The warm-up",
         consigne: "Three long stair steps. Even with one “repeat” it’s too long: put a “repeat” inside another “repeat”. 7 blocks at most.",
       },
-      "05-voir-le-but": {
+      "07-voir-le-but": {
         titre: "Eyes on the goal",
         consigne: "The player doesn’t know the way. At each step they look: if they see the goal, they shoot; otherwise they move forward, or turn if the way is blocked.",
       },
-      "06-la-grande-finale": {
+      "08-la-passe-decisive": {
+        titre: "The decisive pass",
+        consigne: "Teammates wait above the pitch, but not everywhere! At each square, look up: only pass if a teammate is there. Then keep going and shoot.",
+      },
+      "09-la-grande-finale": {
         titre: "The grand final",
         consigne: "Two teammates and the goal, without knowing where they are. Before each step: pass if you see a teammate, shoot if you see the goal, otherwise move forward or turn.",
+      },
+      "10-le-tir-manque": {
+        titre: "The missed shot",
+        consigne: "The player dribbles in a slalom but shoots too early, and the ball flies straight at a defender. Run the program, find what is wrong in the loop and fix it.",
+      },
+    },
+    espace: {
+      "01-decollage": {
+        titre: "Lift-off",
+        consigne: "The little ship wants to reach the robot waiting at its dock. Drag the “fly” block under the yellow block as many times as needed, then click Run.",
+      },
+      "02-virage-serre": {
+        titre: "Tight bend",
+        consigne: "The path turns between the asteroids! The ship turns on the spot. Careful: its left and right depend on which way it is facing.",
+      },
+      "03-demi-tour": {
+        titre: "U-turn",
+        consigne: "Two turns in a row send the ship back the other way. Plan the whole route before you build your program.",
+      },
+      "04-ligne-droite": {
+        titre: "Straight line",
+        consigne: "The robot is far away! Instead of stacking the same block over and over, use “repeat”.",
+      },
+      "05-escalier-d-asteroides": {
+        titre: "Asteroid stairs",
+        consigne: "The same little move comes back again and again, like a staircase. Find the pattern and put it in a loop.",
+      },
+      "06-premiers-cristaux": {
+        titre: "First crystals",
+        consigne: "Crystals float along the way. Stop on each one and use “collect the crystal” before flying on. Find the pattern!",
+      },
+      "07-le-tourbillon-spatial": {
+        titre: "Space whirlwind",
+        consigne: "No need to count the squares: repeat “if the path is ahead, fly, otherwise turn right” until the ship docks.",
+      },
+      "08-champ-de-mines": {
+        titre: "Minefield",
+        consigne: "Sometimes an asteroid blocks the bend, sometimes a mine, and you must not always turn the same way. Try “mine ahead”.",
+      },
+      "09-la-ceinture-de-cristaux": {
+        titre: "The crystal belt",
+        consigne: "Crystals, asteroids and mines all at once! Use everything you know: collect, fly, turn the right way.",
+      },
+      "10-navigation-en-panne": {
+        titre: "Faulty navigation",
+        consigne: "The ship’s computer has a bug: its program is already there, but the ship ends up crashing. Run it, see where it goes wrong, then fix the blocks. The “Starting program” button brings it back.",
       },
     },
     musique: {
@@ -352,6 +452,10 @@ export default {
     "le-grand-voyage": {
       titre: "The grand journey",
       description: "The full path, from the first instructions to tracks playing at the same time. Each idea once, in the right order.",
+    },
+    "la-chasse-aux-bugs": {
+      titre: "The bug hunt",
+      description: "Each program is already written, but it has a bug. Run it, spot where it goes wrong and fix the blocks. The crab, the dragon, football and space take turns.",
     },
   },
   // liens extérieurs de l'accueil

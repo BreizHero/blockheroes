@@ -1,0 +1,8 @@
+{
+  "etapes": [
+    {"jeu": "crabe", "niveau": "10-le-programme-deraille", "notion": "debogage"},
+    {"jeu": "dragon", "niveau": "07-la-torche-capricieuse", "notion": "debogage"},
+    {"jeu": "football", "niveau": "10-le-tir-manque", "notion": "debogage"},
+    {"jeu": "espace", "niveau": "10-navigation-en-panne", "notion": "debogage"}
+  ]
+}

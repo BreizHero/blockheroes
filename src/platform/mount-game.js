@@ -17,6 +17,7 @@ import { createTheme } from "./theme.js";
 import { blocksToProgram } from "./program.js";
 import { programToJs } from "./javascript.js";
 import { programToPython } from "./python.js";
+import { chargerProgramme } from "./depart.js";
 import { simulate } from "./engine.js";
 import { createAnimator } from "./animator.js";
 import { createStorage } from "./storage.js";
@@ -138,6 +139,17 @@ export function mountGame(root, game, options = {}) {
   $.reset.addEventListener("click", () => {
     animator.stop(); setRunning(false); animator.reset(level); setFeedback(say.reset);
   });
+  // niveau de débogage : remet le programme bogué du niveau à la place du programme actuel
+  $.depart.addEventListener("click", () => {
+    animator.stop(); setRunning(false); animator.reset(level);
+    Blockly.Events.disable();
+    ws.clear();
+    poserDepart();
+    Blockly.Events.enable();
+    updateBudget();
+    storage.setProgram(level.id, Blockly.serialization.workspaces.save(ws));
+    setFeedback(MESSAGES.departRestored);
+  });
 
   function finishRun(result) {
     setRunning(false);
@@ -175,6 +187,14 @@ export function mountGame(root, game, options = {}) {
   $.next.addEventListener("click", () => { $.modal.hidden = true; if (parcours) parcours.suivant(); else loadLevel(index + 1); });
   root.addEventListener("keydown", (e) => { if (e.key === "Escape") $.modal.hidden = true; });
 
+  /** Bloc de départ, suivi du programme bogué si le niveau en a un (les évènements doivent être désactivés). */
+  function poserDepart() {
+    const start = ws.newBlock(START_BLOCK);
+    start.initSvg(); start.render(); start.moveBy(24, 24);
+    start.setDeletable(false);
+    if (level.depart) chargerProgramme(ws, start, level.depart);
+  }
+
   /* ----- niveaux ----- */
   function renderLevels() {
     $.levels.textContent = "";
@@ -200,15 +220,15 @@ export function mountGame(root, game, options = {}) {
     ws.options.maxBlocks = level.max ? level.max + 1 : Infinity;
     ws.updateToolbox(toolboxFor(level));
 
+    $.depart.hidden = !level.depart;
     Blockly.Events.disable();
     ws.clear();
     const saved = storage.getProgram(level.id);
-    if (saved) { try { Blockly.serialization.workspaces.load(saved, ws); } catch { ws.clear(); } }
-    if (!startBlock()) {
-      const start = ws.newBlock(START_BLOCK);
-      start.initSvg(); start.render(); start.moveBy(24, 24);
-    }
-    startBlock().setDeletable(false);
+    let charge = false;
+    if (saved) { try { Blockly.serialization.workspaces.load(saved, ws); charge = true; } catch { ws.clear(); } }
+    if (!charge) poserDepart();
+    else if (!startBlock()) poserDepart();
+    else startBlock().setDeletable(false);
     Blockly.Events.enable();
 
     animator.reset(level);
