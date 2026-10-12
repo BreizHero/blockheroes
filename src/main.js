@@ -1,0 +1,81 @@
+// Page autonome BlockHeroes : l'accueil (#), un jeu par adresse (#crabe, #dragon…),
+// un parcours (#parcours/premiers-pas) et ses étapes (#parcours/premiers-pas/3).
+// La langue se choisit avec les boutons en haut de page, ou par l'adresse : index.html?lang=en#dragon
+import "./platform/styles/page.css";
+import { GAMES, LIENS } from "./games/index.js";
+import { PARCOURS } from "./parcours/index.js";
+import { mountParcours, etapesDu } from "./platform/parcours.js";
+import { mountHome } from "./platform/home.js";
+import { mountGame } from "./platform/mount-game.js";
+import { LANGUES, getLang, setLang, appliquerALaPage, texteParcours, textesDu } from "./platform/i18n.js";
+import { messages } from "./platform/ui/messages.js";
+
+const root = document.getElementById("app");
+const choixLangue = document.getElementById("langue");
+const credit = document.getElementById("credit");
+let current = null;
+
+function route({ garderNiveau = false } = {}) {
+  const niveau = garderNiveau ? current?.levelIndex : undefined;
+  current?.destroy();
+  const [id, pid, etape] = location.hash.slice(1).split("/");
+  const accueil = () => { location.hash = ""; };
+  const game = GAMES.find((g) => g.id === id);
+  const parcours = id === "parcours" && PARCOURS.find((p) => p.id === pid);
+  if (parcours && etape !== undefined) {
+    // une étape : le jeu de l'étape, au bon niveau, avec l'en-tête du parcours
+    const etapes = etapesDu(parcours, GAMES);
+    const i = Math.min(Math.max(0, Number(etape) || 0), etapes.length - 1);
+    const e = etapes[i];
+    const M = messages();
+    current = (e.game.mount ?? mountGame)(root, e.game, {
+      startLevel: e.index,
+      parcours: {
+        label: M.parcoursLabel(texteParcours(parcours, "titre"), i + 1, etapes.length),
+        retour: () => { location.hash = `parcours/${pid}`; },
+        suivant: i + 1 < etapes.length ? () => { location.hash = `parcours/${pid}/${i + 1}`; } : null,
+      },
+    });
+    document.title = `${texteParcours(parcours, "titre")} · BlockHeroes`;
+  } else if (parcours) {
+    current = mountParcours(root, parcours, GAMES, { linkTo: (n) => `#parcours/${pid}/${n}`, onHome: accueil });
+    document.title = `${texteParcours(parcours, "titre")} · BlockHeroes`;
+  } else {
+    current = game
+      ? (game.mount ?? mountGame)(root, game, { startLevel: niveau, onHome: accueil })
+      : mountHome(root, GAMES, undefined, { liens: LIENS, parcours: PARCOURS });
+    document.title = game ? `${textesDu(game).titre} · BlockHeroes` : "BlockHeroes";
+  }
+  // Accessible depuis la console du navigateur (ex. blockheroes.loadLevel(3)) pour tester ou démontrer.
+  window.blockheroes = current;
+  window.scrollTo(0, 0);
+}
+
+function afficherLangues() {
+  const M = messages();
+  appliquerALaPage();
+  choixLangue.setAttribute("aria-label", M.language);
+  choixLangue.textContent = "";
+  for (const [code, nom] of Object.entries(LANGUES)) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.lang = code;
+    b.textContent = nom; // chaque langue écrite dans sa propre langue
+    b.setAttribute("aria-pressed", String(code === getLang()));
+    b.addEventListener("click", () => {
+      if (code === getLang()) return;
+      setLang(code);
+      // si la langue est dans l'adresse (?lang=fr), la mettre à jour pour qu'un rechargement la garde
+      const url = new URL(location.href);
+      if (url.searchParams.has("lang")) { url.searchParams.set("lang", code); history.replaceState(null, "", url); }
+      afficherLangues();
+      route({ garderNiveau: true }); // le jeu est remonté dans la nouvelle langue, au même niveau, avec le même programme
+    });
+    choixLangue.append(b);
+  }
+  credit.textContent = M.credit;
+}
+
+window.addEventListener("hashchange", route);
+afficherLangues();
+route();

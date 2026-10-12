@@ -1,0 +1,23 @@
+{
+  "etapes": [
+    { "jeu": "crabe", "niveau": "01-premiers-pas", "notion": "sequence" },
+    { "jeu": "crabe", "niveau": "02-le-virage", "notion": "orientation" },
+    { "jeu": "musique", "niveau": "01-premieres-notes", "notion": "sequence" },
+    { "jeu": "musique", "niveau": "02-au-clair-de-la-lune", "notion": "duree" },
+    { "jeu": "crabe", "niveau": "04-repeter", "notion": "boucle" },
+    { "jeu": "crabe", "niveau": "05-l-escalier", "notion": "motif" },
+    { "jeu": "musique", "niveau": "03-le-rythme", "notion": "boucle" },
+    { "jeu": "musique", "niveau": "04-frere-jacques", "notion": "motif" },
+    { "jeu": "dragon", "niveau": "02-premiere-lanterne", "notion": "action" },
+    { "jeu": "dragon", "niveau": "03-l-allee-des-lanternes", "notion": "motif" },
+    { "jeu": "football", "niveau": "02-le-une-deux", "notion": "action" },
+    { "jeu": "crabe", "niveau": "07-le-tourbillon", "notion": "condition" },
+    { "jeu": "dragon", "niveau": "05-lanternes-cachees", "notion": "condition" },
+    { "jeu": "crabe", "niveau": "08-le-labyrinthe", "notion": "imbrication" },
+    { "jeu": "crabe", "niveau": "09-la-chasse-aux-tresors", "notion": "imbrication" },
+    { "jeu": "football", "niveau": "04-l-echauffement", "notion": "imbrication" },
+    { "jeu": "musique", "niveau": "05-en-meme-temps", "notion": "parallele" },
+    { "jeu": "musique", "niveau": "06-le-groupe", "notion": "etat" },
+    { "jeu": "musique", "niveau": "07-studio-libre", "notion": "creation" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "blocs": ["note", "repeter"],
+  "objectif": {
+    "pistes": [
+      {
+        "notes": ["do:1", "re:1", "mi:1", "do:1", "do:1", "re:1", "mi:1", "do:1", "mi:1", "fa:1", "sol:2", "mi:1", "fa:1", "sol:2"]
+      }
+    ]
+  },
+  "meilleur": 9,
+  "max": 10
+}

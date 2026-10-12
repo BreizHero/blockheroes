@@ -1,0 +1,14 @@
+{
+  "etapes": [
+    { "jeu": "crabe", "niveau": "05-l-escalier", "notion": "motif" },
+    { "jeu": "crabe", "niveau": "06-les-coquillages", "notion": "action" },
+    { "jeu": "crabe", "niveau": "07-le-tourbillon", "notion": "condition" },
+    { "jeu": "dragon", "niveau": "04-le-tour-de-la-montagne", "notion": "condition" },
+    { "jeu": "dragon", "niveau": "05-lanternes-cachees", "notion": "condition" },
+    { "jeu": "football", "niveau": "05-voir-le-but", "notion": "condition" },
+    { "jeu": "crabe", "niveau": "08-le-labyrinthe", "notion": "imbrication" },
+    { "jeu": "crabe", "niveau": "09-la-chasse-aux-tresors", "notion": "imbrication" },
+    { "jeu": "dragon", "niveau": "06-la-grande-tournee", "notion": "imbrication" },
+    { "jeu": "football", "niveau": "06-la-grande-finale", "notion": "imbrication" }
+  ]
+}

@@ -1,0 +1,360 @@
+// Français. Chaque langue est un fichier comme celui-ci (src/langues/<code>.js), avec exactement la même structure :
+// copier ce fichier (ou en.js) pour ajouter une langue, puis traduire les textes.
+// Les clés (noms à gauche, identifiants de niveaux, valeurs comme "devant" dans les conditions) ne se traduisent pas.
+
+const ordinalFr = (n) => (n === 1 ? "1re" : `${n}e`);
+
+export default {
+  code: "fr",
+  nom: "Français",
+  direction: "ltr",
+  // interface commune (accueil, boutons, messages)
+  ui: {
+    ready: "Assemble tes blocs, puis clique sur Exécuter.",
+    empty: "Attache des blocs sous « quand le drapeau vert est cliqué ».",
+    stopped: "Programme arrêté. Modifie tes blocs et réessaie.",
+    run: "Exécuter",
+    stop: "Arrêter",
+    reset: "Recommencer",
+    back: "← Tous les jeux",
+    program: "Ton programme",
+    blocks: "blocs",
+    levels: "Niveaux",
+    stage: "Le terrain",
+    codeSummary: "Voir mon code en JavaScript",
+    codeHelp: "Chaque bloc correspond à une ligne de vrai code. Le voilà écrit comme un développeur l’écrirait.",
+    winDialog: "Niveau réussi",
+    stay: "Rester ici",
+    next: "Niveau suivant",
+    starsLabel: (n) => `${n} étoiles sur 3`,
+    levelLabel: (i, title, done) => `Niveau ${i} : ${title}${done ? ", réussi" : ""}`,
+    boucle: "Le programme tourne en rond : il n’arrive jamais au bout.",
+    levelNum: (i, n) => `Niveau ${i} sur ${n}`,
+    winTitle: (last) => (last ? "Tu as fini tous les niveaux !" : "Bravo !"),
+    winText: (n, best, perfect) => perfect
+      ? `Programme parfait : ${n} bloc${n > 1 ? "s" : ""}, c’est la solution la plus courte. Voici ton code écrit en JavaScript :`
+      : `Réussi avec ${n} blocs. On peut le faire en ${best} blocs : sauras-tu trouver comment ? Voici ton code écrit en JavaScript :`,
+    emptyCode: "// Ton programme est vide pour l’instant.\n",
+    // accueil
+    homeEyebrow: "Apprendre à coder avec des blocs",
+    homeIntro: "Choisis ton héros. Dans chaque jeu, tu assembles des blocs pour lui donner des instructions : avancer, tourner, répéter, décider.",
+    play: "Jouer",
+    continue: "Continuer",
+    progress: (d, n) => `${d} / ${n} niveaux réussis`,
+    cardLabel: (title, d, n) => `${title} : ${d} niveaux réussis sur ${n}`,
+    language: "Langue",
+    // parcours
+    parcoursSection: "Suivre un parcours",
+    parcoursIntro: "Des niveaux choisis dans plusieurs univers, dans le bon ordre.",
+    universSection: "Tous les univers",
+    parcoursEyebrow: "Parcours",
+    parcoursProgress: (d, n) => `${d} / ${n} étapes réussies`,
+    parcoursLabel: (titre, i, n) => `Parcours ${titre} · étape ${i} sur ${n}`,
+    backParcours: "← Le parcours",
+    nextStep: "Étape suivante",
+    winParcours: "Parcours terminé, bravo !",
+    stepDone: "réussie",
+    start: "Commencer",
+    notions: { sequence: "séquence", orientation: "s’orienter", duree: "durées", boucle: "boucle", motif: "motif qui se répète", action: "agir", condition: "condition", imbrication: "conditions imbriquées", parallele: "en même temps", etat: "instruments", creation: "création libre" },
+    credit: "BlockHeroes · Éditeur de blocs : Blockly (licence Apache 2.0), non modifié. Dessins, niveaux et code des jeux originaux.",
+  },
+  // blocs communs à tous les jeux
+  blocs: {
+    start: "quand %1 est cliqué", flag: "drapeau vert", startHelp: "Le programme commence ici.",
+    left: "tourner à gauche ↺", leftHelp: "Pivote d’un quart de tour vers la gauche.",
+    right: "tourner à droite ↻", rightHelp: "Pivote d’un quart de tour vers la droite.",
+    repeat: "répéter %1 fois %2 %3", repeatHelp: "Refait les blocs à l’intérieur ce nombre de fois.",
+    untilHelp: "Refait les blocs à l’intérieur jusqu’à l’arrivée.",
+    if: "si %1 alors %2 %3", ifHelp: "Fait les blocs à l’intérieur seulement si la condition est vraie.",
+    ifElse: "si %1 alors %2 %3 sinon %4 %5", ifElseHelp: "Choisit entre deux suites de blocs selon la condition.",
+  },
+  // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
+  jeux: {
+    crabe: {
+      titre: "Crabe Codeur",
+      accroche: "Guide le crabe à travers le récif jusqu’à son anémone, en ramassant les coquillages.",
+      notions: ["séquences", "boucles", "conditions"],
+      page: {
+        eyebrow: "Crabe Codeur · Mission de code",
+        headline: "Programme le crabe",
+        intro: "Assemble des blocs sous le drapeau vert, puis lance ton programme : le crabe suit tes instructions une par une.",
+        canvasLabel: "Le récif : le crabe, son chemin et son anémone",
+      },
+      blocks: {
+        avancer: "avancer",
+        avancerAide: "Le crabe avance d’une case.",
+        jusqua: "répéter jusqu’à l’abri",
+        conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["coquillage ici", "coquillage"]],
+        actions: { ramasser: { label: "ramasser le coquillage", tooltip: "Ramasse le coquillage sur la case du crabe." } },
+      },
+      code: {
+        appels: { avancer: "avancer();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", ramasser: "ramasser();" },
+        arrivee: "abriAtteint()",
+        conditions: { devant: "cheminDevant()", gauche: "cheminAGauche()", droite: "cheminADroite()", coquillage: "coquillageIci()" },
+      },
+      messages: {
+        running: "Le crabe suit ton programme…",
+        reset: "Le crabe est revenu au départ.",
+        win: "Bravo, le crabe est rentré chez lui !",
+        crash: "Aïe ! Le crabe s’est cogné contre le corail. Regarde où il était quand il s’est arrêté.",
+        actionfail: "Il n’y a pas de coquillage à ramasser sur cette case.",
+        short: "Le crabe s’est arrêté avant son anémone. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
+        targets: (left) => `Le crabe est rentré, mais il reste ${left} coquillage${left > 1 ? "s" : ""} à ramasser.`,
+      },
+    },
+    dragon: {
+      titre: "Le petit dragon",
+      accroche: "Fais voler le petit dragon jusqu’à son nid et allume toutes les lanternes de son souffle de feu.",
+      notions: ["séquences", "boucles", "conditions", "agir devant soi"],
+      page: {
+        eyebrow: "Le petit dragon · Mission de code",
+        headline: "Programme le dragon",
+        intro: "Assemble des blocs sous le drapeau vert : le dragon vole, tourne et souffle du feu pour allumer les lanternes avant de rentrer au nid.",
+        canvasLabel: "Le ciel du dragon : les montagnes, les lanternes et son nid",
+      },
+      blocks: {
+        avancer: "voler",
+        avancerAide: "Le dragon vole d’une case droit devant lui.",
+        jusqua: "répéter jusqu’au nid",
+        conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["lanterne devant", "lanterne"]],
+        actions: { souffler: { label: "souffler du feu", tooltip: "Allume la lanterne placée juste devant le dragon." } },
+      },
+      code: {
+        appels: { avancer: "voler();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", souffler: "soufflerDuFeu();" },
+        arrivee: "nidAtteint()",
+        conditions: { devant: "cheminDevant()", gauche: "cheminAGauche()", droite: "cheminADroite()", lanterne: "lanterneDevant()" },
+      },
+      messages: {
+        running: "Le dragon suit ton programme…",
+        reset: "Le dragon est revenu au départ.",
+        win: "Bravo, le dragon est rentré au nid !",
+        crash: "Aïe ! Le dragon s’est cogné. Il ne peut traverser ni les montagnes ni les lanternes.",
+        actionfail: "Le dragon a soufflé dans le vide : il n’y a pas de lanterne juste devant lui.",
+        short: "Le dragon s’est arrêté avant son nid. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
+        targets: (left) => `Le dragon est rentré, mais il reste ${left} lanterne${left > 1 ? "s" : ""} à allumer.`,
+      },
+    },
+    football: {
+      titre: "Football",
+      accroche: "Dribble entre les défenseurs, fais des passes à tes coéquipiers et marque en tirant au but.",
+      notions: ["séquences", "boucles imbriquées", "conditions", "voir loin"],
+      page: {
+        eyebrow: "Football · Mission de code",
+        headline: "Programme le joueur",
+        intro: "Assemble des blocs sous le drapeau vert : le joueur dribble, tourne, fait des passes et tire au but quand il le voit.",
+        canvasLabel: "Le terrain : le joueur, les défenseurs, les coéquipiers et le but",
+      },
+      blocks: {
+        avancer: "dribbler",
+        avancerAide: "Le joueur avance d’une case avec le ballon.",
+        jusqua: "répéter jusqu’au but",
+        conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["but en vue", "but"], ["coéquipier en vue", "coequipier"]],
+        actions: {
+          passer: { label: "faire une passe", tooltip: "Passe le ballon au coéquipier en ligne droite devant, qui le renvoie." },
+          tirer: { label: "tirer au but", tooltip: "Tire droit devant : ça marche si le but est en ligne droite, sans obstacle." },
+        },
+      },
+      code: {
+        appels: { avancer: "dribbler();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", passer: "faireUnePasse();", tirer: "tirerAuBut();" },
+        arrivee: "butMarque()",
+        conditions: { devant: "cheminDevant()", gauche: "cheminAGauche()", droite: "cheminADroite()", but: "butEnVue()", coequipier: "coequipierEnVue()" },
+      },
+      messages: {
+        running: "Le joueur suit ton programme…",
+        reset: "Le joueur est revenu au coup d’envoi.",
+        win: "BUUUT ! Bien joué !",
+        crash: "Aïe ! Le joueur a percuté un défenseur ou il est sorti du terrain.",
+        actionfail: "Raté ! Le ballon part tout droit : le coéquipier ou le but doit être en ligne droite devant, sans obstacle.",
+        short: "Le match est fini, mais le joueur n’a pas marqué. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
+        targets: (left) => `But ! Mais ${left} coéquipier${left > 1 ? "s n’ont" : " n’a"} pas reçu de passe.`,
+      },
+    },
+    musique: {
+      titre: "Studio musique",
+      accroche: "Compose ta musique avec des blocs : notes, batterie, instruments, et plusieurs pistes qui jouent ensemble.",
+      notions: ["séquences", "boucles", "en parallèle"],
+      page: {
+        eyebrow: "Studio musique · Mission de code",
+        headline: "Compose ta musique",
+        intro: "Chaque bloc joue une note ou un son, l’un après l’autre. Plusieurs blocs « drapeau vert » jouent en même temps, comme les musiciens d’un groupe.",
+        canvasLabel: "La partition : une ligne par piste, une couleur par note",
+      },
+      blocks: {
+        note: "jouer la note %1 pendant %2", noteAide: "Joue une note avec l’instrument choisi.",
+        son: "jouer %1 pendant %2", sonAide: "Joue un son de batterie.",
+        silence: "silence pendant %1", silenceAide: "Ne joue rien pendant ce temps.",
+        instrument: "instrument %1", instrumentAide: "Choisit l’instrument des notes suivantes de cette piste.",
+        notes: { sol_grave: "sol grave", la_grave: "la grave", si_grave: "si grave", do: "do", re: "ré", mi: "mi", fa: "fa", sol: "sol", la: "la", si: "si", do_aigu: "do aigu" },
+        sons: { boum: "boum (grosse caisse)", tchak: "tchak (caisse claire)", tss: "tss (charleston)", clap: "clap" },
+        instruments: { piano: "piano", synthe: "synthé", xylophone: "xylophone", basse: "basse" },
+        durees: { "0.5": "½ temps", 1: "1 temps", 2: "2 temps", 4: "4 temps" },
+      },
+      code: { quand: "quandDrapeauClique", note: "jouerNote", son: "jouerSon", silence: "silence", instrument: "instrument" },
+      messages: {
+        model: "Écouter le modèle",
+        modelPlaying: "Écoute bien le modèle…",
+        running: "Ta musique joue…",
+        reset: "Musique arrêtée.",
+        win: "Bravo, c’est exactement ça !",
+        winLibre: "Belle composition !",
+        vide: "Ta musique est vide : ajoute des blocs sous le drapeau vert.",
+        tropDeBlocs: (max) => `Tu as droit à ${max} blocs au maximum. Cherche ce qui se répète !`,
+        tropLong: "Ta musique est trop longue : réduis le nombre de répétitions.",
+        court: (manque) => `Ta musique doit durer au moins 8 temps : il manque ${manque} temps.`,
+        pistes: (attendues, jouees) => `Il faut ${attendues} pistes qui jouent en même temps, ta musique en a ${jouees}. Ajoute un bloc « quand le drapeau vert est cliqué ».`,
+        note: (i, attendu, joue) => `La ${ordinalFr(i)} note devrait être ${attendu}, ta musique joue ${joue}.`,
+        manque: (i, attendu) => `Il manque la suite : la ${ordinalFr(i)} note devrait être ${attendu}.`,
+        enTrop: (i) => `Il y a des notes en trop à partir de la ${ordinalFr(i)}.`,
+        instrument: (nom) => `Les notes sont justes, mais cette piste doit être jouée par : ${nom}.`,
+        unePiste: "Une des pistes ne correspond pas. ",
+        silenceNom: "un silence",
+        pendant: (nom, duree) => `${nom} (${duree})`,
+        vide2: "Ta musique apparaîtra ici",
+        piste: (i) => `${i}`,
+        pasDeSon: "Le son n’est pas disponible sur cet appareil, mais la partition s’affiche.",
+      },
+    },
+  },
+  // titre et consigne de chaque niveau
+  niveaux: {
+    crabe: {
+      "01-premiers-pas": {
+        titre: "Premiers pas",
+        consigne: "Le crabe veut rentrer dans son anémone. Glisse le bloc « avancer » sous le bloc jaune, autant de fois qu’il faut, puis clique sur Exécuter.",
+      },
+      "02-le-virage": {
+        titre: "Le virage",
+        consigne: "Le chemin tourne ! Le crabe pivote sur place. Attention : sa gauche et sa droite dépendent de la direction où il regarde.",
+      },
+      "03-zigzag": {
+        titre: "Zigzag",
+        consigne: "Un chemin en escalier. Combien de blocs te faut-il pour arriver en bas ?",
+      },
+      "04-repeter": {
+        titre: "Répéter",
+        consigne: "Ce chemin est très long et tu n’as droit qu’à 3 blocs. Le bloc orange « répéter » refait plusieurs fois ce qu’il contient.",
+      },
+      "05-l-escalier": {
+        titre: "L’escalier",
+        consigne: "Tu as vu un motif dans le niveau Zigzag ? Mets-le dans un « répéter » : 7 blocs suffisent pour ce grand escalier.",
+      },
+      "06-les-coquillages": {
+        titre: "Les coquillages",
+        consigne: "Ramasse tous les coquillages avant d’entrer dans l’anémone. Cherche ce qui se répète !",
+      },
+      "07-le-tourbillon": {
+        titre: "Le tourbillon",
+        consigne: "Le crabe doit décider seul. « répéter jusqu’à l’abri » continue jusqu’à l’arrivée, et « si … sinon » lui fait choisir : avancer s’il y a un chemin devant, tourner sinon.",
+      },
+      "08-le-labyrinthe": {
+        titre: "Le labyrinthe",
+        consigne: "Cette fois le chemin tourne dans les deux sens. Le crabe regarde devant, puis à gauche, avant de choisir. Astuce : on peut mettre un « si » dans un autre.",
+      },
+      "09-la-chasse-aux-tresors": {
+        titre: "La chasse aux trésors",
+        consigne: "Le tourbillon revient, avec des coquillages cachés. À chaque case, le crabe doit vérifier s’il y en a un sous ses pattes.",
+      },
+    },
+    dragon: {
+      "01-premier-envol": {
+        titre: "Premier envol",
+        consigne: "Le petit dragon rentre à son nid. Glisse le bloc « voler » sous le bloc jaune, autant de fois qu’il faut, puis clique sur Exécuter.",
+      },
+      "02-premiere-lanterne": {
+        titre: "Première lanterne",
+        consigne: "Une lanterne attend d’être allumée. Le dragon souffle du feu droit devant lui : tourne-le vers la lanterne avant de souffler.",
+      },
+      "03-l-allee-des-lanternes": {
+        titre: "L’allée des lanternes",
+        consigne: "Trois lanternes, et toujours les mêmes gestes. Trouve le motif et mets-le dans un « répéter ».",
+      },
+      "04-le-tour-de-la-montagne": {
+        titre: "Le tour de la montagne",
+        consigne: "Le dragon contourne la montagne sans savoir combien de cases voler. « répéter jusqu’au nid » et « si … sinon » le laissent décider seul.",
+      },
+      "05-lanternes-cachees": {
+        titre: "Lanternes cachées",
+        consigne: "Des lanternes se cachent à gauche du chemin, mais pas partout. À chaque case, le dragon regarde à gauche et ne souffle que s’il voit une lanterne.",
+      },
+      "06-la-grande-tournee": {
+        titre: "La grande tournée",
+        consigne: "Le tour de la montagne, avec une lanterne à chaque virage. Le dragon doit allumer chaque lanterne qu’il trouve devant lui avant de tourner.",
+      },
+    },
+    football: {
+      "01-coup-d-envoi": {
+        titre: "Coup d’envoi",
+        consigne: "Le joueur ne peut pas entrer dans le but : il doit tirer quand le but est droit devant lui. Dribble jusqu’au virage, tourne-toi vers le but, puis tire !",
+      },
+      "02-le-une-deux": {
+        titre: "Le une-deux",
+        consigne: "Un coéquipier attend le ballon. La passe part en ligne droite, aussi loin qu’il faut : fais-lui une passe, puis va marquer.",
+      },
+      "03-le-slalom": {
+        titre: "Le slalom",
+        consigne: "Des défenseurs partout ! Le chemin se répète : trouve le motif et mets-le dans un « répéter ». 6 blocs maximum.",
+      },
+      "04-l-echauffement": {
+        titre: "L’échauffement",
+        consigne: "Trois longues marches d’escalier. Même avec un « répéter », c’est trop long : mets un « répéter » dans un autre « répéter ». 7 blocs maximum.",
+      },
+      "05-voir-le-but": {
+        titre: "Voir le but",
+        consigne: "Le joueur ne connaît pas le chemin. À chaque pas, il regarde : s’il voit le but, il tire ; sinon il avance, ou il tourne si le chemin est bloqué.",
+      },
+      "06-la-grande-finale": {
+        titre: "La grande finale",
+        consigne: "Deux coéquipiers et le but, sans savoir où ils sont. Avant chaque pas : passe au coéquipier si tu le vois, tire si tu vois le but, sinon avance ou tourne.",
+      },
+    },
+    musique: {
+      "01-premieres-notes": {
+        titre: "Premières notes",
+        consigne: "Glisse le bloc « jouer la note » sous le drapeau vert et choisis la note dans la liste. Joue do, ré, mi, puis clique sur Exécuter pour écouter.",
+      },
+      "02-au-clair-de-la-lune": {
+        titre: "Au clair de la lune",
+        consigne: "Une chanson célèbre ! Certaines notes durent plus longtemps : change leur durée dans le bloc. Clique sur « Écouter le modèle » pour l’entendre.",
+      },
+      "03-le-rythme": {
+        titre: "Le rythme",
+        consigne: "Place à la batterie : boum, tchak, boum, tchak… quatre fois. Tu n’as droit qu’à 3 blocs : utilise « répéter ».",
+      },
+      "04-frere-jacques": {
+        titre: "Frère Jacques",
+        consigne: "Dans cette chanson, chaque morceau se joue deux fois. Trouve-les et mets chacun dans un « répéter ». N’oublie pas : sol dure 2 temps.",
+      },
+      "05-en-meme-temps": {
+        titre: "En même temps",
+        consigne: "Deux pistes jouées ensemble : la mélodie et la batterie. Ajoute un deuxième bloc « quand le drapeau vert est cliqué » : tout ce qui est dessous démarre en même temps que le premier.",
+      },
+      "06-le-groupe": {
+        titre: "Le groupe",
+        consigne: "Trois musiciens : le piano joue la mélodie, la basse joue do puis sol grave (4 temps chacun) et la batterie garde le rythme. Le bloc « instrument » choisit qui joue la piste.",
+      },
+      "07-studio-libre": {
+        titre: "Studio libre",
+        consigne: "À toi de composer ! Tous les blocs sont là. Crée une musique d’au moins 8 temps, avec autant de pistes que tu veux.",
+      },
+    },
+  },
+  // parcours
+  parcours: {
+    "premiers-pas": {
+      titre: "Premiers pas",
+      description: "Pour débuter : donner des instructions dans l’ordre, puis les répéter. Le crabe, la musique, le dragon et le football à tour de rôle.",
+    },
+    "decider-seul": {
+      titre: "Décider seul",
+      description: "Le héros ne sait pas à l’avance où aller : il regarde autour de lui et choisit. Boucles jusqu’à l’arrivée et conditions.",
+    },
+    "le-grand-voyage": {
+      titre: "Le grand voyage",
+      description: "Le parcours complet, des premières instructions jusqu’aux pistes qui jouent en même temps. Chaque notion une seule fois, dans le bon ordre.",
+    },
+  },
+  // liens extérieurs de l'accueil
+  liens: {
+    "music-lab": { titre: "Music Lab (Code.org)", accroche: "Pour aller plus loin en musique : le studio de Code.org, avec des morceaux d’artistes. S’ouvre sur leur site, connexion internet nécessaire.", bouton: "Ouvrir" },
+  },
+};

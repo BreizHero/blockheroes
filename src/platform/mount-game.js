@@ -1,0 +1,247 @@
+// Monte un jeu BlockHeroes dans n'importe quel élément HTML.
+//   import { mountGame } from "./platform/mount-game.js";
+//   import crabe from "./games/crabe/index.js";
+//   const partie = mountGame(document.querySelector("#jeu"), crabe);
+
+import * as Blockly from "blockly/core";
+import * as Fr from "blockly/msg/fr";
+import * as En from "blockly/msg/en";
+import * as De from "blockly/msg/de";
+import * as Hi from "blockly/msg/hi";
+import * as Ru from "blockly/msg/ru";
+import * as Ar from "blockly/msg/ar";
+
+import "./styles/game.css";
+import { registerBlocks, toolboxFor, START_BLOCK } from "./blocks.js";
+import { createTheme } from "./theme.js";
+import { blocksToProgram } from "./program.js";
+import { programToJs } from "./javascript.js";
+import { simulate } from "./engine.js";
+import { createAnimator } from "./animator.js";
+import { createStorage } from "./storage.js";
+import { gameTemplate, collectRefs, STAR } from "./ui/template.js";
+import { messages } from "./ui/messages.js";
+import { brancherParcours } from "./parcours.js";
+import { getLang, direction, texteNiveau, textesDu } from "./i18n.js";
+
+// Traductions officielles de Blockly (menus, clic droit…), une par langue de i18n.js.
+const BLOCKLY_MSG = { fr: Fr, en: En, de: De, hi: Hi, ru: Ru, ar: Ar };
+let theme = null;
+
+/**
+ * @param {HTMLElement} root   élément qui accueille le jeu
+ * @param {object} game        un jeu (src/games/<jeu>/index.js)
+ * @param {object} [options]
+ * @param {string}   [options.storageKey]  préfixe de sauvegarde (par défaut : blockheroes-<jeu>)
+ * @param {number}   [options.startLevel]  index du niveau de départ (sinon : premier non réussi)
+ * @param {Function} [options.onHome]      si fourni, affiche « ← Tous les jeux » et l'appelle au clic
+ * @param {object}   [options.parcours]    { label, retour(), suivant() | null } : le jeu est une étape d'un parcours
+ * La langue est celle de i18n.js au moment du montage : pour en changer, appeler destroy() puis remonter le jeu.
+ */
+export function mountGame(root, game, options = {}) {
+  const levels = game.levels;
+  const storage = createStorage(options.storageKey ?? `blockheroes-${game.id}`);
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const MESSAGES = messages();
+  const T = textesDu(game);
+  const say = T.messages;
+  Blockly.setLocale(BLOCKLY_MSG[getLang()] ?? En);
+
+  root.classList.add("blockheroes");
+  root.innerHTML = gameTemplate(MESSAGES);
+  const $ = collectRefs(root);
+  $.eyebrow.textContent = T.page.eyebrow;
+  $.headline.textContent = T.page.headline;
+  $.intro.textContent = T.page.intro;
+  $.stage.setAttribute("aria-label", T.page.canvasLabel);
+  if (options.onHome) {
+    $.back.hidden = false;
+    $.back.addEventListener("click", (e) => { e.preventDefault(); options.onHome(); });
+  }
+  // dans un parcours (src/parcours) : en-tête du parcours, et « Étape suivante » peut mener à un autre univers
+  const parcours = options.parcours;
+  if (parcours) brancherParcours(root, $, parcours, MESSAGES);
+
+  registerBlocks(Blockly, T.blocks);
+  theme ??= createTheme(Blockly);
+  const ws = Blockly.inject($.blockly, {
+    toolbox: { kind: "flyoutToolbox", contents: [] },
+    renderer: "zelos",
+    rtl: direction() === "rtl",
+    theme,
+    sounds: false,
+    trashcan: false,
+    grid: { spacing: 34, length: 34, colour: "#0c2236", snap: false },
+    zoom: { controls: false, wheel: false, startScale: root.clientWidth < 600 ? 0.62 : 0.78 },
+    move: { scrollbars: true, drag: true, wheel: true },
+    maxBlocks: Infinity,
+  });
+  ws.addChangeListener(Blockly.Events.disableOrphans);
+  const onResize = () => Blockly.svgResize(ws);
+  window.addEventListener("resize", onResize);
+
+  const renderer = game.createRenderer($.stage);
+  const animator = createAnimator({
+    speed: reduceMotion ? 2 : 1,
+    onStep: (st) => ws.highlightBlock(st.id),
+    onFinish: finishRun,
+  });
+
+  let progress = storage.getProgress();
+  let index = 0;
+  let level = levels[0];
+
+  /* ----- programme ----- */
+  const startBlock = () => ws.getBlocksByType(START_BLOCK, false)[0];
+  const currentProgram = () => blocksToProgram(startBlock()?.getNextBlock() ?? null);
+  const countBlocks = () => ws.getAllBlocks(false).filter((b) => b.type !== START_BLOCK).length;
+  const programJs = () => programToJs(currentProgram(), T.code) || MESSAGES.emptyCode;
+
+  function updateBudget() {
+    const n = countBlocks();
+    $.budget.innerHTML = level.max ? `<span>${MESSAGES.blocks}</span><b>${n} / ${level.max}</b>` : `<span>${MESSAGES.blocks}</span><b>${n}</b>`;
+    $.budget.classList.toggle("full", !!level.max && n >= level.max);
+    $.code.textContent = programJs();
+  }
+
+  ws.addChangeListener((e) => {
+    if (e.isUiEvent) return;
+    updateBudget();
+    storage.setProgram(level.id, Blockly.serialization.workspaces.save(ws));
+  });
+
+  /* ----- exécution ----- */
+  function setFeedback(msg, kind = "") {
+    $.feedback.textContent = msg;
+    $.feedback.className = `bh-feedback ${kind}`.trim();
+  }
+  function setRunning(on) {
+    $.run.classList.toggle("go", !on);
+    $.run.classList.toggle("stop", on);
+    $.run.querySelector("span").textContent = on ? MESSAGES.stop : MESSAGES.run;
+    if (!on) ws.highlightBlock(null);
+  }
+
+  $.run.addEventListener("click", () => {
+    if (animator.running) {
+      animator.stop(); setRunning(false); animator.reset(level); setFeedback(MESSAGES.stopped); return;
+    }
+    const program = currentProgram();
+    if (!program.length) { setFeedback(MESSAGES.empty, "bad"); return; }
+    animator.play(level, simulate(level, program, game.rules));
+    setRunning(true);
+    setFeedback(say.running);
+  });
+  $.reset.addEventListener("click", () => {
+    animator.stop(); setRunning(false); animator.reset(level); setFeedback(say.reset);
+  });
+
+  function finishRun(result) {
+    setRunning(false);
+    if (result.outcome !== "win") {
+      animator.view.flash = 0;
+      const msg = result.outcome === "boucle" ? MESSAGES.boucle
+        : result.outcome === "targets" ? say.targets(result.left)
+        : say[result.outcome];
+      setFeedback(msg, "bad");
+      return;
+    }
+    animator.view.done = true;
+    setFeedback(say.win, "good");
+    const n = countBlocks();
+    const stars = n <= level.best ? 3 : 2;
+    progress = { ...progress, [level.id]: Math.max(progress[level.id] || 0, stars) };
+    storage.setProgress(progress);
+    renderLevels();
+    showWin(n, stars);
+  }
+
+  /* ----- fenêtre de victoire ----- */
+  function showWin(n, stars) {
+    const last = parcours ? !parcours.suivant : index === levels.length - 1;
+    $.stars.innerHTML = STAR(true) + STAR(stars >= 2) + STAR(stars >= 3);
+    $.stars.setAttribute("aria-label", MESSAGES.starsLabel(stars));
+    $.modalTitle.textContent = parcours && last ? MESSAGES.winParcours : MESSAGES.winTitle(last);
+    $.modalText.textContent = MESSAGES.winText(n, level.best, stars === 3);
+    $.modalCode.textContent = programJs();
+    $.next.hidden = last;
+    $.modal.hidden = false;
+    (last ? $.stay : $.next).focus();
+  }
+  $.stay.addEventListener("click", () => { $.modal.hidden = true; });
+  $.next.addEventListener("click", () => { $.modal.hidden = true; if (parcours) parcours.suivant(); else loadLevel(index + 1); });
+  root.addEventListener("keydown", (e) => { if (e.key === "Escape") $.modal.hidden = true; });
+
+  /* ----- niveaux ----- */
+  function renderLevels() {
+    $.levels.textContent = "";
+    levels.forEach((lv, i) => {
+      const b = document.createElement("button");
+      b.className = "bh-lvl" + (i === index ? " on" : progress[lv.id] ? " done" : "");
+      b.textContent = i + 1;
+      b.title = texteNiveau(game, lv, "titre");
+      b.setAttribute("aria-label", MESSAGES.levelLabel(i + 1, texteNiveau(game, lv, "titre"), !!progress[lv.id]));
+      if (i === index) b.setAttribute("aria-current", "step");
+      b.addEventListener("click", () => loadLevel(i));
+      $.levels.append(b);
+    });
+  }
+
+  function loadLevel(i) {
+    animator.stop(); setRunning(false);
+    index = i; level = levels[i];
+    $.levelNum.textContent = MESSAGES.levelNum(i + 1, levels.length);
+    $.levelTitle.textContent = texteNiveau(game, level, "titre");
+    $.levelText.textContent = texteNiveau(game, level, "consigne");
+    renderer.setLevel(level);
+    ws.options.maxBlocks = level.max ? level.max + 1 : Infinity;
+    ws.updateToolbox(toolboxFor(level));
+
+    Blockly.Events.disable();
+    ws.clear();
+    const saved = storage.getProgram(level.id);
+    if (saved) { try { Blockly.serialization.workspaces.load(saved, ws); } catch { ws.clear(); } }
+    if (!startBlock()) {
+      const start = ws.newBlock(START_BLOCK);
+      start.initSvg(); start.render(); start.moveBy(24, 24);
+    }
+    startBlock().setDeletable(false);
+    Blockly.Events.enable();
+
+    animator.reset(level);
+    renderLevels();
+    updateBudget();
+    setFeedback(MESSAGES.ready);
+    $.codeBox.open = false;
+  }
+
+  /* ----- boucle d'animation ----- */
+  let last = performance.now();
+  let frame = 0;
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    animator.update(dt);
+    renderer.draw(animator.view, reduceMotion ? 0 : now / 1000);
+    frame = requestAnimationFrame(loop);
+  }
+
+  const firstOpen = levels.findIndex((lv) => !progress[lv.id]);
+  loadLevel(options.startLevel ?? (firstOpen === -1 ? 0 : firstOpen));
+  frame = requestAnimationFrame(loop);
+
+  return {
+    game,
+    loadLevel,
+    get levelIndex() { return index; },
+    get workspace() { return ws; },
+    destroy() {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", onResize);
+      animator.stop();
+      ws.dispose();
+      root.innerHTML = "";
+      root.classList.remove("blockheroes");
+    },
+  };
+}

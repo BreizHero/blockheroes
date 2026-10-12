@@ -1,0 +1,26 @@
+# Dépendances
+node_modules/
+
+# Builds générés (refaits avec npm run build / build:offline)
+dist/
+dist-offline/
+jouer-hors-ligne.html
+
+# Archives
+*.zip
+*.tgz
+
+# Journaux
+npm-debug.log*
+*.log
+
+# Fichiers d'environnement (secrets éventuels)
+.env
+.env.*
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

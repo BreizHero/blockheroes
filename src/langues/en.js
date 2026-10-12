@@ -1,0 +1,358 @@
+// Anglais. Chaque langue autre que le français est un fichier comme celui-ci (src/langues/<code>.js),
+// avec exactement la même structure : copier ce fichier pour ajouter une langue, puis traduire les textes.
+// Les clés (noms à gauche, identifiants de niveaux, valeurs comme "devant" dans les conditions) ne se traduisent pas.
+
+const ordinalEn = (n) => `${n}${[, "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] ?? "th"}`;
+
+export default {
+  code: "en",
+  nom: "English",
+  direction: "ltr",
+  // interface commune (accueil, boutons, messages)
+  ui: {
+    ready: "Put your blocks together, then click Run.",
+    empty: "Attach blocks under “when the green flag is clicked”.",
+    stopped: "Program stopped. Change your blocks and try again.",
+    run: "Run",
+    stop: "Stop",
+    reset: "Start over",
+    back: "← All games",
+    program: "Your program",
+    blocks: "blocks",
+    levels: "Levels",
+    stage: "The playing field",
+    codeSummary: "See my code in JavaScript",
+    codeHelp: "Each block matches one line of real code. Here it is, written the way a developer would write it.",
+    winDialog: "Level complete",
+    stay: "Stay here",
+    next: "Next level",
+    starsLabel: (n) => `${n} stars out of 3`,
+    levelLabel: (i, title, done) => `Level ${i}: ${title}${done ? ", completed" : ""}`,
+    boucle: "The program goes round in circles: it never reaches the end.",
+    levelNum: (i, n) => `Level ${i} of ${n}`,
+    winTitle: (last) => (last ? "You finished every level!" : "Well done!"),
+    winText: (n, best, perfect) => perfect
+      ? `Perfect program: ${n} block${n > 1 ? "s" : ""}, the shortest solution. Here is your code written in JavaScript:`
+      : `Solved with ${n} blocks. It can be done in ${best} blocks: can you find how? Here is your code written in JavaScript:`,
+    emptyCode: "// Your program is empty for now.\n",
+    homeEyebrow: "Learn to code with blocks",
+    homeIntro: "Pick your hero. In each game, you put blocks together to give it instructions: move, turn, repeat, decide.",
+    play: "Play",
+    continue: "Continue",
+    progress: (d, n) => `${d} / ${n} levels completed`,
+    cardLabel: (title, d, n) => `${title}: ${d} of ${n} levels completed`,
+    language: "Language",
+    parcoursSection: "Follow a path",
+    parcoursIntro: "Levels picked from several worlds, in the right order.",
+    universSection: "All the worlds",
+    parcoursEyebrow: "Path",
+    parcoursProgress: (d, n) => `${d} / ${n} steps completed`,
+    parcoursLabel: (titre, i, n) => `${titre} path · step ${i} of ${n}`,
+    backParcours: "← The path",
+    nextStep: "Next step",
+    winParcours: "Path complete, well done!",
+    stepDone: "completed",
+    start: "Start",
+    notions: { sequence: "sequence", orientation: "turning", duree: "note lengths", boucle: "loop", motif: "repeating pattern", action: "acting", condition: "condition", imbrication: "nested conditions", parallele: "at the same time", etat: "instruments", creation: "free creation" },
+    credit: "BlockHeroes · Block editor: Blockly (Apache 2.0 license), unmodified. Original game artwork, levels and code.",
+  },
+  // blocs communs à tous les jeux
+  blocs: {
+    start: "when %1 clicked", flag: "green flag", startHelp: "The program starts here.",
+    left: "turn left ↺", leftHelp: "Turns a quarter turn to the left.",
+    right: "turn right ↻", rightHelp: "Turns a quarter turn to the right.",
+    repeat: "repeat %1 times %2 %3", repeatHelp: "Runs the blocks inside this many times.",
+    untilHelp: "Runs the blocks inside until the hero gets home.",
+    if: "if %1 then %2 %3", ifHelp: "Runs the blocks inside only if the condition is true.",
+    ifElse: "if %1 then %2 %3 else %4 %5", ifElseHelp: "Chooses between two sets of blocks depending on the condition.",
+  },
+  // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
+  jeux: {
+    crabe: {
+      titre: "Coder Crab",
+      accroche: "Guide the crab across the reef to its sea anemone, picking up the shells on the way.",
+      notions: ["sequences", "loops", "conditions"],
+      page: {
+        eyebrow: "Coder Crab · Coding mission",
+        headline: "Program the crab",
+        intro: "Put blocks under the green flag, then run your program: the crab follows your instructions one by one.",
+        canvasLabel: "The reef: the crab, its path and its sea anemone",
+      },
+      blocks: {
+        avancer: "move forward",
+        avancerAide: "The crab moves forward one square.",
+        jusqua: "repeat until home",
+        conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["shell here", "coquillage"]],
+        actions: { ramasser: { label: "pick up the shell", tooltip: "Picks up the shell on the crab’s square." } },
+      },
+      code: {
+        appels: { avancer: "moveForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "pickUpShell();" },
+        arrivee: "isHome()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", coquillage: "shellHere()" },
+      },
+      messages: {
+        running: "The crab is following your program…",
+        reset: "The crab is back at the start.",
+        win: "Well done, the crab made it home!",
+        crash: "Ouch! The crab bumped into the coral. Look where it was when it stopped.",
+        actionfail: "There is no shell to pick up on this square.",
+        short: "The crab stopped before reaching its anemone. Some blocks are missing, or they are in the wrong order.",
+        targets: (left) => `The crab is home, but ${left} shell${left > 1 ? "s are" : " is"} still waiting to be picked up.`,
+      },
+    },
+    dragon: {
+      titre: "The Little Dragon",
+      accroche: "Fly the little dragon back to its nest and light every lantern with its fiery breath.",
+      notions: ["sequences", "loops", "conditions", "acting ahead"],
+      page: {
+        eyebrow: "The Little Dragon · Coding mission",
+        headline: "Program the dragon",
+        intro: "Put blocks under the green flag: the dragon flies, turns and breathes fire to light the lanterns before flying home to its nest.",
+        canvasLabel: "The dragon’s sky: the mountains, the lanterns and its nest",
+      },
+      blocks: {
+        avancer: "fly",
+        avancerAide: "The dragon flies one square straight ahead.",
+        jusqua: "repeat until the nest",
+        conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["lantern ahead", "lanterne"]],
+        actions: { souffler: { label: "breathe fire", tooltip: "Lights the lantern right in front of the dragon." } },
+      },
+      code: {
+        appels: { avancer: "fly();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", souffler: "breatheFire();" },
+        arrivee: "atNest()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", lanterne: "lanternAhead()" },
+      },
+      messages: {
+        running: "The dragon is following your program…",
+        reset: "The dragon is back at the start.",
+        win: "Well done, the dragon is back in its nest!",
+        crash: "Ouch! The dragon bumped into something. It can’t fly through mountains or lanterns.",
+        actionfail: "The dragon breathed fire at nothing: there is no lantern right in front of it.",
+        short: "The dragon stopped before reaching its nest. Some blocks are missing, or they are in the wrong order.",
+        targets: (left) => `The dragon is home, but ${left} lantern${left > 1 ? "s are" : " is"} still unlit.`,
+      },
+    },
+    football: {
+      titre: "Football",
+      accroche: "Dribble past the defenders, pass to your teammates and score by shooting at the goal.",
+      notions: ["sequences", "nested loops", "conditions", "seeing far"],
+      page: {
+        eyebrow: "Football · Coding mission",
+        headline: "Program the player",
+        intro: "Put blocks under the green flag: the player dribbles, turns, passes and shoots when they can see the goal.",
+        canvasLabel: "The pitch: the player, the defenders, the teammates and the goal",
+      },
+      blocks: {
+        avancer: "dribble",
+        avancerAide: "The player moves forward one square with the ball.",
+        jusqua: "repeat until goal",
+        conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["goal in sight", "but"], ["teammate in sight", "coequipier"]],
+        actions: {
+          passer: { label: "pass the ball", tooltip: "Passes the ball to the teammate straight ahead, who passes it back." },
+          tirer: { label: "shoot at goal", tooltip: "Shoots straight ahead: it works if the goal is in a straight line, with nothing in the way." },
+        },
+      },
+      code: {
+        appels: { avancer: "dribble();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", passer: "passBall();", tirer: "shoot();" },
+        arrivee: "goalScored()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", but: "goalInSight()", coequipier: "teammateInSight()" },
+      },
+      messages: {
+        running: "The player is following your program…",
+        reset: "The player is back at kick-off.",
+        win: "GOOOAL! Well played!",
+        crash: "Ouch! The player ran into a defender or went off the pitch.",
+        actionfail: "Missed! The ball goes straight: the teammate or the goal must be in a straight line ahead, with nothing in the way.",
+        short: "The match is over, but the player didn’t score. Some blocks are missing, or they are in the wrong order.",
+        targets: (left) => `Goal! But ${left} teammate${left > 1 ? "s" : ""} didn’t get a pass.`,
+      },
+    },
+    musique: {
+      titre: "Music Studio",
+      accroche: "Compose music with blocks: notes, drums, instruments, and several tracks playing together.",
+      notions: ["sequences", "loops", "parallel tracks"],
+      page: {
+        eyebrow: "Music Studio · Coding mission",
+        headline: "Compose your music",
+        intro: "Each block plays a note or a sound, one after the other. Several “green flag” blocks play at the same time, like the musicians in a band.",
+        canvasLabel: "The score: one row per track, one colour per note",
+      },
+      blocks: {
+        note: "play note %1 for %2", noteAide: "Plays a note with the chosen instrument.",
+        son: "play %1 for %2", sonAide: "Plays a drum sound.",
+        silence: "rest for %1", silenceAide: "Plays nothing for this long.",
+        instrument: "instrument %1", instrumentAide: "Chooses the instrument for the next notes of this track.",
+        notes: { sol_grave: "low G", la_grave: "low A", si_grave: "low B", do: "C", re: "D", mi: "E", fa: "F", sol: "G", la: "A", si: "B", do_aigu: "high C" },
+        sons: { boum: "boom (bass drum)", tchak: "tchak (snare)", tss: "tss (hi-hat)", clap: "clap" },
+        instruments: { piano: "piano", synthe: "synth", xylophone: "xylophone", basse: "bass" },
+        durees: { "0.5": "½ beat", 1: "1 beat", 2: "2 beats", 4: "4 beats" },
+      },
+      code: { quand: "whenFlagClicked", note: "playNote", son: "playSound", silence: "rest", instrument: "setInstrument" },
+      messages: {
+        model: "Hear the model",
+        modelPlaying: "Listen carefully to the model…",
+        running: "Your music is playing…",
+        reset: "Music stopped.",
+        win: "Well done, that’s exactly it!",
+        winLibre: "Lovely composition!",
+        vide: "Your music is empty: add blocks under the green flag.",
+        tropDeBlocs: (max) => `You can use at most ${max} blocks. Look for what repeats!`,
+        tropLong: "Your music is too long: use fewer repeats.",
+        court: (manque) => `Your music must last at least 8 beats: ${manque} more to go.`,
+        pistes: (attendues, jouees) => `You need ${attendues} tracks playing at the same time, your music has ${jouees}. Add a “when green flag clicked” block.`,
+        note: (i, attendu, joue) => `The ${ordinalEn(i)} note should be ${attendu}, your music plays ${joue}.`,
+        manque: (i, attendu) => `Something is missing: the ${ordinalEn(i)} note should be ${attendu}.`,
+        enTrop: (i) => `There are extra notes from the ${ordinalEn(i)} one onwards.`,
+        instrument: (nom) => `The notes are right, but this track must be played by: ${nom}.`,
+        unePiste: "One of the tracks doesn’t match. ",
+        silenceNom: "a rest",
+        pendant: (nom, duree) => `${nom} (${duree})`,
+        vide2: "Your music will appear here",
+        piste: (i) => `${i}`,
+        pasDeSon: "Sound isn’t available on this device, but the score is still shown.",
+      },
+    },
+  },
+  // titre et consigne de chaque niveau
+  niveaux: {
+    crabe: {
+      "01-premiers-pas": {
+        titre: "First steps",
+        consigne: "The crab wants to go home to its sea anemone. Drag the “move forward” block under the yellow block as many times as needed, then click Run.",
+      },
+      "02-le-virage": {
+        titre: "The bend",
+        consigne: "The path turns! The crab turns on the spot. Careful: its left and right depend on which way it is facing.",
+      },
+      "03-zigzag": {
+        titre: "Zigzag",
+        consigne: "A staircase path. How many blocks do you need to reach the bottom?",
+      },
+      "04-repeter": {
+        titre: "Repeat",
+        consigne: "This path is very long and you only get 3 blocks. The orange “repeat” block runs what is inside it several times.",
+      },
+      "05-l-escalier": {
+        titre: "The staircase",
+        consigne: "Did you spot a pattern in the Zigzag level? Put it inside a “repeat”: 7 blocks are enough for this big staircase.",
+      },
+      "06-les-coquillages": {
+        titre: "The shells",
+        consigne: "Pick up every shell before going into the anemone. Look for what repeats!",
+      },
+      "07-le-tourbillon": {
+        titre: "The whirlpool",
+        consigne: "The crab has to decide on its own. “repeat until home” keeps going until it arrives, and “if … else” lets it choose: move forward if there is a path ahead, turn otherwise.",
+      },
+      "08-le-labyrinthe": {
+        titre: "The maze",
+        consigne: "This time the path turns both ways. The crab looks ahead, then to the left, before choosing. Tip: you can put an “if” inside another one.",
+      },
+      "09-la-chasse-aux-tresors": {
+        titre: "Treasure hunt",
+        consigne: "The whirlpool is back, with hidden shells. On every square, the crab must check whether there is one under its claws.",
+      },
+    },
+    dragon: {
+      "01-premier-envol": {
+        titre: "First flight",
+        consigne: "The little dragon is flying home to its nest. Drag the “fly” block under the yellow block as many times as needed, then click Run.",
+      },
+      "02-premiere-lanterne": {
+        titre: "First lantern",
+        consigne: "A lantern is waiting to be lit. The dragon breathes fire straight ahead: turn it towards the lantern before breathing.",
+      },
+      "03-l-allee-des-lanternes": {
+        titre: "Lantern lane",
+        consigne: "Three lanterns, and always the same moves. Find the pattern and put it inside a “repeat”.",
+      },
+      "04-le-tour-de-la-montagne": {
+        titre: "Around the mountain",
+        consigne: "The dragon flies around the mountain without knowing how many squares to fly. “repeat until the nest” and “if … else” let it decide on its own.",
+      },
+      "05-lanternes-cachees": {
+        titre: "Hidden lanterns",
+        consigne: "Some lanterns are hiding to the left of the path, but not everywhere. On every square, the dragon looks left and only breathes fire if it sees a lantern.",
+      },
+      "06-la-grande-tournee": {
+        titre: "The grand tour",
+        consigne: "Around the mountain again, with a lantern at every corner. The dragon must light each lantern it finds in front of it before turning.",
+      },
+    },
+    football: {
+      "01-coup-d-envoi": {
+        titre: "Kick-off",
+        consigne: "The player can’t walk into the goal: they must shoot when the goal is straight ahead. Dribble to the corner, turn towards the goal, then shoot!",
+      },
+      "02-le-une-deux": {
+        titre: "The one-two",
+        consigne: "A teammate is waiting for the ball. A pass goes in a straight line, as far as needed: pass to them, then go and score.",
+      },
+      "03-le-slalom": {
+        titre: "The slalom",
+        consigne: "Defenders everywhere! The path repeats: find the pattern and put it inside a “repeat”. 6 blocks at most.",
+      },
+      "04-l-echauffement": {
+        titre: "The warm-up",
+        consigne: "Three long stair steps. Even with one “repeat” it’s too long: put a “repeat” inside another “repeat”. 7 blocks at most.",
+      },
+      "05-voir-le-but": {
+        titre: "Eyes on the goal",
+        consigne: "The player doesn’t know the way. At each step they look: if they see the goal, they shoot; otherwise they move forward, or turn if the way is blocked.",
+      },
+      "06-la-grande-finale": {
+        titre: "The grand final",
+        consigne: "Two teammates and the goal, without knowing where they are. Before each step: pass if you see a teammate, shoot if you see the goal, otherwise move forward or turn.",
+      },
+    },
+    musique: {
+      "01-premieres-notes": {
+        titre: "First notes",
+        consigne: "Drag the “play note” block under the green flag and pick the note from the list. Play C, D, E, then click Run to listen.",
+      },
+      "02-au-clair-de-la-lune": {
+        titre: "Au clair de la lune",
+        consigne: "A famous French song! Some notes last longer: change their length in the block. Click “Hear the model” to listen to it.",
+      },
+      "03-le-rythme": {
+        titre: "The beat",
+        consigne: "Time for drums: boom, tchak, boom, tchak… four times. You only get 3 blocks: use “repeat”.",
+      },
+      "04-frere-jacques": {
+        titre: "Brother John",
+        consigne: "In this song, each part is played twice. Find them and put each one inside a “repeat”. Don’t forget: G lasts 2 beats.",
+      },
+      "05-en-meme-temps": {
+        titre: "At the same time",
+        consigne: "Two tracks played together: the melody and the drums. Add a second “when green flag clicked” block: everything under it starts at the same time as the first one.",
+      },
+      "06-le-groupe": {
+        titre: "The band",
+        consigne: "Three musicians: the piano plays the melody, the bass plays C then low G (4 beats each) and the drums keep the beat. The “instrument” block chooses who plays the track.",
+      },
+      "07-studio-libre": {
+        titre: "Free studio",
+        consigne: "Your turn to compose! All the blocks are here. Make a piece of music at least 8 beats long, with as many tracks as you like.",
+      },
+    },
+  },
+  // parcours
+  parcours: {
+    "premiers-pas": {
+      titre: "First steps",
+      description: "To get started: give instructions in order, then repeat them. The crab, music, the dragon and football take turns.",
+    },
+    "decider-seul": {
+      titre: "Making decisions",
+      description: "The hero doesn’t know the way in advance: it looks around and chooses. Loops until arrival, and conditions.",
+    },
+    "le-grand-voyage": {
+      titre: "The grand journey",
+      description: "The full path, from the first instructions to tracks playing at the same time. Each idea once, in the right order.",
+    },
+  },
+  // liens extérieurs de l'accueil
+  liens: {
+    "music-lab": { titre: "Music Lab (Code.org)", accroche: "To go further with music: Code.org’s studio, with tracks by real artists. Opens on their website, internet connection needed.", bouton: "Open" },
+  },
+};

@@ -1,0 +1,73 @@
+// Structure HTML commune à tous les jeux. Les éléments sont retrouvés par data-ref (pas d'id global),
+// ce qui permet d'intégrer un jeu dans n'importe quelle page, même plusieurs fois.
+
+const ICON_RESET = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>';
+
+export const gameTemplate = (M) => `
+<article class="bh-mission">
+  <header class="bh-head">
+    <div class="bh-head-text">
+      <p class="bh-eyebrow"><a class="bh-back" data-ref="back" href="#" hidden>${M.back}</a><span data-ref="eyebrow"></span></p>
+      <h1 data-ref="headline"></h1>
+      <p data-ref="intro"></p>
+    </div>
+    <div class="bh-level-box">
+      <strong data-ref="levelNum"></strong>
+      <nav class="bh-levels" data-ref="levels" aria-label="${M.levels}"></nav>
+    </div>
+  </header>
+
+  <div class="bh-topbar">
+    <h2 data-ref="levelTitle"></h2>
+    <p data-ref="levelText"></p>
+  </div>
+
+  <div class="bh-layout">
+    <section class="bh-stage" aria-label="${M.stage}">
+      <div class="bh-grid-card">
+        <canvas data-ref="stage" role="img"></canvas>
+      </div>
+      <p class="bh-feedback" data-ref="feedback" role="status"></p>
+      <div class="bh-controls">
+        <button class="bh-btn" data-ref="reset">${ICON_RESET}${M.reset}</button>
+        <button class="bh-btn go" data-ref="run">${ICON_PLAY}<span>${M.run}</span></button>
+      </div>
+    </section>
+
+    <section class="bh-program" aria-label="${M.program}">
+      <div class="bh-program-title">
+        <h3>${M.program}</h3>
+        <p class="bh-budget" data-ref="budget"></p>
+      </div>
+      <div class="bh-blockly" data-ref="blockly"></div>
+      <details class="bh-code" data-ref="codeBox">
+        <summary>${M.codeSummary}</summary>
+        <p>${M.codeHelp}</p>
+        <pre data-ref="code"></pre>
+      </details>
+    </section>
+  </div>
+</article>
+
+<div class="bh-modal" data-ref="modal" hidden>
+  <div class="bh-card" role="dialog" aria-modal="true" aria-label="${M.winDialog}">
+    <div class="bh-stars" data-ref="stars"></div>
+    <h2 data-ref="modalTitle"></h2>
+    <p data-ref="modalText"></p>
+    <pre data-ref="modalCode"></pre>
+    <div class="bh-controls">
+      <button class="bh-btn" data-ref="stay">${M.stay}</button>
+      <button class="bh-btn primary" data-ref="next">${M.next}</button>
+    </div>
+  </div>
+</div>
+`;
+
+export function collectRefs(root) {
+  const refs = {};
+  root.querySelectorAll("[data-ref]").forEach((el) => { refs[el.dataset.ref] = el; });
+  return refs;
+}
+
+export const STAR = (on) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="${on ? "#ffcb2e" : "#13233d"}" stroke="${on ? "#ffe28b" : "#2a4a66"}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;

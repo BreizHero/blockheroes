@@ -1,0 +1,12 @@
+{
+  "carte": [
+    "######",
+    "#C..G#",
+    "######"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer"
+  ],
+  "meilleur": 3
+}

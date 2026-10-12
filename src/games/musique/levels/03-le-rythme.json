@@ -1,0 +1,12 @@
+{
+  "blocs": ["son", "repeter"],
+  "objectif": {
+    "pistes": [
+      {
+        "notes": ["boum:1", "tchak:1", "boum:1", "tchak:1", "boum:1", "tchak:1", "boum:1", "tchak:1"]
+      }
+    ]
+  },
+  "meilleur": 3,
+  "max": 3
+}

@@ -1,0 +1,22 @@
+{
+  "carte": [
+    "#########",
+    "#J.....T#",
+    "######.##",
+    "#B.....##",
+    "######T##",
+    "#########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "tourner_droite",
+    "jusqua",
+    "si",
+    "si_sinon",
+    "passer",
+    "tirer"
+  ],
+  "meilleur": 8,
+  "max": 9
+}

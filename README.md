@@ -1,0 +1,257 @@
+# BlockHeroes
+
+Plateforme libre de jeux pour apprendre à coder avec des blocs, en six langues (français, anglais, allemand, hindi, russe, arabe). L'éditeur de blocs est
+[Blockly](https://developers.google.com/blockly) (Google, licence Apache 2.0), utilisé tel quel :
+seul son thème est personnalisé, par l'API officielle.
+
+Jeux inclus :
+
+| Jeu | Héros | Notions |
+|---|---|---|
+| Crabe Codeur / Coder Crab (9 niveaux) | un crabe qui ramasse des coquillages | séquences, boucles, conditions |
+| Le petit dragon / The Little Dragon (6 niveaux) | un dragon qui allume des lanternes en soufflant du feu | séquences, boucles, conditions, agir devant soi |
+| Football (6 niveaux) | un joueur qui dribble, fait des passes à ses coéquipiers et tire au but | séquences, boucles imbriquées, conditions, agir à distance |
+| Studio musique / Music Studio (7 niveaux) | on compose : notes, batterie, instruments, pistes jouées ensemble | séquences, boucles, parallélisme |
+
+L'accueil propose aussi un lien vers [Music Lab](https://code.org/music) de Code.org (sur leur site, internet nécessaire).
+Music Lab ne peut pas être intégré dans BlockHeroes : ses sons (morceaux d'artistes) sont des contenus propriétaires
+de Code.org, que leur licence interdit d'utiliser ailleurs que sur leur site. Les liens extérieurs se règlent dans
+`LIENS` (`src/games/index.js`).
+
+### Le studio musique
+
+Tous les sons sont fabriqués par le navigateur (Web Audio, `src/games/musique/audio.js`) : aucun fichier son,
+donc il marche hors ligne et sans question de droits. Chaque bloc « quand le drapeau vert est cliqué » est une piste ;
+toutes les pistes démarrent ensemble. Un niveau donne la musique attendue, piste par piste :
+
+```json
+"objectif": { "pistes": [
+  { "notes": ["do:1", "re:1", "mi:2", "-:1"] },
+  { "instrument": "basse", "notes": ["do:4"] },
+  { "notes": ["boum:1", "tchak:1"] }
+] }
+```
+
+`note:durée` en temps ; notes `sol_grave la_grave si_grave do re mi fa sol la si do_aigu`, batterie `boum tchak tss clap`,
+`-` pour un silence. `"objectif": { "libre": true, "dureeMin": 8 }` donne un niveau de composition libre.
+L'élève peut écouter le modèle, et une erreur est expliquée (« la 2e note devrait être ré, ta musique joue mi »).
+
+## Installation
+
+Il faut [Node.js](https://nodejs.org) 18 ou plus récent.
+
+```bash
+npm install        # installe Blockly, Vite et les polices
+npm run dev        # version de développement : http://localhost:5173
+npm test           # vérifie que chaque niveau a une solution et que le moteur est juste
+```
+
+## Les trois façons de diffuser
+
+| Commande | Résultat | Usage |
+|---|---|---|
+| `npm run build` | dossier `dist/` | à copier sur un site web ou un hébergement |
+| `npm run build:offline` | un seul fichier `dist-offline/index.html` | s'ouvre d'un double-clic, sans internet (clé USB, poste sans réseau) |
+| `npm run build && npm run serve` | serveur sur le port 8080 | réseau local : un ordinateur de classe, un Raspberry Pi ou un PC portable sert tous les élèves |
+
+Le serveur affiche ses adresses au démarrage (par exemple `http://192.168.1.20:8080`).
+Options : `PORT=3000 npm run serve`, `DOSSIER=dist-offline npm run serve`.
+
+Le fichier `jouer-hors-ligne.html` à la racine est la version hors ligne déjà construite.
+
+La progression de chaque élève est enregistrée dans son navigateur (`localStorage`),
+sous la clé `blockheroes-<jeu>`.
+
+## Organisation du code
+
+```
+src/
+  main.js                 accueil + navigation (#crabe, #dragon, #parcours/…)
+  platform/               tout ce qui est commun à tous les jeux
+    engine.js             moteur de grille : exécute un programme, sans navigateur
+    blocks.js             crée les blocs Blockly à partir du vocabulaire d'un jeu
+    program.js            blocs Blockly -> programme (arbre simple)
+    javascript.js         programme -> code JavaScript affiché à l'élève
+    animator.js           rejoue pas à pas le résultat du moteur
+    mount-game.js         monte un jeu complet dans un élément HTML
+    home.js               page d'accueil avec la liste des jeux
+    theme.js, styles/     apparence (thème Blockly, CSS)
+    storage.js            sauvegarde de la progression
+    i18n.js               langues : choix, mémorisation, repli sur l'anglais
+  games/
+    index.js              liste des jeux de la plateforme
+    crabe/                un dossier par jeu
+      index.js            fiche du jeu (niveaux, règles, rendu) ; ses textes sont dans src/langues/
+      rules.js            règles propres au jeu (actions, conditions)
+      renderer.js         dessin du jeu (canvas)
+      levels/*.json       un fichier par niveau
+    dragon/, football/    même organisation
+    musique/              studio musique (son propre moteur et montage)
+  parcours/*.json         parcours qui mélangent les univers
+  langues/                une langue par fichier (en, de, hi, ru, ar), voir « Langues »
+tests/
+  engine.test.js          teste le moteur et tous les niveaux de tous les jeux
+  langues.test.js         vérifie que chaque langue est complète
+  solutions/<jeu>.js      une solution de référence par niveau
+server/serve.js           serveur local sans dépendance
+```
+
+## Ajouter un niveau
+
+Créer un fichier JSON dans `src/games/<jeu>/levels/`. L'ordre des niveaux suit l'ordre alphabétique
+des noms de fichiers (d'où les préfixes `01-`, `02-`…).
+
+```json
+{
+  "carte": [
+    "#######",
+    "###L###",
+    "#D...N#",
+    "#######"
+  ],
+  "direction": "est",
+  "blocs": ["avancer", "tourner_gauche", "tourner_droite", "souffler"],
+  "meilleur": 7,
+  "max": 9
+}
+```
+
+- `carte` : `#` obstacle, `.` case libre, puis les lettres du jeu (dragon : `D` départ, `N` nid,
+  `L` lanterne ; crabe : `C` départ, `G` arrivée, `*` coquillage ; football : `J` joueur, `B` but,
+  `T` coéquipier, `D` défenseur).
+- Pas de `titre` ni de `consigne` dans le JSON : ils s'écrivent dans chaque `src/langues/<code>.js` (partie `niveaux.<jeu>.<niveau>`), et `npm test` signale ceux qui manquent.
+- `direction` : `nord`, `est`, `sud` ou `ouest`.
+- `blocs` : les blocs proposés dans ce niveau.
+- `meilleur` : nombre de blocs de la solution la plus courte (3 étoiles).
+- `max` (facultatif) : limite de blocs.
+
+Ajouter ensuite la solution dans `tests/solutions/<jeu>.js` et lancer `npm test` :
+le test vérifie qu'elle gagne, qu'elle utilise `meilleur` blocs et seulement les blocs proposés.
+
+## Les blocs
+
+Tous les jeux partagent les mêmes types de blocs ; chaque jeu leur donne ses propres libellés
+dans `index.js` (par exemple `avancer` s'affiche « voler » pour le dragon).
+
+| Type | Rôle |
+|---|---|
+| `avancer`, `tourner_gauche`, `tourner_droite` | déplacements |
+| `repeter` | répéter N fois |
+| `jusqua` | répéter jusqu'à l'arrivée |
+| `si`, `si_sinon` | conditions : chemin devant, à gauche, à droite, plus celles du jeu |
+| actions du jeu | par exemple `ramasser` (crabe) ou `souffler` (dragon) |
+
+## Ajouter un nouveau jeu
+
+1. Copier le dossier `src/games/dragon/` sous un nouveau nom, par exemple `src/games/robot/`.
+2. `rules.js` : choisir les lettres de la carte, ce qui bloque, et écrire les actions et conditions.
+   Une action reçoit l'état `s` et des outils `api` : `api.here()` (case actuelle), `api.ahead()`
+   (case devant), `api.push(...)` (étape d'animation), `api.fail(node)` (échec).
+3. `renderer.js` : dessiner le décor et le héros. Il reçoit l'état animé (`x`, `y`, `ang`, `targets`,
+   `effect`…) à chaque image.
+4. `index.js` : `id`, `rules`, `levels` et `createRenderer`. Les textes (titre, libellés des blocs, noms des fonctions JavaScript, messages) vont dans la partie `jeux.<id>` de chaque `src/langues/<code>.js`.
+5. Écrire les niveaux dans `levels/` et leurs solutions dans `tests/solutions/robot.js`.
+6. Ajouter le jeu dans `src/games/index.js` :
+   ```js
+   import robot from "./robot/index.js";
+   export const GAMES = [crabe, dragon, robot];
+   ```
+
+Le jeu apparaît alors sur l'accueil, à l'adresse `#robot`, et `npm test` le vérifie.
+
+Un jeu qui n'est pas sur une grille (comme le studio musique) fournit sa propre fonction `mount(root, game, options)`
+et, pour l'accueil, `preview(canvas)` ; il réutilise le gabarit, le thème, les langues et la sauvegarde de la plateforme.
+Voir `src/games/musique/`.
+
+## Parcours
+
+Les univers (crabe, dragon, musique) sont indépendants : chacun a ses propres niveaux. Un **parcours** pioche des
+niveaux dans plusieurs univers et les enchaîne dans un ordre pédagogique. L'accueil affiche les parcours
+au-dessus des univers ; « Étape suivante » passe directement d'un univers à l'autre.
+
+Un parcours est un fichier JSON dans `src/parcours/` (ordre d'affichage = ordre des noms de fichiers) :
+
+```json
+{
+  "etapes": [
+    { "jeu": "crabe", "niveau": "01-premiers-pas", "notion": "sequence" },
+    { "jeu": "musique", "niveau": "01-premieres-notes", "notion": "sequence" }
+  ]
+}
+```
+
+- Pas de titre ni de description dans le JSON : ils sont dans `src/langues/<code>.js` (partie `parcours`).
+- `jeu` et `niveau` : le dossier du jeu et le nom du fichier de niveau (sans `.json`).
+- `notion` : l'étiquette affichée sur l'étape ; les notions disponibles et leurs traductions sont dans
+  `src/platform/ui/messages.js` (`notions`).
+- Une étape réussie dans un parcours compte aussi dans l'univers, et inversement (même sauvegarde).
+- `npm test` vérifie que chaque étape pointe vers un niveau qui existe.
+
+Adresses : `#parcours/premiers-pas` (la liste des étapes), `#parcours/premiers-pas/3` (la 4e étape).
+
+Parcours fournis : **Premiers pas** (11 étapes), **Décider seul** (10 étapes), **Le grand voyage** (19 étapes).
+
+## Langues
+
+BlockHeroes est en français, anglais, allemand, hindi, russe et arabe. Les boutons en haut de page (chaque langue
+écrite dans sa propre langue) changent la langue sans perdre le niveau en cours ni le programme. Au premier lancement,
+la langue du navigateur est utilisée ; on peut aussi la forcer par l'adresse : `index.html?lang=de#dragon`.
+L'arabe s'écrit de droite à gauche : la page et l'éditeur de blocs passent en miroir, le code JavaScript reste à gauche.
+
+L'anglais est la langue par défaut et de repli. **Chaque langue, le français compris,
+tient dans un seul fichier**, `src/langues/<code>.js`, avec toujours la même structure :
+
+| Partie | Ce qu'elle traduit |
+|---|---|
+| `ui` | boutons, messages communs, accueil |
+| `blocs` | blocs communs (drapeau, tourner, répéter, si…) |
+| `jeux.<jeu>` | titre, blocs, code affiché et messages d'un jeu |
+| `niveaux.<jeu>.<niveau>` | titre et consigne de chaque niveau |
+| `parcours.<parcours>` | titre et description de chaque parcours |
+| `liens` | cartes de liens de l'accueil (Music Lab) |
+
+Les menus de Blockly (clic droit…) viennent des traductions officielles de Blockly (`BLOCKLY_MSG` dans
+`src/platform/mount-game.js` et `src/games/musique/mount.js`).
+
+Pour ajouter l'espagnol par exemple :
+
+1. copier `src/langues/en.js` (ou `fr.js`) en `src/langues/es.js`, changer `code`, `nom`, `direction` et traduire les textes
+   (les noms à gauche des deux-points ne se traduisent pas) ;
+2. l'ajouter dans `src/langues/index.js` ;
+3. ajouter `import * as Es from "blockly/msg/es"` dans les deux `BLOCKLY_MSG`.
+
+`npm test` vérifie que chaque langue a exactement la structure de l'anglais et que rien n'est oublié
+(un nouveau niveau sans traduction est signalé). Un texte manquant s'affiche en anglais.
+
+## Intégrer dans un site
+
+**Le plus simple : une iframe** vers la version construite (`dist/` ou le fichier hors ligne).
+
+```html
+<iframe src="/blockheroes/index.html#dragon" style="width:100%;height:900px;border:0"></iframe>
+```
+
+**Dans une application JavaScript** (Vite, Webpack…), on peut monter un seul jeu, ou l'accueil,
+dans n'importe quel élément :
+
+```js
+import { mountGame } from "./platform/mount-game.js";
+import dragon from "./games/dragon/index.js";
+
+const partie = mountGame(document.querySelector("#jeu"), dragon, {
+  startLevel: 0,                 // facultatif : niveau de départ
+  storageKey: "ecole-dragon",    // facultatif : clé de sauvegarde
+  onHome: () => { /* bouton « Tous les jeux » */ },
+});
+// partie.loadLevel(2); partie.destroy();
+```
+
+`mountHome(element, GAMES, (id) => "#" + id, { liens, parcours })` affiche l'accueil (les deux derniers sont facultatifs).
+Pour choisir la langue avant de monter : `setLang("en")` (ou `de`, `hi`, `ru`, `ar`) (depuis `./platform/i18n.js`).
+Les styles sont limités aux classes `.blockheroes` et `.bh-home`, pour ne pas toucher au reste du site.
+
+## Crédits
+
+- Blockly © Google, licence Apache 2.0, non modifié.
+- Polices Inter et JetBrains Mono (licence SIL Open Font).
+- Dessins, niveaux et code des jeux : originaux, créés pour ce projet.

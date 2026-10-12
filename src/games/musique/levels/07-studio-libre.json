@@ -1,0 +1,7 @@
+{
+  "blocs": ["drapeau", "instrument", "note", "son", "silence", "repeter"],
+  "objectif": {
+    "libre": true,
+    "dureeMin": 8
+  }
+}

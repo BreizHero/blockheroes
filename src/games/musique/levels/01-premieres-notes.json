@@ -1,0 +1,11 @@
+{
+  "blocs": ["note"],
+  "objectif": {
+    "pistes": [
+      {
+        "notes": ["do:1", "re:1", "mi:1"]
+      }
+    ]
+  },
+  "meilleur": 3
+}
