@@ -23,6 +23,8 @@ export default {
     stage: "Le terrain",
     codeSummary: "Voir mon code en JavaScript",
     codeHelp: "Chaque bloc correspond à une ligne de vrai code. Le voilà écrit comme un développeur l’écrirait.",
+    pythonSummary: "Voir mon code en Python",
+    pythonHelp: "Le même programme écrit en Python : l’indentation (les espaces en début de ligne) montre quels blocs sont dans une boucle ou une condition.",
     winDialog: "Niveau réussi",
     stay: "Rester ici",
     next: "Niveau suivant",
@@ -35,6 +37,7 @@ export default {
       ? `Programme parfait : ${n} bloc${n > 1 ? "s" : ""}, c’est la solution la plus courte. Voici ton code écrit en JavaScript :`
       : `Réussi avec ${n} blocs. On peut le faire en ${best} blocs : sauras-tu trouver comment ? Voici ton code écrit en JavaScript :`,
     emptyCode: "// Ton programme est vide pour l’instant.\n",
+    emptyPython: "# Ton programme est vide pour l’instant.\n",
     // accueil
     homeEyebrow: "Apprendre à coder avec des blocs",
     homeIntro: "Choisis ton héros. Dans chaque jeu, tu assembles des blocs pour lui donner des instructions : avancer, tourner, répéter, décider.",

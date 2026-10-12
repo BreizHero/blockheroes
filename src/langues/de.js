@@ -23,6 +23,8 @@ export default {
     stage: "Das Spielfeld",
     codeSummary: "Meinen Code in JavaScript ansehen",
     codeHelp: "Jeder Block entspricht einer Zeile echtem Code. Hier ist er, so wie ihn ein Programmierer schreiben würde.",
+    pythonSummary: "Meinen Code in Python ansehen",
+    pythonHelp: "Dasselbe Programm in Python geschrieben: Die Einrückung (die Leerzeichen am Zeilenanfang) zeigt, welche Blöcke in einer Schleife oder Bedingung stehen.",
     winDialog: "Level geschafft",
     stay: "Hierbleiben",
     next: "Nächstes Level",
@@ -35,6 +37,7 @@ export default {
       ? `Perfektes Programm: ${n} ${n > 1 ? "Blöcke" : "Block"}, die kürzeste Lösung. Hier ist dein Code in JavaScript:`
       : `Gelöst mit ${n} Blöcken. Es geht auch mit ${best} Blöcken: Findest du heraus, wie? Hier ist dein Code in JavaScript:`,
     emptyCode: "// Dein Programm ist noch leer.\n",
+    emptyPython: "# Dein Programm ist noch leer.\n",
     homeEyebrow: "Programmieren lernen mit Blöcken",
     homeIntro: "Wähle deinen Helden. In jedem Spiel setzt du Blöcke zusammen, um ihm Befehle zu geben: gehen, drehen, wiederholen, entscheiden.",
     play: "Spielen",

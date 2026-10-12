@@ -23,6 +23,8 @@ export default {
     stage: "The playing field",
     codeSummary: "See my code in JavaScript",
     codeHelp: "Each block matches one line of real code. Here it is, written the way a developer would write it.",
+    pythonSummary: "See my code in Python",
+    pythonHelp: "Same program, written in Python: the indentation (the spaces at the start of a line) shows which blocks are inside a loop or a condition.",
     winDialog: "Level complete",
     stay: "Stay here",
     next: "Next level",
@@ -35,6 +37,7 @@ export default {
       ? `Perfect program: ${n} block${n > 1 ? "s" : ""}, the shortest solution. Here is your code written in JavaScript:`
       : `Solved with ${n} blocks. It can be done in ${best} blocks: can you find how? Here is your code written in JavaScript:`,
     emptyCode: "// Your program is empty for now.\n",
+    emptyPython: "# Your program is empty for now.\n",
     homeEyebrow: "Learn to code with blocks",
     homeIntro: "Pick your hero. In each game, you put blocks together to give it instructions: move, turn, repeat, decide.",
     play: "Play",

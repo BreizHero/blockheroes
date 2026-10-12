@@ -46,6 +46,11 @@ export const gameTemplate = (M) => `
         <p>${M.codeHelp}</p>
         <pre data-ref="code"></pre>
       </details>
+      <details class="bh-code" data-ref="pyBox">
+        <summary>${M.pythonSummary}</summary>
+        <p>${M.pythonHelp}</p>
+        <pre data-ref="py"></pre>
+      </details>
     </section>
   </div>
 </article>

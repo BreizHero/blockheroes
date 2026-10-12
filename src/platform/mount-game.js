@@ -16,6 +16,7 @@ import { registerBlocks, toolboxFor, START_BLOCK } from "./blocks.js";
 import { createTheme } from "./theme.js";
 import { blocksToProgram } from "./program.js";
 import { programToJs } from "./javascript.js";
+import { programToPython } from "./python.js";
 import { simulate } from "./engine.js";
 import { createAnimator } from "./animator.js";
 import { createStorage } from "./storage.js";
@@ -96,12 +97,14 @@ export function mountGame(root, game, options = {}) {
   const currentProgram = () => blocksToProgram(startBlock()?.getNextBlock() ?? null);
   const countBlocks = () => ws.getAllBlocks(false).filter((b) => b.type !== START_BLOCK).length;
   const programJs = () => programToJs(currentProgram(), T.code) || MESSAGES.emptyCode;
+  const programPython = () => programToPython(ws, T, [startBlock()]) || MESSAGES.emptyPython;
 
   function updateBudget() {
     const n = countBlocks();
     $.budget.innerHTML = level.max ? `<span>${MESSAGES.blocks}</span><b>${n} / ${level.max}</b>` : `<span>${MESSAGES.blocks}</span><b>${n}</b>`;
     $.budget.classList.toggle("full", !!level.max && n >= level.max);
     $.code.textContent = programJs();
+    $.py.textContent = programPython();
   }
 
   ws.addChangeListener((e) => {
@@ -213,6 +216,7 @@ export function mountGame(root, game, options = {}) {
     updateBudget();
     setFeedback(MESSAGES.ready);
     $.codeBox.open = false;
+    $.pyBox.open = false;
   }
 
   /* ----- boucle d'animation ----- */

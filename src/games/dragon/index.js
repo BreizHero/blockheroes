@@ -9,6 +9,7 @@ const levels = Object.keys(files).sort()
 
 export default {
   id: "dragon",
+  ordre: 2,
   rules,
   levels,
   createRenderer,

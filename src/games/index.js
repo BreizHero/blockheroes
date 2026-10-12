@@ -1,11 +1,9 @@
-// Liste des jeux de la plateforme, dans l'ordre d'affichage sur l'accueil.
-// Pour ajouter un jeu : créer son dossier dans src/games/ (voir README), puis l'ajouter ici.
-import crabe from "./crabe/index.js";
-import dragon from "./dragon/index.js";
-import football from "./football/index.js";
-import musique from "./musique/index.js";
+// Les jeux sont découverts automatiquement : tout dossier src/games/<id>/index.js (sauf ceux commençant par _).
+// L'ordre d'affichage sur l'accueil suit le champ « ordre » exporté par chaque jeu (puis l'id en cas d'égalité).
+const modules = import.meta.glob(["./*/index.js", "!./_*/index.js"], { eager: true, import: "default" });
 
-export const GAMES = [crabe, dragon, football, musique];
+export const GAMES = Object.values(modules)
+  .sort((a, b) => (a.ordre ?? 1000) - (b.ordre ?? 1000) || a.id.localeCompare(b.id));
 
 // Liens vers des activités extérieures, affichés après les jeux sur l'accueil (s'ouvrent dans un nouvel onglet,
 // demandent internet). Music Lab appartient à Code.org : on ne fait qu'y renvoyer.

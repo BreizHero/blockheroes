@@ -17,6 +17,7 @@ import { messages } from "../../platform/ui/messages.js";
 import { brancherParcours } from "../../platform/parcours.js";
 import { getLang, direction, texteNiveau, textesDu } from "../../platform/i18n.js";
 import { SONS, INSTRUMENTS, DUREES, compile, check, modele } from "./engine.js";
+import { programToPython } from "../../platform/python.js";
 import { createRenderer } from "./renderer.js";
 import { createSynth } from "./audio.js";
 
@@ -126,6 +127,7 @@ export function mountMusique(root, game, options = {}) {
   const countBlocks = () => ws.getAllBlocks(false).filter((b) => b.type !== START_BLOCK).length;
   const partitionCourante = () => compile(pistes());
   const programJs = () => toJs(pistes(), T) || MESSAGES.emptyCode;
+  const programPython = () => programToPython(ws, T, departs(), true) || MESSAGES.emptyPython;
   const minTemps = () => Math.max(8, level.pistes ? modele(level).duree : level.dureeMin);
 
   function dessiner(tete = null) {
@@ -138,6 +140,7 @@ export function mountMusique(root, game, options = {}) {
     $.budget.innerHTML = level.max ? `<span>${MESSAGES.blocks}</span><b>${n} / ${level.max}</b>` : `<span>${MESSAGES.blocks}</span><b>${n}</b>`;
     $.budget.classList.toggle("full", !!level.max && n > level.max);
     $.code.textContent = programJs();
+    $.py.textContent = programPython();
     if (!lecture) dessiner();
   }
 
@@ -273,6 +276,7 @@ export function mountMusique(root, game, options = {}) {
     updateBudget();
     setFeedback(MESSAGES.ready);
     $.codeBox.open = false;
+    $.pyBox.open = false;
   }
 
   /* ----- boucle d'animation ----- */

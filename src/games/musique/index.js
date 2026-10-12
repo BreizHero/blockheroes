@@ -10,6 +10,7 @@ const levels = Object.keys(files).sort().map((p) => parseLevel(files[p], p.split
 
 export default {
   id: "musique",
+  ordre: 4,
   levels,
   mount: mountMusique,
   /** Aperçu de l'accueil : la partition du niveau « Le groupe ». */
