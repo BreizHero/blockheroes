@@ -20,7 +20,8 @@ export function parseLevel(data, id, rules) {
     rows: map.length,
     cols: map[0].length,
     dir: DIRECTIONS[data.direction ?? "est"],
-    tools: data.blocs,
+    tools: data.blocs.map((b) => (typeof b === "string" ? b : b.type)), // types de blocs de la palette
+    toolEntries: data.blocs, // entrées complètes (texte ou { type, fields, extraState… })
     best: data.meilleur,
     max: data.max ?? null,
     depart: data.depart ?? null, // programme bogué de départ (niveaux de débogage)
@@ -41,6 +42,17 @@ export function parseLevel(data, id, rules) {
   if (!level.start) throw new Error(`Niveau ${id} : pas de départ « ${start} » sur la carte`);
   if (!level.goal) throw new Error(`Niveau ${id} : pas d’arrivée « ${goal} » sur la carte`);
   return level;
+}
+
+const MAX_TICKS = 20000; // instructions exécutées au plus (boucle infinie sans mouvement)
+const MAX_DEPTH = 40; // appels de procédures imbriqués au plus (récursion infinie)
+
+/** Visite chaque nœud (instruction ou expression, ayant un « type ») d'un programme. */
+export function walkNodes(node, fn) {
+  if (Array.isArray(node)) { node.forEach((n) => walkNodes(n, fn)); return; }
+  if (!node || typeof node !== "object") return;
+  if (typeof node.type === "string") fn(node);
+  for (const [k, v] of Object.entries(node)) if (k !== "id" && v && typeof v === "object") walkNodes(v, fn);
 }
 
 export function makeHelpers(level, rules) {
@@ -79,6 +91,7 @@ export function simulate(level, program, rules, { maxSteps = 400 } = {}) {
     fail: (node) => { push("actionfail", node); fail("actionfail"); },
   };
   const cond = (c) => {
+    if (c === "arrivee") return atGoal();
     if (c === "devant" || c === "gauche" || c === "droite") {
       const d = c === "devant" ? s.dir : c === "gauche" ? (s.dir + 3) % 4 : (s.dir + 1) % 4;
       const n = cellAt(d);
@@ -88,9 +101,75 @@ export function simulate(level, program, rules, { maxSteps = 400 } = {}) {
     if (!test) throw new Error(`Condition inconnue : ${c}`);
     return test(s, api);
   };
+  // blocs officiels de Blockly : variables, procédures, valeurs (nombres, logique, listes)
+  const vars = new Map();
+  let locals = null; // paramètres de la procédure en cours
+  let ticks = 0;
+  let depth = 0;
+  const procs = new Map();
+  for (const n of program) if (n.type === "procedures_defnoreturn") procs.set(n.name, n);
+  const getVar = (name) => (locals?.has(name) ? locals.get(name) : vars.get(name) ?? 0);
+  const setVar = (name, v) => (locals?.has(name) ? locals : vars).set(name, v);
+  const num = (x) => Number(val(x)) || 0;
+  const val = (e) => {
+    if (e === null || typeof e !== "object") return e ?? null; // valeur directe (bloc ombre) ou prise vide
+    switch (e.type) {
+      case "math_number": case "logic_boolean": return e.value;
+      case "variables_get": return getVar(e.name);
+      case "condition_jeu": return cond(e.cond);
+      case "logic_negate": return !val(e.a);
+      case "logic_operation": return e.op === "AND" ? !!val(e.a) && !!val(e.b) : !!val(e.a) || !!val(e.b);
+      case "logic_compare": {
+        const a = val(e.a), b = val(e.b);
+        return { EQ: a === b, NEQ: a !== b, LT: a < b, LTE: a <= b, GT: a > b, GTE: a >= b }[e.op];
+      }
+      case "math_arithmetic": {
+        const a = num(e.a), b = num(e.b);
+        return { ADD: a + b, MINUS: a - b, MULTIPLY: a * b, DIVIDE: a / b, POWER: a ** b }[e.op];
+      }
+      case "lists_create_with": return e.items.map(val);
+      case "lists_length": return (val(e.list) ?? []).length;
+      case "lists_getIndex": {
+        const list = val(e.list) ?? [];
+        const i = { FIRST: 0, LAST: list.length - 1, FROM_START: num(e.at) - 1, FROM_END: list.length - num(e.at) }[e.where];
+        if (i === undefined) throw new Error(`Position de liste non gérée : ${e.where}`);
+        return list[i] ?? null;
+      }
+      default: throw new Error(`Valeur inconnue : ${e.type}`);
+    }
+  };
   const run = (nodes = []) => { for (const n of nodes) exec(n); };
   const exec = (n) => {
+    if (++ticks > MAX_TICKS) fail("boucle");
     switch (n.type) {
+      case "procedures_defnoreturn": break; // déclarée au départ
+      case "controls_repeat_ext": for (let i = 0, k = Math.floor(num(n.times)); i < k; i++) { ticks++; run(n.body); } break;
+      case "controls_whileUntil":
+        while (!!val(n.cond) === (n.mode === "WHILE")) {
+          if (++ticks > MAX_TICKS) fail("boucle");
+          run(n.body);
+        }
+        break;
+      case "controls_if": {
+        const branch = n.ifs.find((b) => val(b.cond));
+        run(branch ? branch.body : n.else);
+        break;
+      }
+      case "variables_set": setVar(n.name, val(n.value)); push("think", n); break;
+      case "math_change": setVar(n.name, num({ type: "variables_get", name: n.name }) + num(n.delta)); push("think", n); break;
+      case "procedures_callnoreturn": {
+        const def = procs.get(n.name);
+        if (!def) throw new Error(`Procédure inconnue : ${n.name}`);
+        if (++depth > MAX_DEPTH) fail("boucle");
+        const args = n.args.map(val);
+        const saved = locals;
+        locals = new Map(def.params.map((p, i) => [p, args[i] ?? 0]));
+        push("think", n);
+        run(def.body);
+        locals = saved;
+        depth--;
+        break;
+      }
       case "avancer": {
         const c = cellAt(s.dir);
         if (!passable(c.x, c.y)) { push("crash", n); fail("crash"); }
@@ -126,9 +205,9 @@ export function simulate(level, program, rules, { maxSteps = 400 } = {}) {
   return { trace, outcome, left: s.targets.size };
 }
 
-/** Nombre de blocs d'un programme (étoiles et limite de blocs). */
+/** Nombre de blocs d'un programme (étoiles et limite de blocs). Les valeurs directes (blocs ombres) ne comptent pas. */
 export function countNodes(program = []) {
   let n = 0;
-  for (const node of program) n += 1 + countNodes(node.body) + countNodes(node.else);
+  walkNodes(program, () => n++);
   return n;
 }

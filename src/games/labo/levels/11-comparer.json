@@ -1,0 +1,18 @@
+{
+  "carte": [
+    "########",
+    "#C....G#",
+    "########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "controls_whileUntil",
+    "logic_compare",
+    "variables_set",
+    "math_change",
+    "variables_get"
+  ],
+  "meilleur": 6,
+  "max": 8
+}

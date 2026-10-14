@@ -3,7 +3,7 @@
 //   view.targets : objectifs restants (coquillages, lanternes éteintes…)
 //   view.effect  : action en cours { kind, p } (p de 0 à 1), pour dessiner un souffle de feu, etc.
 
-const DURATIONS = { move: 0.38, turn: 0.26, action: 0.45, crash: 0.4, actionfail: 0.35 };
+const DURATIONS = { move: 0.38, turn: 0.26, action: 0.45, crash: 0.4, actionfail: 0.35, think: 0.22 };
 
 export function createAnimator({ onStep = () => {}, onFinish = () => {}, speed = 1 } = {}) {
   const view = { x: 0, y: 0, ang: 0, targets: new Set(), bump: 0, flash: 0, walk: 0, done: false, effect: null };

@@ -70,6 +70,7 @@ export default {
     untilHelp: "Führt die Blöcke darin aus, bis der Held zu Hause ist.",
     if: "falls %1 dann %2 %3", ifHelp: "Führt die Blöcke darin nur aus, wenn die Bedingung stimmt.",
     ifElse: "falls %1 dann %2 %3 sonst %4 %5", ifElseHelp: "Wählt je nach Bedingung zwischen zwei Gruppen von Blöcken.",
+    atGoal: "am Ziel", conditionHelp: "Ein Wahr-oder-falsch-Test über Held und Karte, zum Einstecken in ein „wenn“ oder eine Schleife.",
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -82,6 +83,38 @@ export default {
         headline: "Programmiere die Krabbe",
         intro: "Setz Blöcke unter die grüne Flagge und starte dann dein Programm: Die Krabbe führt deine Befehle einen nach dem anderen aus.",
         canvasLabel: "Das Riff: die Krabbe, ihr Weg und ihre Seeanemone",
+      },
+      blocks: {
+        avancer: "vorwärts gehen",
+        avancerAide: "Die Krabbe geht ein Feld vorwärts.",
+        jusqua: "wiederhole bis zu Hause",
+        conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Muschel hier", "coquillage"]],
+        actions: { ramasser: { label: "Muschel aufheben", tooltip: "Hebt die Muschel auf dem Feld der Krabbe auf." } },
+      },
+      code: {
+        appels: { avancer: "moveForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "pickUpShell();" },
+        arrivee: "isHome()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", coquillage: "shellHere()" },
+      },
+      messages: {
+        running: "Die Krabbe folgt deinem Programm…",
+        reset: "Die Krabbe ist wieder am Start.",
+        win: "Super, die Krabbe ist zu Hause angekommen!",
+        crash: "Autsch! Die Krabbe ist gegen die Koralle gestoßen. Schau, wo sie stehen geblieben ist.",
+        actionfail: "Auf diesem Feld gibt es keine Muschel zum Aufheben.",
+        short: "Die Krabbe ist stehen geblieben, bevor sie ihre Anemone erreicht hat. Es fehlen Blöcke oder sie sind in der falschen Reihenfolge.",
+        targets: (left) => `Die Krabbe ist zu Hause, aber ${left} ${left > 1 ? "Muscheln warten" : "Muschel wartet"} noch darauf, aufgehoben zu werden.`,
+      },
+    },
+    labo: {
+      titre: "Blocklabor",
+      accroche: "Probiere die offiziellen Blockly-Blöcke einzeln aus: Schleifen, Logik, Zahlen, Variablen, Prozeduren und Listen.",
+      notions: ["Schleifen", "Logik", "Variablen", "Prozeduren"],
+      page: {
+        eyebrow: "Blocklabor · Prüfstand",
+        headline: "Probiere die Blöcke aus",
+        intro: "Jedes Level stellt einen offiziellen Block vor. Zieh ihn in dein Programm und starte es.",
+        canvasLabel: "Das Testriff: die Krabbe, ihr Weg und ihre Seeanemone",
       },
       blocks: {
         avancer: "vorwärts gehen",
@@ -292,6 +325,68 @@ export default {
       "10-le-programme-deraille": {
         titre: "Das Programm entgleist",
         consigne: "Das Programm der Krabbe ist schon da, aber es scheitert unterwegs: Es versucht, eine Muschel aufzuheben, wo keine liegt. Starte es, finde den fehlenden Schritt in der Schleife und repariere es.",
+      },
+    },
+    labo: {
+      "01-tant-que": {
+        titre: "Wiederhole bis",
+        consigne: "Zieh den Block „wiederhole bis“, steck den Test „am Ziel“ hinein und leg „vorwärts“ dazwischen. Die Krabbe läuft, bis sie zu Hause ist.",
+      },
+      "02-si-sinon": {
+        titre: "Wenn, sonst",
+        consigne: "Der Weg windet sich. Benutze in einer Schleife „wiederhole bis am Ziel“: „wenn Weg voraus, vorwärts, sonst nach rechts drehen“.",
+      },
+      "03-repeter-n": {
+        titre: "n-mal wiederholen",
+        consigne: "Nimm den offiziellen Block „wiederhole mal“: Zähl die Felder bis zur Seeanemone und tipp die Zahl ein.",
+      },
+      "04-sinon-si": {
+        titre: "Sonst wenn",
+        consigne: "Der Weg gabelt sich an jeder Kurve. Benutze „wenn … sonst wenn … sonst“: vorwärts, wenn frei, sonst links, wenn möglich, sonst rechts.",
+      },
+      "05-non": {
+        titre: "Nicht",
+        consigne: "Wiederhole, solange die Krabbe NICHT am Ziel ist: Steck „nicht“ in den Block „wiederhole solange“ und den Test „am Ziel“ in „nicht“.",
+      },
+      "06-et": {
+        titre: "Und",
+        consigne: "Sammle die Muscheln nur an Kreuzungen, wo links UND rechts frei ist. Verbinde die beiden Tests mit „und“.",
+      },
+      "07-ou": {
+        titre: "Oder",
+        consigne: "Muscheln verstecken sich dort, wo seitlich eine Nische ist, links ODER rechts. Verbinde die beiden Tests mit „oder“.",
+      },
+      "08-calcul": {
+        titre: "Eine Rechnung",
+        consigne: "Die Seeanemone ist 6 Felder entfernt. Steck eine Rechnung (z. B. 2 × 3) in „wiederhole mal“.",
+      },
+      "09-variable": {
+        titre: "Eine Variable",
+        consigne: "Erstelle eine Variable n, setze sie auf 6 und wiederhole „vorwärts“ n-mal: Nimm den Block „n“, um ihren Wert zu benutzen.",
+      },
+      "10-changer": {
+        titre: "Eine Variable ändern",
+        consigne: "Eine neue Variable beginnt bei 0. Bring sie mit „ändere n um“ auf 6 und wiederhole „vorwärts“ n-mal.",
+      },
+      "11-comparer": {
+        titre: "Vergleichen",
+        consigne: "Setze n auf 0 und wiederhole, solange n < 5: Geh vorwärts und addiere jedes Mal 1 zu n.",
+      },
+      "12-procedure": {
+        titre: "Eine Prozedur",
+        consigne: "Der Weg ist eine Treppe aus denselben vier Bewegungen. Definiere eine Prozedur mit diesen Bewegungen und ruf sie dreimal auf.",
+      },
+      "13-parametre": {
+        titre: "Ein Parameter",
+        consigne: "Definiere eine Prozedur mit einem Parameter n, die n Felder vorwärts geht (mit ⚙ fügst du n hinzu). Ruf sie mit 3 auf, dreh dich nach rechts, ruf sie mit 2 auf.",
+      },
+      "14-liste": {
+        titre: "Eine Liste",
+        consigne: "Leg die Liste [3, 2] in eine Variable. Geh so viele Felder vorwärts wie ihr erstes Element, dreh dich nach rechts, dann so viele wie ihr zweites.",
+      },
+      "15-longueur": {
+        titre: "Länge einer Liste",
+        consigne: "Leg eine Liste mit 3 Elementen in eine Variable und wiederhole „vorwärts“ so oft, wie die Liste lang ist.",
       },
     },
     dragon: {

@@ -1,0 +1,25 @@
+{
+  "carte": [
+    "#########",
+    "###.#.###",
+    "#C.*.*.G#",
+    "###.#.###",
+    "#########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "ramasser",
+    {
+      "type": "controls_whileUntil",
+      "fields": {
+        "MODE": "UNTIL"
+      }
+    },
+    "controls_if",
+    "logic_operation",
+    "condition_jeu"
+  ],
+  "meilleur": 8,
+  "max": 10
+}

@@ -122,7 +122,7 @@ des noms de fichiers (d'où les préfixes `01-`, `02-`…).
   `T` coéquipier, `D` défenseur ; espace : `V` départ, `R` robot, `*` cristal, `x` mine).
 - Pas de `titre` ni de `consigne` dans le JSON : ils s'écrivent dans chaque `src/langues/<code>.js` (partie `niveaux.<jeu>.<niveau>`), et `npm test` signale ceux qui manquent.
 - `direction` : `nord`, `est`, `sud` ou `ouest`.
-- `blocs` : les blocs proposés dans ce niveau.
+- `blocs` : les blocs proposés dans ce niveau : un type (`"avancer"`) ou un objet `{ "type", "fields", "extraState" }` pour préremplir un bloc (ex. `{"type":"controls_whileUntil","fields":{"MODE":"UNTIL"}}`).
 - `meilleur` : nombre de blocs de la solution la plus courte (3 étoiles).
 - `max` (facultatif) : limite de blocs.
 - `depart` (facultatif) : programme bogué posé en blocs au départ (niveau de débogage), au format des solutions de `tests/solutions` ; le bouton « Programme de départ » le remet. `npm test` vérifie qu'il ne gagne pas.
@@ -142,6 +142,16 @@ dans `index.js` (par exemple `avancer` s'affiche « voler » pour le dragon).
 | `jusqua` | répéter jusqu'à l'arrivée |
 | `si`, `si_sinon` | conditions : chemin devant, à gauche, à droite, plus celles du jeu |
 | actions du jeu | par exemple `ramasser` (crabe) ou `souffler` (dragon) |
+| `condition_jeu` | valeur vraie/fausse : les conditions du jeu, plus `arrivee` (à brancher dans les blocs officiels) |
+
+**Blocs officiels de Blockly** (`blockly/blocks`, non modifiés), proposés niveau par niveau dans `blocs` :
+`controls_repeat_ext`, `controls_whileUntil`, `controls_if` (mutateur sinon / sinon si via `extraState`), `logic_compare`,
+`logic_operation`, `logic_negate`, `logic_boolean`, `math_number`, `math_arithmetic`, `variables_get` / `variables_set` /
+`math_change`, `procedures_defnoreturn` / `procedures_callnoreturn`, `lists_create_with`, `lists_getIndex`, `lists_length`.
+`variables_get` et `procedures_callnoreturn` donnent un bloc par variable / procédure existante, et un bouton crée les variables.
+`src/platform/program.js` les convertit en programme (valeurs : nombre ou booléen direct pour un bloc ombre, sinon `{ type, … }`),
+`engine.js` les exécute (une variable jamais posée vaut 0 ; récursion et boucles infinies donnent l'issue « boucle »).
+Le jeu « Labo des blocs » (`src/games/labo/`, 15 niveaux) sert de banc d'essai : un niveau par bloc.
 
 ## Ajouter un nouveau jeu
 

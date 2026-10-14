@@ -40,6 +40,8 @@ function definitions(v) {
     { type: "tourner_droite", message0: c.right, ...stmt, style: "motion_blocks", tooltip: c.rightHelp },
     { type: "jusqua", message0: `${v.jusqua} %1 %2`, args0: [{ type: "input_dummy" }, { type: "input_statement", name: "DO" }], ...stmt, style: "control_blocks", tooltip: c.untilHelp },
     { type: "si", message0: c.if, args0: [{ type: "field_dropdown", name: "COND", options: conditions }, { type: "input_dummy" }, { type: "input_statement", name: "DO" }], ...stmt, style: "control_blocks", tooltip: c.ifHelp },
+    // valeur booléenne pour les blocs officiels (si, tant que…) : mêmes conditions que les blocs « si » maison, plus « à l'arrivée »
+    { type: "condition_jeu", message0: "%1", args0: [{ type: "field_dropdown", name: "COND", options: [...(conditions ?? []), [c.atGoal, "arrivee"]] }], output: "Boolean", style: "logic_blocks", tooltip: c.conditionHelp },
     { type: "si_sinon", message0: c.ifElse, args0: [{ type: "field_dropdown", name: "COND", options: conditions }, { type: "input_dummy" }, { type: "input_statement", name: "DO" }, { type: "input_dummy" }, { type: "input_statement", name: "ELSE" }], ...stmt, style: "control_blocks", tooltip: c.ifElseHelp },
   ];
   for (const [type, a] of Object.entries(v.actions ?? {})) {
@@ -53,10 +55,43 @@ export function registerBlocks(Blockly, vocabulaire) {
   defineBlocks(Blockly, definitions(vocabulaire));
 }
 
-/** Palette de blocs proposée pour un niveau (liste « blocs » du JSON du niveau). */
-export function toolboxFor(level) {
-  return {
-    kind: "flyoutToolbox",
-    contents: level.tools.map((type) => (type === "repeter" ? { kind: "block", type, fields: { N: 3 } } : { kind: "block", type })),
-  };
+const ombre = (n) => ({ shadow: { type: "math_number", fields: { NUM: n } } });
+// réglages par défaut des blocs officiels dans la palette (nombres modifiables dans des blocs ombres)
+const DEFAUTS = {
+  repeter: { fields: { N: 3 } },
+  controls_repeat_ext: { inputs: { TIMES: ombre(3) } },
+  math_arithmetic: { inputs: { A: ombre(1), B: ombre(1) } },
+  logic_compare: { inputs: { A: ombre(0), B: ombre(0) } },
+  math_change: { inputs: { DELTA: ombre(1) } },
+  variables_set: { inputs: { VALUE: ombre(0) } },
+  lists_getIndex: { inputs: { AT: ombre(1) } },
+};
+const AVEC_VARIABLES = ["variables_get", "variables_set", "math_change"];
+
+/**
+ * Palette de blocs proposée pour un niveau (liste « blocs » du JSON : un type, ou { type, fields, extraState }).
+ * Avec l'espace de travail (ws) et Blockly, « variables_get » devient un bloc par variable existante et
+ * « procedures_callnoreturn » un bloc par procédure définie ; un bouton crée les variables.
+ */
+export function toolboxFor(level, ws = null, Blockly = null) {
+  const contents = [];
+  if (ws && Blockly && level.tools.some((t) => AVEC_VARIABLES.includes(t))) {
+    contents.push({ kind: "button", text: Blockly.Msg.NEW_VARIABLE, callbackKey: "CREATE_VARIABLE" });
+  }
+  for (const entry of level.toolEntries) {
+    const e = typeof entry === "string" ? { type: entry } : entry;
+    if (e.type === "variables_get") {
+      for (const v of ws?.getAllVariables() ?? []) contents.push({ kind: "block", type: "variables_get", fields: { VAR: { id: v.getId() } } });
+    } else if (e.type === "procedures_callnoreturn") {
+      for (const [name, params] of ws && Blockly ? Blockly.Procedures.allProcedures(ws)[0] : []) {
+        contents.push({ kind: "block", type: e.type, extraState: { name, params }, inputs: Object.fromEntries(params.map((_, i) => [`ARG${i}`, ombre(1)])) });
+      }
+    } else if (e.type === "lists_create_with") {
+      const n = e.extraState?.itemCount ?? 2; // 2 éléments par défaut ; le mutateur en ajoute
+      contents.push({ kind: "block", ...e, extraState: { itemCount: n }, inputs: Object.fromEntries(Array.from({ length: n }, (_, i) => [`ADD${i}`, ombre(i + 1)])) });
+    } else {
+      contents.push({ kind: "block", ...DEFAUTS[e.type], ...e });
+    }
+  }
+  return { kind: "flyoutToolbox", contents };
 }

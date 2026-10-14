@@ -72,6 +72,7 @@ export default {
     untilHelp: "Refait les blocs à l’intérieur jusqu’à l’arrivée.",
     if: "si %1 alors %2 %3", ifHelp: "Fait les blocs à l’intérieur seulement si la condition est vraie.",
     ifElse: "si %1 alors %2 %3 sinon %4 %5", ifElseHelp: "Choisit entre deux suites de blocs selon la condition.",
+    atGoal: "à l’arrivée", conditionHelp: "Un test vrai ou faux sur le héros et la carte, à brancher dans un « si » ou une boucle.",
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -84,6 +85,38 @@ export default {
         headline: "Programme le crabe",
         intro: "Assemble des blocs sous le drapeau vert, puis lance ton programme : le crabe suit tes instructions une par une.",
         canvasLabel: "Le récif : le crabe, son chemin et son anémone",
+      },
+      blocks: {
+        avancer: "avancer",
+        avancerAide: "Le crabe avance d’une case.",
+        jusqua: "répéter jusqu’à l’abri",
+        conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["coquillage ici", "coquillage"]],
+        actions: { ramasser: { label: "ramasser le coquillage", tooltip: "Ramasse le coquillage sur la case du crabe." } },
+      },
+      code: {
+        appels: { avancer: "avancer();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", ramasser: "ramasser();" },
+        arrivee: "abriAtteint()",
+        conditions: { devant: "cheminDevant()", gauche: "cheminAGauche()", droite: "cheminADroite()", coquillage: "coquillageIci()" },
+      },
+      messages: {
+        running: "Le crabe suit ton programme…",
+        reset: "Le crabe est revenu au départ.",
+        win: "Bravo, le crabe est rentré chez lui !",
+        crash: "Aïe ! Le crabe s’est cogné contre le corail. Regarde où il était quand il s’est arrêté.",
+        actionfail: "Il n’y a pas de coquillage à ramasser sur cette case.",
+        short: "Le crabe s’est arrêté avant son anémone. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
+        targets: (left) => `Le crabe est rentré, mais il reste ${left} coquillage${left > 1 ? "s" : ""} à ramasser.`,
+      },
+    },
+    labo: {
+      titre: "Labo des blocs",
+      accroche: "Essaie un par un les blocs officiels de Blockly : boucles, logique, nombres, variables, procédures et listes.",
+      notions: ["boucles", "logique", "variables", "procédures"],
+      page: {
+        eyebrow: "Labo des blocs · Banc d’essai",
+        headline: "Essaie les blocs",
+        intro: "Chaque niveau présente un bloc officiel. Glisse-le dans ton programme, puis lance-le.",
+        canvasLabel: "Le récif d’essai : le crabe, son chemin et son anémone",
       },
       blocks: {
         avancer: "avancer",
@@ -294,6 +327,68 @@ export default {
       "10-le-programme-deraille": {
         titre: "Le programme déraille",
         consigne: "Le programme du crabe est déjà là, mais il échoue en route : il essaie de ramasser un coquillage là où il n’y en a pas. Lance-le, trouve l’étape qui manque dans la boucle, puis corrige-le.",
+      },
+    },
+    labo: {
+      "01-tant-que": {
+        titre: "Répéter jusqu’à",
+        consigne: "Glisse le bloc « répéter jusqu’à », branche-lui le test « à l’arrivée » et mets « avancer » dedans. Le crabe marche jusqu’à la maison.",
+      },
+      "02-si-sinon": {
+        titre: "Si, sinon",
+        consigne: "Le chemin serpente. Dans une boucle « répéter jusqu’à l’arrivée », utilise « si chemin devant, avancer, sinon tourner à droite ».",
+      },
+      "03-repeter-n": {
+        titre: "Répéter n fois",
+        consigne: "Utilise le bloc officiel « répéter fois » : compte les cases jusqu’à l’anémone et tape le nombre.",
+      },
+      "04-sinon-si": {
+        titre: "Sinon si",
+        consigne: "Le chemin bifurque à chaque virage. Utilise « si … sinon si … sinon » : avancer si c’est libre, sinon à gauche si possible, sinon à droite.",
+      },
+      "05-non": {
+        titre: "Non",
+        consigne: "Répète tant que le crabe n’est PAS à l’arrivée : branche « non » dans le bloc « répéter tant que », et le test « à l’arrivée » dans « non ».",
+      },
+      "06-et": {
+        titre: "Et",
+        consigne: "Ramasse les coquillages seulement aux carrefours, là où la gauche ET la droite sont libres. Combine les deux tests avec « et ».",
+      },
+      "07-ou": {
+        titre: "Ou",
+        consigne: "Les coquillages se cachent là où il y a une alcôve sur le côté, à gauche OU à droite. Combine les deux tests avec « ou ».",
+      },
+      "08-calcul": {
+        titre: "Un calcul",
+        consigne: "L’anémone est à 6 cases. Branche un calcul (par exemple 2 × 3) dans « répéter fois ».",
+      },
+      "09-variable": {
+        titre: "Une variable",
+        consigne: "Crée une variable n et donne-lui la valeur 6, puis répète « avancer » n fois : prends le bloc « n » pour utiliser sa valeur.",
+      },
+      "10-changer": {
+        titre: "Changer une variable",
+        consigne: "Une nouvelle variable vaut 0 au départ. Utilise « ajouter à n » pour l’amener à 6, puis répète « avancer » n fois.",
+      },
+      "11-comparer": {
+        titre: "Comparer",
+        consigne: "Mets n à 0 et répète tant que n < 5 : avance et ajoute 1 à n à chaque tour.",
+      },
+      "12-procedure": {
+        titre: "Une procédure",
+        consigne: "Le chemin est un escalier fait des quatre mêmes mouvements. Définis une procédure avec ces mouvements, puis appelle-la trois fois.",
+      },
+      "13-parametre": {
+        titre: "Un paramètre",
+        consigne: "Définis une procédure avec un paramètre n qui avance de n cases (le bouton ⚙ ajoute n). Appelle-la avec 3, tourne à droite, appelle-la avec 2.",
+      },
+      "14-liste": {
+        titre: "Une liste",
+        consigne: "Mets la liste [3, 2] dans une variable. Avance d’autant de cases que son premier élément, tourne à droite, puis d’autant que son deuxième élément.",
+      },
+      "15-longueur": {
+        titre: "Longueur d’une liste",
+        consigne: "Mets une liste de 3 éléments dans une variable, puis répète « avancer » autant de fois que la longueur de la liste.",
       },
     },
     dragon: {

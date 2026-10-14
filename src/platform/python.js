@@ -21,6 +21,7 @@ function variable(block) {
 }
 
 const generateurs = {
+  condition_jeu: (b) => [b.getFieldValue("COND") === "arrivee" ? snake(T.code.arrivee) : snake(T.code.conditions[b.getFieldValue("COND")]), BlocklyPython.Order.ATOMIC],
   drapeau: () => "", // l'événement est géré par programToPython
   repeter: (b) => `for ${variable(b)} in range(${nombre(b.getFieldValue("N"))}):\n${corps(b, "DO")}`,
   jusqua: (b) => `while not ${snake(T.code.arrivee)}:\n${corps(b, "DO")}`,
@@ -44,10 +45,18 @@ export function programToPython(ws, textes, departs, pistes = false) {
   T = textes;
   for (const type of Object.keys(T.code.appels ?? {})) generateurs[type] = () => `${snake(T.code.appels[type])}\n`;
   for (const [type, f] of Object.entries(generateurs)) gen.forBlock[type] = (b) => f(b);
+  const procedures = ws.getTopBlocks(true).filter((b) => b.type === "procedures_defnoreturn");
   gen.INDENT = "    "; // 4 espaces, comme le veut la convention Python (avant init : PASS en dépend)
   gen.init(ws);
+  for (const d of procedures) gen.blockToCode(d); // le générateur officiel range chaque définition dans gen.definitions_
   const codes = departs.map((d) => (d.getNextBlock() ? gen.blockToCode(d.getNextBlock()) : ""));
-  if (!pistes) return codes[0] ?? "";
+  if (!pistes) {
+    // imports, puis fonctions (clés « %nom »), puis le programme
+    const entrees = Object.entries(gen.definitions_);
+    const imports = entrees.filter(([k, v]) => k !== "variables" && !k.startsWith("%") && /^(from\s+\S+\s+)?import\s/.test(v)).map(([, v]) => v.trimEnd());
+    const fonctions = entrees.filter(([k]) => k.startsWith("%")).map(([, v]) => v.trimEnd());
+    return [imports.join("\n"), fonctions.join("\n\n"), codes[0] ?? ""].filter(Boolean).join("\n\n");
+  }
   const noms = [];
   const defs = codes.flatMap((c, i) => {
     if (!c) return [];

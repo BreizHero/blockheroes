@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseLevel, simulate, countNodes } from "../src/platform/engine.js";
+import { parseLevel, simulate, countNodes, walkNodes } from "../src/platform/engine.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const gamesDir = path.join(here, "../src/games");
@@ -33,16 +33,14 @@ for (const id of games) {
     });
     test(`${id} / ${l.id} : la solution n'utilise que les blocs proposés`, () => {
       const used = new Set();
-      const walk = (p = []) => p.forEach((n) => { used.add(n.type); walk(n.body); walk(n.else); });
-      walk(SOLUTIONS[l.id]);
+      walkNodes(SOLUTIONS[l.id], (n) => used.add(n.type));
       for (const t of used) assert.ok(l.tools.includes(t), `bloc « ${t} » absent de la palette`);
     });
     if (l.depart) {
       test(`${id} / ${l.id} : le programme de départ est bogué mais n'utilise que les blocs proposés`, () => {
         assert.notEqual(simulate(l, l.depart, rules).outcome, "win", "le programme de départ ne doit pas déjà gagner");
         const used = new Set();
-        const walk = (p = []) => p.forEach((n) => { used.add(n.type); walk(n.body); walk(n.else); });
-        walk(l.depart);
+        walkNodes(l.depart, (n) => used.add(n.type));
         for (const t of used) assert.ok(l.tools.includes(t), `bloc « ${t} » absent de la palette`);
       });
     }

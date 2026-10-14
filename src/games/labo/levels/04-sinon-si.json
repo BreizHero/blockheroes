@@ -1,0 +1,33 @@
+{
+  "carte": [
+    "##########",
+    "#C..######",
+    "###.######",
+    "###...####",
+    "#####.####",
+    "##G...####",
+    "##########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "tourner_gauche",
+    "tourner_droite",
+    {
+      "type": "controls_whileUntil",
+      "fields": {
+        "MODE": "UNTIL"
+      }
+    },
+    {
+      "type": "controls_if",
+      "extraState": {
+        "elseIfCount": 1,
+        "hasElse": true
+      }
+    },
+    "condition_jeu"
+  ],
+  "meilleur": 8,
+  "max": 10
+}

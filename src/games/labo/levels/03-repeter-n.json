@@ -1,0 +1,14 @@
+{
+  "carte": [
+    "##########",
+    "#C......G#",
+    "##########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "controls_repeat_ext"
+  ],
+  "meilleur": 2,
+  "max": 4
+}

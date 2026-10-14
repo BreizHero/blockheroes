@@ -1,0 +1,23 @@
+{
+  "carte": [
+    "######",
+    "#C..G#",
+    "######"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "controls_repeat_ext",
+    "variables_set",
+    "variables_get",
+    {
+      "type": "lists_create_with",
+      "extraState": {
+        "itemCount": 3
+      }
+    },
+    "lists_length"
+  ],
+  "meilleur": 6,
+  "max": 8
+}

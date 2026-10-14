@@ -70,6 +70,7 @@ export default {
     untilHelp: "Runs the blocks inside until the hero gets home.",
     if: "if %1 then %2 %3", ifHelp: "Runs the blocks inside only if the condition is true.",
     ifElse: "if %1 then %2 %3 else %4 %5", ifElseHelp: "Chooses between two sets of blocks depending on the condition.",
+    atGoal: "at the goal", conditionHelp: "A true-or-false test about the hero and the map, to plug into an “if” or a loop.",
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -82,6 +83,38 @@ export default {
         headline: "Program the crab",
         intro: "Put blocks under the green flag, then run your program: the crab follows your instructions one by one.",
         canvasLabel: "The reef: the crab, its path and its sea anemone",
+      },
+      blocks: {
+        avancer: "move forward",
+        avancerAide: "The crab moves forward one square.",
+        jusqua: "repeat until home",
+        conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["shell here", "coquillage"]],
+        actions: { ramasser: { label: "pick up the shell", tooltip: "Picks up the shell on the crab’s square." } },
+      },
+      code: {
+        appels: { avancer: "moveForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "pickUpShell();" },
+        arrivee: "isHome()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", coquillage: "shellHere()" },
+      },
+      messages: {
+        running: "The crab is following your program…",
+        reset: "The crab is back at the start.",
+        win: "Well done, the crab made it home!",
+        crash: "Ouch! The crab bumped into the coral. Look where it was when it stopped.",
+        actionfail: "There is no shell to pick up on this square.",
+        short: "The crab stopped before reaching its anemone. Some blocks are missing, or they are in the wrong order.",
+        targets: (left) => `The crab is home, but ${left} shell${left > 1 ? "s are" : " is"} still waiting to be picked up.`,
+      },
+    },
+    labo: {
+      titre: "Block Lab",
+      accroche: "Try the official Blockly blocks one by one: loops, logic, numbers, variables, procedures and lists.",
+      notions: ["loops", "logic", "variables", "procedures"],
+      page: {
+        eyebrow: "Block Lab · Test bench",
+        headline: "Try the blocks",
+        intro: "Each level introduces one official block. Drag it into your program, then run it.",
+        canvasLabel: "The test reef: the crab, its path and its sea anemone",
       },
       blocks: {
         avancer: "move forward",
@@ -292,6 +325,68 @@ export default {
       "10-le-programme-deraille": {
         titre: "The program goes off the rails",
         consigne: "The crab’s program is already there, but it fails along the way: it tries to pick up a shell where there is none. Run it, find the missing step in the loop and fix it.",
+      },
+    },
+    labo: {
+      "01-tant-que": {
+        titre: "Repeat until",
+        consigne: "Drag the “repeat until” block, plug the “at the goal” test into it and put “move forward” inside. The crab walks until it is home.",
+      },
+      "02-si-sinon": {
+        titre: "If, else",
+        consigne: "The path winds. Inside a “repeat until at the goal” loop, use “if path ahead, move forward, else turn right”.",
+      },
+      "03-repeter-n": {
+        titre: "Repeat n times",
+        consigne: "Use the official “repeat times” block: count the squares up to the sea anemone and type the number.",
+      },
+      "04-sinon-si": {
+        titre: "Else if",
+        consigne: "The path forks at every turn. Use “if … else if … else”: forward if the way is clear, else left if possible, else right.",
+      },
+      "05-non": {
+        titre: "Not",
+        consigne: "Repeat while the crab is NOT at the goal: plug “not” into the “repeat while” block, and the “at the goal” test into “not”.",
+      },
+      "06-et": {
+        titre: "And",
+        consigne: "Pick up the shells only at crossroads, where the left AND the right are open. Combine the two tests with “and”.",
+      },
+      "07-ou": {
+        titre: "Or",
+        consigne: "Shells hide where there is a side alcove, on the left OR on the right. Combine the two tests with “or”.",
+      },
+      "08-calcul": {
+        titre: "A calculation",
+        consigne: "The anemone is 6 squares away. Plug a calculation (for example 2 × 3) into “repeat times”.",
+      },
+      "09-variable": {
+        titre: "A variable",
+        consigne: "Create a variable n and set it to 6, then repeat “move forward” n times: take the “n” block to use its value.",
+      },
+      "10-changer": {
+        titre: "Change a variable",
+        consigne: "A new variable starts at 0. Use “change n by” to bring it to 6, then repeat “move forward” n times.",
+      },
+      "11-comparer": {
+        titre: "Compare",
+        consigne: "Start n at 0 and repeat while n < 5: move forward and add 1 to n each time.",
+      },
+      "12-procedure": {
+        titre: "A procedure",
+        consigne: "The path is a staircase made of the same four moves. Define a procedure with those moves, then call it three times.",
+      },
+      "13-parametre": {
+        titre: "A parameter",
+        consigne: "Define a procedure with a parameter n that moves forward n squares (use the ⚙ button to add n). Call it with 3, turn right, call it with 2.",
+      },
+      "14-liste": {
+        titre: "A list",
+        consigne: "Put the list [3, 2] in a variable. Move forward as many squares as its first item, turn right, then as many as its second item.",
+      },
+      "15-longueur": {
+        titre: "List length",
+        consigne: "Make a list of 3 items in a variable, then repeat “move forward” as many times as the length of the list.",
       },
     },
     dragon: {

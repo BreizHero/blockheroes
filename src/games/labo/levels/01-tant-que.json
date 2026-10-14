@@ -1,0 +1,25 @@
+{
+  "carte": [
+    "########",
+    "#C....G#",
+    "########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    {
+      "type": "controls_whileUntil",
+      "fields": {
+        "MODE": "UNTIL"
+      }
+    },
+    {
+      "type": "condition_jeu",
+      "fields": {
+        "COND": "arrivee"
+      }
+    }
+  ],
+  "meilleur": 3,
+  "max": 5
+}

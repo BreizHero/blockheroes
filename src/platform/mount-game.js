@@ -4,6 +4,7 @@
 //   const partie = mountGame(document.querySelector("#jeu"), crabe);
 
 import * as Blockly from "blockly/core";
+import "blockly/blocks"; // blocs officiels (variables, logique, maths, boucles, procédures, listes)
 import * as Fr from "blockly/msg/fr";
 import * as En from "blockly/msg/en";
 import * as De from "blockly/msg/de";
@@ -14,7 +15,7 @@ import * as Ar from "blockly/msg/ar";
 import "./styles/game.css";
 import { registerBlocks, toolboxFor, START_BLOCK } from "./blocks.js";
 import { createTheme } from "./theme.js";
-import { blocksToProgram } from "./program.js";
+import { workspaceToProgram } from "./program.js";
 import { programToJs } from "./javascript.js";
 import { programToPython } from "./python.js";
 import { chargerProgramme } from "./depart.js";
@@ -95,8 +96,8 @@ export function mountGame(root, game, options = {}) {
 
   /* ----- programme ----- */
   const startBlock = () => ws.getBlocksByType(START_BLOCK, false)[0];
-  const currentProgram = () => blocksToProgram(startBlock()?.getNextBlock() ?? null);
-  const countBlocks = () => ws.getAllBlocks(false).filter((b) => b.type !== START_BLOCK).length;
+  const currentProgram = () => workspaceToProgram(ws, startBlock());
+  const countBlocks = () => ws.getAllBlocks(false).filter((b) => b.type !== START_BLOCK && !b.isShadow()).length;
   const programJs = () => programToJs(currentProgram(), T.code) || MESSAGES.emptyCode;
   const programPython = () => programToPython(ws, T, [startBlock()]) || MESSAGES.emptyPython;
 
@@ -104,12 +105,24 @@ export function mountGame(root, game, options = {}) {
     const n = countBlocks();
     $.budget.innerHTML = level.max ? `<span>${MESSAGES.blocks}</span><b>${n} / ${level.max}</b>` : `<span>${MESSAGES.blocks}</span><b>${n}</b>`;
     $.budget.classList.toggle("full", !!level.max && n >= level.max);
+    // Blockly compte aussi les blocs ombres (nombres préremplis) dans sa limite : on les ajoute pour limiter les vrais blocs
+    ws.options.maxBlocks = level.max ? level.max + 1 + ws.getAllBlocks(false).filter((b) => b.isShadow()).length : Infinity;
     $.code.textContent = programJs();
     $.py.textContent = programPython();
   }
 
+  // palette : un bloc par variable et par procédure existantes ; mise à jour quand elles changent
+  let palette = "";
+  function majPalette() {
+    const toolbox = toolboxFor(level, ws, Blockly);
+    const json = JSON.stringify(toolbox);
+    if (json !== palette) { palette = json; ws.updateToolbox(toolbox); }
+  }
+  ws.registerButtonCallback("CREATE_VARIABLE", () => Blockly.Variables.createVariableButtonHandler(ws));
+
   ws.addChangeListener((e) => {
     if (e.isUiEvent) return;
+    majPalette();
     updateBudget();
     storage.setProgram(level.id, Blockly.serialization.workspaces.save(ws));
   });
@@ -131,7 +144,7 @@ export function mountGame(root, game, options = {}) {
       animator.stop(); setRunning(false); animator.reset(level); setFeedback(MESSAGES.stopped); return;
     }
     const program = currentProgram();
-    if (!program.length) { setFeedback(MESSAGES.empty, "bad"); return; }
+    if (!startBlock()?.getNextBlock()) { setFeedback(MESSAGES.empty, "bad"); return; }
     animator.play(level, simulate(level, program, game.rules));
     setRunning(true);
     setFeedback(say.running);
@@ -217,8 +230,6 @@ export function mountGame(root, game, options = {}) {
     $.levelTitle.textContent = texteNiveau(game, level, "titre");
     $.levelText.textContent = texteNiveau(game, level, "consigne");
     renderer.setLevel(level);
-    ws.options.maxBlocks = level.max ? level.max + 1 : Infinity;
-    ws.updateToolbox(toolboxFor(level));
 
     $.depart.hidden = !level.depart;
     Blockly.Events.disable();
@@ -230,6 +241,8 @@ export function mountGame(root, game, options = {}) {
     else if (!startBlock()) poserDepart();
     else startBlock().setDeletable(false);
     Blockly.Events.enable();
+    palette = "";
+    majPalette();
 
     animator.reset(level);
     renderLevels();
