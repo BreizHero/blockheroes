@@ -49,6 +49,7 @@ export function mountGame(root, game, options = {}) {
   const T = textesDu(game);
   const say = T.messages;
   Blockly.setLocale(BLOCKLY_MSG[getLang()] ?? En);
+  Object.assign(Blockly.Msg, T.blocks.officiels); // vocabulaire du jeu sur les blocs officiels (après la langue, qui réécrit les valeurs d'origine)
 
   root.classList.add("blockheroes");
   root.innerHTML = gameTemplate(MESSAGES);

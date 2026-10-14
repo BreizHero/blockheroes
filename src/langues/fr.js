@@ -87,6 +87,8 @@ export default {
         canvasLabel: "Le récif : le crabe, son chemin et son anémone",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre au crabe" },
         avancer: "avancer",
         avancerAide: "Le crabe avance d’une case.",
         jusqua: "répéter jusqu’à l’abri",
@@ -119,6 +121,8 @@ export default {
         canvasLabel: "Le récif d’essai : le crabe, son chemin et son anémone",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre au crabe" },
         avancer: "avancer",
         avancerAide: "Le crabe avance d’une case.",
         jusqua: "répéter jusqu’à l’abri",
@@ -151,6 +155,8 @@ export default {
         canvasLabel: "Le ciel du dragon : les montagnes, les lanternes et son nid",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre au dragon" },
         avancer: "voler",
         avancerAide: "Le dragon vole d’une case droit devant lui.",
         jusqua: "répéter jusqu’au nid",
@@ -183,6 +189,8 @@ export default {
         canvasLabel: "Le terrain : le joueur, les défenseurs, les coéquipiers et le but",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "nouvelle action" },
         avancer: "dribbler",
         avancerAide: "Le joueur avance d’une case avec le ballon.",
         jusqua: "répéter jusqu’au but",
@@ -218,6 +226,8 @@ export default {
         canvasLabel: "L’espace : le vaisseau, les astéroïdes, les mines, les cristaux et le robot",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre au vaisseau" },
         avancer: "voler",
         avancerAide: "Le vaisseau avance d’une case.",
         jusqua: "répéter jusqu’à l’amarrage",

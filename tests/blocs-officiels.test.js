@@ -132,3 +132,19 @@ test("moteur : comptage des blocs (les nombres des blocs ombres ne comptent pas)
   assert.equal(countNodes([{ type: "controls_repeat_ext", times: 3, body: [A] }]), 2);
   assert.equal(countNodes([{ type: "controls_repeat_ext", times: { type: "math_arithmetic", op: "ADD", a: 1, b: 2 }, body: [A] }]), 3);
 });
+
+test("blocs officiels : le vocabulaire du jeu remplace le libellé d'origine de Blockly", () => {
+  for (const jeu of ["crabe", "dragon", "football", "espace", "labo"]) {
+    const textes = textesDu({ id: jeu });
+    Blockly.setLocale(En);
+    Object.assign(Blockly.Msg, textes.blocks.officiels);
+    const ws = new Blockly.Workspace();
+    try {
+      const def = ws.newBlock("procedures_defnoreturn");
+      assert.equal(def.inputList[0].fieldRow[0].getText(), textes.blocks.officiels.PROCEDURES_DEFNORETURN_TITLE, jeu);
+    } finally { ws.dispose(); }
+  }
+  Blockly.setLocale(En); // les clés de Blockly retrouvent leur valeur d'origine
+  const ws = new Blockly.Workspace();
+  try { assert.equal(ws.newBlock("procedures_defnoreturn").inputList[0].fieldRow[0].getText(), "to"); } finally { ws.dispose(); }
+});

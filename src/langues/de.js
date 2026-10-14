@@ -85,6 +85,8 @@ export default {
         canvasLabel: "Das Riff: die Krabbe, ihr Weg und ihre Seeanemone",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "der Krabbe beibringen" },
         avancer: "vorwärts gehen",
         avancerAide: "Die Krabbe geht ein Feld vorwärts.",
         jusqua: "wiederhole bis zu Hause",
@@ -117,6 +119,8 @@ export default {
         canvasLabel: "Das Testriff: die Krabbe, ihr Weg und ihre Seeanemone",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "der Krabbe beibringen" },
         avancer: "vorwärts gehen",
         avancerAide: "Die Krabbe geht ein Feld vorwärts.",
         jusqua: "wiederhole bis zu Hause",
@@ -149,6 +153,8 @@ export default {
         canvasLabel: "Der Himmel des Drachen: die Berge, die Laternen und sein Nest",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "dem Drachen beibringen" },
         avancer: "fliegen",
         avancerAide: "Der Drache fliegt ein Feld geradeaus.",
         jusqua: "wiederhole bis zum Nest",
@@ -181,6 +187,8 @@ export default {
         canvasLabel: "Das Spielfeld: der Spieler, die Verteidiger, die Mitspieler und das Tor",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "neuer Spielzug" },
         avancer: "dribbeln",
         avancerAide: "Der Spieler geht mit dem Ball ein Feld vorwärts.",
         jusqua: "wiederhole bis zum Tor",
@@ -216,6 +224,8 @@ export default {
         canvasLabel: "Der Weltraum: das Raumschiff, die Asteroiden, die Minen, die Kristalle und der Roboter",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "dem Raumschiff beibringen" },
         avancer: "fliegen",
         avancerAide: "Das Raumschiff fliegt ein Feld vorwärts.",
         jusqua: "wiederhole bis zum Andocken",

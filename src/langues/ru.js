@@ -95,6 +95,8 @@ export default {
         canvasLabel: "Риф: краб, его дорожка и его актиния",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "научить краба" },
         avancer: "шаг вперёд",
         avancerAide: "Краб делает шаг вперёд на одну клетку.",
         jusqua: "повторять, пока не дома",
@@ -127,6 +129,8 @@ export default {
         canvasLabel: "Испытательный риф: краб, его путь и его актиния",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "научить краба" },
         avancer: "шаг вперёд",
         avancerAide: "Краб делает шаг вперёд на одну клетку.",
         jusqua: "повторять, пока не дома",
@@ -159,6 +163,8 @@ export default {
         canvasLabel: "Небо дракона: горы, фонарики и его гнездо",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "научить дракона" },
         avancer: "лететь",
         avancerAide: "Дракон пролетает одну клетку прямо вперёд.",
         jusqua: "повторять до гнезда",
@@ -191,6 +197,8 @@ export default {
         canvasLabel: "Поле: игрок, защитники, партнёры по команде и ворота",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "новая комбинация" },
         avancer: "вести мяч",
         avancerAide: "Игрок продвигается с мячом на одну клетку вперёд.",
         jusqua: "повторять до гола",
@@ -226,6 +234,8 @@ export default {
         canvasLabel: "Космос: корабль, астероиды, мины, кристаллы и робот",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "научить корабль" },
         avancer: "лететь вперёд",
         avancerAide: "Корабль летит на одну клетку вперёд.",
         jusqua: "повторять, пока не пристыкуемся",

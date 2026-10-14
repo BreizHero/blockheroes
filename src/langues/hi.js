@@ -85,6 +85,8 @@ export default {
         canvasLabel: "चट्टानें: केकड़ा, उसका रास्ता और उसका समुद्री एनीमोन",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "केकड़े को सिखाओ" },
         avancer: "आगे बढ़ो",
         avancerAide: "केकड़ा एक खाना आगे बढ़ता है।",
         jusqua: "घर पहुँचने तक दोहराओ",
@@ -117,6 +119,8 @@ export default {
         canvasLabel: "परीक्षण की चट्टान: केकड़ा, उसका रास्ता और उसका समुद्री एनिमोन",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "केकड़े को सिखाओ" },
         avancer: "आगे बढ़ो",
         avancerAide: "केकड़ा एक खाना आगे बढ़ता है।",
         jusqua: "घर पहुँचने तक दोहराओ",
@@ -149,6 +153,8 @@ export default {
         canvasLabel: "ड्रैगन का आसमान: पहाड़, लालटेन और उसका घोंसला",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "ड्रैगन को सिखाओ" },
         avancer: "उड़ो",
         avancerAide: "ड्रैगन सीधा एक खाना आगे उड़ता है।",
         jusqua: "घोंसले तक दोहराओ",
@@ -181,6 +187,8 @@ export default {
         canvasLabel: "मैदान: खिलाड़ी, डिफ़ेंडर, साथी खिलाड़ी और गोल",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "नई चाल" },
         avancer: "ड्रिबल करो",
         avancerAide: "खिलाड़ी गेंद के साथ एक खाना आगे बढ़ता है।",
         jusqua: "गोल होने तक दोहराओ",
@@ -216,6 +224,8 @@ export default {
         canvasLabel: "अंतरिक्ष: यान, क्षुद्रग्रह, माइनें, क्रिस्टल और रोबोट",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "यान को सिखाओ" },
         avancer: "उड़ो",
         avancerAide: "यान एक खाना आगे उड़ता है।",
         jusqua: "डॉक होने तक दोहराओ",

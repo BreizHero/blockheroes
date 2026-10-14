@@ -151,6 +151,7 @@ dans `index.js` (par exemple `avancer` s'affiche « voler » pour le dragon).
 `variables_get` et `procedures_callnoreturn` donnent un bloc par variable / procédure existante, et un bouton crée les variables.
 `src/platform/program.js` les convertit en programme (valeurs : nombre ou booléen direct pour un bloc ombre, sinon `{ type, … }`),
 `engine.js` les exécute (une variable jamais posée vaut 0 ; récursion et boucles infinies donnent l'issue « boucle »).
+Le vocabulaire d'un jeu s'applique aussi aux blocs officiels : `jeux.<jeu>.blocks.officiels` de chaque langue associe des clés `Blockly.Msg` à un texte (aujourd'hui `PROCEDURES_DEFNORETURN_TITLE` : « apprendre au dragon »). mount-game.js les applique après la langue.
 Le jeu « Labo des blocs » (`src/games/labo/`, 15 niveaux) sert de banc d'essai : un niveau par bloc.
 
 ## Ajouter un nouveau jeu

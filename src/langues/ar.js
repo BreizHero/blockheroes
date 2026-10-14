@@ -94,6 +94,8 @@ export default {
         canvasLabel: "الشعاب المرجانية: السلطعون وطريقه وشقائق النعمان البحرية",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم السلطعون" },
         avancer: "تقدّم",
         avancerAide: "يتقدّم السلطعون مربعًا واحدًا.",
         jusqua: "كرّر حتى البيت",
@@ -126,6 +128,8 @@ export default {
         canvasLabel: "الشعاب التجريبية: السلطعون وطريقه وشقيقته البحرية",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم السلطعون" },
         avancer: "تقدّم",
         avancerAide: "يتقدّم السلطعون مربعًا واحدًا.",
         jusqua: "كرّر حتى البيت",
@@ -158,6 +162,8 @@ export default {
         canvasLabel: "سماء التنين: الجبال والفوانيس وعشه",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم التنين" },
         avancer: "طِر",
         avancerAide: "يطير التنين مربعًا واحدًا إلى الأمام مباشرة.",
         jusqua: "كرّر حتى العش",
@@ -190,6 +196,8 @@ export default {
         canvasLabel: "الملعب: اللاعب والمدافعون والزملاء والمرمى",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "خطة جديدة" },
         avancer: "راوغ",
         avancerAide: "يتقدّم اللاعب مربعًا واحدًا بالكرة.",
         jusqua: "كرّر حتى الهدف",
@@ -225,6 +233,8 @@ export default {
         canvasLabel: "الفضاء: المركبة والكويكبات والألغام والبلّورات والروبوت",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم المركبة" },
         avancer: "طِر",
         avancerAide: "تطير المركبة مربعًا واحدًا إلى الأمام.",
         jusqua: "كرّر حتى الالتحام",

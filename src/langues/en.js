@@ -85,6 +85,8 @@ export default {
         canvasLabel: "The reef: the crab, its path and its sea anemone",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach the crab" },
         avancer: "move forward",
         avancerAide: "The crab moves forward one square.",
         jusqua: "repeat until home",
@@ -117,6 +119,8 @@ export default {
         canvasLabel: "The test reef: the crab, its path and its sea anemone",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach the crab" },
         avancer: "move forward",
         avancerAide: "The crab moves forward one square.",
         jusqua: "repeat until home",
@@ -149,6 +153,8 @@ export default {
         canvasLabel: "The dragon’s sky: the mountains, the lanterns and its nest",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach the dragon" },
         avancer: "fly",
         avancerAide: "The dragon flies one square straight ahead.",
         jusqua: "repeat until the nest",
@@ -181,6 +187,8 @@ export default {
         canvasLabel: "The pitch: the player, the defenders, the teammates and the goal",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "new play" },
         avancer: "dribble",
         avancerAide: "The player moves forward one square with the ball.",
         jusqua: "repeat until goal",
@@ -216,6 +224,8 @@ export default {
         canvasLabel: "Space: the ship, the asteroids, the mines, the crystals and the robot",
       },
       blocks: {
+        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+        officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach the ship" },
         avancer: "fly",
         avancerAide: "The ship flies forward one square.",
         jusqua: "repeat until docked",
