@@ -11,7 +11,7 @@
     "tourner_gauche",
     "tourner_droite",
     "souffler",
-    "controls_repeat_ext"
+    "repeter"
   ],
   "meilleur": 7,
   "max": 8

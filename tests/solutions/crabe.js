@@ -5,11 +5,10 @@ const A = { type: "avancer" };
 const G = { type: "tourner_gauche" };
 const D = { type: "tourner_droite" };
 const R = { type: "ramasser" };
-const cond = (c) => ({ type: "condition_jeu", cond: c });
-const rep = (n, body) => ({ type: "controls_repeat_ext", times: n, body });
-const until = (body) => ({ type: "controls_whileUntil", mode: "UNTIL", cond: cond("arrivee"), body });
-const si = (c, body) => ({ type: "controls_if", ifs: [{ cond: cond(c), body }] });
-const siSinon = (c, body, els) => ({ type: "controls_if", ifs: [{ cond: cond(c), body }], else: els });
+const rep = (n, body) => ({ type: "repeter", n, body });
+const until = (body) => ({ type: "jusqua", body });
+const si = (cond, body) => ({ type: "si", cond, body });
+const siSinon = (cond, body, otherwise) => ({ type: "si_sinon", cond, body, else: otherwise });
 
 export const SOLUTIONS = {
   "01-premiers-pas": [A, A, A],

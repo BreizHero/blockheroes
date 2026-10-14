@@ -14,10 +14,11 @@ export const START_BLOCK = "drapeau";
 const stmt = { previousStatement: null, nextStatement: null };
 const textes = () => ({ ...PAQUETS[LANGUE_PAR_DEFAUT].blocs, ...paquet()?.blocs });
 
-/** Bloc commun à tous les jeux, même ceux qui ne sont pas sur une grille (ex. studio musique) : le départ. */
+/** Blocs communs à tous les jeux, même ceux qui ne sont pas sur une grille (ex. studio musique). */
 function communs(c = textes()) {
   return [
     { type: START_BLOCK, message0: c.start, args0: [{ type: "field_image", src: FLAG, width: 26, height: 26, alt: c.flag }], nextStatement: null, style: "event_blocks", tooltip: c.startHelp },
+    { type: "repeter", message0: c.repeat, args0: [{ type: "field_number", name: "N", value: 3, min: 1, max: 20, precision: 1 }, { type: "input_dummy" }, { type: "input_statement", name: "DO" }], ...stmt, style: "control_blocks", tooltip: c.repeatHelp },
   ];
 }
 
@@ -26,7 +27,7 @@ export function defineBlocks(Blockly, defs) {
   for (const def of defs) Blockly.Blocks[def.type] = { init() { this.jsonInit(def); } };
 }
 
-/** Déclare seulement « quand le drapeau vert est cliqué », dans la langue courante. */
+/** Déclare seulement « quand le drapeau vert est cliqué » et « répéter », dans la langue courante. */
 export function registerCommonBlocks(Blockly) { defineBlocks(Blockly, communs()); }
 
 function definitions(v) {
@@ -37,9 +38,12 @@ function definitions(v) {
     { type: "avancer", message0: v.avancer, ...stmt, style: "motion_blocks", tooltip: v.avancerAide },
     { type: "tourner_gauche", message0: c.left, ...stmt, style: "motion_blocks", tooltip: c.leftHelp },
     { type: "tourner_droite", message0: c.right, ...stmt, style: "motion_blocks", tooltip: c.rightHelp },
+    { type: "jusqua", message0: `${v.jusqua} %1 %2`, args0: [{ type: "input_dummy" }, { type: "input_statement", name: "DO" }], ...stmt, style: "control_blocks", tooltip: c.untilHelp },
+    { type: "si", message0: c.if, args0: [{ type: "field_dropdown", name: "COND", options: conditions }, { type: "input_dummy" }, { type: "input_statement", name: "DO" }], ...stmt, style: "control_blocks", tooltip: c.ifHelp },
+    // valeur booléenne pour les blocs officiels (si, tant que…) : mêmes conditions que les blocs « si » maison, plus « à l'arrivée »
+    { type: "condition_jeu", message0: "%1", args0: [{ type: "field_dropdown", name: "COND", options: [...(conditions ?? []), [c.atGoal, "arrivee"]] }], output: "Boolean", style: "logic_blocks", tooltip: c.conditionHelp },
+    { type: "si_sinon", message0: c.ifElse, args0: [{ type: "field_dropdown", name: "COND", options: conditions }, { type: "input_dummy" }, { type: "input_statement", name: "DO" }, { type: "input_dummy" }, { type: "input_statement", name: "ELSE" }], ...stmt, style: "control_blocks", tooltip: c.ifElseHelp },
   ];
-  // valeur booléenne à brancher dans les blocs officiels (si, tant que…) : les conditions du jeu, plus l'arrivée
-  if (conditions) defs.push({ type: "condition_jeu", message0: "%1", args0: [{ type: "field_dropdown", name: "COND", options: [...conditions, [v.arrivee, "arrivee"]] }], output: "Boolean", style: "logic_blocks", tooltip: c.conditionHelp });
   for (const [type, a] of Object.entries(v.actions ?? {})) {
     defs.push({ type, message0: a.label, ...stmt, style: "looks_blocks", tooltip: a.tooltip });
   }
@@ -54,6 +58,7 @@ export function registerBlocks(Blockly, vocabulaire) {
 const ombre = (n) => ({ shadow: { type: "math_number", fields: { NUM: n } } });
 // réglages par défaut des blocs officiels dans la palette (nombres modifiables dans des blocs ombres)
 const DEFAUTS = {
+  repeter: { fields: { N: 3 } },
   controls_repeat_ext: { inputs: { TIMES: ombre(3) } },
   math_arithmetic: { inputs: { A: ombre(1), B: ombre(1) } },
   logic_compare: { inputs: { A: ombre(0), B: ombre(0) } },

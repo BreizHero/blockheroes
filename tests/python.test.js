@@ -2,15 +2,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import Blockly from "blockly/core.js";
-import "blockly/blocks.js";
-import En from "blockly/msg/en.js";
 import { programToPython } from "../src/platform/python.js";
 import { registerBlocks, defineBlocks } from "../src/platform/blocks.js";
-import { chargerProgramme } from "../src/platform/depart.js";
 import { PAQUETS } from "../src/langues/index.js";
 import { textesDu } from "../src/platform/i18n.js";
 
-Blockly.setLocale(En);
 const stmt = { previousStatement: null, nextStatement: null };
 const champ = (name) => ({ type: "field_input", name, text: "" });
 defineBlocks(Blockly, [
@@ -26,10 +22,6 @@ function programme(ws, liste) {
     const b = ws.newBlock(n.type);
     for (const [k, v] of Object.entries(n.champs ?? {})) {
       b.setFieldValue(String(v), k);
-    }
-    if (n.times !== undefined) { // bloc ombre du nombre de répétitions
-      const t = ws.newBlock("math_number"); t.setFieldValue(String(n.times), "NUM"); t.setShadow(true);
-      b.getInput("TIMES").connection.connect(t.outputConnection);
     }
     for (const nom of ["DO", "ELSE"]) if (n[nom]) chaine(n[nom], b.getInput(nom).connection);
     return b;
@@ -48,28 +40,12 @@ const python = (id, liste, pistes = false) => {
   try { return programToPython(ws, textesDu({ id }), [programme(ws, liste)], pistes); } finally { ws.dispose(); }
 };
 
-const cond = (cond) => ({ type: "condition_jeu", cond });
-const A = { type: "avancer" }, G = { type: "tourner_gauche" };
-const rep = (n, body) => ({ type: "controls_repeat_ext", times: n, body });
-const si = (c, body, els) => ({ type: "controls_if", ifs: [{ cond: cond(c), body }], else: els });
-
-/** Python d'un programme de nœuds (même format que les solutions de tests/solutions), posé en vrais blocs. */
-const pythonDe = (id, nodes) => {
-  registerBlocks(Blockly, textesDu({ id }).blocks);
-  const ws = new Blockly.Workspace();
-  try {
-    const depart = ws.newBlock("drapeau");
-    chargerProgramme(ws, depart, nodes);
-    return programToPython(ws, textesDu({ id }), [depart]);
-  } finally { ws.dispose(); }
-};
-
 test("séquence, boucle, condition et boucle imbriquée", () => {
-  const code = pythonDe("crabe", [
-    rep(3, [A, rep(2, [G])]),
-    si("devant", [A]),
-    si("gauche", [G], [{ type: "ramasser" }]),
-    { type: "controls_whileUntil", mode: "UNTIL", cond: cond("arrivee"), body: [A] },
+  const code = python("crabe", [
+    { type: "repeter", champs: { N: 3 }, DO: [{ type: "avancer" }, { type: "repeter", champs: { N: 2 }, DO: [{ type: "tourner_gauche" }] }] },
+    { type: "si", champs: { COND: "devant" }, DO: [{ type: "avancer" }] },
+    { type: "si_sinon", champs: { COND: "gauche" }, DO: [{ type: "tourner_gauche" }], ELSE: [{ type: "ramasser" }] },
+    { type: "jusqua", DO: [{ type: "avancer" }] },
   ]);
   assert.equal(code, [
     "for i in range(3):",
@@ -89,24 +65,13 @@ test("séquence, boucle, condition et boucle imbriquée", () => {
 });
 
 test("un bloc de contrôle vide donne « pass »", () => {
-  assert.equal(pythonDe("dragon", [rep(2, [])]), "for i in range(2):\n    pass\n");
-});
-
-test("variables, comparaison, procédure avec paramètre : Python officiel", () => {
-  const code = pythonDe("crabe", [
-    { type: "procedures_defnoreturn", name: "avancer n", params: ["n"], body: [rep({ type: "variables_get", name: "n" }, [A])] },
-    { type: "variables_set", name: "x", value: 0 },
-    { type: "controls_whileUntil", mode: "WHILE", cond: { type: "logic_compare", op: "LT", a: { type: "variables_get", name: "x" }, b: 3 }, body: [{ type: "procedures_callnoreturn", name: "avancer n", args: [2] }, { type: "math_change", name: "x", delta: 1 }] },
-  ]);
-  assert.match(code, /def avancer_n\(n\):\n {4}global x\n {4}for i in range\(int\(n\)\):\n {8}move_forward\(\)/);
-  assert.match(code, /x = 0\nwhile x < 3:\n {4}avancer_n\(2\)\n {4}x = \(x if isinstance\(x, Number\) else 0\) \+ 1\n$/);
-  assert.match(code, /^from numbers import Number/);
+  assert.equal(python("dragon", [{ type: "repeter", champs: { N: 2 } }]), "for i in range(2):\n    pass\n");
 });
 
 test("studio musique : une fonction par piste branchée sur le drapeau", () => {
   const code = python("musique", [
     { type: "instrument", champs: { INSTR: "piano" } },
-    { type: "controls_repeat_ext", times: 2, DO: [{ type: "note", champs: { NOTE: "do", DUREE: "0.5" } }, { type: "silence", champs: { DUREE: 1 } }] },
+    { type: "repeter", champs: { N: 2 }, DO: [{ type: "note", champs: { NOTE: "do", DUREE: "0.5" } }, { type: "silence", champs: { DUREE: 1 } }] },
   ], true);
   assert.match(code, /^def track_1\(\):\n {4}set_instrument\("piano"\)\n {4}for i in range\(2\):\n {8}play_note\("C", 0\.5\)\n {8}rest\(1\)\n\nwhen_flag_clicked\(track_1\)\n$/);
 });

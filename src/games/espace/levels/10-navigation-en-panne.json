@@ -12,61 +12,31 @@
     "tourner_gauche",
     "tourner_droite",
     "ramasser",
-    {
-      "type": "controls_whileUntil",
-      "fields": {
-        "MODE": "UNTIL"
-      }
-    },
-    "controls_if",
-    {
-      "type": "controls_if",
-      "extraState": {
-        "hasElse": true
-      }
-    },
-    "condition_jeu"
+    "jusqua",
+    "si",
+    "si_sinon"
   ],
-  "meilleur": 9,
-  "max": 10,
+  "meilleur": 6,
+  "max": 7,
   "depart": [
     {
-      "type": "controls_whileUntil",
-      "mode": "UNTIL",
-      "cond": {
-        "type": "condition_jeu",
-        "cond": "arrivee"
-      },
+      "type": "jusqua",
       "body": [
         {
-          "type": "controls_if",
-          "ifs": [
+          "type": "si",
+          "cond": "cristal",
+          "body": [
             {
-              "cond": {
-                "type": "condition_jeu",
-                "cond": "cristal"
-              },
-              "body": [
-                {
-                  "type": "ramasser"
-                }
-              ]
+              "type": "ramasser"
             }
           ]
         },
         {
-          "type": "controls_if",
-          "ifs": [
+          "type": "si_sinon",
+          "cond": "gauche",
+          "body": [
             {
-              "cond": {
-                "type": "condition_jeu",
-                "cond": "gauche"
-              },
-              "body": [
-                {
-                  "type": "avancer"
-                }
-              ]
+              "type": "avancer"
             }
           ],
           "else": [

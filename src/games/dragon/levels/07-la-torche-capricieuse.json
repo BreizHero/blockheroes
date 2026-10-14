@@ -11,31 +11,15 @@
     "tourner_gauche",
     "tourner_droite",
     "souffler",
-    {
-      "type": "controls_whileUntil",
-      "fields": {
-        "MODE": "UNTIL"
-      }
-    },
-    "controls_if",
-    {
-      "type": "controls_if",
-      "extraState": {
-        "hasElse": true
-      }
-    },
-    "condition_jeu"
+    "jusqua",
+    "si",
+    "si_sinon"
   ],
-  "meilleur": 8,
-  "max": 9,
+  "meilleur": 6,
+  "max": 7,
   "depart": [
     {
-      "type": "controls_whileUntil",
-      "mode": "UNTIL",
-      "cond": {
-        "type": "condition_jeu",
-        "cond": "arrivee"
-      },
+      "type": "jusqua",
       "body": [
         {
           "type": "tourner_gauche"

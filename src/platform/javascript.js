@@ -34,6 +34,10 @@ export function programToJs(program, code, depth = 0) {
     const inner = (nodes) => programToJs(nodes ?? [], code, depth + 1);
     const v = "ijk"[depth % 3];
     switch (n.type) {
+      case "repeter": out += `${pad}for (let ${v} = 0; ${v} < ${n.n}; ${v}++) {\n${inner(n.body)}${pad}}\n`; break;
+      case "jusqua": out += `${pad}while (!${code.arrivee}) {\n${inner(n.body)}${pad}}\n`; break;
+      case "si": out += `${pad}if (${code.conditions[n.cond]}) {\n${inner(n.body)}${pad}}\n`; break;
+      case "si_sinon": out += `${pad}if (${code.conditions[n.cond]}) {\n${inner(n.body)}${pad}} else {\n${inner(n.else)}${pad}}\n`; break;
       case "controls_repeat_ext": out += `${pad}for (let ${v} = 0; ${v} < ${valeur(n.times, code)}; ${v}++) {\n${inner(n.body)}${pad}}\n`; break;
       case "controls_whileUntil": {
         const c = valeur(n.cond, code);

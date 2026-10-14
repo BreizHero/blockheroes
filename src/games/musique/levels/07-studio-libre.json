@@ -1,12 +1,5 @@
 {
-  "blocs": [
-    "drapeau",
-    "instrument",
-    "note",
-    "son",
-    "silence",
-    "controls_repeat_ext"
-  ],
+  "blocs": ["drapeau", "instrument", "note", "son", "silence", "repeter"],
   "objectif": {
     "libre": true,
     "dureeMin": 8

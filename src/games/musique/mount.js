@@ -1,7 +1,6 @@
 // Écran du studio musique. Même interface que les autres jeux (gabarit, thème, langues, sauvegarde),
 // mais la scène est une frise de pistes et l'exécution joue la musique au lieu de déplacer un héros.
 import * as Blockly from "blockly/core";
-import "blockly/blocks"; // blocs officiels (ici : « répéter »)
 import * as Fr from "blockly/msg/fr";
 import * as En from "blockly/msg/en";
 import * as De from "blockly/msg/de";
@@ -49,12 +48,7 @@ function toProgram(first) {
       case "son": n.son = b.getFieldValue("SON"); n.duree = b.getFieldValue("DUREE"); break;
       case "silence": n.duree = b.getFieldValue("DUREE"); break;
       case "instrument": n.instrument = b.getFieldValue("INSTR"); break;
-      case "controls_repeat_ext": { // la palette ne propose qu'un nombre (bloc ombre) dans « répéter »
-        const t = b.getInputTargetBlock("TIMES");
-        n.times = t ? Number(t.getFieldValue("NUM")) : 0;
-        n.body = toProgram(b.getInputTargetBlock("DO"));
-        break;
-      }
+      case "repeter": n.n = Number(b.getFieldValue("N")); n.body = toProgram(b.getInputTargetBlock("DO")); break;
     }
     out.push(n);
   }
@@ -71,7 +65,7 @@ function toJs(pistes, T) {
       case "son": return `${pad}${c.son}("${n.son}", ${nb(n.duree)});\n`;
       case "silence": return `${pad}${c.silence}(${nb(n.duree)});\n`;
       case "instrument": return `${pad}${c.instrument}("${n.instrument}");\n`;
-      case "controls_repeat_ext": { const v = "ijk"[(depth - 1) % 3]; return `${pad}for (let ${v} = 0; ${v} < ${n.times}; ${v}++) {\n${lignes(n.body, depth + 1)}${pad}}\n`; }
+      case "repeter": { const v = "ijk"[(depth - 1) % 3]; return `${pad}for (let ${v} = 0; ${v} < ${n.n}; ${v}++) {\n${lignes(n.body, depth + 1)}${pad}}\n`; }
       default: return "";
     }
   }).join("");
@@ -130,7 +124,7 @@ export function mountMusique(root, game, options = {}) {
   const departs = () => ws.getBlocksByType(START_BLOCK, false)
     .sort((a, b) => a.getRelativeToSurfaceXY().y - b.getRelativeToSurfaceXY().y);
   const pistes = () => departs().map((s) => toProgram(s.getNextBlock()));
-  const countBlocks = () => ws.getAllBlocks(false).filter((b) => b.type !== START_BLOCK && !b.isShadow()).length;
+  const countBlocks = () => ws.getAllBlocks(false).filter((b) => b.type !== START_BLOCK).length;
   const partitionCourante = () => compile(pistes());
   const programJs = () => toJs(pistes(), T) || MESSAGES.emptyCode;
   const programPython = () => programToPython(ws, T, departs(), true) || MESSAGES.emptyPython;

@@ -75,7 +75,11 @@ export default {
     start: "عند النقر على %1", flag: "العلم الأخضر", startHelp: "البرنامج يبدأ من هنا.",
     left: "استدر يسارًا ↺", leftHelp: "يستدير ربع دورة إلى اليسار.",
     right: "استدر يمينًا ↻", rightHelp: "يستدير ربع دورة إلى اليمين.",
-    conditionHelp: "اختبار صحيح أو خطأ حول البطل والخريطة، يُوصَل بكتلة «إذا» أو بحلقة.",
+    repeat: "كرّر %1 مرات %2 %3", repeatHelp: "ينفّذ اللبنات التي بداخله هذا العدد من المرات.",
+    untilHelp: "ينفّذ اللبنات التي بداخله حتى يصل البطل إلى بيته.",
+    if: "إذا %1 إذن %2 %3", ifHelp: "ينفّذ اللبنات التي بداخله فقط إذا كان الشرط صحيحًا.",
+    ifElse: "إذا %1 إذن %2 %3 وإلا %4 %5", ifElseHelp: "يختار بين مجموعتين من اللبنات حسب الشرط.",
+    atGoal: "عند الهدف", conditionHelp: "اختبار صحيح أو خطأ حول البطل والخريطة، يُوصَل بكتلة «إذا» أو بحلقة.",
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -92,7 +96,7 @@ export default {
       blocks: {
         avancer: "تقدّم",
         avancerAide: "يتقدّم السلطعون مربعًا واحدًا.",
-        arrivee: "في البيت",
+        jusqua: "كرّر حتى البيت",
         conditions: [["طريق أمامي", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["صدفة هنا", "coquillage"]],
         actions: { ramasser: { label: "التقط الصدفة", tooltip: "يلتقط الصدفة الموجودة في مربع السلطعون." } },
       },
@@ -124,7 +128,7 @@ export default {
       blocks: {
         avancer: "تقدّم",
         avancerAide: "يتقدّم السلطعون مربعًا واحدًا.",
-        arrivee: "في البيت",
+        jusqua: "كرّر حتى البيت",
         conditions: [["طريق أمامي", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["صدفة هنا", "coquillage"]],
         actions: { ramasser: { label: "التقط الصدفة", tooltip: "يلتقط الصدفة الموجودة في مربع السلطعون." } },
       },
@@ -156,7 +160,7 @@ export default {
       blocks: {
         avancer: "طِر",
         avancerAide: "يطير التنين مربعًا واحدًا إلى الأمام مباشرة.",
-        arrivee: "عند العش",
+        jusqua: "كرّر حتى العش",
         conditions: [["طريق أمامي", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["فانوس أمامي", "lanterne"]],
         actions: { souffler: { label: "انفث النار", tooltip: "يشعل الفانوس الموجود أمام التنين مباشرة." } },
       },
@@ -188,7 +192,7 @@ export default {
       blocks: {
         avancer: "راوغ",
         avancerAide: "يتقدّم اللاعب مربعًا واحدًا بالكرة.",
-        arrivee: "تم تسجيل الهدف",
+        jusqua: "كرّر حتى الهدف",
         conditions: [["طريق أمامي", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["المرمى أمامي", "but"], ["زميل أمامي", "coequipier"]],
         actions: {
           passer: { label: "مرّر الكرة", tooltip: "يمرّر الكرة إلى الزميل الموجود أمامه مباشرة، فيعيدها إليه." },
@@ -223,7 +227,7 @@ export default {
       blocks: {
         avancer: "طِر",
         avancerAide: "تطير المركبة مربعًا واحدًا إلى الأمام.",
-        arrivee: "ملتحم",
+        jusqua: "كرّر حتى الالتحام",
         conditions: [["طريق أمامي", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["بلّورة هنا", "cristal"], ["لغم أمامي", "mine"]],
         actions: { ramasser: { label: "اجمع البلّورة", tooltip: "تجمع البلّورة الموجودة في مربع المركبة." } },
       },

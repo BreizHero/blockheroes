@@ -12,15 +12,15 @@
     "avancer",
     "tourner_gauche",
     "tourner_droite",
-    "controls_repeat_ext",
+    "repeter",
     "tirer"
   ],
   "meilleur": 6,
   "max": 7,
   "depart": [
     {
-      "type": "controls_repeat_ext",
-      "times": 2,
+      "type": "repeter",
+      "n": 2,
       "body": [
         {
           "type": "avancer"

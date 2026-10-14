@@ -59,7 +59,7 @@ export function compile(pistes) {
             t += Number(n.duree); total++; break;
           case "silence": t += Number(n.duree); break;
           case "instrument": instrument = n.instrument; break;
-          case "controls_repeat_ext": for (let i = 0; i < n.times; i++) run(n.body ?? []); break;
+          case "repeter": for (let i = 0; i < n.n; i++) run(n.body ?? []); break;
         }
       }
     };

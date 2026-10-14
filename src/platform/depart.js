@@ -1,6 +1,6 @@
 // Pose un programme en blocs (même format que les solutions de tests/solutions). Sert aux niveaux de débogage :
 // le champ « depart » du JSON d'un niveau est un programme bogué, posé sous le drapeau ; et aux tests.
-// Instructions : actions du jeu { type } et blocs officiels { type, times, cond, ifs, name, value, body, else… } ;
+// Instructions : { type, n, cond, body, else } et blocs officiels { type, times, cond, ifs, name, value… } ;
 // valeurs : un nombre ou un booléen (bloc ombre) ou un { type, … } (voir program.js).
 
 // entrées de valeur de chaque bloc officiel : nom de l'entrée Blockly → clé du nœud
@@ -32,7 +32,8 @@ export function chargerProgramme(ws, start, program) {
 
   const creer = (n) => {
     const b = ws.newBlock(n.type);
-    if (n.type === "condition_jeu") b.setFieldValue(n.cond, "COND");
+    if (n.type === "repeter") b.setFieldValue(String(n.n), "N");
+    if (["si", "si_sinon", "condition_jeu"].includes(n.type)) b.setFieldValue(n.cond, "COND");
     for (const [cle, champ] of Object.entries(CHAMPS)) if (typeof n[cle] === "string") b.setFieldValue(n[cle], champ);
     if (["variables_set", "math_change", "variables_get"].includes(n.type)) b.setFieldValue(variable(n.name), "VAR");
     if (n.type === "controls_if") b.loadExtraState({ elseIfCount: n.ifs.length - 1, hasElse: !!n.else });

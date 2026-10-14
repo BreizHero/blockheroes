@@ -62,11 +62,10 @@ export function makeHelpers(level, rules) {
 
 /**
  * Exécute un programme (tableau de nœuds) sur un niveau.
- * Nœuds communs : avancer, tourner_gauche, tourner_droite, et les blocs officiels de Blockly :
- *   controls_repeat_ext (times, body), controls_whileUntil (mode, cond, body), controls_if (ifs: [{ cond, body }], else),
- *   variables_set, math_change, procedures_defnoreturn / procedures_callnoreturn (voir program.js pour le format).
+ * Nœuds communs : avancer, tourner_gauche, tourner_droite,
+ *   repeter (n, body), jusqua (body), si (cond, body), si_sinon (cond, body, else).
  * Les autres types sont des actions du jeu (rules.actions).
- * Conditions (bloc condition_jeu) : arrivee, devant, gauche, droite (case libre) ; les autres viennent de rules.conditions.
+ * Conditions communes : devant, gauche, droite (case libre) ; les autres viennent de rules.conditions.
  *
  * Renvoie { trace, outcome, left } :
  *   outcome : win | targets | short | crash | actionfail | boucle
@@ -178,6 +177,16 @@ export function simulate(level, program, rules, { maxSteps = 400 } = {}) {
       }
       case "tourner_gauche": s.dir = (s.dir + 3) % 4; s.ang -= 90; push("turn", n); break;
       case "tourner_droite": s.dir = (s.dir + 1) % 4; s.ang += 90; push("turn", n); break;
+      case "repeter": for (let i = 0; i < n.n; i++) run(n.body); break;
+      case "jusqua":
+        while (!atGoal()) {
+          const before = trace.length;
+          run(n.body);
+          if (trace.length === before) fail("boucle");
+        }
+        break;
+      case "si": if (cond(n.cond)) run(n.body); break;
+      case "si_sinon": run(cond(n.cond) ? n.body : n.else); break;
       default: {
         const action = rules.actions?.[n.type];
         if (!action) throw new Error(`Bloc inconnu : ${n.type}`);

@@ -34,6 +34,10 @@ export function blocksToProgram(first) {
     const inner = (name) => blocksToProgram(b.getInputTargetBlock(name));
     const node = { type: b.type, id: b.id };
     switch (b.type) {
+      case "repeter": node.n = Number(b.getFieldValue("N")); node.body = inner("DO"); break;
+      case "jusqua": node.body = inner("DO"); break;
+      case "si": node.cond = b.getFieldValue("COND"); node.body = inner("DO"); break;
+      case "si_sinon": node.cond = b.getFieldValue("COND"); node.body = inner("DO"); node.else = inner("ELSE"); break;
       case "controls_repeat_ext": node.times = valeur(b, "TIMES"); node.body = inner("DO"); break;
       case "controls_whileUntil": node.mode = b.getFieldValue("MODE"); node.cond = valeur(b, "BOOL"); node.body = inner("DO"); break;
       case "controls_if": {

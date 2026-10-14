@@ -89,6 +89,6 @@ test("musique : studio libre trop court, puis vide", () => {
 });
 
 test("musique : répétition géante arrêtée", () => {
-  const p = compile([[{ type: "controls_repeat_ext", times: 20, body: [{ type: "controls_repeat_ext", times: 20, body: [{ type: "controls_repeat_ext", times: 20, body: [N("do")] }] }] }]]);
+  const p = compile([[{ type: "repeter", n: 20, body: [{ type: "repeter", n: 20, body: [{ type: "repeter", n: 20, body: [N("do")] }] }] }]]);
   assert.ok(p.tropLong);
 });

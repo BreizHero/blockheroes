@@ -10,23 +10,23 @@ let T = null; // textes du jeu en cours (src/langues), lus par les générateurs
 
 /** « tournerAGauche();» → « tourner_a_gauche() » (style Python). */
 const snake = (appel) => appel.replace(/;$/, "").replace(/[A-Za-z][A-Za-z0-9]*/g, (m) => m.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase());
+const corps = (block, nom) => gen.statementToCode(block, nom) || gen.PASS;
 const nombre = (v) => String(Number(v));
 
-/** Nom de variable d'une boucle « répéter » : i, j, k selon la profondeur d'imbrication (comme dans le JavaScript affiché). */
+/** Nom de variable d'une boucle : i, j, k selon la profondeur d'imbrication (comme dans le JavaScript affiché). */
 function variable(block) {
   let profondeur = 0;
-  for (let p = block.getSurroundParent(); p; p = p.getSurroundParent()) if (p.type === "controls_repeat_ext") profondeur++;
+  for (let p = block.getSurroundParent(); p; p = p.getSurroundParent()) if (p.type === "repeter") profondeur++;
   return "ijk"[profondeur % 3];
 }
 
 const generateurs = {
-  // comme le générateur officiel, mais avec les variables i, j, k plutôt que count, count2…
-  controls_repeat_ext: (b) => {
-    const fois = gen.valueToCode(b, "TIMES", BlocklyPython.Order.NONE) || "0";
-    return `for ${variable(b)} in range(${/^\d+$/.test(fois) ? fois : `int(${fois})`}):\n${gen.statementToCode(b, "DO") || gen.PASS}`;
-  },
   condition_jeu: (b) => [b.getFieldValue("COND") === "arrivee" ? snake(T.code.arrivee) : snake(T.code.conditions[b.getFieldValue("COND")]), BlocklyPython.Order.ATOMIC],
   drapeau: () => "", // l'événement est géré par programToPython
+  repeter: (b) => `for ${variable(b)} in range(${nombre(b.getFieldValue("N"))}):\n${corps(b, "DO")}`,
+  jusqua: (b) => `while not ${snake(T.code.arrivee)}:\n${corps(b, "DO")}`,
+  si: (b) => `if ${snake(T.code.conditions[b.getFieldValue("COND")])}:\n${corps(b, "DO")}`,
+  si_sinon: (b) => `if ${snake(T.code.conditions[b.getFieldValue("COND")])}:\n${corps(b, "DO")}else:\n${corps(b, "ELSE")}`,
   // studio musique
   note: (b) => `${snake(T.code.note)}("${T.blocks.notes[b.getFieldValue("NOTE")]}", ${nombre(b.getFieldValue("DUREE"))})\n`,
   son: (b) => `${snake(T.code.son)}("${b.getFieldValue("SON")}", ${nombre(b.getFieldValue("DUREE"))})\n`,

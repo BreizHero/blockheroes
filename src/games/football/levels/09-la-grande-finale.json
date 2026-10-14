@@ -11,23 +11,12 @@
   "blocs": [
     "avancer",
     "tourner_droite",
-    {
-      "type": "controls_whileUntil",
-      "fields": {
-        "MODE": "UNTIL"
-      }
-    },
-    "controls_if",
-    {
-      "type": "controls_if",
-      "extraState": {
-        "hasElse": true
-      }
-    },
-    "condition_jeu",
+    "jusqua",
+    "si",
+    "si_sinon",
     "passer",
     "tirer"
   ],
-  "meilleur": 12,
-  "max": 13
+  "meilleur": 8,
+  "max": 9
 }
