@@ -9,7 +9,7 @@
     "build": "vite build",
     "build:offline": "vite build --mode offline",
     "serve": "node server/serve.js",
-    "test": "node --test tests/engine.test.js tests/musique.test.js tests/parcours.test.js tests/langues.test.js tests/python.test.js tests/depart.test.js tests/blocs-officiels.test.js"
+    "test": "node --test tests/engine.test.js tests/musique.test.js tests/parcours.test.js tests/langues.test.js tests/python.test.js tests/depart.test.js tests/blocs-officiels.test.js tests/storage.test.js"
   },
   "dependencies": {
     "@fontsource/inter": "5.1.0",
