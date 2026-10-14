@@ -11,9 +11,20 @@
     "avancer",
     "tourner_gauche",
     "tourner_droite",
-    "jusqua",
-    "si_sinon"
+    {
+      "type": "controls_whileUntil",
+      "fields": {
+        "MODE": "UNTIL"
+      }
+    },
+    {
+      "type": "controls_if",
+      "extraState": {
+        "hasElse": true
+      }
+    },
+    "condition_jeu"
   ],
-  "meilleur": 4,
-  "max": 5
+  "meilleur": 6,
+  "max": 7
 }

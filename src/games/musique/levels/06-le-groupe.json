@@ -1,17 +1,43 @@
 {
-  "blocs": ["drapeau", "instrument", "note", "son", "silence", "repeter"],
+  "blocs": [
+    "drapeau",
+    "instrument",
+    "note",
+    "son",
+    "silence",
+    "controls_repeat_ext"
+  ],
   "objectif": {
     "pistes": [
       {
         "instrument": "piano",
-        "notes": ["do:1", "do:1", "do:1", "re:1", "mi:2", "re:2"]
+        "notes": [
+          "do:1",
+          "do:1",
+          "do:1",
+          "re:1",
+          "mi:2",
+          "re:2"
+        ]
       },
       {
         "instrument": "basse",
-        "notes": ["do:4", "sol_grave:4"]
+        "notes": [
+          "do:4",
+          "sol_grave:4"
+        ]
       },
       {
-        "notes": ["boum:1", "tchak:1", "boum:1", "tchak:1", "boum:1", "tchak:1", "boum:1", "tchak:1"]
+        "notes": [
+          "boum:1",
+          "tchak:1",
+          "boum:1",
+          "tchak:1",
+          "boum:1",
+          "tchak:1",
+          "boum:1",
+          "tchak:1"
+        ]
       }
     ]
   },

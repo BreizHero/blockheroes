@@ -1,12 +1,35 @@
 {
-  "blocs": ["drapeau", "note", "son", "repeter"],
+  "blocs": [
+    "drapeau",
+    "note",
+    "son",
+    "controls_repeat_ext"
+  ],
   "objectif": {
     "pistes": [
       {
-        "notes": ["do:1", "re:1", "mi:1", "do:1", "do:1", "re:1", "mi:1", "do:1"]
+        "notes": [
+          "do:1",
+          "re:1",
+          "mi:1",
+          "do:1",
+          "do:1",
+          "re:1",
+          "mi:1",
+          "do:1"
+        ]
       },
       {
-        "notes": ["boum:1", "tchak:1", "boum:1", "tchak:1", "boum:1", "tchak:1", "boum:1", "tchak:1"]
+        "notes": [
+          "boum:1",
+          "tchak:1",
+          "boum:1",
+          "tchak:1",
+          "boum:1",
+          "tchak:1",
+          "boum:1",
+          "tchak:1"
+        ]
       }
     ]
   },

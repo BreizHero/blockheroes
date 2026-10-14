@@ -66,11 +66,7 @@ export default {
     start: "जब %1 क्लिक हो", flag: "हरा झंडा", startHelp: "प्रोग्राम यहाँ से शुरू होता है।",
     left: "बाएँ मुड़ो ↺", leftHelp: "बाईं ओर चौथाई चक्कर घूमता है।",
     right: "दाएँ मुड़ो ↻", rightHelp: "दाईं ओर चौथाई चक्कर घूमता है।",
-    repeat: "%1 बार दोहराओ %2 %3", repeatHelp: "अंदर के ब्लॉक को इतनी बार चलाता है।",
-    untilHelp: "जब तक हीरो घर न पहुँचे, अंदर के ब्लॉक चलाता रहता है।",
-    if: "अगर %1 तो %2 %3", ifHelp: "अंदर के ब्लॉक तभी चलाता है जब शर्त सही हो।",
-    ifElse: "अगर %1 तो %2 %3 वरना %4 %5", ifElseHelp: "शर्त के हिसाब से ब्लॉक के दो समूहों में से एक चुनता है।",
-    atGoal: "लक्ष्य पर", conditionHelp: "नायक और नक्शे के बारे में सही-या-गलत जाँच, जिसे “अगर” या लूप में लगाया जाता है।",
+    conditionHelp: "नायक और नक्शे के बारे में सही-या-गलत जाँच, जिसे “अगर” या लूप में लगाया जाता है।",
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -87,7 +83,7 @@ export default {
       blocks: {
         avancer: "आगे बढ़ो",
         avancerAide: "केकड़ा एक खाना आगे बढ़ता है।",
-        jusqua: "घर पहुँचने तक दोहराओ",
+        arrivee: "घर पर",
         conditions: [["आगे रास्ता है", "devant"], ["बाईं ओर रास्ता है", "gauche"], ["दाईं ओर रास्ता है", "droite"], ["यहाँ सीपी है", "coquillage"]],
         actions: { ramasser: { label: "सीपी उठाओ", tooltip: "केकड़े के खाने पर रखी सीपी उठाता है।" } },
       },
@@ -119,7 +115,7 @@ export default {
       blocks: {
         avancer: "आगे बढ़ो",
         avancerAide: "केकड़ा एक खाना आगे बढ़ता है।",
-        jusqua: "घर पहुँचने तक दोहराओ",
+        arrivee: "घर पर",
         conditions: [["आगे रास्ता है", "devant"], ["बाईं ओर रास्ता है", "gauche"], ["दाईं ओर रास्ता है", "droite"], ["यहाँ सीपी है", "coquillage"]],
         actions: { ramasser: { label: "सीपी उठाओ", tooltip: "केकड़े के खाने पर रखी सीपी उठाता है।" } },
       },
@@ -151,7 +147,7 @@ export default {
       blocks: {
         avancer: "उड़ो",
         avancerAide: "ड्रैगन सीधा एक खाना आगे उड़ता है।",
-        jusqua: "घोंसले तक दोहराओ",
+        arrivee: "घोंसले पर",
         conditions: [["आगे रास्ता है", "devant"], ["बाईं ओर रास्ता है", "gauche"], ["दाईं ओर रास्ता है", "droite"], ["आगे लालटेन है", "lanterne"]],
         actions: { souffler: { label: "आग उगलो", tooltip: "ड्रैगन के ठीक सामने वाली लालटेन जलाता है।" } },
       },
@@ -183,7 +179,7 @@ export default {
       blocks: {
         avancer: "ड्रिबल करो",
         avancerAide: "खिलाड़ी गेंद के साथ एक खाना आगे बढ़ता है।",
-        jusqua: "गोल होने तक दोहराओ",
+        arrivee: "गोल हुआ",
         conditions: [["आगे रास्ता है", "devant"], ["बाईं ओर रास्ता है", "gauche"], ["दाईं ओर रास्ता है", "droite"], ["गोल दिख रहा है", "but"], ["साथी दिख रहा है", "coequipier"]],
         actions: {
           passer: { label: "गेंद पास करो", tooltip: "गेंद ठीक सामने वाले साथी को पास करता है, जो उसे वापस पास कर देता है।" },
@@ -218,7 +214,7 @@ export default {
       blocks: {
         avancer: "उड़ो",
         avancerAide: "यान एक खाना आगे उड़ता है।",
-        jusqua: "डॉक होने तक दोहराओ",
+        arrivee: "डॉक हो गया",
         conditions: [["आगे रास्ता है", "devant"], ["बाईं ओर रास्ता है", "gauche"], ["दाईं ओर रास्ता है", "droite"], ["यहाँ क्रिस्टल है", "cristal"], ["आगे माइन है", "mine"]],
         actions: { ramasser: { label: "क्रिस्टल उठाओ", tooltip: "यान के खाने पर रखा क्रिस्टल उठाता है।" } },
       },

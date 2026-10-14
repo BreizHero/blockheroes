@@ -1,9 +1,27 @@
 {
-  "blocs": ["note", "repeter"],
+  "blocs": [
+    "note",
+    "controls_repeat_ext"
+  ],
   "objectif": {
     "pistes": [
       {
-        "notes": ["do:1", "re:1", "mi:1", "do:1", "do:1", "re:1", "mi:1", "do:1", "mi:1", "fa:1", "sol:2", "mi:1", "fa:1", "sol:2"]
+        "notes": [
+          "do:1",
+          "re:1",
+          "mi:1",
+          "do:1",
+          "do:1",
+          "re:1",
+          "mi:1",
+          "do:1",
+          "mi:1",
+          "fa:1",
+          "sol:2",
+          "mi:1",
+          "fa:1",
+          "sol:2"
+        ]
       }
     ]
   },

@@ -11,9 +11,15 @@
     "tourner_gauche",
     "tourner_droite",
     "souffler",
-    "jusqua",
-    "si"
+    {
+      "type": "controls_whileUntil",
+      "fields": {
+        "MODE": "UNTIL"
+      }
+    },
+    "controls_if",
+    "condition_jeu"
   ],
-  "meilleur": 6,
-  "max": 7
+  "meilleur": 8,
+  "max": 9
 }

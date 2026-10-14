@@ -61,7 +61,7 @@ test("crabe : programme trop court", async () => {
 test("crabe : boucle infinie détectée", async () => {
   const { rules, levels } = await loadGame("crabe");
   const l = levels.find((x) => x.id === "07-le-tourbillon");
-  assert.equal(simulate(l, [{ type: "jusqua", body: [{ type: "si", cond: "gauche", body: [{ type: "avancer" }] }] }], rules).outcome, "boucle");
+  assert.equal(simulate(l, [{ type: "controls_whileUntil", mode: "UNTIL", cond: { type: "condition_jeu", cond: "arrivee" }, body: [{ type: "controls_if", ifs: [{ cond: { type: "condition_jeu", cond: "gauche" }, body: [{ type: "avancer" }] }] }] }], rules).outcome, "boucle");
 });
 
 test("crabe : coquillage oublié", async () => {
@@ -119,7 +119,7 @@ test("football : marquer sans faire la passe", async () => {
 test("football : une seule boucle ne suffit pas pour l'échauffement", async () => {
   const { levels } = await loadGame("football");
   const l = levels.find((x) => x.id === "06-l-echauffement");
-  const plat = [{ type: "repeter", n: 3, body: [{ type: "avancer" }, { type: "avancer" }, { type: "avancer" }, { type: "tourner_droite" }, { type: "avancer" }, { type: "tourner_gauche" }] }, { type: "tirer" }];
+  const plat = [{ type: "controls_repeat_ext", times: 3, body: [{ type: "avancer" }, { type: "avancer" }, { type: "avancer" }, { type: "tourner_droite" }, { type: "avancer" }, { type: "tourner_gauche" }] }, { type: "tirer" }];
   assert.ok(countNodes(plat) > l.max);
 });
 

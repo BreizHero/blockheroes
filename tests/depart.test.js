@@ -5,15 +5,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import Blockly from "blockly/core.js";
+import "blockly/blocks.js";
+import En from "blockly/msg/en.js";
 import { chargerProgramme } from "../src/platform/depart.js";
-import { blocksToProgram } from "../src/platform/program.js";
+import { workspaceToProgram } from "../src/platform/program.js";
 import { registerBlocks } from "../src/platform/blocks.js";
 import { textesDu } from "../src/platform/i18n.js";
 
+Blockly.setLocale(En);
 const here = path.dirname(fileURLToPath(import.meta.url));
 const gamesDir = path.join(here, "../src/games");
-const sansId = (p = []) => p.map(({ id, ...n }) => ({ ...n, body: n.body ? sansId(n.body) : undefined, else: n.else ? sansId(n.else) : undefined }));
-const nettoyer = (p = []) => JSON.parse(JSON.stringify(sansId(p)));
+const nettoyer = (p = []) => JSON.parse(JSON.stringify(p, (k, v) => (k === "id" ? undefined : v)));
 
 for (const jeu of fs.readdirSync(gamesDir).filter((g) => fs.existsSync(path.join(gamesDir, g, "rules.js")))) {
   const dir = path.join(gamesDir, jeu, "levels");
@@ -26,7 +28,7 @@ for (const jeu of fs.readdirSync(gamesDir).filter((g) => fs.existsSync(path.join
       try {
         const start = ws.newBlock("drapeau");
         chargerProgramme(ws, start, niveau.depart);
-        assert.deepEqual(nettoyer(blocksToProgram(start.getNextBlock())), nettoyer(niveau.depart));
+        assert.deepEqual(nettoyer(workspaceToProgram(ws, start)), nettoyer(niveau.depart));
       } finally { ws.dispose(); }
     });
   }

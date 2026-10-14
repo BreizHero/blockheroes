@@ -66,11 +66,7 @@ export default {
     start: "Wenn %1 angeklickt", flag: "grüne Flagge", startHelp: "Hier beginnt das Programm.",
     left: "nach links drehen ↺", leftHelp: "Dreht sich um eine Vierteldrehung nach links.",
     right: "nach rechts drehen ↻", rightHelp: "Dreht sich um eine Vierteldrehung nach rechts.",
-    repeat: "wiederhole %1 mal %2 %3", repeatHelp: "Führt die Blöcke darin so oft aus.",
-    untilHelp: "Führt die Blöcke darin aus, bis der Held zu Hause ist.",
-    if: "falls %1 dann %2 %3", ifHelp: "Führt die Blöcke darin nur aus, wenn die Bedingung stimmt.",
-    ifElse: "falls %1 dann %2 %3 sonst %4 %5", ifElseHelp: "Wählt je nach Bedingung zwischen zwei Gruppen von Blöcken.",
-    atGoal: "am Ziel", conditionHelp: "Ein Wahr-oder-falsch-Test über Held und Karte, zum Einstecken in ein „wenn“ oder eine Schleife.",
+    conditionHelp: "Ein Wahr-oder-falsch-Test über Held und Karte, zum Einstecken in ein „wenn“ oder eine Schleife.",
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -87,7 +83,7 @@ export default {
       blocks: {
         avancer: "vorwärts gehen",
         avancerAide: "Die Krabbe geht ein Feld vorwärts.",
-        jusqua: "wiederhole bis zu Hause",
+        arrivee: "zu Hause",
         conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Muschel hier", "coquillage"]],
         actions: { ramasser: { label: "Muschel aufheben", tooltip: "Hebt die Muschel auf dem Feld der Krabbe auf." } },
       },
@@ -119,7 +115,7 @@ export default {
       blocks: {
         avancer: "vorwärts gehen",
         avancerAide: "Die Krabbe geht ein Feld vorwärts.",
-        jusqua: "wiederhole bis zu Hause",
+        arrivee: "zu Hause",
         conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Muschel hier", "coquillage"]],
         actions: { ramasser: { label: "Muschel aufheben", tooltip: "Hebt die Muschel auf dem Feld der Krabbe auf." } },
       },
@@ -151,7 +147,7 @@ export default {
       blocks: {
         avancer: "fliegen",
         avancerAide: "Der Drache fliegt ein Feld geradeaus.",
-        jusqua: "wiederhole bis zum Nest",
+        arrivee: "am Nest",
         conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Laterne vorne", "lanterne"]],
         actions: { souffler: { label: "Feuer speien", tooltip: "Zündet die Laterne direkt vor dem Drachen an." } },
       },
@@ -183,7 +179,7 @@ export default {
       blocks: {
         avancer: "dribbeln",
         avancerAide: "Der Spieler geht mit dem Ball ein Feld vorwärts.",
-        jusqua: "wiederhole bis zum Tor",
+        arrivee: "Tor erzielt",
         conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Tor in Sicht", "but"], ["Mitspieler in Sicht", "coequipier"]],
         actions: {
           passer: { label: "Ball passen", tooltip: "Passt den Ball zum Mitspieler direkt geradeaus, der ihn zurückspielt." },
@@ -218,7 +214,7 @@ export default {
       blocks: {
         avancer: "fliegen",
         avancerAide: "Das Raumschiff fliegt ein Feld vorwärts.",
-        jusqua: "wiederhole bis zum Andocken",
+        arrivee: "angedockt",
         conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Kristall hier", "cristal"], ["Mine voraus", "mine"]],
         actions: { ramasser: { label: "Kristall einsammeln", tooltip: "Sammelt den Kristall auf dem Feld des Raumschiffs ein." } },
       },

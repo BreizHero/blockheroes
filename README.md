@@ -138,11 +138,11 @@ dans `index.js` (par exemple `avancer` s'affiche « voler » pour le dragon).
 | Type | Rôle |
 |---|---|
 | `avancer`, `tourner_gauche`, `tourner_droite` | déplacements |
-| `repeter` | répéter N fois |
-| `jusqua` | répéter jusqu'à l'arrivée |
-| `si`, `si_sinon` | conditions : chemin devant, à gauche, à droite, plus celles du jeu |
 | actions du jeu | par exemple `ramasser` (crabe) ou `souffler` (dragon) |
-| `condition_jeu` | valeur vraie/fausse : les conditions du jeu, plus `arrivee` (à brancher dans les blocs officiels) |
+| `condition_jeu` | valeur vraie/fausse : chemin devant, à gauche, à droite, plus celles du jeu et `arrivee` (à brancher dans les blocs officiels) |
+| `drapeau` | « quand le drapeau vert est cliqué » |
+
+Les répétitions, les conditions et les boucles « jusqu'à l'arrivée » sont les blocs officiels de Blockly (ci-dessous) : les anciens blocs maison `repeter`, `jusqua`, `si` et `si_sinon` n'existent plus.
 
 **Blocs officiels de Blockly** (`blockly/blocks`, non modifiés), proposés niveau par niveau dans `blocs` :
 `controls_repeat_ext`, `controls_whileUntil`, `controls_if` (mutateur sinon / sinon si via `extraState`), `logic_compare`,

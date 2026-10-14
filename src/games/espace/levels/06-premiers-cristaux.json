@@ -10,7 +10,7 @@
     "tourner_gauche",
     "tourner_droite",
     "ramasser",
-    "repeter"
+    "controls_repeat_ext"
   ],
   "meilleur": 5,
   "max": 6

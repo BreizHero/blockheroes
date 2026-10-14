@@ -1,7 +1,7 @@
 // Solutions de référence du studio musique : une liste de pistes par niveau.
 const N = (note, duree = 1) => ({ type: "note", note, duree: String(duree) });
 const S = (son, duree = 1) => ({ type: "son", son, duree: String(duree) });
-const rep = (n, body) => ({ type: "repeter", n, body });
+const rep = (n, body) => ({ type: "controls_repeat_ext", times: n, body });
 const instrument = (i) => ({ type: "instrument", instrument: i });
 const batterie = [rep(4, [S("boum"), S("tchak")])];
 

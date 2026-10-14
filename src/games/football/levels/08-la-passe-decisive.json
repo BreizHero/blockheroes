@@ -10,11 +10,12 @@
     "avancer",
     "tourner_gauche",
     "tourner_droite",
-    "repeter",
-    "si",
+    "controls_repeat_ext",
+    "controls_if",
+    "condition_jeu",
     "passer",
     "tirer"
   ],
-  "meilleur": 7,
-  "max": 8
+  "meilleur": 8,
+  "max": 9
 }

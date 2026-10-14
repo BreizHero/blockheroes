@@ -10,14 +10,14 @@
     "tourner_gauche",
     "tourner_droite",
     "ramasser",
-    "repeter"
+    "controls_repeat_ext"
   ],
   "meilleur": 5,
   "max": 6,
   "depart": [
     {
-      "type": "repeter",
-      "n": 3,
+      "type": "controls_repeat_ext",
+      "times": 3,
       "body": [
         {
           "type": "avancer"

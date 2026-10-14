@@ -66,11 +66,7 @@ export default {
     start: "when %1 clicked", flag: "green flag", startHelp: "The program starts here.",
     left: "turn left ↺", leftHelp: "Turns a quarter turn to the left.",
     right: "turn right ↻", rightHelp: "Turns a quarter turn to the right.",
-    repeat: "repeat %1 times %2 %3", repeatHelp: "Runs the blocks inside this many times.",
-    untilHelp: "Runs the blocks inside until the hero gets home.",
-    if: "if %1 then %2 %3", ifHelp: "Runs the blocks inside only if the condition is true.",
-    ifElse: "if %1 then %2 %3 else %4 %5", ifElseHelp: "Chooses between two sets of blocks depending on the condition.",
-    atGoal: "at the goal", conditionHelp: "A true-or-false test about the hero and the map, to plug into an “if” or a loop.",
+    conditionHelp: "A true-or-false test about the hero and the map, to plug into an “if” or a loop.",
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -87,7 +83,7 @@ export default {
       blocks: {
         avancer: "move forward",
         avancerAide: "The crab moves forward one square.",
-        jusqua: "repeat until home",
+        arrivee: "at home",
         conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["shell here", "coquillage"]],
         actions: { ramasser: { label: "pick up the shell", tooltip: "Picks up the shell on the crab’s square." } },
       },
@@ -119,7 +115,7 @@ export default {
       blocks: {
         avancer: "move forward",
         avancerAide: "The crab moves forward one square.",
-        jusqua: "repeat until home",
+        arrivee: "at home",
         conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["shell here", "coquillage"]],
         actions: { ramasser: { label: "pick up the shell", tooltip: "Picks up the shell on the crab’s square." } },
       },
@@ -151,7 +147,7 @@ export default {
       blocks: {
         avancer: "fly",
         avancerAide: "The dragon flies one square straight ahead.",
-        jusqua: "repeat until the nest",
+        arrivee: "at the nest",
         conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["lantern ahead", "lanterne"]],
         actions: { souffler: { label: "breathe fire", tooltip: "Lights the lantern right in front of the dragon." } },
       },
@@ -183,7 +179,7 @@ export default {
       blocks: {
         avancer: "dribble",
         avancerAide: "The player moves forward one square with the ball.",
-        jusqua: "repeat until goal",
+        arrivee: "goal scored",
         conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["goal in sight", "but"], ["teammate in sight", "coequipier"]],
         actions: {
           passer: { label: "pass the ball", tooltip: "Passes the ball to the teammate straight ahead, who passes it back." },
@@ -218,7 +214,7 @@ export default {
       blocks: {
         avancer: "fly",
         avancerAide: "The ship flies forward one square.",
-        jusqua: "repeat until docked",
+        arrivee: "docked",
         conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["crystal here", "cristal"], ["mine ahead", "mine"]],
         actions: { ramasser: { label: "collect the crystal", tooltip: "Collects the crystal on the ship’s square." } },
       },

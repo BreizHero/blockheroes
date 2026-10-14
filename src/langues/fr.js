@@ -68,11 +68,7 @@ export default {
     start: "quand %1 est cliqué", flag: "drapeau vert", startHelp: "Le programme commence ici.",
     left: "tourner à gauche ↺", leftHelp: "Pivote d’un quart de tour vers la gauche.",
     right: "tourner à droite ↻", rightHelp: "Pivote d’un quart de tour vers la droite.",
-    repeat: "répéter %1 fois %2 %3", repeatHelp: "Refait les blocs à l’intérieur ce nombre de fois.",
-    untilHelp: "Refait les blocs à l’intérieur jusqu’à l’arrivée.",
-    if: "si %1 alors %2 %3", ifHelp: "Fait les blocs à l’intérieur seulement si la condition est vraie.",
-    ifElse: "si %1 alors %2 %3 sinon %4 %5", ifElseHelp: "Choisit entre deux suites de blocs selon la condition.",
-    atGoal: "à l’arrivée", conditionHelp: "Un test vrai ou faux sur le héros et la carte, à brancher dans un « si » ou une boucle.",
+    conditionHelp: "Un test vrai ou faux sur le héros et la carte, à brancher dans un « si » ou une boucle.",
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -89,7 +85,7 @@ export default {
       blocks: {
         avancer: "avancer",
         avancerAide: "Le crabe avance d’une case.",
-        jusqua: "répéter jusqu’à l’abri",
+        arrivee: "à l’abri",
         conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["coquillage ici", "coquillage"]],
         actions: { ramasser: { label: "ramasser le coquillage", tooltip: "Ramasse le coquillage sur la case du crabe." } },
       },
@@ -121,7 +117,7 @@ export default {
       blocks: {
         avancer: "avancer",
         avancerAide: "Le crabe avance d’une case.",
-        jusqua: "répéter jusqu’à l’abri",
+        arrivee: "à l’abri",
         conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["coquillage ici", "coquillage"]],
         actions: { ramasser: { label: "ramasser le coquillage", tooltip: "Ramasse le coquillage sur la case du crabe." } },
       },
@@ -153,7 +149,7 @@ export default {
       blocks: {
         avancer: "voler",
         avancerAide: "Le dragon vole d’une case droit devant lui.",
-        jusqua: "répéter jusqu’au nid",
+        arrivee: "au nid",
         conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["lanterne devant", "lanterne"]],
         actions: { souffler: { label: "souffler du feu", tooltip: "Allume la lanterne placée juste devant le dragon." } },
       },
@@ -185,7 +181,7 @@ export default {
       blocks: {
         avancer: "dribbler",
         avancerAide: "Le joueur avance d’une case avec le ballon.",
-        jusqua: "répéter jusqu’au but",
+        arrivee: "but marqué",
         conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["but en vue", "but"], ["coéquipier en vue", "coequipier"]],
         actions: {
           passer: { label: "faire une passe", tooltip: "Passe le ballon au coéquipier en ligne droite devant, qui le renvoie." },
@@ -220,7 +216,7 @@ export default {
       blocks: {
         avancer: "voler",
         avancerAide: "Le vaisseau avance d’une case.",
-        jusqua: "répéter jusqu’à l’amarrage",
+        arrivee: "amarré",
         conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["cristal ici", "cristal"], ["mine devant", "mine"]],
         actions: { ramasser: { label: "ramasser le cristal", tooltip: "Ramasse le cristal sur la case du vaisseau." } },
       },

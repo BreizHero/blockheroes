@@ -12,7 +12,7 @@
     "avancer",
     "tourner_gauche",
     "tourner_droite",
-    "repeter"
+    "controls_repeat_ext"
   ],
   "meilleur": 6,
   "max": 7

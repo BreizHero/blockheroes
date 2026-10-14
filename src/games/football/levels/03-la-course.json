@@ -11,7 +11,7 @@
     "avancer",
     "tourner_gauche",
     "tourner_droite",
-    "repeter",
+    "controls_repeat_ext",
     "tirer"
   ],
   "meilleur": 4,

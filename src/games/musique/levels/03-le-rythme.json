@@ -1,9 +1,21 @@
 {
-  "blocs": ["son", "repeter"],
+  "blocs": [
+    "son",
+    "controls_repeat_ext"
+  ],
   "objectif": {
     "pistes": [
       {
-        "notes": ["boum:1", "tchak:1", "boum:1", "tchak:1", "boum:1", "tchak:1", "boum:1", "tchak:1"]
+        "notes": [
+          "boum:1",
+          "tchak:1",
+          "boum:1",
+          "tchak:1",
+          "boum:1",
+          "tchak:1",
+          "boum:1",
+          "tchak:1"
+        ]
       }
     ]
   },
