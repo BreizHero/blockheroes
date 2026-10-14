@@ -63,16 +63,76 @@ export default {
     notions: { sequence: "séquence", orientation: "s’orienter", duree: "durées", boucle: "boucle", motif: "motif qui se répète", action: "agir", condition: "condition", imbrication: "conditions imbriquées", parallele: "en même temps", etat: "instruments", creation: "création libre", debogage: "débogage", variable: "variable", fonction: "fonction" },
     credit: "BlockHeroes · Éditeur de blocs : Blockly (licence Apache 2.0), non modifié. Dessins, niveaux et code des jeux originaux.",
   },
-  // blocs communs à tous les jeux
+  // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
   blocs: {
-    start: "quand %1 est cliqué", flag: "drapeau vert", startHelp: "Le programme commence ici.",
-    left: "tourner à gauche ↺", leftHelp: "Pivote d’un quart de tour vers la gauche.",
-    right: "tourner à droite ↻", rightHelp: "Pivote d’un quart de tour vers la droite.",
-    repeat: "répéter %1 fois %2 %3", repeatHelp: "Refait les blocs à l’intérieur ce nombre de fois.",
-    untilHelp: "Refait les blocs à l’intérieur jusqu’à l’arrivée.",
-    if: "si %1 alors %2 %3", ifHelp: "Fait les blocs à l’intérieur seulement si la condition est vraie.",
-    ifElse: "si %1 alors %2 %3 sinon %4 %5", ifElseHelp: "Choisit entre deux suites de blocs selon la condition.",
-    atGoal: "à l’arrivée", conditionHelp: "Un test vrai ou faux sur le héros et la carte, à brancher dans un « si » ou une boucle.",
+    communs: {
+      start: "quand %1 est cliqué", flag: "drapeau vert", startHelp: "Le programme commence ici.",
+      left: "tourner à gauche ↺", leftHelp: "Pivote d’un quart de tour vers la gauche.",
+      right: "tourner à droite ↻", rightHelp: "Pivote d’un quart de tour vers la droite.",
+      repeat: "répéter %1 fois %2 %3", repeatHelp: "Refait les blocs à l’intérieur ce nombre de fois.",
+      untilHelp: "Refait les blocs à l’intérieur jusqu’à l’arrivée.",
+      if: "si %1 alors %2 %3", ifHelp: "Fait les blocs à l’intérieur seulement si la condition est vraie.",
+      ifElse: "si %1 alors %2 %3 sinon %4 %5", ifElseHelp: "Choisit entre deux suites de blocs selon la condition.",
+      atGoal: "à l’arrivée", conditionHelp: "Un test vrai ou faux sur le héros et la carte, à brancher dans un « si » ou une boucle.",
+    },
+    crabe: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre au crabe" },
+      avancer: "avancer",
+      avancerAide: "Le crabe avance d’une case.",
+      jusqua: "répéter jusqu’à l’abri",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["coquillage ici", "coquillage"]],
+      actions: { ramasser: { label: "ramasser le coquillage", tooltip: "Ramasse le coquillage sur la case du crabe." } },
+    },
+    labo: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre au crabe" },
+      avancer: "avancer",
+      avancerAide: "Le crabe avance d’une case.",
+      jusqua: "répéter jusqu’à l’abri",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["coquillage ici", "coquillage"]],
+      actions: { ramasser: { label: "ramasser le coquillage", tooltip: "Ramasse le coquillage sur la case du crabe." } },
+    },
+    dragon: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre au dragon" },
+      avancer: "voler",
+      avancerAide: "Le dragon vole d’une case droit devant lui.",
+      jusqua: "répéter jusqu’au nid",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["lanterne devant", "lanterne"]],
+      actions: { souffler: { label: "souffler du feu", tooltip: "Allume la lanterne placée juste devant le dragon." } },
+    },
+    football: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "nouvelle action" },
+      avancer: "dribbler",
+      avancerAide: "Le joueur avance d’une case avec le ballon.",
+      jusqua: "répéter jusqu’au but",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["but en vue", "but"], ["coéquipier en vue", "coequipier"]],
+      actions: {
+        passer: { label: "faire une passe", tooltip: "Passe le ballon au coéquipier en ligne droite devant, qui le renvoie." },
+        tirer: { label: "tirer au but", tooltip: "Tire droit devant : ça marche si le but est en ligne droite, sans obstacle." },
+      },
+    },
+    espace: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre au vaisseau" },
+      avancer: "voler",
+      avancerAide: "Le vaisseau avance d’une case.",
+      jusqua: "répéter jusqu’à l’amarrage",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["cristal ici", "cristal"], ["mine devant", "mine"]],
+      actions: { ramasser: { label: "ramasser le cristal", tooltip: "Ramasse le cristal sur la case du vaisseau." } },
+    },
+    musique: {
+      note: "jouer la note %1 pendant %2", noteAide: "Joue une note avec l’instrument choisi.",
+      son: "jouer %1 pendant %2", sonAide: "Joue un son de batterie.",
+      silence: "silence pendant %1", silenceAide: "Ne joue rien pendant ce temps.",
+      instrument: "instrument %1", instrumentAide: "Choisit l’instrument des notes suivantes de cette piste.",
+      notes: { sol_grave: "sol grave", la_grave: "la grave", si_grave: "si grave", do: "do", re: "ré", mi: "mi", fa: "fa", sol: "sol", la: "la", si: "si", do_aigu: "do aigu" },
+      sons: { boum: "boum (grosse caisse)", tchak: "tchak (caisse claire)", tss: "tss (charleston)", clap: "clap" },
+      instruments: { piano: "piano", synthe: "synthé", xylophone: "xylophone", basse: "basse" },
+      durees: { "0.5": "½ temps", 1: "1 temps", 2: "2 temps", 4: "4 temps" },
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -85,15 +145,6 @@ export default {
         headline: "Programme le crabe",
         intro: "Assemble des blocs sous le drapeau vert, puis lance ton programme : le crabe suit tes instructions une par une.",
         canvasLabel: "Le récif : le crabe, son chemin et son anémone",
-      },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre au crabe" },
-        avancer: "avancer",
-        avancerAide: "Le crabe avance d’une case.",
-        jusqua: "répéter jusqu’à l’abri",
-        conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["coquillage ici", "coquillage"]],
-        actions: { ramasser: { label: "ramasser le coquillage", tooltip: "Ramasse le coquillage sur la case du crabe." } },
       },
       code: {
         appels: { avancer: "avancer();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", ramasser: "ramasser();" },
@@ -120,15 +171,6 @@ export default {
         intro: "Chaque niveau présente un bloc officiel. Glisse-le dans ton programme, puis lance-le.",
         canvasLabel: "Le récif d’essai : le crabe, son chemin et son anémone",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre au crabe" },
-        avancer: "avancer",
-        avancerAide: "Le crabe avance d’une case.",
-        jusqua: "répéter jusqu’à l’abri",
-        conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["coquillage ici", "coquillage"]],
-        actions: { ramasser: { label: "ramasser le coquillage", tooltip: "Ramasse le coquillage sur la case du crabe." } },
-      },
       code: {
         appels: { avancer: "avancer();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", ramasser: "ramasser();" },
         arrivee: "abriAtteint()",
@@ -153,15 +195,6 @@ export default {
         headline: "Programme le dragon",
         intro: "Assemble des blocs sous le drapeau vert : le dragon vole, tourne et souffle du feu pour allumer les lanternes avant de rentrer au nid.",
         canvasLabel: "Le ciel du dragon : les montagnes, les lanternes et son nid",
-      },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre au dragon" },
-        avancer: "voler",
-        avancerAide: "Le dragon vole d’une case droit devant lui.",
-        jusqua: "répéter jusqu’au nid",
-        conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["lanterne devant", "lanterne"]],
-        actions: { souffler: { label: "souffler du feu", tooltip: "Allume la lanterne placée juste devant le dragon." } },
       },
       code: {
         appels: { avancer: "voler();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", souffler: "soufflerDuFeu();" },
@@ -188,18 +221,6 @@ export default {
         intro: "Assemble des blocs sous le drapeau vert : le joueur dribble, tourne, fait des passes et tire au but quand il le voit.",
         canvasLabel: "Le terrain : le joueur, les défenseurs, les coéquipiers et le but",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "nouvelle action" },
-        avancer: "dribbler",
-        avancerAide: "Le joueur avance d’une case avec le ballon.",
-        jusqua: "répéter jusqu’au but",
-        conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["but en vue", "but"], ["coéquipier en vue", "coequipier"]],
-        actions: {
-          passer: { label: "faire une passe", tooltip: "Passe le ballon au coéquipier en ligne droite devant, qui le renvoie." },
-          tirer: { label: "tirer au but", tooltip: "Tire droit devant : ça marche si le but est en ligne droite, sans obstacle." },
-        },
-      },
       code: {
         appels: { avancer: "dribbler();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", passer: "faireUnePasse();", tirer: "tirerAuBut();" },
         arrivee: "butMarque()",
@@ -225,15 +246,6 @@ export default {
         intro: "Assemble des blocs sous le drapeau vert : le petit vaisseau vole, tourne et ramasse des cristaux pour rejoindre le robot qui l’attend, sans toucher un astéroïde ni une mine.",
         canvasLabel: "L’espace : le vaisseau, les astéroïdes, les mines, les cristaux et le robot",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre au vaisseau" },
-        avancer: "voler",
-        avancerAide: "Le vaisseau avance d’une case.",
-        jusqua: "répéter jusqu’à l’amarrage",
-        conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["cristal ici", "cristal"], ["mine devant", "mine"]],
-        actions: { ramasser: { label: "ramasser le cristal", tooltip: "Ramasse le cristal sur la case du vaisseau." } },
-      },
       code: {
         appels: { avancer: "voler();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", ramasser: "ramasserCristal();" },
         arrivee: "amarrageAtteint()",
@@ -258,16 +270,6 @@ export default {
         headline: "Compose ta musique",
         intro: "Chaque bloc joue une note ou un son, l’un après l’autre. Plusieurs blocs « drapeau vert » jouent en même temps, comme les musiciens d’un groupe.",
         canvasLabel: "La partition : une ligne par piste, une couleur par note",
-      },
-      blocks: {
-        note: "jouer la note %1 pendant %2", noteAide: "Joue une note avec l’instrument choisi.",
-        son: "jouer %1 pendant %2", sonAide: "Joue un son de batterie.",
-        silence: "silence pendant %1", silenceAide: "Ne joue rien pendant ce temps.",
-        instrument: "instrument %1", instrumentAide: "Choisit l’instrument des notes suivantes de cette piste.",
-        notes: { sol_grave: "sol grave", la_grave: "la grave", si_grave: "si grave", do: "do", re: "ré", mi: "mi", fa: "fa", sol: "sol", la: "la", si: "si", do_aigu: "do aigu" },
-        sons: { boum: "boum (grosse caisse)", tchak: "tchak (caisse claire)", tss: "tss (charleston)", clap: "clap" },
-        instruments: { piano: "piano", synthe: "synthé", xylophone: "xylophone", basse: "basse" },
-        durees: { "0.5": "½ temps", 1: "1 temps", 2: "2 temps", 4: "4 temps" },
       },
       code: { quand: "quandDrapeauClique", note: "jouerNote", son: "jouerSon", silence: "silence", instrument: "instrument" },
       messages: {

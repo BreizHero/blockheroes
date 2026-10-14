@@ -70,16 +70,76 @@ export default {
     notions: { sequence: "التسلسل", orientation: "الاستدارة", duree: "مدة النغمات", boucle: "الحلقة", motif: "النمط المتكرر", action: "الفعل", condition: "الشرط", imbrication: "الشروط المتداخلة", parallele: "في الوقت نفسه", etat: "الآلات الموسيقية", creation: "الإبداع الحر", debogage: "تصحيح الأخطاء", variable: "متغيّر", fonction: "دالة" },
     credit: "BlockHeroes · محرر اللبنات: Blockly (رخصة Apache 2.0)، دون تعديل. رسوم اللعبة ومستوياتها وشيفرتها أصلية.",
   },
-  // blocs communs à tous les jeux
+  // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
   blocs: {
-    start: "عند النقر على %1", flag: "العلم الأخضر", startHelp: "البرنامج يبدأ من هنا.",
-    left: "استدر يسارًا ↺", leftHelp: "يستدير ربع دورة إلى اليسار.",
-    right: "استدر يمينًا ↻", rightHelp: "يستدير ربع دورة إلى اليمين.",
-    repeat: "كرّر %1 مرات %2 %3", repeatHelp: "ينفّذ اللبنات التي بداخله هذا العدد من المرات.",
-    untilHelp: "ينفّذ اللبنات التي بداخله حتى يصل البطل إلى بيته.",
-    if: "إذا %1 إذن %2 %3", ifHelp: "ينفّذ اللبنات التي بداخله فقط إذا كان الشرط صحيحًا.",
-    ifElse: "إذا %1 إذن %2 %3 وإلا %4 %5", ifElseHelp: "يختار بين مجموعتين من اللبنات حسب الشرط.",
-    atGoal: "عند الهدف", conditionHelp: "اختبار صحيح أو خطأ حول البطل والخريطة، يُوصَل بكتلة «إذا» أو بحلقة.",
+    communs: {
+      start: "عند النقر على %1", flag: "العلم الأخضر", startHelp: "البرنامج يبدأ من هنا.",
+      left: "استدر يسارًا ↺", leftHelp: "يستدير ربع دورة إلى اليسار.",
+      right: "استدر يمينًا ↻", rightHelp: "يستدير ربع دورة إلى اليمين.",
+      repeat: "كرّر %1 مرات %2 %3", repeatHelp: "ينفّذ اللبنات التي بداخله هذا العدد من المرات.",
+      untilHelp: "ينفّذ اللبنات التي بداخله حتى يصل البطل إلى بيته.",
+      if: "إذا %1 إذن %2 %3", ifHelp: "ينفّذ اللبنات التي بداخله فقط إذا كان الشرط صحيحًا.",
+      ifElse: "إذا %1 إذن %2 %3 وإلا %4 %5", ifElseHelp: "يختار بين مجموعتين من اللبنات حسب الشرط.",
+      atGoal: "عند الهدف", conditionHelp: "اختبار صحيح أو خطأ حول البطل والخريطة، يُوصَل بكتلة «إذا» أو بحلقة.",
+    },
+    crabe: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم السلطعون" },
+      avancer: "تقدّم",
+      avancerAide: "يتقدّم السلطعون مربعًا واحدًا.",
+      jusqua: "كرّر حتى البيت",
+      conditions: [["طريق أمامي", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["صدفة هنا", "coquillage"]],
+      actions: { ramasser: { label: "التقط الصدفة", tooltip: "يلتقط الصدفة الموجودة في مربع السلطعون." } },
+    },
+    labo: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم السلطعون" },
+      avancer: "تقدّم",
+      avancerAide: "يتقدّم السلطعون مربعًا واحدًا.",
+      jusqua: "كرّر حتى البيت",
+      conditions: [["طريق أمامي", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["صدفة هنا", "coquillage"]],
+      actions: { ramasser: { label: "التقط الصدفة", tooltip: "يلتقط الصدفة الموجودة في مربع السلطعون." } },
+    },
+    dragon: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم التنين" },
+      avancer: "طِر",
+      avancerAide: "يطير التنين مربعًا واحدًا إلى الأمام مباشرة.",
+      jusqua: "كرّر حتى العش",
+      conditions: [["طريق أمامي", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["فانوس أمامي", "lanterne"]],
+      actions: { souffler: { label: "انفث النار", tooltip: "يشعل الفانوس الموجود أمام التنين مباشرة." } },
+    },
+    football: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "خطة جديدة" },
+      avancer: "راوغ",
+      avancerAide: "يتقدّم اللاعب مربعًا واحدًا بالكرة.",
+      jusqua: "كرّر حتى الهدف",
+      conditions: [["طريق أمامي", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["المرمى أمامي", "but"], ["زميل أمامي", "coequipier"]],
+      actions: {
+        passer: { label: "مرّر الكرة", tooltip: "يمرّر الكرة إلى الزميل الموجود أمامه مباشرة، فيعيدها إليه." },
+        tirer: { label: "سدّد نحو المرمى", tooltip: "يسدّد إلى الأمام مباشرة: ينجح ذلك إذا كان المرمى على خط مستقيم دون أي عائق." },
+      },
+    },
+    espace: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم المركبة" },
+      avancer: "طِر",
+      avancerAide: "تطير المركبة مربعًا واحدًا إلى الأمام.",
+      jusqua: "كرّر حتى الالتحام",
+      conditions: [["طريق أمامي", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["بلّورة هنا", "cristal"], ["لغم أمامي", "mine"]],
+      actions: { ramasser: { label: "اجمع البلّورة", tooltip: "تجمع البلّورة الموجودة في مربع المركبة." } },
+    },
+    musique: {
+      note: "اعزف النغمة %1 لمدة %2", noteAide: "يعزف نغمة بالآلة المختارة.",
+      son: "اعزف %1 لمدة %2", sonAide: "يعزف صوت طبل.",
+      silence: "صمت لمدة %1", silenceAide: "لا يعزف شيئًا طوال هذه المدة.",
+      instrument: "الآلة %1", instrumentAide: "يختار الآلة للنغمات التالية في هذا المسار.",
+      notes: { sol_grave: "صول منخفضة", la_grave: "لا منخفضة", si_grave: "سي منخفضة", do: "دو", re: "ري", mi: "مي", fa: "فا", sol: "صول", la: "لا", si: "سي", do_aigu: "دو مرتفعة" },
+      sons: { boum: "بوم (الطبل الكبير)", tchak: "تشاك (طبل الإيقاع)", tss: "تسس (الصنج)", clap: "تصفيق" },
+      instruments: { piano: "بيانو", synthe: "مُركِّب صوتي", xylophone: "إكسيليفون", basse: "باص" },
+      durees: { "0.5": "½ نبضة", 1: "نبضة واحدة", 2: "نبضتان", 4: "4 نبضات" },
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -92,15 +152,6 @@ export default {
         headline: "برمج السلطعون",
         intro: "ضع لبنات تحت العلم الأخضر، ثم شغّل برنامجك: السلطعون ينفّذ أوامرك واحدًا تلو الآخر.",
         canvasLabel: "الشعاب المرجانية: السلطعون وطريقه وشقائق النعمان البحرية",
-      },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم السلطعون" },
-        avancer: "تقدّم",
-        avancerAide: "يتقدّم السلطعون مربعًا واحدًا.",
-        jusqua: "كرّر حتى البيت",
-        conditions: [["طريق أمامي", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["صدفة هنا", "coquillage"]],
-        actions: { ramasser: { label: "التقط الصدفة", tooltip: "يلتقط الصدفة الموجودة في مربع السلطعون." } },
       },
       code: {
         appels: { avancer: "moveForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "pickUpShell();" },
@@ -127,15 +178,6 @@ export default {
         intro: "كل مستوى يقدّم كتلة رسمية واحدة. اسحبها إلى برنامجك ثم شغّله.",
         canvasLabel: "الشعاب التجريبية: السلطعون وطريقه وشقيقته البحرية",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم السلطعون" },
-        avancer: "تقدّم",
-        avancerAide: "يتقدّم السلطعون مربعًا واحدًا.",
-        jusqua: "كرّر حتى البيت",
-        conditions: [["طريق أمامي", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["صدفة هنا", "coquillage"]],
-        actions: { ramasser: { label: "التقط الصدفة", tooltip: "يلتقط الصدفة الموجودة في مربع السلطعون." } },
-      },
       code: {
         appels: { avancer: "moveForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "pickUpShell();" },
         arrivee: "isHome()",
@@ -160,15 +202,6 @@ export default {
         headline: "برمج التنين",
         intro: "ضع لبنات تحت العلم الأخضر: التنين يطير ويستدير وينفث النار ليشعل الفوانيس قبل أن يعود طائرًا إلى عشه.",
         canvasLabel: "سماء التنين: الجبال والفوانيس وعشه",
-      },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم التنين" },
-        avancer: "طِر",
-        avancerAide: "يطير التنين مربعًا واحدًا إلى الأمام مباشرة.",
-        jusqua: "كرّر حتى العش",
-        conditions: [["طريق أمامي", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["فانوس أمامي", "lanterne"]],
-        actions: { souffler: { label: "انفث النار", tooltip: "يشعل الفانوس الموجود أمام التنين مباشرة." } },
       },
       code: {
         appels: { avancer: "fly();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", souffler: "breatheFire();" },
@@ -195,18 +228,6 @@ export default {
         intro: "ضع لبنات تحت العلم الأخضر: اللاعب يراوغ ويستدير ويمرّر ويسدّد عندما يرى المرمى.",
         canvasLabel: "الملعب: اللاعب والمدافعون والزملاء والمرمى",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "خطة جديدة" },
-        avancer: "راوغ",
-        avancerAide: "يتقدّم اللاعب مربعًا واحدًا بالكرة.",
-        jusqua: "كرّر حتى الهدف",
-        conditions: [["طريق أمامي", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["المرمى أمامي", "but"], ["زميل أمامي", "coequipier"]],
-        actions: {
-          passer: { label: "مرّر الكرة", tooltip: "يمرّر الكرة إلى الزميل الموجود أمامه مباشرة، فيعيدها إليه." },
-          tirer: { label: "سدّد نحو المرمى", tooltip: "يسدّد إلى الأمام مباشرة: ينجح ذلك إذا كان المرمى على خط مستقيم دون أي عائق." },
-        },
-      },
       code: {
         appels: { avancer: "dribble();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", passer: "passBall();", tirer: "shoot();" },
         arrivee: "goalScored()",
@@ -232,15 +253,6 @@ export default {
         intro: "ركّب اللبنات تحت العلم الأخضر: تطير المركبة الصغيرة وتستدير وتجمع البلّورات لتصل إلى الروبوت الذي ينتظرها، دون أن تلمس كويكبًا أو لغمًا.",
         canvasLabel: "الفضاء: المركبة والكويكبات والألغام والبلّورات والروبوت",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم المركبة" },
-        avancer: "طِر",
-        avancerAide: "تطير المركبة مربعًا واحدًا إلى الأمام.",
-        jusqua: "كرّر حتى الالتحام",
-        conditions: [["طريق أمامي", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["بلّورة هنا", "cristal"], ["لغم أمامي", "mine"]],
-        actions: { ramasser: { label: "اجمع البلّورة", tooltip: "تجمع البلّورة الموجودة في مربع المركبة." } },
-      },
       code: {
         appels: { avancer: "flyForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "collectCrystal();" },
         arrivee: "isDocked()",
@@ -265,16 +277,6 @@ export default {
         headline: "ألّف موسيقاك",
         intro: "كل لبنة تعزف نغمة أو صوتًا، واحدًا بعد الآخر. عدة لبنات «العلم الأخضر» تعزف في الوقت نفسه، مثل الموسيقيين في الفرقة.",
         canvasLabel: "النوتة الموسيقية: صف لكل مسار، ولون لكل نغمة",
-      },
-      blocks: {
-        note: "اعزف النغمة %1 لمدة %2", noteAide: "يعزف نغمة بالآلة المختارة.",
-        son: "اعزف %1 لمدة %2", sonAide: "يعزف صوت طبل.",
-        silence: "صمت لمدة %1", silenceAide: "لا يعزف شيئًا طوال هذه المدة.",
-        instrument: "الآلة %1", instrumentAide: "يختار الآلة للنغمات التالية في هذا المسار.",
-        notes: { sol_grave: "صول منخفضة", la_grave: "لا منخفضة", si_grave: "سي منخفضة", do: "دو", re: "ري", mi: "مي", fa: "فا", sol: "صول", la: "لا", si: "سي", do_aigu: "دو مرتفعة" },
-        sons: { boum: "بوم (الطبل الكبير)", tchak: "تشاك (طبل الإيقاع)", tss: "تسس (الصنج)", clap: "تصفيق" },
-        instruments: { piano: "بيانو", synthe: "مُركِّب صوتي", xylophone: "إكسيليفون", basse: "باص" },
-        durees: { "0.5": "½ نبضة", 1: "نبضة واحدة", 2: "نبضتان", 4: "4 نبضات" },
       },
       code: { quand: "whenFlagClicked", note: "playNote", son: "playSound", silence: "rest", instrument: "setInstrument" },
       messages: {

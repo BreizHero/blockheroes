@@ -61,16 +61,76 @@ export default {
     notions: { sequence: "क्रम", orientation: "मुड़ना", duree: "स्वर की लंबाई", boucle: "लूप", motif: "दोहराने वाला पैटर्न", action: "काम करना", condition: "शर्त", imbrication: "शर्त के अंदर शर्त", parallele: "एक साथ", etat: "वाद्य यंत्र", creation: "अपनी रचना", debogage: "डीबगिंग", variable: "चर", fonction: "फ़ंक्शन" },
     credit: "BlockHeroes · ब्लॉक एडिटर: Blockly (Apache 2.0 लाइसेंस), बिना बदलाव के। खेल की तस्वीरें, लेवल और कोड मौलिक हैं।",
   },
-  // blocs communs à tous les jeux
+  // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
   blocs: {
-    start: "जब %1 क्लिक हो", flag: "हरा झंडा", startHelp: "प्रोग्राम यहाँ से शुरू होता है।",
-    left: "बाएँ मुड़ो ↺", leftHelp: "बाईं ओर चौथाई चक्कर घूमता है।",
-    right: "दाएँ मुड़ो ↻", rightHelp: "दाईं ओर चौथाई चक्कर घूमता है।",
-    repeat: "%1 बार दोहराओ %2 %3", repeatHelp: "अंदर के ब्लॉक को इतनी बार चलाता है।",
-    untilHelp: "जब तक हीरो घर न पहुँचे, अंदर के ब्लॉक चलाता रहता है।",
-    if: "अगर %1 तो %2 %3", ifHelp: "अंदर के ब्लॉक तभी चलाता है जब शर्त सही हो।",
-    ifElse: "अगर %1 तो %2 %3 वरना %4 %5", ifElseHelp: "शर्त के हिसाब से ब्लॉक के दो समूहों में से एक चुनता है।",
-    atGoal: "लक्ष्य पर", conditionHelp: "नायक और नक्शे के बारे में सही-या-गलत जाँच, जिसे “अगर” या लूप में लगाया जाता है।",
+    communs: {
+      start: "जब %1 क्लिक हो", flag: "हरा झंडा", startHelp: "प्रोग्राम यहाँ से शुरू होता है।",
+      left: "बाएँ मुड़ो ↺", leftHelp: "बाईं ओर चौथाई चक्कर घूमता है।",
+      right: "दाएँ मुड़ो ↻", rightHelp: "दाईं ओर चौथाई चक्कर घूमता है।",
+      repeat: "%1 बार दोहराओ %2 %3", repeatHelp: "अंदर के ब्लॉक को इतनी बार चलाता है।",
+      untilHelp: "जब तक हीरो घर न पहुँचे, अंदर के ब्लॉक चलाता रहता है।",
+      if: "अगर %1 तो %2 %3", ifHelp: "अंदर के ब्लॉक तभी चलाता है जब शर्त सही हो।",
+      ifElse: "अगर %1 तो %2 %3 वरना %4 %5", ifElseHelp: "शर्त के हिसाब से ब्लॉक के दो समूहों में से एक चुनता है।",
+      atGoal: "लक्ष्य पर", conditionHelp: "नायक और नक्शे के बारे में सही-या-गलत जाँच, जिसे “अगर” या लूप में लगाया जाता है।",
+    },
+    crabe: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "केकड़े को सिखाओ" },
+      avancer: "आगे बढ़ो",
+      avancerAide: "केकड़ा एक खाना आगे बढ़ता है।",
+      jusqua: "घर पहुँचने तक दोहराओ",
+      conditions: [["आगे रास्ता है", "devant"], ["बाईं ओर रास्ता है", "gauche"], ["दाईं ओर रास्ता है", "droite"], ["यहाँ सीपी है", "coquillage"]],
+      actions: { ramasser: { label: "सीपी उठाओ", tooltip: "केकड़े के खाने पर रखी सीपी उठाता है।" } },
+    },
+    labo: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "केकड़े को सिखाओ" },
+      avancer: "आगे बढ़ो",
+      avancerAide: "केकड़ा एक खाना आगे बढ़ता है।",
+      jusqua: "घर पहुँचने तक दोहराओ",
+      conditions: [["आगे रास्ता है", "devant"], ["बाईं ओर रास्ता है", "gauche"], ["दाईं ओर रास्ता है", "droite"], ["यहाँ सीपी है", "coquillage"]],
+      actions: { ramasser: { label: "सीपी उठाओ", tooltip: "केकड़े के खाने पर रखी सीपी उठाता है।" } },
+    },
+    dragon: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "ड्रैगन को सिखाओ" },
+      avancer: "उड़ो",
+      avancerAide: "ड्रैगन सीधा एक खाना आगे उड़ता है।",
+      jusqua: "घोंसले तक दोहराओ",
+      conditions: [["आगे रास्ता है", "devant"], ["बाईं ओर रास्ता है", "gauche"], ["दाईं ओर रास्ता है", "droite"], ["आगे लालटेन है", "lanterne"]],
+      actions: { souffler: { label: "आग उगलो", tooltip: "ड्रैगन के ठीक सामने वाली लालटेन जलाता है।" } },
+    },
+    football: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "नई चाल" },
+      avancer: "ड्रिबल करो",
+      avancerAide: "खिलाड़ी गेंद के साथ एक खाना आगे बढ़ता है।",
+      jusqua: "गोल होने तक दोहराओ",
+      conditions: [["आगे रास्ता है", "devant"], ["बाईं ओर रास्ता है", "gauche"], ["दाईं ओर रास्ता है", "droite"], ["गोल दिख रहा है", "but"], ["साथी दिख रहा है", "coequipier"]],
+      actions: {
+        passer: { label: "गेंद पास करो", tooltip: "गेंद ठीक सामने वाले साथी को पास करता है, जो उसे वापस पास कर देता है।" },
+        tirer: { label: "गोल पर शॉट मारो", tooltip: "सीधा आगे शॉट मारता है: यह तभी काम करता है जब गोल सीधी लाइन में हो और बीच में कुछ न हो।" },
+      },
+    },
+    espace: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "यान को सिखाओ" },
+      avancer: "उड़ो",
+      avancerAide: "यान एक खाना आगे उड़ता है।",
+      jusqua: "डॉक होने तक दोहराओ",
+      conditions: [["आगे रास्ता है", "devant"], ["बाईं ओर रास्ता है", "gauche"], ["दाईं ओर रास्ता है", "droite"], ["यहाँ क्रिस्टल है", "cristal"], ["आगे माइन है", "mine"]],
+      actions: { ramasser: { label: "क्रिस्टल उठाओ", tooltip: "यान के खाने पर रखा क्रिस्टल उठाता है।" } },
+    },
+    musique: {
+      note: "स्वर %1 बजाओ %2 तक", noteAide: "चुने हुए वाद्य यंत्र से एक स्वर बजाता है।",
+      son: "%1 बजाओ %2 तक", sonAide: "ड्रम की एक आवाज़ बजाता है।",
+      silence: "%1 तक रुको", silenceAide: "इतनी देर तक कुछ नहीं बजाता।",
+      instrument: "वाद्य यंत्र %1", instrumentAide: "इस ट्रैक के अगले स्वरों के लिए वाद्य यंत्र चुनता है।",
+      notes: { sol_grave: "नीचा G", la_grave: "नीचा A", si_grave: "नीचा B", do: "C", re: "D", mi: "E", fa: "F", sol: "G", la: "A", si: "B", do_aigu: "ऊँचा C" },
+      sons: { boum: "बूम (बड़ा ड्रम)", tchak: "चाक (स्नेयर)", tss: "त्स्स (हाई-हैट)", clap: "ताली" },
+      instruments: { piano: "पियानो", synthe: "सिंथ", xylophone: "ज़ाइलोफ़ोन", basse: "बेस" },
+      durees: { "0.5": "½ ताल", 1: "1 ताल", 2: "2 ताल", 4: "4 ताल" },
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -83,15 +143,6 @@ export default {
         headline: "केकड़े का प्रोग्राम बनाओ",
         intro: "हरे झंडे के नीचे ब्लॉक लगाओ, फिर अपना प्रोग्राम चलाओ: केकड़ा तुम्हारे निर्देश एक-एक करके मानता है।",
         canvasLabel: "चट्टानें: केकड़ा, उसका रास्ता और उसका समुद्री एनीमोन",
-      },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "केकड़े को सिखाओ" },
-        avancer: "आगे बढ़ो",
-        avancerAide: "केकड़ा एक खाना आगे बढ़ता है।",
-        jusqua: "घर पहुँचने तक दोहराओ",
-        conditions: [["आगे रास्ता है", "devant"], ["बाईं ओर रास्ता है", "gauche"], ["दाईं ओर रास्ता है", "droite"], ["यहाँ सीपी है", "coquillage"]],
-        actions: { ramasser: { label: "सीपी उठाओ", tooltip: "केकड़े के खाने पर रखी सीपी उठाता है।" } },
       },
       code: {
         appels: { avancer: "moveForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "pickUpShell();" },
@@ -118,15 +169,6 @@ export default {
         intro: "हर स्तर एक आधिकारिक ब्लॉक सिखाता है। उसे अपने प्रोग्राम में खींचो और चलाओ।",
         canvasLabel: "परीक्षण की चट्टान: केकड़ा, उसका रास्ता और उसका समुद्री एनिमोन",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "केकड़े को सिखाओ" },
-        avancer: "आगे बढ़ो",
-        avancerAide: "केकड़ा एक खाना आगे बढ़ता है।",
-        jusqua: "घर पहुँचने तक दोहराओ",
-        conditions: [["आगे रास्ता है", "devant"], ["बाईं ओर रास्ता है", "gauche"], ["दाईं ओर रास्ता है", "droite"], ["यहाँ सीपी है", "coquillage"]],
-        actions: { ramasser: { label: "सीपी उठाओ", tooltip: "केकड़े के खाने पर रखी सीपी उठाता है।" } },
-      },
       code: {
         appels: { avancer: "moveForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "pickUpShell();" },
         arrivee: "isHome()",
@@ -151,15 +193,6 @@ export default {
         headline: "ड्रैगन का प्रोग्राम बनाओ",
         intro: "हरे झंडे के नीचे ब्लॉक लगाओ: ड्रैगन उड़ता है, मुड़ता है और आग उगलकर लालटेन जलाता है, फिर उड़कर अपने घोंसले में लौटता है।",
         canvasLabel: "ड्रैगन का आसमान: पहाड़, लालटेन और उसका घोंसला",
-      },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "ड्रैगन को सिखाओ" },
-        avancer: "उड़ो",
-        avancerAide: "ड्रैगन सीधा एक खाना आगे उड़ता है।",
-        jusqua: "घोंसले तक दोहराओ",
-        conditions: [["आगे रास्ता है", "devant"], ["बाईं ओर रास्ता है", "gauche"], ["दाईं ओर रास्ता है", "droite"], ["आगे लालटेन है", "lanterne"]],
-        actions: { souffler: { label: "आग उगलो", tooltip: "ड्रैगन के ठीक सामने वाली लालटेन जलाता है।" } },
       },
       code: {
         appels: { avancer: "fly();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", souffler: "breatheFire();" },
@@ -186,18 +219,6 @@ export default {
         intro: "हरे झंडे के नीचे ब्लॉक लगाओ: खिलाड़ी ड्रिबल करता है, मुड़ता है, पास देता है और गोल दिखने पर शॉट मारता है।",
         canvasLabel: "मैदान: खिलाड़ी, डिफ़ेंडर, साथी खिलाड़ी और गोल",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "नई चाल" },
-        avancer: "ड्रिबल करो",
-        avancerAide: "खिलाड़ी गेंद के साथ एक खाना आगे बढ़ता है।",
-        jusqua: "गोल होने तक दोहराओ",
-        conditions: [["आगे रास्ता है", "devant"], ["बाईं ओर रास्ता है", "gauche"], ["दाईं ओर रास्ता है", "droite"], ["गोल दिख रहा है", "but"], ["साथी दिख रहा है", "coequipier"]],
-        actions: {
-          passer: { label: "गेंद पास करो", tooltip: "गेंद ठीक सामने वाले साथी को पास करता है, जो उसे वापस पास कर देता है।" },
-          tirer: { label: "गोल पर शॉट मारो", tooltip: "सीधा आगे शॉट मारता है: यह तभी काम करता है जब गोल सीधी लाइन में हो और बीच में कुछ न हो।" },
-        },
-      },
       code: {
         appels: { avancer: "dribble();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", passer: "passBall();", tirer: "shoot();" },
         arrivee: "goalScored()",
@@ -223,15 +244,6 @@ export default {
         intro: "हरे झंडे के नीचे ब्लॉक जोड़ो: छोटा यान उड़ता है, मुड़ता है और क्रिस्टल उठाता है, ताकि वह इंतज़ार करते रोबोट तक पहुँचे — बिना किसी क्षुद्रग्रह या माइन को छुए।",
         canvasLabel: "अंतरिक्ष: यान, क्षुद्रग्रह, माइनें, क्रिस्टल और रोबोट",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "यान को सिखाओ" },
-        avancer: "उड़ो",
-        avancerAide: "यान एक खाना आगे उड़ता है।",
-        jusqua: "डॉक होने तक दोहराओ",
-        conditions: [["आगे रास्ता है", "devant"], ["बाईं ओर रास्ता है", "gauche"], ["दाईं ओर रास्ता है", "droite"], ["यहाँ क्रिस्टल है", "cristal"], ["आगे माइन है", "mine"]],
-        actions: { ramasser: { label: "क्रिस्टल उठाओ", tooltip: "यान के खाने पर रखा क्रिस्टल उठाता है।" } },
-      },
       code: {
         appels: { avancer: "flyForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "collectCrystal();" },
         arrivee: "isDocked()",
@@ -256,16 +268,6 @@ export default {
         headline: "अपना संगीत बनाओ",
         intro: "हर ब्लॉक एक स्वर या एक आवाज़ बजाता है, एक के बाद एक। कई “हरा झंडा” ब्लॉक एक साथ बजते हैं, जैसे किसी बैंड के संगीतकार।",
         canvasLabel: "धुन का नक्शा: हर ट्रैक की एक लाइन, हर स्वर का एक रंग",
-      },
-      blocks: {
-        note: "स्वर %1 बजाओ %2 तक", noteAide: "चुने हुए वाद्य यंत्र से एक स्वर बजाता है।",
-        son: "%1 बजाओ %2 तक", sonAide: "ड्रम की एक आवाज़ बजाता है।",
-        silence: "%1 तक रुको", silenceAide: "इतनी देर तक कुछ नहीं बजाता।",
-        instrument: "वाद्य यंत्र %1", instrumentAide: "इस ट्रैक के अगले स्वरों के लिए वाद्य यंत्र चुनता है।",
-        notes: { sol_grave: "नीचा G", la_grave: "नीचा A", si_grave: "नीचा B", do: "C", re: "D", mi: "E", fa: "F", sol: "G", la: "A", si: "B", do_aigu: "ऊँचा C" },
-        sons: { boum: "बूम (बड़ा ड्रम)", tchak: "चाक (स्नेयर)", tss: "त्स्स (हाई-हैट)", clap: "ताली" },
-        instruments: { piano: "पियानो", synthe: "सिंथ", xylophone: "ज़ाइलोफ़ोन", basse: "बेस" },
-        durees: { "0.5": "½ ताल", 1: "1 ताल", 2: "2 ताल", 4: "4 ताल" },
       },
       code: { quand: "whenFlagClicked", note: "playNote", son: "playSound", silence: "rest", instrument: "setInstrument" },
       messages: {

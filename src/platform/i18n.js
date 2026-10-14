@@ -39,11 +39,18 @@ export function appliquerALaPage() {
 
 const base = () => PAQUETS[LANGUE_PAR_DEFAUT];
 
-/** Textes d'un jeu ou d'un lien de l'accueil dans la langue courante (repli sur l'anglais). */
-export const textesDu = (obj) => ({
-  ...(base().jeux[obj.id] ?? base().liens[obj.id]),
-  ...(paquet()?.jeux?.[obj.id] ?? paquet()?.liens?.[obj.id]),
-});
+/**
+ * Textes d'un jeu ou d'un lien de l'accueil dans la langue courante (repli sur l'anglais).
+ * « blocks » : les libellés des blocs du jeu, pris dans la section « blocs » de la langue.
+ */
+export const textesDu = (obj) => {
+  const textes = {
+    ...(base().jeux[obj.id] ?? base().liens[obj.id]),
+    ...(paquet()?.jeux?.[obj.id] ?? paquet()?.liens?.[obj.id]),
+  };
+  const blocks = paquet()?.blocs?.[obj.id] ?? base().blocs[obj.id];
+  return blocks ? { ...textes, blocks } : textes;
+};
 
 /** Titre ou consigne d'un niveau : champ "titre" ou "consigne". */
 export const texteNiveau = (game, level, champ) =>

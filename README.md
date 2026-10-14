@@ -151,7 +151,7 @@ dans `index.js` (par exemple `avancer` s'affiche « voler » pour le dragon).
 `variables_get` et `procedures_callnoreturn` donnent un bloc par variable / procédure existante, et un bouton crée les variables.
 `src/platform/program.js` les convertit en programme (valeurs : nombre ou booléen direct pour un bloc ombre, sinon `{ type, … }`),
 `engine.js` les exécute (une variable jamais posée vaut 0 ; récursion et boucles infinies donnent l'issue « boucle »).
-Le vocabulaire d'un jeu s'applique aussi aux blocs officiels : `jeux.<jeu>.blocks.officiels` de chaque langue associe des clés `Blockly.Msg` à un texte (aujourd'hui `PROCEDURES_DEFNORETURN_TITLE` : « apprendre au dragon »). mount-game.js les applique après la langue.
+Le vocabulaire d'un jeu s'applique aussi aux blocs officiels : `blocs.<jeu>.officiels` de chaque langue associe des clés `Blockly.Msg` à un texte (aujourd'hui `PROCEDURES_DEFNORETURN_TITLE` : « apprendre au dragon »). mount-game.js les applique après la langue.
 Le jeu « Labo des blocs » (`src/games/labo/`, 15 niveaux) sert de banc d'essai : un niveau par bloc.
 
 ## Ajouter un nouveau jeu
@@ -162,7 +162,7 @@ Le jeu « Labo des blocs » (`src/games/labo/`, 15 niveaux) sert de banc d'essai
    (case devant), `api.push(...)` (étape d'animation), `api.fail(node)` (échec).
 3. `renderer.js` : dessiner le décor et le héros. Il reçoit l'état animé (`x`, `y`, `ang`, `targets`,
    `effect`…) à chaque image.
-4. `index.js` : `id`, `rules`, `levels` et `createRenderer`. Les textes (titre, libellés des blocs, noms des fonctions JavaScript, messages) vont dans la partie `jeux.<id>` de chaque `src/langues/<code>.js`.
+4. `index.js` : `id`, `rules`, `levels` et `createRenderer`. Les textes (titre, libellés des blocs, noms des fonctions JavaScript, messages) vont dans les parties `jeux.<id>` (page, messages, code) et `blocs.<id>` (libellés des blocs) de chaque `src/langues/<code>.js`.
 5. Écrire les niveaux dans `levels/` et leurs solutions dans `tests/solutions/robot.js`.
 6. Ajouter le jeu dans `src/games/index.js` :
    ```js

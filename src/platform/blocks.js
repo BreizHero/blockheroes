@@ -1,5 +1,5 @@
 // Blocs Blockly communs à tous les jeux. Leur texte vient du vocabulaire du jeu
-// (partie « jeux » de src/langues/<code>.js) : « avancer » devient « voler » pour le dragon, etc.
+// (section « blocs » de src/langues/<code>.js) : « avancer » devient « voler » pour le dragon, etc.
 // Les types restent les mêmes partout, ce qui permet de réutiliser le moteur et la traduction en JavaScript.
 
 import { paquet, LANGUE_PAR_DEFAUT } from "./i18n.js";
@@ -12,7 +12,7 @@ const FLAG = "data:image/svg+xml," + encodeURIComponent(
 export const START_BLOCK = "drapeau";
 
 const stmt = { previousStatement: null, nextStatement: null };
-const textes = () => ({ ...PAQUETS[LANGUE_PAR_DEFAUT].blocs, ...paquet()?.blocs });
+const textes = () => ({ ...PAQUETS[LANGUE_PAR_DEFAUT].blocs.communs, ...paquet()?.blocs?.communs });
 
 /** Blocs communs à tous les jeux, même ceux qui ne sont pas sur une grille (ex. studio musique). */
 function communs(c = textes()) {

@@ -71,16 +71,76 @@ export default {
     notions: { sequence: "последовательность", orientation: "повороты", duree: "длительность нот", boucle: "цикл", motif: "повторяющийся узор", action: "действия", condition: "условие", imbrication: "вложенные условия", parallele: "одновременно", etat: "инструменты", creation: "свободное творчество", debogage: "отладка", variable: "переменная", fonction: "функция" },
     credit: "BlockHeroes · Редактор блоков: Blockly (лицензия Apache 2.0), без изменений. Рисунки, уровни и код игры — оригинальные.",
   },
-  // blocs communs à tous les jeux
+  // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
   blocs: {
-    start: "когда нажат %1", flag: "зелёный флажок", startHelp: "Здесь начинается программа.",
-    left: "повернуть налево ↺", leftHelp: "Поворачивает на четверть круга влево.",
-    right: "повернуть направо ↻", rightHelp: "Поворачивает на четверть круга вправо.",
-    repeat: "повторить %1 раз %2 %3", repeatHelp: "Выполняет блоки внутри столько раз.",
-    untilHelp: "Выполняет блоки внутри, пока герой не доберётся до дома.",
-    if: "если %1 то %2 %3", ifHelp: "Выполняет блоки внутри, только если условие верно.",
-    ifElse: "если %1 то %2 %3 иначе %4 %5", ifElseHelp: "Выбирает между двумя наборами блоков в зависимости от условия.",
-    atGoal: "у цели", conditionHelp: "Проверка «да или нет» про героя и карту, которую вставляют в «если» или цикл.",
+    communs: {
+      start: "когда нажат %1", flag: "зелёный флажок", startHelp: "Здесь начинается программа.",
+      left: "повернуть налево ↺", leftHelp: "Поворачивает на четверть круга влево.",
+      right: "повернуть направо ↻", rightHelp: "Поворачивает на четверть круга вправо.",
+      repeat: "повторить %1 раз %2 %3", repeatHelp: "Выполняет блоки внутри столько раз.",
+      untilHelp: "Выполняет блоки внутри, пока герой не доберётся до дома.",
+      if: "если %1 то %2 %3", ifHelp: "Выполняет блоки внутри, только если условие верно.",
+      ifElse: "если %1 то %2 %3 иначе %4 %5", ifElseHelp: "Выбирает между двумя наборами блоков в зависимости от условия.",
+      atGoal: "у цели", conditionHelp: "Проверка «да или нет» про героя и карту, которую вставляют в «если» или цикл.",
+    },
+    crabe: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "научить краба" },
+      avancer: "шаг вперёд",
+      avancerAide: "Краб делает шаг вперёд на одну клетку.",
+      jusqua: "повторять, пока не дома",
+      conditions: [["путь впереди", "devant"], ["путь слева", "gauche"], ["путь справа", "droite"], ["здесь ракушка", "coquillage"]],
+      actions: { ramasser: { label: "подобрать ракушку", tooltip: "Подбирает ракушку на клетке, где стоит краб." } },
+    },
+    labo: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "научить краба" },
+      avancer: "шаг вперёд",
+      avancerAide: "Краб делает шаг вперёд на одну клетку.",
+      jusqua: "повторять, пока не дома",
+      conditions: [["путь впереди", "devant"], ["путь слева", "gauche"], ["путь справа", "droite"], ["здесь ракушка", "coquillage"]],
+      actions: { ramasser: { label: "подобрать ракушку", tooltip: "Подбирает ракушку на клетке, где стоит краб." } },
+    },
+    dragon: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "научить дракона" },
+      avancer: "лететь",
+      avancerAide: "Дракон пролетает одну клетку прямо вперёд.",
+      jusqua: "повторять до гнезда",
+      conditions: [["путь впереди", "devant"], ["путь слева", "gauche"], ["путь справа", "droite"], ["фонарик впереди", "lanterne"]],
+      actions: { souffler: { label: "дохнуть огнём", tooltip: "Зажигает фонарик прямо перед драконом." } },
+    },
+    football: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "новая комбинация" },
+      avancer: "вести мяч",
+      avancerAide: "Игрок продвигается с мячом на одну клетку вперёд.",
+      jusqua: "повторять до гола",
+      conditions: [["путь впереди", "devant"], ["путь слева", "gauche"], ["путь справа", "droite"], ["ворота видно", "but"], ["партнёра видно", "coequipier"]],
+      actions: {
+        passer: { label: "отдать пас", tooltip: "Отдаёт пас партнёру прямо впереди, и тот возвращает мяч." },
+        tirer: { label: "ударить по воротам", tooltip: "Бьёт прямо вперёд: получится, если ворота на одной линии и ничего не мешает." },
+      },
+    },
+    espace: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "научить корабль" },
+      avancer: "лететь вперёд",
+      avancerAide: "Корабль летит на одну клетку вперёд.",
+      jusqua: "повторять, пока не пристыкуемся",
+      conditions: [["путь впереди", "devant"], ["путь слева", "gauche"], ["путь справа", "droite"], ["здесь кристалл", "cristal"], ["впереди мина", "mine"]],
+      actions: { ramasser: { label: "собрать кристалл", tooltip: "Собирает кристалл на клетке, где стоит корабль." } },
+    },
+    musique: {
+      note: "сыграть ноту %1 длительностью %2", noteAide: "Играет ноту на выбранном инструменте.",
+      son: "сыграть %1 длительностью %2", sonAide: "Играет звук барабана.",
+      silence: "пауза %1", silenceAide: "Ничего не играет столько времени.",
+      instrument: "инструмент %1", instrumentAide: "Выбирает инструмент для следующих нот этой дорожки.",
+      notes: { sol_grave: "низкое соль", la_grave: "низкое ля", si_grave: "низкое си", do: "до", re: "ре", mi: "ми", fa: "фа", sol: "соль", la: "ля", si: "си", do_aigu: "высокое до" },
+      sons: { boum: "бум (большой барабан)", tchak: "тчак (малый барабан)", tss: "тсс (хай-хэт)", clap: "хлоп" },
+      instruments: { piano: "пианино", synthe: "синтезатор", xylophone: "ксилофон", basse: "бас" },
+      durees: { "0.5": "½ доли", 1: "1 доля", 2: "2 доли", 4: "4 доли" },
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -93,15 +153,6 @@ export default {
         headline: "Запрограммируй краба",
         intro: "Поставь блоки под зелёный флажок и запусти программу: краб выполнит твои команды одну за другой.",
         canvasLabel: "Риф: краб, его дорожка и его актиния",
-      },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "научить краба" },
-        avancer: "шаг вперёд",
-        avancerAide: "Краб делает шаг вперёд на одну клетку.",
-        jusqua: "повторять, пока не дома",
-        conditions: [["путь впереди", "devant"], ["путь слева", "gauche"], ["путь справа", "droite"], ["здесь ракушка", "coquillage"]],
-        actions: { ramasser: { label: "подобрать ракушку", tooltip: "Подбирает ракушку на клетке, где стоит краб." } },
       },
       code: {
         appels: { avancer: "moveForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "pickUpShell();" },
@@ -128,15 +179,6 @@ export default {
         intro: "Каждый уровень знакомит с одним официальным блоком. Перетащи его в программу и запусти.",
         canvasLabel: "Испытательный риф: краб, его путь и его актиния",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "научить краба" },
-        avancer: "шаг вперёд",
-        avancerAide: "Краб делает шаг вперёд на одну клетку.",
-        jusqua: "повторять, пока не дома",
-        conditions: [["путь впереди", "devant"], ["путь слева", "gauche"], ["путь справа", "droite"], ["здесь ракушка", "coquillage"]],
-        actions: { ramasser: { label: "подобрать ракушку", tooltip: "Подбирает ракушку на клетке, где стоит краб." } },
-      },
       code: {
         appels: { avancer: "moveForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "pickUpShell();" },
         arrivee: "isHome()",
@@ -161,15 +203,6 @@ export default {
         headline: "Запрограммируй дракона",
         intro: "Поставь блоки под зелёный флажок: дракон летит, поворачивает и дышит огнём, чтобы зажечь фонарики, а потом возвращается в гнездо.",
         canvasLabel: "Небо дракона: горы, фонарики и его гнездо",
-      },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "научить дракона" },
-        avancer: "лететь",
-        avancerAide: "Дракон пролетает одну клетку прямо вперёд.",
-        jusqua: "повторять до гнезда",
-        conditions: [["путь впереди", "devant"], ["путь слева", "gauche"], ["путь справа", "droite"], ["фонарик впереди", "lanterne"]],
-        actions: { souffler: { label: "дохнуть огнём", tooltip: "Зажигает фонарик прямо перед драконом." } },
       },
       code: {
         appels: { avancer: "fly();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", souffler: "breatheFire();" },
@@ -196,18 +229,6 @@ export default {
         intro: "Поставь блоки под зелёный флажок: игрок ведёт мяч, поворачивает, пасует и бьёт, когда видит ворота.",
         canvasLabel: "Поле: игрок, защитники, партнёры по команде и ворота",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "новая комбинация" },
-        avancer: "вести мяч",
-        avancerAide: "Игрок продвигается с мячом на одну клетку вперёд.",
-        jusqua: "повторять до гола",
-        conditions: [["путь впереди", "devant"], ["путь слева", "gauche"], ["путь справа", "droite"], ["ворота видно", "but"], ["партнёра видно", "coequipier"]],
-        actions: {
-          passer: { label: "отдать пас", tooltip: "Отдаёт пас партнёру прямо впереди, и тот возвращает мяч." },
-          tirer: { label: "ударить по воротам", tooltip: "Бьёт прямо вперёд: получится, если ворота на одной линии и ничего не мешает." },
-        },
-      },
       code: {
         appels: { avancer: "dribble();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", passer: "passBall();", tirer: "shoot();" },
         arrivee: "goalScored()",
@@ -233,15 +254,6 @@ export default {
         intro: "Собери блоки под зелёным флажком: маленький корабль летит, поворачивает и собирает кристаллы, чтобы добраться до ждущего робота, не задев ни астероид, ни мину.",
         canvasLabel: "Космос: корабль, астероиды, мины, кристаллы и робот",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "научить корабль" },
-        avancer: "лететь вперёд",
-        avancerAide: "Корабль летит на одну клетку вперёд.",
-        jusqua: "повторять, пока не пристыкуемся",
-        conditions: [["путь впереди", "devant"], ["путь слева", "gauche"], ["путь справа", "droite"], ["здесь кристалл", "cristal"], ["впереди мина", "mine"]],
-        actions: { ramasser: { label: "собрать кристалл", tooltip: "Собирает кристалл на клетке, где стоит корабль." } },
-      },
       code: {
         appels: { avancer: "flyForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "collectCrystal();" },
         arrivee: "isDocked()",
@@ -266,16 +278,6 @@ export default {
         headline: "Сочини свою музыку",
         intro: "Каждый блок играет ноту или звук, один за другим. Несколько блоков «зелёный флажок» звучат одновременно, как музыканты в группе.",
         canvasLabel: "Партитура: одна строка на дорожку, один цвет на ноту",
-      },
-      blocks: {
-        note: "сыграть ноту %1 длительностью %2", noteAide: "Играет ноту на выбранном инструменте.",
-        son: "сыграть %1 длительностью %2", sonAide: "Играет звук барабана.",
-        silence: "пауза %1", silenceAide: "Ничего не играет столько времени.",
-        instrument: "инструмент %1", instrumentAide: "Выбирает инструмент для следующих нот этой дорожки.",
-        notes: { sol_grave: "низкое соль", la_grave: "низкое ля", si_grave: "низкое си", do: "до", re: "ре", mi: "ми", fa: "фа", sol: "соль", la: "ля", si: "си", do_aigu: "высокое до" },
-        sons: { boum: "бум (большой барабан)", tchak: "тчак (малый барабан)", tss: "тсс (хай-хэт)", clap: "хлоп" },
-        instruments: { piano: "пианино", synthe: "синтезатор", xylophone: "ксилофон", basse: "бас" },
-        durees: { "0.5": "½ доли", 1: "1 доля", 2: "2 доли", 4: "4 доли" },
       },
       code: { quand: "whenFlagClicked", note: "playNote", son: "playSound", silence: "rest", instrument: "setInstrument" },
       messages: {

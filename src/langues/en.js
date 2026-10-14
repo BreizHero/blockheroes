@@ -61,16 +61,76 @@ export default {
     notions: { sequence: "sequence", orientation: "turning", duree: "note lengths", boucle: "loop", motif: "repeating pattern", action: "acting", condition: "condition", imbrication: "nested conditions", parallele: "at the same time", etat: "instruments", creation: "free creation", debogage: "debugging", variable: "variable", fonction: "function" },
     credit: "BlockHeroes · Block editor: Blockly (Apache 2.0 license), unmodified. Original game artwork, levels and code.",
   },
-  // blocs communs à tous les jeux
+  // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
   blocs: {
-    start: "when %1 clicked", flag: "green flag", startHelp: "The program starts here.",
-    left: "turn left ↺", leftHelp: "Turns a quarter turn to the left.",
-    right: "turn right ↻", rightHelp: "Turns a quarter turn to the right.",
-    repeat: "repeat %1 times %2 %3", repeatHelp: "Runs the blocks inside this many times.",
-    untilHelp: "Runs the blocks inside until the hero gets home.",
-    if: "if %1 then %2 %3", ifHelp: "Runs the blocks inside only if the condition is true.",
-    ifElse: "if %1 then %2 %3 else %4 %5", ifElseHelp: "Chooses between two sets of blocks depending on the condition.",
-    atGoal: "at the goal", conditionHelp: "A true-or-false test about the hero and the map, to plug into an “if” or a loop.",
+    communs: {
+      start: "when %1 clicked", flag: "green flag", startHelp: "The program starts here.",
+      left: "turn left ↺", leftHelp: "Turns a quarter turn to the left.",
+      right: "turn right ↻", rightHelp: "Turns a quarter turn to the right.",
+      repeat: "repeat %1 times %2 %3", repeatHelp: "Runs the blocks inside this many times.",
+      untilHelp: "Runs the blocks inside until the hero gets home.",
+      if: "if %1 then %2 %3", ifHelp: "Runs the blocks inside only if the condition is true.",
+      ifElse: "if %1 then %2 %3 else %4 %5", ifElseHelp: "Chooses between two sets of blocks depending on the condition.",
+      atGoal: "at the goal", conditionHelp: "A true-or-false test about the hero and the map, to plug into an “if” or a loop.",
+    },
+    crabe: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach the crab" },
+      avancer: "move forward",
+      avancerAide: "The crab moves forward one square.",
+      jusqua: "repeat until home",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["shell here", "coquillage"]],
+      actions: { ramasser: { label: "pick up the shell", tooltip: "Picks up the shell on the crab’s square." } },
+    },
+    labo: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach the crab" },
+      avancer: "move forward",
+      avancerAide: "The crab moves forward one square.",
+      jusqua: "repeat until home",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["shell here", "coquillage"]],
+      actions: { ramasser: { label: "pick up the shell", tooltip: "Picks up the shell on the crab’s square." } },
+    },
+    dragon: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach the dragon" },
+      avancer: "fly",
+      avancerAide: "The dragon flies one square straight ahead.",
+      jusqua: "repeat until the nest",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["lantern ahead", "lanterne"]],
+      actions: { souffler: { label: "breathe fire", tooltip: "Lights the lantern right in front of the dragon." } },
+    },
+    football: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "new play" },
+      avancer: "dribble",
+      avancerAide: "The player moves forward one square with the ball.",
+      jusqua: "repeat until goal",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["goal in sight", "but"], ["teammate in sight", "coequipier"]],
+      actions: {
+        passer: { label: "pass the ball", tooltip: "Passes the ball to the teammate straight ahead, who passes it back." },
+        tirer: { label: "shoot at goal", tooltip: "Shoots straight ahead: it works if the goal is in a straight line, with nothing in the way." },
+      },
+    },
+    espace: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach the ship" },
+      avancer: "fly",
+      avancerAide: "The ship flies forward one square.",
+      jusqua: "repeat until docked",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["crystal here", "cristal"], ["mine ahead", "mine"]],
+      actions: { ramasser: { label: "collect the crystal", tooltip: "Collects the crystal on the ship’s square." } },
+    },
+    musique: {
+      note: "play note %1 for %2", noteAide: "Plays a note with the chosen instrument.",
+      son: "play %1 for %2", sonAide: "Plays a drum sound.",
+      silence: "rest for %1", silenceAide: "Plays nothing for this long.",
+      instrument: "instrument %1", instrumentAide: "Chooses the instrument for the next notes of this track.",
+      notes: { sol_grave: "low G", la_grave: "low A", si_grave: "low B", do: "C", re: "D", mi: "E", fa: "F", sol: "G", la: "A", si: "B", do_aigu: "high C" },
+      sons: { boum: "boom (bass drum)", tchak: "tchak (snare)", tss: "tss (hi-hat)", clap: "clap" },
+      instruments: { piano: "piano", synthe: "synth", xylophone: "xylophone", basse: "bass" },
+      durees: { "0.5": "½ beat", 1: "1 beat", 2: "2 beats", 4: "4 beats" },
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -83,15 +143,6 @@ export default {
         headline: "Program the crab",
         intro: "Put blocks under the green flag, then run your program: the crab follows your instructions one by one.",
         canvasLabel: "The reef: the crab, its path and its sea anemone",
-      },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach the crab" },
-        avancer: "move forward",
-        avancerAide: "The crab moves forward one square.",
-        jusqua: "repeat until home",
-        conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["shell here", "coquillage"]],
-        actions: { ramasser: { label: "pick up the shell", tooltip: "Picks up the shell on the crab’s square." } },
       },
       code: {
         appels: { avancer: "moveForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "pickUpShell();" },
@@ -118,15 +169,6 @@ export default {
         intro: "Each level introduces one official block. Drag it into your program, then run it.",
         canvasLabel: "The test reef: the crab, its path and its sea anemone",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach the crab" },
-        avancer: "move forward",
-        avancerAide: "The crab moves forward one square.",
-        jusqua: "repeat until home",
-        conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["shell here", "coquillage"]],
-        actions: { ramasser: { label: "pick up the shell", tooltip: "Picks up the shell on the crab’s square." } },
-      },
       code: {
         appels: { avancer: "moveForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "pickUpShell();" },
         arrivee: "isHome()",
@@ -151,15 +193,6 @@ export default {
         headline: "Program the dragon",
         intro: "Put blocks under the green flag: the dragon flies, turns and breathes fire to light the lanterns before flying home to its nest.",
         canvasLabel: "The dragon’s sky: the mountains, the lanterns and its nest",
-      },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach the dragon" },
-        avancer: "fly",
-        avancerAide: "The dragon flies one square straight ahead.",
-        jusqua: "repeat until the nest",
-        conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["lantern ahead", "lanterne"]],
-        actions: { souffler: { label: "breathe fire", tooltip: "Lights the lantern right in front of the dragon." } },
       },
       code: {
         appels: { avancer: "fly();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", souffler: "breatheFire();" },
@@ -186,18 +219,6 @@ export default {
         intro: "Put blocks under the green flag: the player dribbles, turns, passes and shoots when they can see the goal.",
         canvasLabel: "The pitch: the player, the defenders, the teammates and the goal",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "new play" },
-        avancer: "dribble",
-        avancerAide: "The player moves forward one square with the ball.",
-        jusqua: "repeat until goal",
-        conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["goal in sight", "but"], ["teammate in sight", "coequipier"]],
-        actions: {
-          passer: { label: "pass the ball", tooltip: "Passes the ball to the teammate straight ahead, who passes it back." },
-          tirer: { label: "shoot at goal", tooltip: "Shoots straight ahead: it works if the goal is in a straight line, with nothing in the way." },
-        },
-      },
       code: {
         appels: { avancer: "dribble();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", passer: "passBall();", tirer: "shoot();" },
         arrivee: "goalScored()",
@@ -223,15 +244,6 @@ export default {
         intro: "Put blocks under the green flag: the little ship flies, turns and collects crystals to reach the waiting robot, without touching an asteroid or a mine.",
         canvasLabel: "Space: the ship, the asteroids, the mines, the crystals and the robot",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach the ship" },
-        avancer: "fly",
-        avancerAide: "The ship flies forward one square.",
-        jusqua: "repeat until docked",
-        conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["crystal here", "cristal"], ["mine ahead", "mine"]],
-        actions: { ramasser: { label: "collect the crystal", tooltip: "Collects the crystal on the ship’s square." } },
-      },
       code: {
         appels: { avancer: "flyForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "collectCrystal();" },
         arrivee: "isDocked()",
@@ -256,16 +268,6 @@ export default {
         headline: "Compose your music",
         intro: "Each block plays a note or a sound, one after the other. Several “green flag” blocks play at the same time, like the musicians in a band.",
         canvasLabel: "The score: one row per track, one colour per note",
-      },
-      blocks: {
-        note: "play note %1 for %2", noteAide: "Plays a note with the chosen instrument.",
-        son: "play %1 for %2", sonAide: "Plays a drum sound.",
-        silence: "rest for %1", silenceAide: "Plays nothing for this long.",
-        instrument: "instrument %1", instrumentAide: "Chooses the instrument for the next notes of this track.",
-        notes: { sol_grave: "low G", la_grave: "low A", si_grave: "low B", do: "C", re: "D", mi: "E", fa: "F", sol: "G", la: "A", si: "B", do_aigu: "high C" },
-        sons: { boum: "boom (bass drum)", tchak: "tchak (snare)", tss: "tss (hi-hat)", clap: "clap" },
-        instruments: { piano: "piano", synthe: "synth", xylophone: "xylophone", basse: "bass" },
-        durees: { "0.5": "½ beat", 1: "1 beat", 2: "2 beats", 4: "4 beats" },
       },
       code: { quand: "whenFlagClicked", note: "playNote", son: "playSound", silence: "rest", instrument: "setInstrument" },
       messages: {

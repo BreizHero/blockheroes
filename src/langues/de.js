@@ -61,16 +61,76 @@ export default {
     notions: { sequence: "Reihenfolge", orientation: "Drehen", duree: "Notenlängen", boucle: "Schleife", motif: "Wiederholtes Muster", action: "Handeln", condition: "Bedingung", imbrication: "Verschachtelte Bedingungen", parallele: "Gleichzeitig", etat: "Instrumente", creation: "Freies Gestalten", debogage: "Fehlersuche", variable: "Variable", fonction: "Funktion" },
     credit: "BlockHeroes · Block-Editor: Blockly (Apache-2.0-Lizenz), unverändert. Eigene Grafiken, Level und eigener Code.",
   },
-  // blocs communs à tous les jeux
+  // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
   blocs: {
-    start: "Wenn %1 angeklickt", flag: "grüne Flagge", startHelp: "Hier beginnt das Programm.",
-    left: "nach links drehen ↺", leftHelp: "Dreht sich um eine Vierteldrehung nach links.",
-    right: "nach rechts drehen ↻", rightHelp: "Dreht sich um eine Vierteldrehung nach rechts.",
-    repeat: "wiederhole %1 mal %2 %3", repeatHelp: "Führt die Blöcke darin so oft aus.",
-    untilHelp: "Führt die Blöcke darin aus, bis der Held zu Hause ist.",
-    if: "falls %1 dann %2 %3", ifHelp: "Führt die Blöcke darin nur aus, wenn die Bedingung stimmt.",
-    ifElse: "falls %1 dann %2 %3 sonst %4 %5", ifElseHelp: "Wählt je nach Bedingung zwischen zwei Gruppen von Blöcken.",
-    atGoal: "am Ziel", conditionHelp: "Ein Wahr-oder-falsch-Test über Held und Karte, zum Einstecken in ein „wenn“ oder eine Schleife.",
+    communs: {
+      start: "Wenn %1 angeklickt", flag: "grüne Flagge", startHelp: "Hier beginnt das Programm.",
+      left: "nach links drehen ↺", leftHelp: "Dreht sich um eine Vierteldrehung nach links.",
+      right: "nach rechts drehen ↻", rightHelp: "Dreht sich um eine Vierteldrehung nach rechts.",
+      repeat: "wiederhole %1 mal %2 %3", repeatHelp: "Führt die Blöcke darin so oft aus.",
+      untilHelp: "Führt die Blöcke darin aus, bis der Held zu Hause ist.",
+      if: "falls %1 dann %2 %3", ifHelp: "Führt die Blöcke darin nur aus, wenn die Bedingung stimmt.",
+      ifElse: "falls %1 dann %2 %3 sonst %4 %5", ifElseHelp: "Wählt je nach Bedingung zwischen zwei Gruppen von Blöcken.",
+      atGoal: "am Ziel", conditionHelp: "Ein Wahr-oder-falsch-Test über Held und Karte, zum Einstecken in ein „wenn“ oder eine Schleife.",
+    },
+    crabe: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "der Krabbe beibringen" },
+      avancer: "vorwärts gehen",
+      avancerAide: "Die Krabbe geht ein Feld vorwärts.",
+      jusqua: "wiederhole bis zu Hause",
+      conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Muschel hier", "coquillage"]],
+      actions: { ramasser: { label: "Muschel aufheben", tooltip: "Hebt die Muschel auf dem Feld der Krabbe auf." } },
+    },
+    labo: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "der Krabbe beibringen" },
+      avancer: "vorwärts gehen",
+      avancerAide: "Die Krabbe geht ein Feld vorwärts.",
+      jusqua: "wiederhole bis zu Hause",
+      conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Muschel hier", "coquillage"]],
+      actions: { ramasser: { label: "Muschel aufheben", tooltip: "Hebt die Muschel auf dem Feld der Krabbe auf." } },
+    },
+    dragon: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "dem Drachen beibringen" },
+      avancer: "fliegen",
+      avancerAide: "Der Drache fliegt ein Feld geradeaus.",
+      jusqua: "wiederhole bis zum Nest",
+      conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Laterne vorne", "lanterne"]],
+      actions: { souffler: { label: "Feuer speien", tooltip: "Zündet die Laterne direkt vor dem Drachen an." } },
+    },
+    football: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "neuer Spielzug" },
+      avancer: "dribbeln",
+      avancerAide: "Der Spieler geht mit dem Ball ein Feld vorwärts.",
+      jusqua: "wiederhole bis zum Tor",
+      conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Tor in Sicht", "but"], ["Mitspieler in Sicht", "coequipier"]],
+      actions: {
+        passer: { label: "Ball passen", tooltip: "Passt den Ball zum Mitspieler direkt geradeaus, der ihn zurückspielt." },
+        tirer: { label: "aufs Tor schießen", tooltip: "Schießt geradeaus: Das klappt, wenn das Tor in gerader Linie liegt und nichts im Weg ist." },
+      },
+    },
+    espace: {
+      // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "dem Raumschiff beibringen" },
+      avancer: "fliegen",
+      avancerAide: "Das Raumschiff fliegt ein Feld vorwärts.",
+      jusqua: "wiederhole bis zum Andocken",
+      conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Kristall hier", "cristal"], ["Mine voraus", "mine"]],
+      actions: { ramasser: { label: "Kristall einsammeln", tooltip: "Sammelt den Kristall auf dem Feld des Raumschiffs ein." } },
+    },
+    musique: {
+      note: "spiele Note %1 für %2", noteAide: "Spielt eine Note mit dem gewählten Instrument.",
+      son: "spiele %1 für %2", sonAide: "Spielt einen Schlagzeugklang.",
+      silence: "Pause für %1", silenceAide: "Spielt so lange nichts.",
+      instrument: "Instrument %1", instrumentAide: "Wählt das Instrument für die nächsten Noten dieser Spur.",
+      notes: { sol_grave: "tiefes G", la_grave: "tiefes A", si_grave: "tiefes H", do: "C", re: "D", mi: "E", fa: "F", sol: "G", la: "A", si: "H", do_aigu: "hohes C" },
+      sons: { boum: "bumm (große Trommel)", tchak: "tschak (Snare)", tss: "tss (Hi-Hat)", clap: "klatsch" },
+      instruments: { piano: "Klavier", synthe: "Synthesizer", xylophone: "Xylofon", basse: "Bass" },
+      durees: { "0.5": "½ Schlag", 1: "1 Schlag", 2: "2 Schläge", 4: "4 Schläge" },
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -83,15 +143,6 @@ export default {
         headline: "Programmiere die Krabbe",
         intro: "Setz Blöcke unter die grüne Flagge und starte dann dein Programm: Die Krabbe führt deine Befehle einen nach dem anderen aus.",
         canvasLabel: "Das Riff: die Krabbe, ihr Weg und ihre Seeanemone",
-      },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "der Krabbe beibringen" },
-        avancer: "vorwärts gehen",
-        avancerAide: "Die Krabbe geht ein Feld vorwärts.",
-        jusqua: "wiederhole bis zu Hause",
-        conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Muschel hier", "coquillage"]],
-        actions: { ramasser: { label: "Muschel aufheben", tooltip: "Hebt die Muschel auf dem Feld der Krabbe auf." } },
       },
       code: {
         appels: { avancer: "moveForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "pickUpShell();" },
@@ -118,15 +169,6 @@ export default {
         intro: "Jedes Level stellt einen offiziellen Block vor. Zieh ihn in dein Programm und starte es.",
         canvasLabel: "Das Testriff: die Krabbe, ihr Weg und ihre Seeanemone",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "der Krabbe beibringen" },
-        avancer: "vorwärts gehen",
-        avancerAide: "Die Krabbe geht ein Feld vorwärts.",
-        jusqua: "wiederhole bis zu Hause",
-        conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Muschel hier", "coquillage"]],
-        actions: { ramasser: { label: "Muschel aufheben", tooltip: "Hebt die Muschel auf dem Feld der Krabbe auf." } },
-      },
       code: {
         appels: { avancer: "moveForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "pickUpShell();" },
         arrivee: "isHome()",
@@ -151,15 +193,6 @@ export default {
         headline: "Programmiere den Drachen",
         intro: "Setz Blöcke unter die grüne Flagge: Der Drache fliegt, dreht sich und speit Feuer, um die Laternen anzuzünden, bevor er zurück in sein Nest fliegt.",
         canvasLabel: "Der Himmel des Drachen: die Berge, die Laternen und sein Nest",
-      },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "dem Drachen beibringen" },
-        avancer: "fliegen",
-        avancerAide: "Der Drache fliegt ein Feld geradeaus.",
-        jusqua: "wiederhole bis zum Nest",
-        conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Laterne vorne", "lanterne"]],
-        actions: { souffler: { label: "Feuer speien", tooltip: "Zündet die Laterne direkt vor dem Drachen an." } },
       },
       code: {
         appels: { avancer: "fly();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", souffler: "breatheFire();" },
@@ -186,18 +219,6 @@ export default {
         intro: "Setz Blöcke unter die grüne Flagge: Der Spieler dribbelt, dreht sich, passt und schießt, wenn er das Tor sieht.",
         canvasLabel: "Das Spielfeld: der Spieler, die Verteidiger, die Mitspieler und das Tor",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "neuer Spielzug" },
-        avancer: "dribbeln",
-        avancerAide: "Der Spieler geht mit dem Ball ein Feld vorwärts.",
-        jusqua: "wiederhole bis zum Tor",
-        conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Tor in Sicht", "but"], ["Mitspieler in Sicht", "coequipier"]],
-        actions: {
-          passer: { label: "Ball passen", tooltip: "Passt den Ball zum Mitspieler direkt geradeaus, der ihn zurückspielt." },
-          tirer: { label: "aufs Tor schießen", tooltip: "Schießt geradeaus: Das klappt, wenn das Tor in gerader Linie liegt und nichts im Weg ist." },
-        },
-      },
       code: {
         appels: { avancer: "dribble();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", passer: "passBall();", tirer: "shoot();" },
         arrivee: "goalScored()",
@@ -223,15 +244,6 @@ export default {
         intro: "Setze Blöcke unter die grüne Flagge: Das kleine Raumschiff fliegt, dreht sich und sammelt Kristalle ein, um den wartenden Roboter zu erreichen – ohne einen Asteroiden oder eine Mine zu berühren.",
         canvasLabel: "Der Weltraum: das Raumschiff, die Asteroiden, die Minen, die Kristalle und der Roboter",
       },
-      blocks: {
-        // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
-        officiels: { PROCEDURES_DEFNORETURN_TITLE: "dem Raumschiff beibringen" },
-        avancer: "fliegen",
-        avancerAide: "Das Raumschiff fliegt ein Feld vorwärts.",
-        jusqua: "wiederhole bis zum Andocken",
-        conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Kristall hier", "cristal"], ["Mine voraus", "mine"]],
-        actions: { ramasser: { label: "Kristall einsammeln", tooltip: "Sammelt den Kristall auf dem Feld des Raumschiffs ein." } },
-      },
       code: {
         appels: { avancer: "flyForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", ramasser: "collectCrystal();" },
         arrivee: "isDocked()",
@@ -256,16 +268,6 @@ export default {
         headline: "Komponiere deine Musik",
         intro: "Jeder Block spielt eine Note oder einen Klang, einen nach dem anderen. Mehrere „grüne Flagge“-Blöcke spielen gleichzeitig, wie die Musiker in einer Band.",
         canvasLabel: "Die Partitur: eine Zeile pro Spur, eine Farbe pro Note",
-      },
-      blocks: {
-        note: "spiele Note %1 für %2", noteAide: "Spielt eine Note mit dem gewählten Instrument.",
-        son: "spiele %1 für %2", sonAide: "Spielt einen Schlagzeugklang.",
-        silence: "Pause für %1", silenceAide: "Spielt so lange nichts.",
-        instrument: "Instrument %1", instrumentAide: "Wählt das Instrument für die nächsten Noten dieser Spur.",
-        notes: { sol_grave: "tiefes G", la_grave: "tiefes A", si_grave: "tiefes H", do: "C", re: "D", mi: "E", fa: "F", sol: "G", la: "A", si: "H", do_aigu: "hohes C" },
-        sons: { boum: "bumm (große Trommel)", tchak: "tschak (Snare)", tss: "tss (Hi-Hat)", clap: "klatsch" },
-        instruments: { piano: "Klavier", synthe: "Synthesizer", xylophone: "Xylofon", basse: "Bass" },
-        durees: { "0.5": "½ Schlag", 1: "1 Schlag", 2: "2 Schläge", 4: "4 Schläge" },
       },
       code: { quand: "whenFlagClicked", note: "playNote", son: "playSound", silence: "rest", instrument: "setInstrument" },
       messages: {
