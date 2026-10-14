@@ -20,6 +20,7 @@ export function parseLevel(data, id) {
   return {
     id,
     tools: data.blocs,
+    toolEntries: data.blocs,
     best: data.meilleur ?? null,
     max: data.max ?? null,
     libre: !!data.objectif?.libre,

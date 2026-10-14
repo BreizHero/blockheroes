@@ -78,7 +78,7 @@ export function toolboxFor(level, ws = null, Blockly = null) {
   if (ws && Blockly && level.tools.some((t) => AVEC_VARIABLES.includes(t))) {
     contents.push({ kind: "button", text: Blockly.Msg.NEW_VARIABLE, callbackKey: "CREATE_VARIABLE" });
   }
-  for (const entry of level.toolEntries) {
+  for (const entry of level.toolEntries ?? level.tools) {
     const e = typeof entry === "string" ? { type: entry } : entry;
     if (e.type === "variables_get") {
       for (const v of ws?.getAllVariables() ?? []) contents.push({ kind: "block", type: "variables_get", fields: { VAR: { id: v.getId() } } });

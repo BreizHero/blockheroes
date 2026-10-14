@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseLevel, compile, check, countNodes, modele } from "../src/games/musique/engine.js";
 import { SOLUTIONS } from "./solutions/musique.js";
+import { toolboxFor } from "../src/platform/blocks.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dir = path.join(here, "../src/games/musique/levels");
@@ -21,6 +22,10 @@ for (const l of levels) {
     assert.equal(check(l, compile(sol)).outcome, "win");
     if (l.best) assert.equal(countNodes(sol), l.best, "« meilleur » ne correspond pas à la solution");
     if (l.max) assert.ok(countNodes(sol) <= l.max, "la solution dépasse « max »");
+  });
+  test(`musique / ${l.id} : la palette se construit`, () => {
+    const { contents } = toolboxFor(l);
+    assert.deepEqual(contents.map((b) => b.type), l.tools);
   });
   test(`musique / ${l.id} : blocs proposés`, () => {
     const used = new Set();
