@@ -97,6 +97,11 @@ tests/
 server/serve.js           serveur local sans dépendance
 ```
 
+## Tests
+
+- `npm test` : tests Node (moteur, niveaux, langues, blocs officiels…), rapides.
+- `npm run test:navigateur` : tests dans un vrai Chromium headless (Node 20+). Chaque niveau de chaque jeu est monté, sa solution est posée en vrais blocs, puis on clique sur Exécuter pour quelques niveaux ; les parcours et les 6 langues sont parcourus.
+
 ## Ajouter un niveau
 
 Créer un fichier JSON dans `src/games/<jeu>/levels/`. L'ordre des niveaux suit l'ordre alphabétique

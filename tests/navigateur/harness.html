@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Banc d'essai navigateur</title></head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // Chargé par tests/navigateur.test.js : monte chaque jeu dans le vrai navigateur, charge la solution de chaque niveau
+      // en vrais blocs, vérifie le moteur, la palette, et lance le bouton « Exécuter » sur quelques niveaux.
+      import { GAMES } from "/src/games/index.js";
+      import { mountGame } from "/src/platform/mount-game.js";
+      import { chargerProgramme } from "/src/platform/depart.js";
+      import { workspaceToProgram } from "/src/platform/program.js";
+      import { simulate } from "/src/platform/engine.js";
+
+      const resultats = [];
+      const note = (nom, ok, detail = "") => resultats.push({ nom, ok: !!ok, detail: String(detail) });
+      const erreurs = [];
+      window.addEventListener("error", (e) => erreurs.push(e.message));
+      window.addEventListener("unhandledrejection", (e) => erreurs.push(String(e.reason)));
+      const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+      const ref = (root, nom) => root.querySelector(`[data-ref=${nom}]`);
+      async function attendreFin(root, max = 30000) {
+        for (let t = 0; t < max; t += 100) {
+          await attendre(100);
+          const c = ref(root, "feedback").className;
+          if (/good|bad/.test(c)) return /good/.test(c) ? "good" : "bad";
+        }
+        return "timeout";
+      }
+
+      window.__fin = (async () => {
+        for (const game of GAMES) {
+          const root = document.createElement("div");
+          document.getElementById("app").append(root);
+          let partie;
+          try {
+            partie = (game.mount ?? mountGame)(root, game, {});
+            note(`${game.id} : se monte`, true);
+          } catch (e) { note(`${game.id} : se monte`, false, e.stack); continue; }
+          const grille = !game.mount;
+          const { SOLUTIONS } = grille ? await import(`/tests/solutions/${game.id}.js`) : {};
+          const ws = partie.workspace;
+
+          for (let i = 0; i < game.levels.length; i++) {
+            const lv = game.levels[i];
+            const nom = `${game.id} / ${lv.id}`;
+            try {
+              partie.loadLevel(i);
+              const titre = ref(root, "levelTitle").textContent.trim();
+              const types = ws.getFlyout().getWorkspace().getTopBlocks().map((b) => b.type);
+              const manquants = lv.tools.filter((t) => !types.includes(t) && !["variables_get", "procedures_callnoreturn", "drapeau"].includes(t));
+              const grises = ws.getFlyout().getWorkspace().getTopBlocks().filter((b) => !b.isEnabled()).map((b) => b.type);
+              note(`${nom} : titre et palette`, titre && !manquants.length && !grises.length, `titre « ${titre} », manquants ${manquants}, grisés ${grises}`);
+              if (!grille) continue;
+
+              // niveau de débogage : le programme de départ échoue vraiment quand on clique sur Exécuter
+              if (lv.depart) {
+                note(`${nom} : bouton « programme de départ » visible`, !ref(root, "depart").hidden);
+                ref(root, "run").click();
+                const r = await attendreFin(root);
+                note(`${nom} : le programme de départ échoue`, r === "bad", r);
+                ref(root, "reset").click();
+              }
+
+              // la solution, posée en vrais blocs
+              ws.clear();
+              const start = ws.newBlock("drapeau"); start.initSvg(); start.render(); start.moveBy(24, 24);
+              chargerProgramme(ws, start, SOLUTIONS[lv.id]);
+              const res = simulate(lv, workspaceToProgram(ws, start), game.rules);
+              const n = ws.getAllBlocks(false).filter((b) => b.type !== "drapeau" && !b.isShadow()).length;
+              note(`${nom} : la solution en blocs gagne avec ${lv.best} blocs`, res.outcome === "win" && n === lv.best, `issue ${res.outcome}, ${n} blocs`);
+              if (!ref(root, "code").textContent.trim() || !ref(root, "py").textContent.trim()) note(`${nom} : JavaScript et Python affichés`, false);
+
+              // vrai clic sur Exécuter : premier et dernier niveau de chaque jeu, et niveaux de débogage
+              if (i === 0 || i === game.levels.length - 1 || lv.depart) {
+                ref(root, "run").click();
+                const r = await attendreFin(root);
+                note(`${nom} : Exécuter mène à la victoire`, r === "good" && !ref(root, "modal").hidden, r);
+                ref(root, "stay").click();
+              }
+            } catch (e) { note(nom, false, e.stack); }
+          }
+          partie.destroy();
+        }
+        note("aucune erreur JavaScript non interceptée", !erreurs.length, erreurs.join(" | "));
+        return resultats;
+      })();
+    </script>
+  </body>
+</html>
