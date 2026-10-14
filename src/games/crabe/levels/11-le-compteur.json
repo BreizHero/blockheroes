@@ -1,0 +1,21 @@
+{
+  "carte": [
+    "#######",
+    "#C....#",
+    "#####.#",
+    "#####.#",
+    "#####.#",
+    "#####G#",
+    "#######"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "tourner_droite",
+    "controls_repeat_ext",
+    "variables_set",
+    "variables_get"
+  ],
+  "meilleur": 8,
+  "max": 10
+}

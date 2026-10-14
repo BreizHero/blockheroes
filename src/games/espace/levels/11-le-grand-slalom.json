@@ -1,0 +1,30 @@
+{
+  "carte": [
+    "#######",
+    "#V....#",
+    "#####.#",
+    "##R...#",
+    "#######"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "tourner_gauche",
+    "tourner_droite",
+    {
+      "type": "procedures_defnoreturn",
+      "extraState": {
+        "params": [
+          {
+            "name": "n"
+          }
+        ]
+      }
+    },
+    "procedures_callnoreturn",
+    "controls_repeat_ext",
+    "variables_get"
+  ],
+  "meilleur": 9,
+  "max": 11
+}

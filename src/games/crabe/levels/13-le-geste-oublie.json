@@ -1,0 +1,57 @@
+{
+  "carte": [
+    "######",
+    "#C*###",
+    "##.*##",
+    "###.*#",
+    "####G#",
+    "######"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "ramasser",
+    "tourner_gauche",
+    "tourner_droite",
+    "procedures_defnoreturn",
+    "procedures_callnoreturn"
+  ],
+  "meilleur": 9,
+  "max": 11,
+  "depart": [
+    {
+      "type": "procedures_defnoreturn",
+      "name": "pick_step",
+      "params": [],
+      "body": [
+        {
+          "type": "avancer"
+        },
+        {
+          "type": "tourner_droite"
+        },
+        {
+          "type": "avancer"
+        },
+        {
+          "type": "tourner_gauche"
+        }
+      ]
+    },
+    {
+      "type": "procedures_callnoreturn",
+      "name": "pick_step",
+      "args": []
+    },
+    {
+      "type": "procedures_callnoreturn",
+      "name": "pick_step",
+      "args": []
+    },
+    {
+      "type": "procedures_callnoreturn",
+      "name": "pick_step",
+      "args": []
+    }
+  ]
+}

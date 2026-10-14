@@ -58,7 +58,7 @@ export default {
     winParcours: "Path complete, well done!",
     stepDone: "completed",
     start: "Start",
-    notions: { sequence: "sequence", orientation: "turning", duree: "note lengths", boucle: "loop", motif: "repeating pattern", action: "acting", condition: "condition", imbrication: "nested conditions", parallele: "at the same time", etat: "instruments", creation: "free creation", debogage: "debugging" },
+    notions: { sequence: "sequence", orientation: "turning", duree: "note lengths", boucle: "loop", motif: "repeating pattern", action: "acting", condition: "condition", imbrication: "nested conditions", parallele: "at the same time", etat: "instruments", creation: "free creation", debogage: "debugging", variable: "variable", fonction: "function" },
     credit: "BlockHeroes · Block editor: Blockly (Apache 2.0 license), unmodified. Original game artwork, levels and code.",
   },
   // blocs communs à tous les jeux
@@ -326,6 +326,18 @@ export default {
         titre: "The program goes off the rails",
         consigne: "The crab’s program is already there, but it fails along the way: it tries to pick up a shell where there is none. Run it, find the missing step in the loop and fix it.",
       },
+      "11-le-compteur": {
+        titre: "The counter",
+        consigne: "Both legs of the path are the same length. Create a variable n, set it once to that length, then use n in both repeat blocks.",
+      },
+      "12-le-sac-a-coquillages": {
+        titre: "The shell bag",
+        consigne: "Count the shells in a variable: start at 0, add 1 each time you pick one up, and keep walking while the bag holds fewer than 3 shells. The anemone is right after the last shell.",
+      },
+      "13-le-geste-oublie": {
+        titre: "The forgotten move",
+        consigne: "The program uses a function “pick_step” called three times, but the crab arrives without all its shells. Open the function, find what is missing and fix it.",
+      },
     },
     labo: {
       "01-tant-que": {
@@ -418,6 +430,10 @@ export default {
         titre: "The temperamental torch",
         consigne: "The dragon breathes fire on every square, even where there is no lantern! Run the program, then fix it so the dragon only breathes fire when there is a lantern.",
       },
+      "08-la-recette-du-dragon": {
+        titre: "The dragon’s recipe",
+        consigne: "Three lanterns hang above the path. Write a function with the four moves that light one lantern (fly, turn left, breathe fire, turn right), then call it three times.",
+      },
     },
     football: {
       "01-coup-d-envoi": {
@@ -460,6 +476,10 @@ export default {
         titre: "The missed shot",
         consigne: "The player dribbles in a slalom but shoots too early, and the ball flies straight at a defender. Run the program, find what is wrong in the loop and fix it.",
       },
+      "11-le-compteur-de-passes": {
+        titre: "The pass counter",
+        consigne: "Three teammates surround the player. Count the passes in a variable: repeat while it is below 3 (pass, turn right, add 1), then shoot at the goal.",
+      },
     },
     espace: {
       "01-decollage": {
@@ -501,6 +521,10 @@ export default {
       "10-navigation-en-panne": {
         titre: "Faulty navigation",
         consigne: "The ship’s computer has a bug: its program is already there, but the ship ends up crashing. Run it, see where it goes wrong, then fix the blocks. The “Starting program” button brings it back.",
+      },
+      "11-le-grand-slalom": {
+        titre: "The long slalom",
+        consigne: "The route has three straight legs of different lengths. Write a function with a parameter n that flies n squares, then call it with 4, 2 and 3 (turn right between the calls).",
       },
     },
     musique: {
@@ -547,6 +571,10 @@ export default {
     "le-grand-voyage": {
       titre: "The grand journey",
       description: "The full path, from the first instructions to tracks playing at the same time. Each idea once, in the right order.",
+    },
+    "les-super-pouvoirs": {
+      titre: "The coding superpowers",
+      description: "Two powerful ideas: remember a value in a variable, and pack moves into a function to reuse them. The crab, the dragon, football and space take turns, ending with one last bug to fix.",
     },
     "la-chasse-aux-bugs": {
       titre: "The bug hunt",

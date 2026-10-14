@@ -6,6 +6,8 @@ const until = (body) => ({ type: "jusqua", body });
 const si = (cond, body) => ({ type: "si", cond, body });
 const siSinon = (cond, body, els) => ({ type: "si_sinon", cond, body, else: els });
 
+import { tantQue, compare, poser, lire, changer } from "./officiels.js";
+
 export const SOLUTIONS = {
   "02-le-contournement": [A, D, A, A, G, A, T],
   "03-la-course": [rep(6, [A]), D, T],
@@ -17,4 +19,5 @@ export const SOLUTIONS = {
   "07-voir-le-but": [until([siSinon("but", [T], [siSinon("devant", [A], [D])])])],
   "09-la-grande-finale": [until([si("coequipier", [P]), siSinon("but", [T], [siSinon("devant", [A], [D])])])],
   "10-le-tir-manque": [rep(3, [A, D, A, G]), T],
+  "11-le-compteur-de-passes": [poser("passes", 0), tantQue(compare("LT", lire("passes"), 3), [P, D, changer("passes", 1)]), T],
 };

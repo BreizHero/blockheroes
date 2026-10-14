@@ -9,6 +9,8 @@ const until = (body) => ({ type: "jusqua", body });
 const si = (cond, body) => ({ type: "si", cond, body });
 const siSinon = (cond, body, otherwise) => ({ type: "si_sinon", cond, body, else: otherwise });
 
+import { repeter, lire, definir, appeler } from "./officiels.js";
+
 export const SOLUTIONS = {
   "01-decollage": [A, A, A, A],
   "02-virage-serre": [A, A, A, D, A, A],
@@ -20,4 +22,5 @@ export const SOLUTIONS = {
   "08-champ-de-mines": [until([siSinon("devant", [A], [siSinon("mine", [G], [D])])])],
   "09-la-ceinture-de-cristaux": [until([si("cristal", [R]), siSinon("devant", [A], [siSinon("mine", [G], [D])])])],
   "10-navigation-en-panne": [until([si("cristal", [R]), siSinon("devant", [A], [D])])],
+  "11-le-grand-slalom": [definir("voler_n", ["n"], [repeter(lire("n"), [A])]), appeler("voler_n", [4]), D, appeler("voler_n", [2]), D, appeler("voler_n", [3])],
 };

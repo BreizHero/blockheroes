@@ -60,7 +60,7 @@ export default {
     winParcours: "Parcours terminé, bravo !",
     stepDone: "réussie",
     start: "Commencer",
-    notions: { sequence: "séquence", orientation: "s’orienter", duree: "durées", boucle: "boucle", motif: "motif qui se répète", action: "agir", condition: "condition", imbrication: "conditions imbriquées", parallele: "en même temps", etat: "instruments", creation: "création libre", debogage: "débogage" },
+    notions: { sequence: "séquence", orientation: "s’orienter", duree: "durées", boucle: "boucle", motif: "motif qui se répète", action: "agir", condition: "condition", imbrication: "conditions imbriquées", parallele: "en même temps", etat: "instruments", creation: "création libre", debogage: "débogage", variable: "variable", fonction: "fonction" },
     credit: "BlockHeroes · Éditeur de blocs : Blockly (licence Apache 2.0), non modifié. Dessins, niveaux et code des jeux originaux.",
   },
   // blocs communs à tous les jeux
@@ -328,6 +328,18 @@ export default {
         titre: "Le programme déraille",
         consigne: "Le programme du crabe est déjà là, mais il échoue en route : il essaie de ramasser un coquillage là où il n’y en a pas. Lance-le, trouve l’étape qui manque dans la boucle, puis corrige-le.",
       },
+      "11-le-compteur": {
+        titre: "Le compteur",
+        consigne: "Les deux côtés du chemin ont la même longueur. Crée une variable n, donne-lui cette longueur une seule fois, puis utilise n dans les deux blocs « répéter ».",
+      },
+      "12-le-sac-a-coquillages": {
+        titre: "Le sac à coquillages",
+        consigne: "Compte les coquillages dans une variable : commence à 0, ajoute 1 à chaque coquillage ramassé et avance tant que le sac en contient moins de 3. L’anémone est juste après le dernier coquillage.",
+      },
+      "13-le-geste-oublie": {
+        titre: "Le geste oublié",
+        consigne: "Le programme utilise une fonction « pick_step » appelée trois fois, mais le crabe arrive sans tous ses coquillages. Ouvre la fonction, trouve ce qui manque et corrige-la.",
+      },
     },
     labo: {
       "01-tant-que": {
@@ -420,6 +432,10 @@ export default {
         titre: "La torche capricieuse",
         consigne: "Le dragon souffle du feu sur chaque case, même là où il n’y a pas de lanterne ! Lance le programme, puis corrige-le pour qu’il ne souffle que s’il y a une lanterne.",
       },
+      "08-la-recette-du-dragon": {
+        titre: "La recette du dragon",
+        consigne: "Trois lanternes sont accrochées au-dessus du chemin. Écris une fonction avec les quatre gestes qui allument une lanterne (voler, tourner à gauche, souffler, tourner à droite), puis appelle-la trois fois.",
+      },
     },
     football: {
       "01-coup-d-envoi": {
@@ -462,6 +478,10 @@ export default {
         titre: "Le tir manqué",
         consigne: "Le joueur dribble en slalom, mais il tire trop tôt et le ballon file droit sur un défenseur. Lance le programme, trouve ce qui cloche dans la boucle, puis corrige-le.",
       },
+      "11-le-compteur-de-passes": {
+        titre: "Le compteur de passes",
+        consigne: "Trois coéquipiers entourent le joueur. Compte les passes dans une variable : répète tant qu’elle est inférieure à 3 (passer, tourner à droite, ajouter 1), puis tire au but.",
+      },
     },
     espace: {
       "01-decollage": {
@@ -503,6 +523,10 @@ export default {
       "10-navigation-en-panne": {
         titre: "Navigation en panne",
         consigne: "L’ordinateur de bord a un bug : son programme est déjà là, mais le vaisseau finit par se crasher. Lance-le, regarde où ça déraille, puis corrige les blocs. Le bouton « Programme de départ » le remet comme au début.",
+      },
+      "11-le-grand-slalom": {
+        titre: "Le grand slalom",
+        consigne: "Le trajet a trois lignes droites de longueurs différentes. Écris une fonction avec un paramètre n qui vole de n cases, puis appelle-la avec 4, 2 et 3 (tourne à droite entre les appels).",
       },
     },
     musique: {
@@ -549,6 +573,10 @@ export default {
     "le-grand-voyage": {
       titre: "Le grand voyage",
       description: "Le parcours complet, des premières instructions jusqu’aux pistes qui jouent en même temps. Chaque notion une seule fois, dans le bon ordre.",
+    },
+    "les-super-pouvoirs": {
+      titre: "Les super-pouvoirs du code",
+      description: "Deux idées puissantes : retenir une valeur dans une variable, et ranger des gestes dans une fonction pour les réutiliser. Le crabe, le dragon, le football et l’espace se relaient, jusqu’à un dernier bug à corriger.",
     },
     "la-chasse-aux-bugs": {
       titre: "La chasse aux bugs",

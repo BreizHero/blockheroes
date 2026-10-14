@@ -1,0 +1,10 @@
+{
+  "etapes": [
+    {"jeu": "crabe", "niveau": "11-le-compteur", "notion": "variable"},
+    {"jeu": "crabe", "niveau": "12-le-sac-a-coquillages", "notion": "variable"},
+    {"jeu": "football", "niveau": "11-le-compteur-de-passes", "notion": "variable"},
+    {"jeu": "dragon", "niveau": "08-la-recette-du-dragon", "notion": "fonction"},
+    {"jeu": "espace", "niveau": "11-le-grand-slalom", "notion": "fonction"},
+    {"jeu": "crabe", "niveau": "13-le-geste-oublie", "notion": "debogage"}
+  ]
+}

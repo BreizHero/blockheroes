@@ -58,7 +58,7 @@ export default {
     winParcours: "Weg geschafft, super gemacht!",
     stepDone: "geschafft",
     start: "Los geht’s",
-    notions: { sequence: "Reihenfolge", orientation: "Drehen", duree: "Notenlängen", boucle: "Schleife", motif: "Wiederholtes Muster", action: "Handeln", condition: "Bedingung", imbrication: "Verschachtelte Bedingungen", parallele: "Gleichzeitig", etat: "Instrumente", creation: "Freies Gestalten", debogage: "Fehlersuche" },
+    notions: { sequence: "Reihenfolge", orientation: "Drehen", duree: "Notenlängen", boucle: "Schleife", motif: "Wiederholtes Muster", action: "Handeln", condition: "Bedingung", imbrication: "Verschachtelte Bedingungen", parallele: "Gleichzeitig", etat: "Instrumente", creation: "Freies Gestalten", debogage: "Fehlersuche", variable: "Variable", fonction: "Funktion" },
     credit: "BlockHeroes · Block-Editor: Blockly (Apache-2.0-Lizenz), unverändert. Eigene Grafiken, Level und eigener Code.",
   },
   // blocs communs à tous les jeux
@@ -326,6 +326,18 @@ export default {
         titre: "Das Programm entgleist",
         consigne: "Das Programm der Krabbe ist schon da, aber es scheitert unterwegs: Es versucht, eine Muschel aufzuheben, wo keine liegt. Starte es, finde den fehlenden Schritt in der Schleife und repariere es.",
       },
+      "11-le-compteur": {
+        titre: "Der Zähler",
+        consigne: "Beide Teile des Wegs sind gleich lang. Erstelle eine Variable n, setze sie einmal auf diese Länge und benutze n in beiden „wiederhole“-Blöcken.",
+      },
+      "12-le-sac-a-coquillages": {
+        titre: "Der Muschelsack",
+        consigne: "Zähle die Muscheln in einer Variablen: Beginne bei 0, addiere bei jeder aufgesammelten Muschel 1 und geh weiter, solange der Sack weniger als 3 enthält. Die Seeanemone liegt direkt hinter der letzten Muschel.",
+      },
+      "13-le-geste-oublie": {
+        titre: "Die vergessene Bewegung",
+        consigne: "Das Programm benutzt eine Funktion „pick_step“, die dreimal aufgerufen wird, aber die Krabbe kommt nicht mit allen Muscheln an. Sieh dir die Funktion an, finde, was fehlt, und repariere sie.",
+      },
     },
     labo: {
       "01-tant-que": {
@@ -418,6 +430,10 @@ export default {
         titre: "Die launische Fackel",
         consigne: "Der Drache speit auf jedem Feld Feuer, sogar dort, wo keine Laterne ist! Starte das Programm und repariere es so, dass der Drache nur Feuer speit, wenn eine Laterne da ist.",
       },
+      "08-la-recette-du-dragon": {
+        titre: "Das Rezept des Drachen",
+        consigne: "Drei Laternen hängen über dem Weg. Schreibe eine Funktion mit den vier Bewegungen, die eine Laterne anzünden (fliegen, links drehen, Feuer speien, rechts drehen), und ruf sie dreimal auf.",
+      },
     },
     football: {
       "01-coup-d-envoi": {
@@ -460,6 +476,10 @@ export default {
         titre: "Der verfehlte Schuss",
         consigne: "Der Spieler dribbelt im Slalom, schießt aber zu früh, und der Ball fliegt geradewegs auf einen Verteidiger. Starte das Programm, finde den Fehler in der Schleife und repariere ihn.",
       },
+      "11-le-compteur-de-passes": {
+        titre: "Der Passzähler",
+        consigne: "Drei Mitspieler umgeben den Spieler. Zähle die Pässe in einer Variablen: Wiederhole, solange sie unter 3 ist (passen, nach rechts drehen, 1 addieren), und schieße dann aufs Tor.",
+      },
     },
     espace: {
       "01-decollage": {
@@ -501,6 +521,10 @@ export default {
       "10-navigation-en-panne": {
         titre: "Navigationsfehler",
         consigne: "Der Bordcomputer hat einen Fehler: Sein Programm ist schon da, aber das Raumschiff stürzt am Ende ab. Starte es, sieh, wo es schiefgeht, und repariere dann die Blöcke. Mit dem Knopf „Startprogramm“ kommt es zurück.",
+      },
+      "11-le-grand-slalom": {
+        titre: "Der große Slalom",
+        consigne: "Die Route hat drei gerade Strecken unterschiedlicher Länge. Schreibe eine Funktion mit einem Parameter n, die n Felder fliegt, und ruf sie mit 4, 2 und 3 auf (zwischen den Aufrufen nach rechts drehen).",
       },
     },
     musique: {
@@ -547,6 +571,10 @@ export default {
     "le-grand-voyage": {
       titre: "Die große Reise",
       description: "Der ganze Weg, von den ersten Befehlen bis zu Spuren, die gleichzeitig spielen. Jede Idee einmal, in der richtigen Reihenfolge.",
+    },
+    "les-super-pouvoirs": {
+      titre: "Die Superkräfte des Codes",
+      description: "Zwei starke Ideen: einen Wert in einer Variablen merken und Bewegungen in einer Funktion bündeln, um sie wiederzuverwenden. Krabbe, Drache, Fußball und Weltraum wechseln sich ab, bis zu einem letzten Fehler, den du beheben musst.",
     },
     "la-chasse-aux-bugs": {
       titre: "Die Fehlerjagd",
