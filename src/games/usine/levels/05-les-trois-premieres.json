@@ -1,0 +1,72 @@
+{
+  "carte": [
+    "JE"
+  ],
+  "direction": "est",
+  "blocs": [
+    "garder",
+    "rejeter",
+    "controls_if",
+    "logic_operation",
+    "logic_negate",
+    "condition_jeu",
+    "logic_compare",
+    "variables_get",
+    "variables_set",
+    "math_change"
+  ],
+  "meilleur": 9,
+  "max": 11,
+  "parametres": {
+    "pieces": [
+      {
+        "couleur": "rouge",
+        "taille": "grande",
+        "etat": "ok",
+        "dest": "garder"
+      },
+      {
+        "couleur": "bleu",
+        "taille": "petite",
+        "etat": "casse",
+        "dest": "rejeter"
+      },
+      {
+        "couleur": "bleu",
+        "taille": "grande",
+        "etat": "ok",
+        "dest": "garder"
+      },
+      {
+        "couleur": "rouge",
+        "taille": "petite",
+        "etat": "ok",
+        "dest": "garder"
+      },
+      {
+        "couleur": "rouge",
+        "taille": "grande",
+        "etat": "ok",
+        "dest": "rejeter"
+      },
+      {
+        "couleur": "bleu",
+        "taille": "petite",
+        "etat": "casse",
+        "dest": "rejeter"
+      },
+      {
+        "couleur": "bleu",
+        "taille": "grande",
+        "etat": "ok",
+        "dest": "rejeter"
+      },
+      {
+        "couleur": "rouge",
+        "taille": "petite",
+        "etat": "ok",
+        "dest": "rejeter"
+      }
+    ]
+  }
+}

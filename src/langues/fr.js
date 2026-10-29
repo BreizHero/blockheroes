@@ -201,6 +201,19 @@ export default {
       conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"]],
       actions: {  },
     },
+    usine: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprends à Jim" },
+      avancer: "avance",
+      avancerAide: "Le tapis avance.",
+      jusqua: "répéter jusqu’à la fin du tapis",
+      conditions: [["pièce rouge", "rouge"], ["pièce grande", "grande"], ["pièce cassée", "casse"]],
+      actions: {
+        garder: { label: "garder la pièce", tooltip: "Envoie la pièce dans le bac « garder »." },
+        rejeter: { label: "rejeter la pièce", tooltip: "Envoie la pièce dans le bac des rebuts." },
+      },
+      start: "%1 pour chaque pièce",
+      startHelp: "Les blocs en dessous s’exécutent une fois pour chaque pièce qui arrive devant Jim.",
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -537,6 +550,33 @@ export default {
         actionfail: "—",
         short: "John-Bot s’est arrêté avant la sortie. Il manque des blocs, ou ils ne sont pas dans le bon ordre. Dex a peut-être aussi changé le labyrinthe !",
         targets: (left) => `John-Bot est à la sortie, mais il reste ${left} chose${left > 1 ? "s" : ""}.`,
+      },
+    },
+    usine: {
+      titre: "Le tapis de tri",
+      accroche: "Les pièces roulent vers Jim : écris la règle qui garde les bonnes et rejette les autres, quoi que Buggster glisse dedans.",
+      notions: ["conditions", "logique", "variables"],
+      page: {
+        eyebrow: "Le tapis de tri · Mission de code",
+        headline: "Programme Jim",
+        intro: "Ton programme s’exécute une fois pour chaque pièce qui arrive devant Jim. Regarde la pièce (rouge ? grande ? cassée ?) et décide : la garder ou la rejeter. Une erreur de tri arrête le tapis !",
+        canvasLabel: "Le tapis : les pièces, Jim, Buggster et les deux bacs",
+      },
+      code: {
+        appels: { garder: "garderLaPiece();", rejeter: "rejeterLaPiece();" },
+        arrivee: "finDuTapis()",
+        conditions: { rouge: "estRouge()", grande: "estGrande()", casse: "estCassee()" },
+      },
+      messages: {
+        running: "Le tapis tourne…",
+        reset: "Le tapis est revenu au départ.",
+        win: "Bravo, chaque pièce est dans le bon bac !",
+        crash: "Aïe ! Quelque chose a mal tourné sur le tapis.",
+        actionfail: "Cette pièce est déjà triée : une seule décision par pièce.",
+        short: "Le tapis s’est arrêté avant la fin.",
+        erreur: "Oups ! Une pièce est tombée dans le mauvais bac et le tapis s’est arrêté.",
+        oubli: "Une pièce est passée sans être triée. Chaque pièce doit être gardée ou rejetée.",
+        targets: (left) => `Il reste ${left} pièce${left > 1 ? "s" : ""}.`,
       },
     },
   },
@@ -1026,6 +1066,32 @@ export default {
       "06-le-robot-qui-tourne": {
         titre: "Le robot qui tourne en rond",
         consigne: "Dans certains labyrinthes, John-Bot tourne en rond. Trouve le bug : la règle regarde un côté mais tourne de l’autre. Appuie sur « Programme de départ » pour le retrouver.",
+      },
+    },
+    usine: {
+      "01-tout-garder": {
+        titre: "Tout garder",
+        consigne: "Le programme de Jim s’exécute une fois pour chaque pièce. Toutes ces pièces sont bonnes : garde-les toutes.",
+      },
+      "02-les-pieces-cassees": {
+        titre: "Les pièces cassées",
+        consigne: "Buggster a glissé des pièces cassées sur le tapis. Rejette les cassées et garde les autres.",
+      },
+      "03-rouge-ou-grande": {
+        titre: "Rouge ou grande",
+        consigne: "Règle du jour : garde une pièce si elle est rouge OU grande, et rejette les autres. Combine les deux conditions avec un bloc « ou ».",
+      },
+      "04-rouge-et-intacte": {
+        titre: "Rouge et intacte",
+        consigne: "Nouvelle règle : garde une pièce seulement si elle est rouge ET pas cassée. Utilise « et » et « non ».",
+      },
+      "05-les-trois-premieres": {
+        titre: "Les trois premières",
+        consigne: "Il ne faut que trois pièces : garde les trois premières qui ne sont pas cassées, puis rejette tout le reste. Compte avec une variable : elle garde sa valeur d’une pièce à l’autre.",
+      },
+      "06-le-tri-de-buggster": {
+        titre: "Le tri de Buggster",
+        consigne: "Buggster a changé la règle : des bonnes pièces sont rejetées ! La règle devrait être « rouge OU grande ». Trouve le bug. Appuie sur « Programme de départ » pour le retrouver.",
       },
     },
   },

@@ -10,7 +10,7 @@
       import { mountGame } from "/src/platform/mount-game.js";
       import { chargerProgramme } from "/src/platform/depart.js";
       import { workspaceToProgram } from "/src/platform/program.js";
-      import { simulate } from "/src/platform/engine.js";
+      import { simulateAll } from "/src/platform/engine.js";
 
       const resultats = [];
       const note = (nom, ok, detail = "") => resultats.push({ nom, ok: !!ok, detail: String(detail) });
@@ -66,7 +66,7 @@
               ws.clear();
               const start = ws.newBlock("drapeau"); start.initSvg(); start.render(); start.moveBy(24, 24);
               chargerProgramme(ws, start, SOLUTIONS[lv.id]);
-              const res = simulate(lv, workspaceToProgram(ws, start), game.rules);
+              const res = simulateAll(lv, workspaceToProgram(ws, start), game.rules);
               const n = ws.getAllBlocks(false).filter((b) => b.type !== "drapeau" && !b.isShadow()).length;
               note(`${nom} : la solution en blocs gagne avec ${lv.best} blocs`, res.outcome === "win" && n === lv.best, `issue ${res.outcome}, ${n} blocs`);
               if (!ref(root, "code").textContent.trim() || !ref(root, "py").textContent.trim()) note(`${nom} : JavaScript et Python affichés`, false);

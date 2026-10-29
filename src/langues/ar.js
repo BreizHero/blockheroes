@@ -208,6 +208,19 @@ export default {
       conditions: [["طريق أمامك", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"]],
       actions: {  },
     },
+    usine: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم Jim" },
+      avancer: "تقدّم",
+      avancerAide: "يتقدّم السير.",
+      jusqua: "كرّر حتى نهاية السير",
+      conditions: [["قطعة حمراء", "rouge"], ["قطعة كبيرة", "grande"], ["قطعة مكسورة", "casse"]],
+      actions: {
+        garder: { label: "أبقِ القطعة", tooltip: "يرسل القطعة إلى صندوق «أبقِ»." },
+        rejeter: { label: "استبعد القطعة", tooltip: "يرسل القطعة إلى صندوق المرفوضات." },
+      },
+      start: "%1 لكل قطعة",
+      startHelp: "تعمل الكتل أدناه مرة واحدة لكل قطعة تصل إلى Jim.",
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -544,6 +557,33 @@ export default {
         actionfail: "—",
         short: "توقف John-Bot قبل المخرج. هناك كتل ناقصة أو ليست بالترتيب الصحيح. وربما غيّر Dex المتاهة أيضًا!",
         targets: (left) => `وصل John-Bot إلى المخرج، لكن بقي ${left}.`,
+      },
+    },
+    usine: {
+      titre: "سير الفرز",
+      accroche: "تتدحرج القطع نحو Jim: اكتب القاعدة التي تُبقي الجيدة وتستبعد الباقي، مهما دسّ Buggster.",
+      notions: ["الشروط", "المنطق", "المتغيرات"],
+      page: {
+        eyebrow: "سير الفرز · مهمة برمجة",
+        headline: "برمج Jim",
+        intro: "يعمل برنامجك مرة واحدة لكل قطعة تصل إلى Jim. انظر إلى القطعة (حمراء؟ كبيرة؟ مكسورة؟) وقرّر: تُبقيها أم تستبعدها. الفرز الخاطئ يوقف السير!",
+        canvasLabel: "السير: القطع وJim وBuggster والصندوقان",
+      },
+      code: {
+        appels: { garder: "keepPiece();", rejeter: "rejectPiece();" },
+        arrivee: "atEndOfBelt()",
+        conditions: { rouge: "isRed()", grande: "isBig()", casse: "isBroken()" },
+      },
+      messages: {
+        running: "السير يعمل…",
+        reset: "عاد السير إلى البداية.",
+        win: "أحسنت، كل قطعة في الصندوق الصحيح!",
+        crash: "آخ! حدث خطأ على السير.",
+        actionfail: "هذه القطعة فُرزت من قبل: قرار واحد لكل قطعة.",
+        short: "توقف السير قبل النهاية.",
+        erreur: "عفوًا! وقعت قطعة في الصندوق الخطأ وتوقف السير.",
+        oubli: "مرّت قطعة دون أن تُفرز. يجب إبقاء كل قطعة أو استبعادها.",
+        targets: (left) => `بقي ${left} من القطع.`,
       },
     },
   },
@@ -1033,6 +1073,32 @@ export default {
       "06-le-robot-qui-tourne": {
         titre: "الروبوت الذي يدور في حلقة",
         consigne: "في بعض المتاهات يدور John-Bot في حلقة. ابحث عن الخطأ: القاعدة تنظر إلى جهة لكنها تنعطف إلى الأخرى. اضغط «البرنامج الأولي» لاسترجاعه.",
+      },
+    },
+    usine: {
+      "01-tout-garder": {
+        titre: "أبقِ كل شيء",
+        consigne: "يعمل برنامج Jim مرة لكل قطعة. هذه القطع كلها جيدة: أبقِها جميعًا.",
+      },
+      "02-les-pieces-cassees": {
+        titre: "القطع المكسورة",
+        consigne: "دسّ Buggster قطعًا مكسورة على السير. استبعد المكسورة وأبقِ الباقي.",
+      },
+      "03-rouge-ou-grande": {
+        titre: "حمراء أو كبيرة",
+        consigne: "قاعدة اليوم: أبقِ القطعة إن كانت حمراء أو كبيرة، واستبعد الباقي. اجمع الشرطين بكتلة «أو».",
+      },
+      "04-rouge-et-intacte": {
+        titre: "حمراء وسليمة",
+        consigne: "قاعدة جديدة: أبقِ القطعة فقط إن كانت حمراء وغير مكسورة. استعمل «و» و«ليس».",
+      },
+      "05-les-trois-premieres": {
+        titre: "الثلاث الأولى",
+        consigne: "نحتاج ثلاث قطع فقط: أبقِ أول ثلاث قطع غير مكسورة ثم استبعد كل ما بعدها. عُدَّ بمتغيّر: يحتفظ بقيمته من قطعة إلى أخرى.",
+      },
+      "06-le-tri-de-buggster": {
+        titre: "فرز Buggster",
+        consigne: "غيّر Buggster القاعدة: تُستبعد قطع جيدة! يجب أن تكون القاعدة «حمراء أو كبيرة». ابحث عن الخطأ. اضغط «البرنامج الأولي» لاسترجاعه.",
       },
     },
   },

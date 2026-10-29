@@ -1,0 +1,87 @@
+{
+  "carte": [
+    "JE"
+  ],
+  "direction": "est",
+  "blocs": [
+    "garder",
+    "rejeter",
+    "controls_if",
+    "logic_operation",
+    "logic_negate",
+    "condition_jeu"
+  ],
+  "meilleur": 6,
+  "max": 8,
+  "parametres": {
+    "pieces": [
+      {
+        "couleur": "rouge",
+        "taille": "petite",
+        "etat": "ok",
+        "dest": "garder"
+      },
+      {
+        "couleur": "bleu",
+        "taille": "grande",
+        "etat": "ok",
+        "dest": "garder"
+      },
+      {
+        "couleur": "rouge",
+        "taille": "grande",
+        "etat": "ok",
+        "dest": "garder"
+      },
+      {
+        "couleur": "bleu",
+        "taille": "petite",
+        "etat": "ok",
+        "dest": "rejeter"
+      },
+      {
+        "couleur": "bleu",
+        "taille": "petite",
+        "etat": "casse",
+        "dest": "rejeter"
+      },
+      {
+        "couleur": "rouge",
+        "taille": "petite",
+        "etat": "casse",
+        "dest": "garder"
+      }
+    ]
+  },
+  "depart": [
+    {
+      "type": "controls_if",
+      "ifs": [
+        {
+          "cond": {
+            "type": "logic_operation",
+            "op": "AND",
+            "a": {
+              "type": "condition_jeu",
+              "cond": "rouge"
+            },
+            "b": {
+              "type": "condition_jeu",
+              "cond": "grande"
+            }
+          },
+          "body": [
+            {
+              "type": "garder"
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "rejeter"
+        }
+      ]
+    }
+  ]
+}

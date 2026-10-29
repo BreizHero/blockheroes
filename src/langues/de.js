@@ -199,6 +199,19 @@ export default {
       conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"]],
       actions: {  },
     },
+    usine: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe Jim bei" },
+      avancer: "weiter",
+      avancerAide: "Das Band läuft weiter.",
+      jusqua: "wiederhole bis zum Bandende",
+      conditions: [["rotes Teil", "rouge"], ["großes Teil", "grande"], ["kaputtes Teil", "casse"]],
+      actions: {
+        garder: { label: "Teil behalten", tooltip: "Schickt das Teil in den Behälter „behalten“." },
+        rejeter: { label: "Teil aussortieren", tooltip: "Schickt das Teil in den Ausschussbehälter." },
+      },
+      start: "%1 für jedes Teil",
+      startHelp: "Die Blöcke darunter laufen einmal für jedes Teil, das bei Jim ankommt.",
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -535,6 +548,33 @@ export default {
         actionfail: "—",
         short: "John-Bot ist vor dem Ausgang stehen geblieben. Es fehlen Blöcke oder sie sind in der falschen Reihenfolge. Vielleicht hat Dex auch das Labyrinth geändert!",
         targets: (left) => `John-Bot hat den Ausgang erreicht, aber es bleibt noch ${left}.`,
+      },
+    },
+    usine: {
+      titre: "Das Sortierband",
+      accroche: "Die Teile rollen auf Jim zu: Schreibe die Regel, die die guten behält und die anderen aussortiert, was Buggster auch dazwischenschmuggelt.",
+      notions: ["Bedingungen", "Logik", "Variablen"],
+      page: {
+        eyebrow: "Das Sortierband · Programmiermission",
+        headline: "Programmiere Jim",
+        intro: "Dein Programm läuft einmal für jedes Teil, das bei Jim ankommt. Sieh dir das Teil an (rot? groß? kaputt?) und entscheide: behalten oder aussortieren. Ein Sortierfehler stoppt das Band!",
+        canvasLabel: "Das Band: die Teile, Jim, Buggster und die zwei Behälter",
+      },
+      code: {
+        appels: { garder: "keepPiece();", rejeter: "rejectPiece();" },
+        arrivee: "atEndOfBelt()",
+        conditions: { rouge: "isRed()", grande: "isBig()", casse: "isBroken()" },
+      },
+      messages: {
+        running: "Das Band läuft …",
+        reset: "Das Band ist wieder am Anfang.",
+        win: "Super, jedes Teil liegt im richtigen Behälter!",
+        crash: "Autsch! Auf dem Band ist etwas schiefgegangen.",
+        actionfail: "Dieses Teil ist schon sortiert: eine Entscheidung pro Teil.",
+        short: "Das Band ist vor dem Ende stehen geblieben.",
+        erreur: "Hoppla! Ein Teil ist im falschen Behälter gelandet und das Band ist stehen geblieben.",
+        oubli: "Ein Teil ist unsortiert vorbeigelaufen. Jedes Teil muss behalten oder aussortiert werden.",
+        targets: (left) => `Es ${left > 1 ? "bleiben" : "bleibt"} noch ${left} Teil${left > 1 ? "e" : ""}.`,
       },
     },
   },
@@ -1024,6 +1064,32 @@ export default {
       "06-le-robot-qui-tourne": {
         titre: "Der Roboter, der im Kreis fährt",
         consigne: "In manchen Labyrinthen fährt John-Bot im Kreis. Finde den Fehler: Die Regel schaut auf eine Seite, biegt aber zur anderen ab. Drücke „Startprogramm“, um es zurückzubekommen.",
+      },
+    },
+    usine: {
+      "01-tout-garder": {
+        titre: "Alles behalten",
+        consigne: "Jims Programm läuft einmal für jedes Teil. Alle diese Teile sind gut: Behalte sie alle.",
+      },
+      "02-les-pieces-cassees": {
+        titre: "Kaputte Teile",
+        consigne: "Buggster hat kaputte Teile aufs Band geschmuggelt. Sortiere die kaputten aus und behalte die anderen.",
+      },
+      "03-rouge-ou-grande": {
+        titre: "Rot oder groß",
+        consigne: "Regel von heute: Behalte ein Teil, wenn es rot ODER groß ist, und sortiere den Rest aus. Verbinde die beiden Bedingungen mit einem „oder“-Block.",
+      },
+      "04-rouge-et-intacte": {
+        titre: "Rot und heil",
+        consigne: "Neue Regel: Behalte ein Teil nur, wenn es rot UND nicht kaputt ist. Nutze „und“ und „nicht“.",
+      },
+      "05-les-trois-premieres": {
+        titre: "Die ersten drei",
+        consigne: "Es werden nur drei Teile gebraucht: Behalte die ersten drei, die nicht kaputt sind, und sortiere alles andere aus. Zähle mit einer Variablen: Sie behält ihren Wert von Teil zu Teil.",
+      },
+      "06-le-tri-de-buggster": {
+        titre: "Buggsters Sortierung",
+        consigne: "Buggster hat die Regel geändert: Gute Teile werden aussortiert! Die Regel sollte „rot ODER groß“ lauten. Finde den Fehler. Drücke „Startprogramm“, um es zurückzubekommen.",
       },
     },
   },

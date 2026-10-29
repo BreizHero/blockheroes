@@ -1,0 +1,53 @@
+{
+  "carte": [
+    "JE"
+  ],
+  "direction": "est",
+  "blocs": [
+    "garder",
+    "rejeter",
+    "si_sinon"
+  ],
+  "meilleur": 3,
+  "max": 4,
+  "parametres": {
+    "pieces": [
+      {
+        "couleur": "rouge",
+        "taille": "grande",
+        "etat": "ok",
+        "dest": "garder"
+      },
+      {
+        "couleur": "bleu",
+        "taille": "petite",
+        "etat": "casse",
+        "dest": "rejeter"
+      },
+      {
+        "couleur": "bleu",
+        "taille": "grande",
+        "etat": "ok",
+        "dest": "garder"
+      },
+      {
+        "couleur": "rouge",
+        "taille": "petite",
+        "etat": "casse",
+        "dest": "rejeter"
+      },
+      {
+        "couleur": "bleu",
+        "taille": "petite",
+        "etat": "ok",
+        "dest": "garder"
+      },
+      {
+        "couleur": "rouge",
+        "taille": "grande",
+        "etat": "casse",
+        "dest": "rejeter"
+      }
+    ]
+  }
+}

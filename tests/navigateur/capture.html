@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Capture</title></head>
+  <body style="margin:0;background:#050b1a">
+    <div id="app"></div>
+    <script type="module">
+      // Outil de contrôle visuel : ?jeu=usine&niveau=2&attente=1500 monte le niveau, pose sa solution, clique sur Exécuter
+      // et met window.__pret à vrai après « attente » ms (le script de capture prend alors la photo).
+      import { GAMES } from "/src/games/index.js";
+      import { mountGame } from "/src/platform/mount-game.js";
+      import { chargerProgramme } from "/src/platform/depart.js";
+      const q = new URLSearchParams(location.search);
+      const game = GAMES.find((g) => g.id === q.get("jeu"));
+      const i = Number(q.get("niveau") ?? 0);
+      const root = document.getElementById("app");
+      const partie = (game.mount ?? mountGame)(root, game, {});
+      partie.loadLevel(i);
+      if (!game.mount && q.get("solution") !== "non") {
+        const { SOLUTIONS } = await import(`/tests/solutions/${game.id}.js`);
+        const ws = partie.workspace;
+        ws.clear();
+        const start = ws.newBlock("drapeau"); start.initSvg(); start.render(); start.moveBy(24, 24);
+        chargerProgramme(ws, start, SOLUTIONS[game.levels[i].id]);
+        if (q.get("jouer") !== "non") root.querySelector("[data-ref=run]").click();
+      }
+      setTimeout(() => { window.__pret = true; }, Number(q.get("attente") ?? 800));
+    </script>
+  </body>
+</html>

@@ -199,6 +199,19 @@ export default {
       conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"]],
       actions: {  },
     },
+    usine: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach Jim" },
+      avancer: "move on",
+      avancerAide: "The belt moves on.",
+      jusqua: "repeat until the end of the belt",
+      conditions: [["red piece", "rouge"], ["big piece", "grande"], ["broken piece", "casse"]],
+      actions: {
+        garder: { label: "keep the piece", tooltip: "Sends the piece to the “keep” bin." },
+        rejeter: { label: "reject the piece", tooltip: "Sends the piece to the scrap bin." },
+      },
+      start: "%1 for each piece",
+      startHelp: "The blocks below run once for each piece that reaches Jim.",
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -535,6 +548,33 @@ export default {
         actionfail: "—",
         short: "John-Bot stopped before the exit. Some blocks are missing, or they are in the wrong order. Dex may also have changed the maze!",
         targets: (left) => `John-Bot reached the exit, but ${left} thing${left > 1 ? "s are" : " is"} left.`,
+      },
+    },
+    usine: {
+      titre: "The Sorting Belt",
+      accroche: "Pieces roll toward Jim: write the rule that keeps the good ones and rejects the others, whatever Buggster slips in.",
+      notions: ["conditions", "logic", "variables"],
+      page: {
+        eyebrow: "The Sorting Belt · Coding mission",
+        headline: "Program Jim",
+        intro: "Your program runs once for each piece that reaches Jim. Look at the piece (red? big? broken?) and decide: keep it or reject it. A wrong sort stops the belt!",
+        canvasLabel: "The belt: the pieces, Jim, Buggster and the two bins",
+      },
+      code: {
+        appels: { garder: "keepPiece();", rejeter: "rejectPiece();" },
+        arrivee: "atEndOfBelt()",
+        conditions: { rouge: "isRed()", grande: "isBig()", casse: "isBroken()" },
+      },
+      messages: {
+        running: "The belt is running…",
+        reset: "The belt is back at the start.",
+        win: "Well done, every piece is in the right bin!",
+        crash: "Ouch! Something went wrong on the belt.",
+        actionfail: "This piece has already been sorted: one decision per piece.",
+        short: "The belt stopped before the end.",
+        erreur: "Oops! A piece went into the wrong bin and the belt stopped.",
+        oubli: "A piece went by without being sorted. Every piece must be kept or rejected.",
+        targets: (left) => `${left} piece${left > 1 ? "s" : ""} left.`,
       },
     },
   },
@@ -1024,6 +1064,32 @@ export default {
       "06-le-robot-qui-tourne": {
         titre: "The robot going in circles",
         consigne: "In some mazes John-Bot turns in circles. Find the bug: the rule looks at one side but turns to the other. Press “Starting program” to get it back.",
+      },
+    },
+    usine: {
+      "01-tout-garder": {
+        titre: "Keep everything",
+        consigne: "Jim’s program runs once for each piece. All these pieces are good: keep them all.",
+      },
+      "02-les-pieces-cassees": {
+        titre: "Broken pieces",
+        consigne: "Buggster slipped broken pieces onto the belt. Reject the broken ones and keep the others.",
+      },
+      "03-rouge-ou-grande": {
+        titre: "Red or big",
+        consigne: "Today’s rule: keep a piece if it is red OR big, and reject the rest. Combine the two conditions with an “or” block.",
+      },
+      "04-rouge-et-intacte": {
+        titre: "Red and intact",
+        consigne: "New rule: keep a piece only if it is red AND not broken. Use “and” and “not”.",
+      },
+      "05-les-trois-premieres": {
+        titre: "The first three",
+        consigne: "Only three pieces are needed: keep the first three that are not broken, then reject everything else. Count with a variable: it keeps its value from one piece to the next.",
+      },
+      "06-le-tri-de-buggster": {
+        titre: "Buggster’s sorting",
+        consigne: "Buggster changed the rule: good pieces are being rejected! The rule should be “red OR big”. Find the bug. Press “Starting program” to get it back.",
       },
     },
   },

@@ -15,9 +15,10 @@ const stmt = { previousStatement: null, nextStatement: null };
 const textes = () => ({ ...PAQUETS[LANGUE_PAR_DEFAUT].blocs.communs, ...paquet()?.blocs?.communs });
 
 /** Blocs communs à tous les jeux, même ceux qui ne sont pas sur une grille (ex. studio musique). */
-function communs(c = textes()) {
+function communs(c = textes(), v = {}) {
   return [
-    { type: START_BLOCK, message0: c.start, args0: [{ type: "field_image", src: FLAG, width: 26, height: 26, alt: c.flag }], nextStatement: null, style: "event_blocks", tooltip: c.startHelp },
+    // un jeu « par tours » peut renommer le départ (« pour chaque pièce… ») : blocs.<jeu>.start et startHelp
+    { type: START_BLOCK, message0: v.start ?? c.start, args0: [{ type: "field_image", src: FLAG, width: 26, height: 26, alt: c.flag }], nextStatement: null, style: "event_blocks", tooltip: v.startHelp ?? c.startHelp },
     { type: "repeter", message0: c.repeat, args0: [{ type: "field_number", name: "N", value: 3, min: 1, max: 20, precision: 1 }, { type: "input_dummy" }, { type: "input_statement", name: "DO" }], ...stmt, style: "control_blocks", tooltip: c.repeatHelp },
   ];
 }
@@ -34,7 +35,7 @@ function definitions(v) {
   const c = textes();
   const conditions = v.conditions;
   const defs = [
-    ...communs(c),
+    ...communs(c, v),
     { type: "avancer", message0: v.avancer, ...stmt, style: "motion_blocks", tooltip: v.avancerAide },
     { type: "tourner_gauche", message0: c.left, ...stmt, style: "motion_blocks", tooltip: c.leftHelp },
     { type: "tourner_droite", message0: c.right, ...stmt, style: "motion_blocks", tooltip: c.rightHelp },
