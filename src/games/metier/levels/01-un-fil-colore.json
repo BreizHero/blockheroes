@@ -1,0 +1,20 @@
+{
+  "direction": "est",
+  "blocs": [
+    "si",
+    "colorer"
+  ],
+  "meilleur": 2,
+  "max": 4,
+  "parametres": {
+    "depart": ".1.......",
+    "generations": 5,
+    "cible": [
+      "011000000",
+      "011100000",
+      "011110000",
+      "011111000",
+      "011111100"
+    ]
+  }
+}

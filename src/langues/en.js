@@ -227,6 +227,19 @@ export default {
       start: "%1 at every turn",
       startHelp: "The blocks below run once at every turn of the match.",
     },
+    metier: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach Maya" },
+      avancer: "weave",
+      avancerAide: "Maya weaves.",
+      jusqua: "repeat until the tapestry is done",
+      conditions: [["thread is colored", "colore"], ["left neighbor is colored", "colore_gauche"], ["right neighbor is colored", "colore_droite"]],
+      actions: {
+        colorer: { label: "color the thread", tooltip: "The thread will be colored in the next row." },
+        decolorer: { label: "uncolor the thread", tooltip: "The thread will not be colored in the next row." },
+      },
+      start: "%1 for each thread",
+      startHelp: "The blocks below run for every thread of the row, at every generation.",
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -616,6 +629,31 @@ export default {
         short: "The match stopped too soon.",
         but: "Goal! One of LaZYY’s players reached the goal.",
         sansballe: "No balls left! Reload before you shoot.",
+        targets: (left) => `${left} left.`,
+      },
+    },
+    metier: {
+      titre: "Maya’s Loom",
+      accroche: "Weave a tapestry thread by thread: find the rule that reproduces Divi’s model.",
+      notions: ["patterns", "logic", "rules"],
+      page: {
+        eyebrow: "Maya’s Loom · Coding mission",
+        headline: "Program Maya",
+        intro: "Your program runs for every thread of the row, at every generation: each thread looks at the row above (itself and its two neighbors) and decides whether it is colored in the next row. With no action a thread keeps its color, and the last action wins. Weave exactly the golden dotted model, or Divi’s fake copy wins!",
+        canvasLabel: "The loom: the woven rows, the golden model, Maya and Divi",
+      },
+      code: {
+        appels: { colorer: "colorThread();", decolorer: "uncolorThread();" },
+        arrivee: "tapestryDone()",
+        conditions: { colore: "isColored()", colore_gauche: "leftIsColored()", colore_droite: "rightIsColored()" },
+      },
+      messages: {
+        running: "Maya is weaving…",
+        reset: "The loom is back to the start.",
+        win: "Well done, the tapestry matches the model!",
+        crash: "—",
+        actionfail: "—",
+        short: "The tapestry is not the model: wrong threads are red, missing ones are outlined in red.",
         targets: (left) => `${left} left.`,
       },
     },
@@ -1158,6 +1196,32 @@ export default {
       "06-le-grand-match": {
         titre: "The big match",
         consigne: "Fast players, sleepy players (z z z), three lanes and only 3 balls. Combine everything you have learned!",
+      },
+    },
+    metier: {
+      "01-un-fil-colore": {
+        titre: "A colored thread",
+        consigne: "One thread is colored. Make the color travel to the right: a thread becomes colored when its left neighbor is.",
+      },
+      "02-dans-les-deux-sens": {
+        titre: "In both directions",
+        consigne: "Now the color spreads both ways, to the left and to the right. Combine two conditions.",
+      },
+      "03-le-fil-qui-s-eteint": {
+        titre: "The fading thread",
+        consigne: "In Divi’s model, a colored thread fades but colors its neighbors. A colored thread must lose its color, while a thread next to a colored one gets colored. The last action wins: mind the order!",
+      },
+      "04-le-triangle-de-divi": {
+        titre: "Divi’s triangle",
+        consigne: "A famous pattern: a thread is colored if exactly one of its two neighbors is. Two “if / else” blocks inside each other are enough.",
+      },
+      "05-la-copie-ratee": {
+        titre: "The failed copy",
+        consigne: "This program should weave Divi’s triangle, but it colors too much. Find the bug. Press “Starting program” to get it back.",
+      },
+      "06-le-tissage-chaotique": {
+        titre: "The chaotic weaving",
+        consigne: "The hardest pattern. A thread will be colored if exactly one of these is true: its left neighbor is colored; the thread itself or its right neighbor is colored. Use the official “if”, “or” and condition blocks.",
       },
     },
   },

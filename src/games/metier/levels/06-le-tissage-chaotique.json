@@ -1,0 +1,27 @@
+{
+  "direction": "est",
+  "blocs": [
+    "controls_if",
+    "logic_operation",
+    "logic_negate",
+    "condition_jeu",
+    "colorer",
+    "decolorer"
+  ],
+  "meilleur": 14,
+  "max": 16,
+  "parametres": {
+    "depart": "........1........",
+    "generations": 8,
+    "cible": [
+      "00000001110000000",
+      "00000011001000000",
+      "00000110111100000",
+      "00001100100010000",
+      "00011011110111000",
+      "00110010000100100",
+      "01101111001111110",
+      "11001000111000001"
+    ]
+  }
+}

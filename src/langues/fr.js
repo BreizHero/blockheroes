@@ -229,6 +229,19 @@ export default {
       start: "%1 à chaque tour",
       startHelp: "Les blocs en dessous s’exécutent une fois à chaque tour du match.",
     },
+    metier: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprends à Maya" },
+      avancer: "tisser",
+      avancerAide: "Maya tisse.",
+      jusqua: "répéter jusqu’à la fin de la tapisserie",
+      conditions: [["le fil est coloré", "colore"], ["le voisin de gauche est coloré", "colore_gauche"], ["le voisin de droite est coloré", "colore_droite"]],
+      actions: {
+        colorer: { label: "colorer le fil", tooltip: "Le fil sera coloré dans la rangée suivante." },
+        decolorer: { label: "décolorer le fil", tooltip: "Le fil ne sera pas coloré dans la rangée suivante." },
+      },
+      start: "%1 pour chaque fil",
+      startHelp: "Les blocs en dessous s’exécutent pour chaque fil de la rangée, à chaque génération.",
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -618,6 +631,31 @@ export default {
         short: "Le match s’est arrêté trop tôt.",
         but: "But ! Un joueur de LaZYY a atteint le but.",
         sansballe: "Plus de balles ! Recharge avant de tirer.",
+        targets: (left) => `Il en reste ${left}.`,
+      },
+    },
+    metier: {
+      titre: "Le métier à tisser de Maya",
+      accroche: "Tisse une tapisserie fil par fil : trouve la règle qui reproduit le modèle de Divi.",
+      notions: ["motifs", "logique", "règles"],
+      page: {
+        eyebrow: "Le métier à tisser de Maya · Mission de code",
+        headline: "Programme Maya",
+        intro: "Ton programme s’exécute pour chaque fil de la rangée, à chaque génération : chaque fil regarde la rangée du dessus (lui-même et ses deux voisins) et décide s’il sera coloré dans la rangée suivante. Sans action, un fil garde sa couleur, et la dernière action l’emporte. Tisse exactement le modèle en pointillés d’or, sinon c’est la fausse copie de Divi qui gagne !",
+        canvasLabel: "Le métier : les rangées tissées, le modèle doré, Maya et Divi",
+      },
+      code: {
+        appels: { colorer: "colorerLeFil();", decolorer: "decolorerLeFil();" },
+        arrivee: "tapisserieFinie()",
+        conditions: { colore: "estColore()", colore_gauche: "gaucheEstColore()", colore_droite: "droiteEstColore()" },
+      },
+      messages: {
+        running: "Maya tisse…",
+        reset: "Le métier est revenu au départ.",
+        win: "Bravo, la tapisserie est conforme au modèle !",
+        crash: "—",
+        actionfail: "—",
+        short: "La tapisserie n’est pas le modèle : les fils faux sont en rouge, les fils manquants sont entourés de rouge.",
         targets: (left) => `Il en reste ${left}.`,
       },
     },
@@ -1160,6 +1198,32 @@ export default {
       "06-le-grand-match": {
         titre: "Le grand match",
         consigne: "Des joueurs rapides, des joueurs endormis (z z z), trois voies et seulement 3 balles. Combine tout ce que tu as appris !",
+      },
+    },
+    metier: {
+      "01-un-fil-colore": {
+        titre: "Un fil coloré",
+        consigne: "Un fil est coloré. Fais voyager la couleur vers la droite : un fil devient coloré quand son voisin de gauche l’est.",
+      },
+      "02-dans-les-deux-sens": {
+        titre: "Dans les deux sens",
+        consigne: "Maintenant la couleur se propage dans les deux sens, vers la gauche et vers la droite. Combine deux conditions.",
+      },
+      "03-le-fil-qui-s-eteint": {
+        titre: "Le fil qui s’éteint",
+        consigne: "Dans le modèle de Divi, un fil coloré s’éteint mais colore ses voisins. Un fil coloré doit perdre sa couleur, alors qu’un fil à côté d’un fil coloré devient coloré. La dernière action l’emporte : fais attention à l’ordre !",
+      },
+      "04-le-triangle-de-divi": {
+        titre: "Le triangle de Divi",
+        consigne: "Un motif célèbre : un fil est coloré si exactement un de ses deux voisins l’est. Deux blocs « si / sinon » imbriqués suffisent.",
+      },
+      "05-la-copie-ratee": {
+        titre: "La copie ratée",
+        consigne: "Ce programme devrait tisser le triangle de Divi, mais il colore trop. Trouve le bug. Appuie sur « Programme de départ » pour le retrouver.",
+      },
+      "06-le-tissage-chaotique": {
+        titre: "Le tissage chaotique",
+        consigne: "Le motif le plus difficile. Un fil sera coloré si exactement une de ces choses est vraie : son voisin de gauche est coloré ; le fil lui-même ou son voisin de droite est coloré. Utilise les blocs officiels « si », « ou » et condition.",
       },
     },
   },

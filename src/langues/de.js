@@ -227,6 +227,19 @@ export default {
       start: "%1 in jeder Runde",
       startHelp: "Die Blöcke darunter laufen in jeder Runde des Spiels einmal.",
     },
+    metier: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe Maya bei" },
+      avancer: "weben",
+      avancerAide: "Maya webt.",
+      jusqua: "wiederhole bis der Wandteppich fertig ist",
+      conditions: [["Faden ist gefärbt", "colore"], ["linker Nachbar ist gefärbt", "colore_gauche"], ["rechter Nachbar ist gefärbt", "colore_droite"]],
+      actions: {
+        colorer: { label: "Faden färben", tooltip: "Der Faden wird in der nächsten Reihe gefärbt sein." },
+        decolorer: { label: "Faden entfärben", tooltip: "Der Faden wird in der nächsten Reihe nicht gefärbt sein." },
+      },
+      start: "%1 für jeden Faden",
+      startHelp: "Die Blöcke darunter laufen für jeden Faden der Reihe, in jeder Generation.",
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -616,6 +629,31 @@ export default {
         short: "Das Spiel wurde zu früh beendet.",
         but: "Tor! Ein Spieler von LaZYY hat das Tor erreicht.",
         sansballe: "Keine Bälle mehr! Lade nach, bevor du schießt.",
+        targets: (left) => `Es bleiben noch ${left}.`,
+      },
+    },
+    metier: {
+      titre: "Mayas Webstuhl",
+      accroche: "Webe einen Wandteppich Faden für Faden: Finde die Regel, die Divis Vorlage nachbildet.",
+      notions: ["Muster", "Logik", "Regeln"],
+      page: {
+        eyebrow: "Mayas Webstuhl · Programmiermission",
+        headline: "Programmiere Maya",
+        intro: "Dein Programm läuft für jeden Faden der Reihe, in jeder Generation: Jeder Faden schaut auf die Reihe darüber (sich selbst und seine zwei Nachbarn) und entscheidet, ob er in der nächsten Reihe gefärbt ist. Ohne Aktion behält ein Faden seine Farbe, und die letzte Aktion gilt. Webe genau die goldene gepunktete Vorlage, sonst gewinnt Divis Fälschung!",
+        canvasLabel: "Der Webstuhl: die gewebten Reihen, die goldene Vorlage, Maya und Divi",
+      },
+      code: {
+        appels: { colorer: "colorThread();", decolorer: "uncolorThread();" },
+        arrivee: "tapestryDone()",
+        conditions: { colore: "isColored()", colore_gauche: "leftIsColored()", colore_droite: "rightIsColored()" },
+      },
+      messages: {
+        running: "Maya webt …",
+        reset: "Der Webstuhl ist wieder am Anfang.",
+        win: "Super, der Wandteppich entspricht der Vorlage!",
+        crash: "—",
+        actionfail: "—",
+        short: "Der Wandteppich entspricht nicht der Vorlage: falsche Fäden sind rot, fehlende rot umrandet.",
         targets: (left) => `Es bleiben noch ${left}.`,
       },
     },
@@ -1158,6 +1196,32 @@ export default {
       "06-le-grand-match": {
         titre: "Das große Spiel",
         consigne: "Schnelle Spieler, schläfrige Spieler (z z z), drei Bahnen und nur 3 Bälle. Kombiniere alles, was du gelernt hast!",
+      },
+    },
+    metier: {
+      "01-un-fil-colore": {
+        titre: "Ein gefärbter Faden",
+        consigne: "Ein Faden ist gefärbt. Lass die Farbe nach rechts wandern: Ein Faden wird gefärbt, wenn sein linker Nachbar es ist.",
+      },
+      "02-dans-les-deux-sens": {
+        titre: "In beide Richtungen",
+        consigne: "Jetzt breitet sich die Farbe in beide Richtungen aus, nach links und nach rechts. Kombiniere zwei Bedingungen.",
+      },
+      "03-le-fil-qui-s-eteint": {
+        titre: "Der verblassende Faden",
+        consigne: "In Divis Vorlage verblasst ein gefärbter Faden, färbt aber seine Nachbarn. Ein gefärbter Faden muss seine Farbe verlieren, ein Faden neben einem gefärbten wird gefärbt. Die letzte Aktion gilt: Achte auf die Reihenfolge!",
+      },
+      "04-le-triangle-de-divi": {
+        titre: "Divis Dreieck",
+        consigne: "Ein berühmtes Muster: Ein Faden ist gefärbt, wenn genau einer seiner zwei Nachbarn gefärbt ist. Zwei ineinander verschachtelte „wenn / sonst“-Blöcke genügen.",
+      },
+      "05-la-copie-ratee": {
+        titre: "Die misslungene Kopie",
+        consigne: "Dieses Programm soll Divis Dreieck weben, färbt aber zu viel. Finde den Fehler. Drücke „Startprogramm“, um es zurückzubekommen.",
+      },
+      "06-le-tissage-chaotique": {
+        titre: "Das chaotische Gewebe",
+        consigne: "Das schwierigste Muster. Ein Faden wird gefärbt, wenn genau eines davon zutrifft: sein linker Nachbar ist gefärbt; der Faden selbst oder sein rechter Nachbar ist gefärbt. Nutze die offiziellen Blöcke „wenn“, „oder“ und Bedingung.",
       },
     },
   },

@@ -12,7 +12,8 @@ const DY = [0, 1, 0, -1];
  * rules.chars = { start, goal, target } ; rules.isBlocked(ch) dit si une case est infranchissable.
  */
 export function parseLevel(data, id, rules) {
-  const map = data.carte;
+  const sansGrille = rules.chars.start === null; // jeu sans héros sur une grille (métier à tisser…) : pas de départ ni d'arrivée
+  const map = data.carte ?? (sansGrille ? ["."] : null);
   if (!Array.isArray(map) || !map.length) throw new Error(`Niveau ${id} : « carte » manquante`);
   const level = {
     id,
@@ -43,6 +44,7 @@ export function parseLevel(data, id, rules) {
       if (targets.includes(ch)) level.targets.push(`${x},${y}`);
     });
   });
+  if (sansGrille) level.start = level.goal = { x: 0, y: 0 };
   if (!level.start) throw new Error(`Niveau ${id} : pas de départ « ${start} » sur la carte`);
   if (!level.goal) throw new Error(`Niveau ${id} : pas d’arrivée « ${goal} » sur la carte`);
   // variantes : mêmes blocs, autre carte ou autres réglages (champs du niveau à remplacer : carte, direction, cibles, parametres)
