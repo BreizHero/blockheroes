@@ -27,6 +27,9 @@ const generateurs = {
   jusqua: (b) => `while not ${snake(T.code.arrivee)}:\n${corps(b, "DO")}`,
   si: (b) => `if ${snake(T.code.conditions[b.getFieldValue("COND")])}:\n${corps(b, "DO")}`,
   si_sinon: (b) => `if ${snake(T.code.conditions[b.getFieldValue("COND")])}:\n${corps(b, "DO")}else:\n${corps(b, "ELSE")}`,
+  // blocs de son communs à tous les jeux
+  jouer_note: (b) => `${snake(T.code.communs.note)}("${b.getFieldValue("NOTE")}")\n`,
+  bruitage: (b) => `${snake(T.code.communs.bruitage)}("${b.getFieldValue("BRUIT")}")\n`,
   // studio musique
   note: (b) => `${snake(T.code.note)}("${T.blocks.notes[b.getFieldValue("NOTE")]}", ${nombre(b.getFieldValue("DUREE"))})\n`,
   son: (b) => `${snake(T.code.son)}("${b.getFieldValue("SON")}", ${nombre(b.getFieldValue("DUREE"))})\n`,

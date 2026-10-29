@@ -1,0 +1,21 @@
+{
+  "carte": [
+    "######",
+    "#R..S#",
+    "######"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "jouer_note"
+  ],
+  "meilleur": 6,
+  "max": 8,
+  "parametres": {
+    "sons": [
+      "do",
+      "re",
+      "mi"
+    ]
+  }
+}

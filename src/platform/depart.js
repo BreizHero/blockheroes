@@ -17,7 +17,7 @@ const ENTREES = {
   lists_getIndex: { VALUE: "list", AT: "at" },
 };
 // champs de liste déroulante : clé du nœud → nom du champ (seulement si le nœud porte cette clé en texte)
-const CHAMPS = { mode: "MODE", op: "OP", where: "WHERE" };
+const CHAMPS = { mode: "MODE", op: "OP", where: "WHERE", note: "NOTE", bruit: "BRUIT" };
 
 /**
  * Pose le programme : définitions de procédures (blocs isolés), puis les instructions sous le bloc de départ.

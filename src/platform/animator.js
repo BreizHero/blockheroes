@@ -8,7 +8,7 @@
 //                  les jeux « par tours » (défense, colonie…) dessinent d'après ces trois champs
 // Plusieurs scénarios (voir simulateAll) : un pas « scene » les sépare ; onScene(niveau) prévient le dessin du changement de carte.
 
-const DURATIONS = { move: 0.38, turn: 0.26, action: 0.45, crash: 0.4, actionfail: 0.35, think: 0.22, tick: 0.5, scene: 0.7 };
+const DURATIONS = { move: 0.38, turn: 0.26, action: 0.45, crash: 0.4, actionfail: 0.35, think: 0.22, tick: 0.5, scene: 0.7, son: 0.45 };
 
 export function createAnimator({ onStep = () => {}, onFinish = () => {}, onScene = () => {}, speed = 1 } = {}) {
   const view = { x: 0, y: 0, ang: 0, targets: new Set(), used: new Set(), total: 0, bump: 0, flash: 0, walk: 0, done: false, effect: null, snap: null, prev: null, p: 0 };
@@ -58,6 +58,7 @@ export function createAnimator({ onStep = () => {}, onFinish = () => {}, onScene
     else if (st.kind === "turn") view.ang = from.ang + (st.ang - from.ang) * e;
     else if (st.kind === "crash") { view.bump = Math.sin(p * Math.PI) * 0.9; view.flash = p > 0.4 ? 1 : 0; }
     else if (st.kind === "action") { view.effect = { kind: "action", p, key: st.key }; if (p >= 1) { view.targets.delete(st.key); view.used.add(st.key); if (st.total !== undefined) view.total = st.total; } }
+    else if (st.kind === "son") view.effect = { kind: "son", p, note: st.note, bruit: st.bruit };
     else if (st.kind === "actionfail") { view.effect = { kind: "actionfail", p }; view.bump = Math.sin(p * Math.PI * 4) * 0.15; }
     if (p >= 1) {
       Object.assign(view, { x: st.x, y: st.y, ang: st.ang, bump: 0, effect: null });

@@ -53,6 +53,8 @@ export function programToJs(program, code, depth = 0) {
       case "math_change": out += `${pad}${identifiant(n.name)} += ${valeur(n.delta, code)};\n`; break;
       case "procedures_defnoreturn": out += `${pad}function ${identifiant(n.name)}(${n.params.map(identifiant).join(", ")}) {\n${inner(n.body)}${pad}}\n`; break;
       case "procedures_callnoreturn": out += `${pad}${identifiant(n.name)}(${n.args.map((a) => valeur(a, code)).join(", ")});\n`; break;
+      case "jouer_note": out += `${pad}${code.communs.note}("${n.note}");\n`; break;
+      case "bruitage": out += `${pad}${code.communs.bruitage}("${n.bruit}");\n`; break;
       default: out += `${pad}${code.appels[n.type]}\n`;
     }
   }

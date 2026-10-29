@@ -36,6 +36,8 @@ export function blocksToProgram(first) {
     switch (b.type) {
       case "repeter": node.n = Number(b.getFieldValue("N")); node.body = inner("DO"); break;
       case "jusqua": node.body = inner("DO"); break;
+      case "jouer_note": node.note = b.getFieldValue("NOTE"); break;
+      case "bruitage": node.bruit = b.getFieldValue("BRUIT"); break;
       case "si": node.cond = b.getFieldValue("COND"); node.body = inner("DO"); break;
       case "si_sinon": node.cond = b.getFieldValue("COND"); node.body = inner("DO"); node.else = inner("ELSE"); break;
       case "controls_repeat_ext": node.times = valeur(b, "TIMES"); node.body = inner("DO"); break;

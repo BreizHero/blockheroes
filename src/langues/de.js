@@ -58,7 +58,7 @@ export default {
     winParcours: "Weg geschafft, super gemacht!",
     stepDone: "geschafft",
     start: "Los geht’s",
-    notions: { sequence: "Reihenfolge", orientation: "Drehen", duree: "Notenlängen", boucle: "Schleife", motif: "Wiederholtes Muster", action: "Handeln", condition: "Bedingung", imbrication: "Verschachtelte Bedingungen", parallele: "Gleichzeitig", etat: "Instrumente", creation: "Freies Gestalten", debogage: "Fehlersuche", variable: "Variable", fonction: "Funktion", logique: "Logik", calcul: "Rechnen", algorithme: "Algorithmus", evenement: "Ereignis" },
+    notions: { sequence: "Reihenfolge", orientation: "Drehen", duree: "Notenlängen", boucle: "Schleife", motif: "Wiederholtes Muster", action: "Handeln", condition: "Bedingung", imbrication: "Verschachtelte Bedingungen", parallele: "Gleichzeitig", etat: "Instrumente", creation: "Freies Gestalten", debogage: "Fehlersuche", variable: "Variable", fonction: "Funktion", logique: "Logik", calcul: "Rechnen", algorithme: "Algorithmus", evenement: "Ereignis", son: "Klang" },
     credit: "BlockHeroes · Block-Editor: Blockly (Apache-2.0-Lizenz), unverändert. Eigene Grafiken, Level und eigener Code.",
     creer: {
       carte: { titre: "Baue ein Labyrinth", accroche: "Zeichne dein eigenes Labyrinth, löse es mit Blöcken und teile es mit einem Freund.", bouton: "Erstellen" },
@@ -73,6 +73,9 @@ export default {
       partage: { titre: (n) => `Dein Labyrinth funktioniert mit ${n} Block${n > 1 ? "en" : ""}!`, texte: "Teile diesen Link: Dein Freund versucht, deine Blockzahl zu unterbieten.", lien: "Link zu deinem Labyrinth", copier: "Link kopieren", copie: "Kopiert!" },
       invalide: "Dieser Link ist kein gültiges Labyrinth.",
     },
+    son: { actif: "Ton an", coupe: "Ton aus" },
+    ecouter: "Vorlage anhören",
+    sonCode: { note: "playNote", bruitage: "playSound" },
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
   blocs: {
@@ -85,6 +88,10 @@ export default {
       if: "falls %1 dann %2 %3", ifHelp: "Führt die Blöcke darin nur aus, wenn die Bedingung stimmt.",
       ifElse: "falls %1 dann %2 %3 sonst %4 %5", ifElseHelp: "Wählt je nach Bedingung zwischen zwei Gruppen von Blöcken.",
       atGoal: "am Ziel", conditionHelp: "Ein Wahr-oder-falsch-Test über Held und Karte, zum Einstecken in ein „wenn“ oder eine Schleife.",
+      jouerNote: "spiele Note %1", jouerNoteAide: "Spielt eine Note der Tonleiter.",
+      notes: { do: "C", re: "D", mi: "E", fa: "F", sol: "G", la: "A", si: "H", do2: "hohes C" },
+      bruitage: "spiele Geräusch %1", bruitageAide: "Spielt ein kurzes Geräusch.",
+      bruits: { bip: "Piepton", succes: "Erfolg", erreur: "Fehler", piece: "Münze", sifflet: "Pfiff" },
     },
     crabe: {
       // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
@@ -288,6 +295,14 @@ export default {
       },
       start: "%1 in jeder Runde",
       startHelp: "Die Blöcke darunter laufen in jeder Runde, zuerst für Ronney, dann für Farah.",
+    },
+    chanteur: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe John-Bot ein Lied bei" },
+      avancer: "rolle",
+      avancerAide: "John-Bot rollt ein Feld vorwärts.",
+      jusqua: "wiederhole bis zur Bühne",
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["goldenes Feld hier", "doree"], ["Hindernis voraus", "obstacle"]],
+      actions: {  },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -782,6 +797,32 @@ export default {
         actionfail: "—",
         short: "Die Zwillinge sind vor ihren Zielen stehen geblieben. Es fehlen Blöcke oder sie sind in der falschen Reihenfolge.",
         bloque: "Festgefahren! Eine ganze Runde lang hat sich niemand bewegt: Jemand wartet ewig auf den anderen.",
+        targets: (left) => `Es bleiben noch ${left}.`,
+      },
+    },
+    chanteur: {
+      titre: "Der singende Roboter",
+      accroche: "Überquere die Bühne und spiele die genaue Melodie mit Klangblöcken: Divi imitiert Stimmen, und eine falsche Note lässt sie gewinnen.",
+      notions: ["Klang", "Schleifen", "Bedingungen"],
+      page: {
+        eyebrow: "Der singende Roboter · Programmiermission",
+        headline: "Programmiere John-Bot",
+        intro: "John-Bot überquert die Bühne zu Divi. Unterwegs muss er die oben gezeigte Melodie (drücke „Vorlage anhören“) mit den Klangblöcken spielen. Die richtigen Klänge in der richtigen Reihenfolge, sonst gewinnt Divis Nachahmung!",
+        canvasLabel: "Die Bühne: John-Bot, die goldenen Felder, Divi und die zu spielende Melodie",
+      },
+      code: {
+        appels: { avancer: "roll();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();" },
+        arrivee: "atStage()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", doree: "goldenSquare()", obstacle: "obstacleAhead()" },
+      },
+      messages: {
+        running: "John-Bot steht auf der Bühne …",
+        reset: "John-Bot ist wieder am Start.",
+        win: "Super, die Melodie ist perfekt!",
+        crash: "Autsch! John-Bot ist gegen eine Wand gestoßen.",
+        actionfail: "—",
+        short: "John-Bot ist vor der Bühne stehen geblieben. Es fehlen Blöcke oder sie sind in der falschen Reihenfolge.",
+        faussenote: "Falsche Melodie! John-Bot ist auf der Bühne, aber Divi hat einen falschen oder fehlenden Klang gehört.",
         targets: (left) => `Es bleiben noch ${left}.`,
       },
     },
@@ -1418,6 +1459,32 @@ export default {
         consigne: "Zwei Platten, zwei Türen: Ronneys Platte öffnet Farahs Tür, und Farahs Platte öffnet Ronneys Tür. Ronney muss auf seiner Platte warten, bis Farah auf ihrer steht, und Farah muss warten, bis Ronney am Ziel ist. Du brauchst „ich bin Ronney“.",
       },
     },
+    chanteur: {
+      "01-do-re-mi": {
+        titre: "Drei Noten",
+        consigne: "Spiele die drei Noten der Vorlage beim Überqueren der Bühne: eine Note auf jedem Feld, dann rolle weiter.",
+      },
+      "02-quatre-fois": {
+        titre: "Viermal",
+        consigne: "Dieselbe Note viermal. Schreibe sie nicht viermal: Nutze eine Schleife.",
+      },
+      "03-deux-notes": {
+        titre: "Zwei Noten",
+        consigne: "Zwei Noten, immer wieder. Setze beide Noten in die Schleife.",
+      },
+      "04-la-couleur-des-notes": {
+        titre: "Die Farbe der Noten",
+        consigne: "Goldene Felder spielen die erste Note der Vorlage, die anderen Felder die zweite. Sieh dir das Feld an, bevor du spielst.",
+      },
+      "05-le-sonar": {
+        titre: "Das Sonar",
+        consigne: "John-Bot piept jedes Mal, wenn eine Wand den Weg versperrt, und biegt dann rechts ab. Nutze den Geräusch-Block.",
+      },
+      "06-la-fausse-note": {
+        titre: "Die falsche Note",
+        consigne: "Divi hat die Noten in John-Bots Programm vertauscht: Goldene und normale Felder sind verkehrt herum. Finde den Fehler. Drücke „Startprogramm“, um es zurückzubekommen.",
+      },
+    },
   },
   // parcours
   parcours: {
@@ -1444,6 +1511,10 @@ export default {
     "l-equipe-techeroes": {
       titre: "Das TecHeroes-Team",
       description: "Sechs Helden, sechs Ideen: Freunde führen, malen, addieren, Fälschungen erkennen, kochen und reparieren. Ein Weg durch die neuen Welten, am Ende mit einem Fehler zum Beheben.",
+    },
+    "nouvelles-facons-de-coder": {
+      titre: "Neue Arten zu programmieren",
+      description: "Nicht nur laufen: auf einem Band sortieren, in jeder Runde reagieren, sich von Tag zu Tag erinnern, Muster weben, ein Programm für zwei Helden teilen und Musik spielen. Neun Welten, neun Denkweisen.",
     },
   },
   // liens extérieurs de l'accueil

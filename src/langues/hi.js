@@ -58,7 +58,7 @@ export default {
     winParcours: "रास्ता पूरा हुआ, शाबाश!",
     stepDone: "पूरा हुआ",
     start: "शुरू करो",
-    notions: { sequence: "क्रम", orientation: "मुड़ना", duree: "स्वर की लंबाई", boucle: "लूप", motif: "दोहराने वाला पैटर्न", action: "काम करना", condition: "शर्त", imbrication: "शर्त के अंदर शर्त", parallele: "एक साथ", etat: "वाद्य यंत्र", creation: "अपनी रचना", debogage: "डीबगिंग", variable: "चर", fonction: "फ़ंक्शन", logique: "तर्क", calcul: "अंकगणित", algorithme: "एल्गोरिदम", evenement: "घटना" },
+    notions: { sequence: "क्रम", orientation: "मुड़ना", duree: "स्वर की लंबाई", boucle: "लूप", motif: "दोहराने वाला पैटर्न", action: "काम करना", condition: "शर्त", imbrication: "शर्त के अंदर शर्त", parallele: "एक साथ", etat: "वाद्य यंत्र", creation: "अपनी रचना", debogage: "डीबगिंग", variable: "चर", fonction: "फ़ंक्शन", logique: "तर्क", calcul: "अंकगणित", algorithme: "एल्गोरिदम", evenement: "घटना", son: "ध्वनि" },
     credit: "BlockHeroes · ब्लॉक एडिटर: Blockly (Apache 2.0 लाइसेंस), बिना बदलाव के। खेल की तस्वीरें, लेवल और कोड मौलिक हैं।",
     creer: {
       carte: { titre: "भूलभुलैया बनाओ", accroche: "अपनी भूलभुलैया बनाओ, ब्लॉक से हल करो और किसी दोस्त को भेजो।", bouton: "बनाओ" },
@@ -73,6 +73,9 @@ export default {
       partage: { titre: (n) => `तुम्हारी भूलभुलैया ${n} ब्लॉक से चलती है!`, texte: "यह लिंक साझा करो: तुम्हारा दोस्त तुम्हारे ब्लॉक की गिनती को हराने की कोशिश करेगा।", lien: "तुम्हारी भूलभुलैया का लिंक", copier: "लिंक कॉपी करो", copie: "कॉपी हो गया!" },
       invalide: "यह लिंक मान्य भूलभुलैया नहीं है।",
     },
+    son: { actif: "आवाज़ चालू", coupe: "आवाज़ बंद" },
+    ecouter: "नमूना सुनो",
+    sonCode: { note: "playNote", bruitage: "playSound" },
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
   blocs: {
@@ -85,6 +88,10 @@ export default {
       if: "अगर %1 तो %2 %3", ifHelp: "अंदर के ब्लॉक तभी चलाता है जब शर्त सही हो।",
       ifElse: "अगर %1 तो %2 %3 वरना %4 %5", ifElseHelp: "शर्त के हिसाब से ब्लॉक के दो समूहों में से एक चुनता है।",
       atGoal: "लक्ष्य पर", conditionHelp: "नायक और नक्शे के बारे में सही-या-गलत जाँच, जिसे “अगर” या लूप में लगाया जाता है।",
+      jouerNote: "नोट %1 बजाओ", jouerNoteAide: "सुर-माला का एक नोट बजाता है।",
+      notes: { do: "डो", re: "रे", mi: "मी", fa: "फ़ा", sol: "सोल", la: "ला", si: "सी", do2: "ऊँचा डो" },
+      bruitage: "ध्वनि %1 बजाओ", bruitageAide: "एक छोटी ध्वनि बजाता है।",
+      bruits: { bip: "बीप", succes: "सफलता", erreur: "त्रुटि", piece: "सिक्का", sifflet: "सीटी" },
     },
     crabe: {
       // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
@@ -288,6 +295,14 @@ export default {
       },
       start: "%1 हर बारी में",
       startHelp: "नीचे के ब्लॉक हर बारी में चलते हैं, पहले Ronney के लिए, फिर Farah के लिए।",
+    },
+    chanteur: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "John-Bot को गाना सिखाओ" },
+      avancer: "लुढ़को",
+      avancerAide: "John-Bot एक खाना आगे लुढ़कता है।",
+      jusqua: "मंच तक दोहराओ",
+      conditions: [["आगे रास्ता", "devant"], ["बाईं ओर रास्ता", "gauche"], ["दाईं ओर रास्ता", "droite"], ["यहाँ सुनहरा खाना", "doree"], ["आगे बाधा", "obstacle"]],
+      actions: {  },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -782,6 +797,32 @@ export default {
         actionfail: "—",
         short: "जुड़वाँ अपने लक्ष्य से पहले ही रुक गए। कुछ ब्लॉक कम हैं या गलत क्रम में हैं।",
         bloque: "अटक गए! पूरी बारी में कोई नहीं हिला: कोई हमेशा दूसरे का इंतज़ार कर रहा है।",
+        targets: (left) => `${left} बाकी हैं।`,
+      },
+    },
+    chanteur: {
+      titre: "गाने वाला रोबोट",
+      accroche: "मंच पार करो और ध्वनि ब्लॉक से ठीक वही धुन बजाओ: Divi आवाज़ों की नकल करती है, और एक गलत सुर से वह जीत जाती है।",
+      notions: ["ध्वनि", "लूप", "शर्तें"],
+      page: {
+        eyebrow: "गाने वाला रोबोट · कोडिंग मिशन",
+        headline: "John-Bot को प्रोग्राम करो",
+        intro: "John-Bot मंच पार करके Divi तक जाता है। रास्ते में उसे ऊपर दिखाई गई धुन (“नमूना सुनो” दबाओ) ध्वनि ब्लॉक से बजानी है। सही आवाज़ें सही क्रम में, वरना Divi की नकल जीत जाएगी!",
+        canvasLabel: "मंच: John-Bot, सुनहरे खाने, Divi और बजाने वाली धुन",
+      },
+      code: {
+        appels: { avancer: "roll();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();" },
+        arrivee: "atStage()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", doree: "goldenSquare()", obstacle: "obstacleAhead()" },
+      },
+      messages: {
+        running: "John-Bot मंच पर है…",
+        reset: "John-Bot फिर शुरुआत पर है।",
+        win: "शाबाश, धुन बिल्कुल सही है!",
+        crash: "आउच! John-Bot दीवार से टकरा गया।",
+        actionfail: "—",
+        short: "John-Bot मंच से पहले ही रुक गया। कुछ ब्लॉक कम हैं या गलत क्रम में हैं।",
+        faussenote: "गलत धुन! John-Bot मंच पर पहुँचा, पर Divi ने गलत या छूटी हुई आवाज़ सुनी।",
         targets: (left) => `${left} बाकी हैं।`,
       },
     },
@@ -1418,6 +1459,32 @@ export default {
         consigne: "दो प्लेटें, दो दरवाज़े: Ronney की प्लेट Farah का दरवाज़ा खोलती है और Farah की प्लेट Ronney का। Ronney को अपनी प्लेट पर तब तक रुकना है जब तक Farah अपनी प्लेट पर न पहुँचे, और Farah को तब तक रुकना है जब तक Ronney लक्ष्य पर न पहुँच जाए। तुम्हें “मैं Ronney हूँ” चाहिए होगा।",
       },
     },
+    chanteur: {
+      "01-do-re-mi": {
+        titre: "तीन सुर",
+        consigne: "मंच पार करते हुए नमूने के तीन सुर बजाओ: हर खाने पर एक सुर, फिर आगे बढ़ो।",
+      },
+      "02-quatre-fois": {
+        titre: "चार बार",
+        consigne: "वही सुर चार बार। उसे चार बार मत लिखो: लूप इस्तेमाल करो।",
+      },
+      "03-deux-notes": {
+        titre: "दो सुर",
+        consigne: "दो सुर, बार-बार। दोनों सुर लूप के अंदर रखो।",
+      },
+      "04-la-couleur-des-notes": {
+        titre: "सुरों का रंग",
+        consigne: "सुनहरे खाने नमूने का पहला सुर बजाते हैं, बाकी खाने दूसरा। बजाने से पहले खाना देखो।",
+      },
+      "05-le-sonar": {
+        titre: "सोनार",
+        consigne: "John-Bot हर बार बीप करता है जब दीवार रास्ता रोकती है, फिर दाएँ मुड़ता है। ध्वनि-प्रभाव ब्लॉक इस्तेमाल करो।",
+      },
+      "06-la-fausse-note": {
+        titre: "गलत सुर",
+        consigne: "Divi ने John-Bot के प्रोग्राम में सुर बदल दिए: सुनहरे और साधारण खाने उलटे हो गए। गलती ढूँढो। उसे वापस पाने के लिए “शुरुआती प्रोग्राम” दबाओ।",
+      },
+    },
   },
   // parcours
   parcours: {
@@ -1444,6 +1511,10 @@ export default {
     "l-equipe-techeroes": {
       titre: "TecHeroes टीम",
       description: "छह नायक, छह विचार: दोस्तों को ले जाना, रंगना, जोड़ना, झूठ पहचानना, खाना बनाना और मरम्मत करना। नई दुनियाओं से होकर एक रास्ता, अंत में ठीक करने के लिए एक बग।",
+    },
+    "nouvelles-facons-de-coder": {
+      titre: "कोड करने के नए तरीके",
+      description: "सिर्फ़ चलना नहीं: पट्टी पर छँटाई, हर बारी में प्रतिक्रिया, एक दिन से दूसरे दिन तक याद रखना, पैटर्न बुनना, दो नायकों के बीच एक प्रोग्राम बाँटना और संगीत बजाना। नौ दुनिया, सोचने के नौ तरीके।",
     },
   },
   // liens extérieurs de l'accueil

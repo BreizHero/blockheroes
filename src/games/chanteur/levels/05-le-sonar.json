@@ -1,0 +1,25 @@
+{
+  "carte": [
+    "#####",
+    "#R..#",
+    "###.#",
+    "#S..#",
+    "#####"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "tourner_droite",
+    "bruitage",
+    "jusqua",
+    "si_sinon"
+  ],
+  "meilleur": 5,
+  "max": 7,
+  "parametres": {
+    "sons": [
+      "*bip",
+      "*bip"
+    ]
+  }
+}

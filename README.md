@@ -21,7 +21,23 @@ Jeux inclus :
 | Le détecteur (7 niveaux) | Anna signale les faux messages (Mr. Brain Thief) | logique (et, ou, non), conditions, boucles |
 | La cuisine de Goki (7 niveaux) | Goki remplit son plateau d'aliments sains et laisse la malbouffe | variables, fonctions, conditions |
 
-Les six derniers univers viennent des personnages de TecHeroes (images dans `src/games/<jeu>/hero.png` et `villain.png`).
+Les six univers suivants viennent des personnages de TecHeroes (images dans `src/games/<jeu>/hero.png` et `villain.png`).
+
+Neuf autres jeux changent de mécanique (le héros ne fait plus seulement un trajet fixe) :
+
+| Jeu | Idée | Notions |
+|---|---|---|
+| Le robot aveugle (6 niveaux) | le même programme doit sortir de plusieurs labyrinthes (variantes de niveau, labyrinthes générés, défi du jour) | algorithmes, conditions, boucles |
+| Le tapis de tri (6) | le programme s'exécute pour chaque pièce qui défile (jeu par tours) | conditions, logique, variables |
+| La défense de Farah (6) | le programme est exécuté à chaque tour : règle de réaction, priorités, munitions | évènements, conditions |
+| Le métier à tisser de Maya (6) | automate cellulaire : la règle est exécutée pour chaque fil, reproduire un modèle (règles 90 et 30) | motifs, logique |
+| La course contre Atalanta (5) | le temps passe à chaque pas, attendre, détecter le danger devant | timing, conditions |
+| La semaine de Goki (5) | la journée type s'exécute chaque jour, les variables sont la mémoire d'un jour à l'autre | variables, conditions |
+| Les jumeaux (4) | deux héros, le même programme à tour de rôle, plaques et portes | coopération, conditions |
+| Le robot chanteur (6) | blocs de son : jouer une mélodie en traversant la scène | son, boucles, conditions |
+| Crée ton niveau (page `#creer`) | dessiner un labyrinthe, le résoudre, partager un lien `#partage/<code>` | création, tests |
+
+Le son est fabriqué par le navigateur (`src/platform/audio.js`, aucun fichier son) : retour sonore automatique (pas, action, échec, victoire), blocs « jouer la note » et « bruitage » communs à tous les jeux, bouton muet en haut de page.
 Ils partagent le dessin `src/platform/grid-renderer.js` : chaque jeu ne fournit que son « thème » (images, couleur, cases spéciales).
 Deux réglages de niveau utiles : `"cibles": "sv*"` (les caractères de la carte qui sont des objectifs dans ce niveau) et
 `"parametres": { "code": 7 }` (valeurs lues par les règles du jeu, par exemple le code d'un coffre).
@@ -219,7 +235,7 @@ Un parcours est un fichier JSON dans `src/parcours/` (ordre d'affichage = ordre 
 
 Adresses : `#parcours/premiers-pas` (la liste des étapes), `#parcours/premiers-pas/3` (la 4e étape).
 
-Parcours fournis : Premiers pas, Décider seul, Le grand voyage, La chasse aux bugs, Les super-pouvoirs du code et L'équipe TecHeroes (un niveau de chacun des six nouveaux univers).
+Parcours fournis : Premiers pas, Décider seul, Le grand voyage, La chasse aux bugs, Les super-pouvoirs du code, L'équipe TecHeroes (un niveau de chacun des six premiers nouveaux univers) et Nouvelles façons de coder (une étape de chaque nouvelle mécanique).
 
 ## Langues
 

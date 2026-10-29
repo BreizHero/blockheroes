@@ -1,0 +1,13 @@
+{
+  "etapes": [
+    {"jeu": "labyrinthe", "niveau": "02-droite-ou-gauche", "notion": "algorithme"},
+    {"jeu": "usine", "niveau": "03-rouge-ou-grande", "notion": "logique"},
+    {"jeu": "defense", "niveau": "03-tout-le-terrain", "notion": "evenement"},
+    {"jeu": "course", "niveau": "02-le-bon-moment", "notion": "condition"},
+    {"jeu": "semaine", "niveau": "04-un-jour-sur-deux", "notion": "variable"},
+    {"jeu": "metier", "niveau": "04-le-triangle-de-divi", "notion": "logique"},
+    {"jeu": "jumeaux", "niveau": "02-la-porte", "notion": "condition"},
+    {"jeu": "chanteur", "niveau": "04-la-couleur-des-notes", "notion": "son"},
+    {"jeu": "labyrinthe", "niveau": "06-le-robot-qui-tourne", "notion": "debogage"}
+  ]
+}

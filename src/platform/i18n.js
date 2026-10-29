@@ -49,6 +49,8 @@ export const textesDu = (obj) => {
     ...(paquet()?.jeux?.[obj.id] ?? paquet()?.liens?.[obj.id]),
   };
   const blocks = paquet()?.blocs?.[obj.id] ?? base().blocs[obj.id];
+  // noms de code des blocs de son (communs à tous les jeux) : ui.sonCode
+  if (textes.code) textes.code = { ...textes.code, communs: { ...base().ui.sonCode, ...paquet()?.ui?.sonCode } };
   return blocks ? { ...textes, blocks } : textes;
 };
 

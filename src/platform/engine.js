@@ -85,7 +85,7 @@ export function makeHelpers(level, rules) {
 export function simulate(level, program, rules, { maxSteps = level.maxSteps } = {}) {
   // case libre ? rules.isBlocked(caractère, x, y, état) : l'état permet des cases qui s'ouvrent et se ferment (portes à plaque)
   const passable = (x, y) => y >= 0 && y < level.rows && x >= 0 && x < level.cols && !rules.isBlocked(level.map[y][x], x, y, s);
-  const s = { x: level.start.x, y: level.start.y, dir: level.dir, ang: level.dir * 90, targets: new Set(level.targets) };
+  const s = { x: level.start.x, y: level.start.y, dir: level.dir, ang: level.dir * 90, targets: new Set(level.targets), sons: [] }; // sons : notes et bruitages joués, dans l'ordre
   rules.init?.(s, level); // état propre au jeu (ennemis, cellules, réserves…)
   const trace = [];
   const fail = (reason) => { const e = new Error(reason); e.reason = reason; throw e; };
@@ -201,6 +201,8 @@ export function simulate(level, program, rules, { maxSteps = level.maxSteps } = 
           if (trace.length === before) fail("boucle");
         }
         break;
+      case "jouer_note": s.sons.push(n.note); push("son", n, { note: n.note }); break; // blocs de son communs à tous les jeux
+      case "bruitage": s.sons.push(`*${n.bruit}`); push("son", n, { bruit: n.bruit }); break;
       case "si": if (cond(n.cond)) run(n.body); break;
       case "si_sinon": run(cond(n.cond) ? n.body : n.else); break;
       default: {
@@ -217,7 +219,8 @@ export function simulate(level, program, rules, { maxSteps = level.maxSteps } = 
       let tours = 0;
       while (!rules.play(s, api, () => run(program))) if (++tours >= (rules.maxRounds ?? 60)) fail("boucle");
     } else run(program);
-    outcome = atGoal() ? (s.targets.size ? "targets" : "win") : "short";
+    // verdict : une issue propre au jeu quand le héros est arrivé mais que ce n'est pas gagné (fausse note…)
+    outcome = atGoal() ? rules.verdict?.(s, level) ?? (s.targets.size ? "targets" : "win") : "short";
   } catch (e) {
     if (!e.reason) throw e;
     outcome = e.reason;

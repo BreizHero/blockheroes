@@ -68,7 +68,7 @@ export default {
     winParcours: "Маршрут пройден, молодец!",
     stepDone: "пройдено",
     start: "Начать",
-    notions: { sequence: "последовательность", orientation: "повороты", duree: "длительность нот", boucle: "цикл", motif: "повторяющийся узор", action: "действия", condition: "условие", imbrication: "вложенные условия", parallele: "одновременно", etat: "инструменты", creation: "свободное творчество", debogage: "отладка", variable: "переменная", fonction: "функция", logique: "логика", calcul: "арифметика", algorithme: "алгоритм", evenement: "событие" },
+    notions: { sequence: "последовательность", orientation: "повороты", duree: "длительность нот", boucle: "цикл", motif: "повторяющийся узор", action: "действия", condition: "условие", imbrication: "вложенные условия", parallele: "одновременно", etat: "инструменты", creation: "свободное творчество", debogage: "отладка", variable: "переменная", fonction: "функция", logique: "логика", calcul: "арифметика", algorithme: "алгоритм", evenement: "событие", son: "звук" },
     credit: "BlockHeroes · Редактор блоков: Blockly (лицензия Apache 2.0), без изменений. Рисунки, уровни и код игры — оригинальные.",
     creer: {
       carte: { titre: "Построй лабиринт", accroche: "Нарисуй свой лабиринт, реши его блоками и поделись с другом.", bouton: "Создать" },
@@ -83,6 +83,9 @@ export default {
       partage: { titre: (n) => `Твой лабиринт проходится блоками: ${n}!`, texte: "Поделись этой ссылкой: друг попробует превзойти твоё число блоков.", lien: "Ссылка на твой лабиринт", copier: "Скопировать ссылку", copie: "Скопировано!" },
       invalide: "Эта ссылка не ведёт на допустимый лабиринт.",
     },
+    son: { actif: "Звук включён", coupe: "Звук выключен" },
+    ecouter: "Послушать образец",
+    sonCode: { note: "playNote", bruitage: "playSound" },
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
   blocs: {
@@ -95,6 +98,10 @@ export default {
       if: "если %1 то %2 %3", ifHelp: "Выполняет блоки внутри, только если условие верно.",
       ifElse: "если %1 то %2 %3 иначе %4 %5", ifElseHelp: "Выбирает между двумя наборами блоков в зависимости от условия.",
       atGoal: "у цели", conditionHelp: "Проверка «да или нет» про героя и карту, которую вставляют в «если» или цикл.",
+      jouerNote: "сыграй ноту %1", jouerNoteAide: "Играет ноту гаммы.",
+      notes: { do: "до", re: "ре", mi: "ми", fa: "фа", sol: "соль", la: "ля", si: "си", do2: "высокое до" },
+      bruitage: "сыграй звук %1", bruitageAide: "Играет короткий звуковой эффект.",
+      bruits: { bip: "писк", succes: "успех", erreur: "ошибка", piece: "монета", sifflet: "свисток" },
     },
     crabe: {
       // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
@@ -298,6 +305,14 @@ export default {
       },
       start: "%1 на каждом ходу",
       startHelp: "Блоки ниже выполняются на каждом ходу, сначала для Ronney, потом для Farah.",
+    },
+    chanteur: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "научи John-Bot песне" },
+      avancer: "кати",
+      avancerAide: "John-Bot катится на одну клетку вперёд.",
+      jusqua: "повторяй до сцены",
+      conditions: [["путь впереди", "devant"], ["путь слева", "gauche"], ["путь справа", "droite"], ["здесь золотая клетка", "doree"], ["препятствие впереди", "obstacle"]],
+      actions: {  },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -792,6 +807,32 @@ export default {
         actionfail: "—",
         short: "Близнецы остановились, не дойдя до целей. Не хватает блоков, или они стоят не в том порядке.",
         bloque: "Застряли! За целый ход никто не двигался: кто-то вечно ждёт другого.",
+        targets: (left) => `Осталось: ${left}.`,
+      },
+    },
+    chanteur: {
+      titre: "Поющий робот",
+      accroche: "Пройди сцену и сыграй точную мелодию звуковыми блоками: Divi подражает голосам, и одна фальшивая нота даёт ей победу.",
+      notions: ["звук", "циклы", "условия"],
+      page: {
+        eyebrow: "Поющий робот · Задание по программированию",
+        headline: "Запрограммируй John-Bot",
+        intro: "John-Bot идёт через сцену к Divi. По пути он должен сыграть мелодию, показанную сверху (нажми «Послушать образец»), звуковыми блоками. Нужные звуки в нужном порядке, иначе победит подражание Divi!",
+        canvasLabel: "Сцена: John-Bot, золотые клетки, Divi и мелодия, которую нужно сыграть",
+      },
+      code: {
+        appels: { avancer: "roll();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();" },
+        arrivee: "atStage()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", doree: "goldenSquare()", obstacle: "obstacleAhead()" },
+      },
+      messages: {
+        running: "John-Bot на сцене…",
+        reset: "John-Bot снова в начале.",
+        win: "Отлично, мелодия безупречна!",
+        crash: "Ой! John-Bot врезался в стену.",
+        actionfail: "—",
+        short: "John-Bot остановился, не дойдя до сцены. Не хватает блоков, или они стоят не в том порядке.",
+        faussenote: "Неверная мелодия! John-Bot на сцене, но Divi услышала неверный или пропущенный звук.",
         targets: (left) => `Осталось: ${left}.`,
       },
     },
@@ -1428,6 +1469,32 @@ export default {
         consigne: "Две плиты, две двери: плита Ronney открывает дверь Farah, а плита Farah — дверь Ronney. Ronney должен ждать на своей плите, пока Farah не встанет на свою, а Farah — пока Ronney не дойдёт до цели. Тебе понадобится «я Ronney».",
       },
     },
+    chanteur: {
+      "01-do-re-mi": {
+        titre: "Три ноты",
+        consigne: "Сыграй три ноты образца, пересекая сцену: по одной ноте на каждой клетке, потом катись дальше.",
+      },
+      "02-quatre-fois": {
+        titre: "Четыре раза",
+        consigne: "Одна и та же нота четыре раза. Не пиши её четыре раза: используй цикл.",
+      },
+      "03-deux-notes": {
+        titre: "Две ноты",
+        consigne: "Две ноты снова и снова. Положи обе ноты внутрь цикла.",
+      },
+      "04-la-couleur-des-notes": {
+        titre: "Цвет нот",
+        consigne: "Золотые клетки играют первую ноту образца, остальные — вторую. Посмотри на клетку, прежде чем играть.",
+      },
+      "05-le-sonar": {
+        titre: "Сонар",
+        consigne: "John-Bot пищит каждый раз, когда стена преграждает путь, а затем поворачивает направо. Используй блок звукового эффекта.",
+      },
+      "06-la-fausse-note": {
+        titre: "Фальшивая нота",
+        consigne: "Divi поменяла ноты в программе John-Bot: золотые и обычные клетки перепутаны. Найди ошибку. Нажми «Начальная программа», чтобы вернуть её.",
+      },
+    },
   },
   // parcours
   parcours: {
@@ -1454,6 +1521,10 @@ export default {
     "l-equipe-techeroes": {
       titre: "Команда TecHeroes",
       description: "Шесть героев, шесть идей: вести друзей, рисовать, складывать, находить фальшивки, готовить и чинить. Путь через новые миры, в конце — ошибка, которую нужно исправить.",
+    },
+    "nouvelles-facons-de-coder": {
+      titre: "Новые способы программировать",
+      description: "Не только ходить: сортировать на ленте, реагировать на каждом ходу, помнить от дня ко дню, ткать узоры, делить программу между двумя героями и играть музыку. Девять миров — девять способов мыслить.",
     },
   },
   // liens extérieurs de l'accueil

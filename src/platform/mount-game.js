@@ -22,6 +22,7 @@ import { chargerProgramme } from "./depart.js";
 import { simulateAll } from "./engine.js";
 import { createAnimator } from "./animator.js";
 import { createStorage } from "./storage.js";
+import { audio } from "./audio.js";
 import { gameTemplate, collectRefs, STAR } from "./ui/template.js";
 import { messages } from "./ui/messages.js";
 import { brancherParcours } from "./parcours.js";
@@ -88,11 +89,12 @@ export function mountGame(root, game, options = {}) {
   const renderer = game.createRenderer($.stage);
   const animator = createAnimator({
     speed: reduceMotion ? 2 : 1,
-    onStep: (st) => ws.highlightBlock(st.id),
+    onStep: (st) => { ws.highlightBlock(st.id); audio.pas(st, rang++); },
     onFinish: finishRun,
     onScene: (lv) => renderer.setLevel(lv), // autre carte du même niveau (variantes)
   });
 
+  let rang = 0; // rang du pas joué (les pas montent sur une gamme)
   let progress = storage.getProgress();
   let index = 0;
   let level = levels[0];
@@ -148,10 +150,12 @@ export function mountGame(root, game, options = {}) {
     }
     const program = currentProgram();
     if (!startBlock()?.getNextBlock()) { setFeedback(MESSAGES.empty, "bad"); return; }
+    rang = 0;
     animator.play(level, simulateAll(level, program, game.rules));
     setRunning(true);
     setFeedback(say.running);
   });
+  $.ecouter.addEventListener("click", () => audio.ecouter(level.params.sons));
   $.reset.addEventListener("click", () => {
     animator.stop(); setRunning(false); animator.reset(level); setFeedback(say.reset);
   });
@@ -169,6 +173,7 @@ export function mountGame(root, game, options = {}) {
 
   function finishRun(result) {
     setRunning(false);
+    audio.fin(result.outcome === "win");
     if (result.outcome !== "win") {
       animator.view.flash = 0;
       const msg = result.outcome === "boucle" ? MESSAGES.boucle
@@ -236,6 +241,7 @@ export function mountGame(root, game, options = {}) {
     renderer.setLevel(level);
 
     $.depart.hidden = !level.depart;
+    $.ecouter.hidden = !level.params.sons; // niveau de mélodie : on peut écouter le modèle
     Blockly.Events.disable();
     ws.clear();
     const saved = storage.getProgram(level.id);

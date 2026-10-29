@@ -67,7 +67,7 @@ export default {
     winParcours: "اكتمل المسار، أحسنت!",
     stepDone: "مكتملة",
     start: "ابدأ",
-    notions: { sequence: "التسلسل", orientation: "الاستدارة", duree: "مدة النغمات", boucle: "الحلقة", motif: "النمط المتكرر", action: "الفعل", condition: "الشرط", imbrication: "الشروط المتداخلة", parallele: "في الوقت نفسه", etat: "الآلات الموسيقية", creation: "الإبداع الحر", debogage: "تصحيح الأخطاء", variable: "متغيّر", fonction: "دالة", logique: "المنطق", calcul: "الحساب", algorithme: "خوارزمية", evenement: "حدث" },
+    notions: { sequence: "التسلسل", orientation: "الاستدارة", duree: "مدة النغمات", boucle: "الحلقة", motif: "النمط المتكرر", action: "الفعل", condition: "الشرط", imbrication: "الشروط المتداخلة", parallele: "في الوقت نفسه", etat: "الآلات الموسيقية", creation: "الإبداع الحر", debogage: "تصحيح الأخطاء", variable: "متغيّر", fonction: "دالة", logique: "المنطق", calcul: "الحساب", algorithme: "خوارزمية", evenement: "حدث", son: "صوت" },
     credit: "BlockHeroes · محرر اللبنات: Blockly (رخصة Apache 2.0)، دون تعديل. رسوم اللعبة ومستوياتها وشيفرتها أصلية.",
     creer: {
       carte: { titre: "ابنِ متاهة", accroche: "ارسم متاهتك بنفسك، وحلّها بالكتل، وشاركها مع صديق.", bouton: "أنشئ" },
@@ -82,6 +82,9 @@ export default {
       partage: { titre: (n) => `تعمل متاهتك بـ ${n} من الكتل!`, texte: "شارك هذا الرابط: سيحاول صديقك تحسين عدد كتلك.", lien: "رابط متاهتك", copier: "انسخ الرابط", copie: "تم النسخ!" },
       invalide: "هذا الرابط ليس متاهة صالحة.",
     },
+    son: { actif: "الصوت مفعّل", coupe: "الصوت مكتوم" },
+    ecouter: "استمع إلى النموذج",
+    sonCode: { note: "playNote", bruitage: "playSound" },
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
   blocs: {
@@ -94,6 +97,10 @@ export default {
       if: "إذا %1 إذن %2 %3", ifHelp: "ينفّذ اللبنات التي بداخله فقط إذا كان الشرط صحيحًا.",
       ifElse: "إذا %1 إذن %2 %3 وإلا %4 %5", ifElseHelp: "يختار بين مجموعتين من اللبنات حسب الشرط.",
       atGoal: "عند الهدف", conditionHelp: "اختبار صحيح أو خطأ حول البطل والخريطة، يُوصَل بكتلة «إذا» أو بحلقة.",
+      jouerNote: "اعزف النغمة %1", jouerNoteAide: "يعزف نغمة من السلم الموسيقي.",
+      notes: { do: "دو", re: "ري", mi: "مي", fa: "فا", sol: "صول", la: "لا", si: "سي", do2: "دو عالٍ" },
+      bruitage: "شغّل الصوت %1", bruitageAide: "يشغّل مؤثرًا صوتيًا قصيرًا.",
+      bruits: { bip: "صوت تنبيه", succes: "نجاح", erreur: "خطأ", piece: "عملة", sifflet: "صفارة" },
     },
     crabe: {
       // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
@@ -297,6 +304,14 @@ export default {
       },
       start: "%1 في كل دور",
       startHelp: "تعمل الكتل أدناه في كل دور، أولًا لـRonney ثم لـFarah.",
+    },
+    chanteur: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم John-Bot أغنية" },
+      avancer: "تدحرج",
+      avancerAide: "يتدحرج John-Bot مربعًا واحدًا إلى الأمام.",
+      jusqua: "كرّر حتى المسرح",
+      conditions: [["طريق أمامك", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["مربع ذهبي هنا", "doree"], ["عائق أمامك", "obstacle"]],
+      actions: {  },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -791,6 +806,32 @@ export default {
         actionfail: "—",
         short: "توقف التوأمان قبل هدفيهما. هناك كتل ناقصة أو ليست بالترتيب الصحيح.",
         bloque: "علقا! لم يتحرك أحد خلال دور كامل: أحدهما ينتظر الآخر إلى الأبد.",
+        targets: (left) => `بقي ${left}.`,
+      },
+    },
+    chanteur: {
+      titre: "الروبوت المغنّي",
+      accroche: "اعبر المسرح واعزف اللحن بدقة بكتل الصوت: تقلّد Divi الأصوات، ونغمة خاطئة واحدة تجعلها تفوز.",
+      notions: ["الصوت", "الحلقات", "الشروط"],
+      page: {
+        eyebrow: "الروبوت المغنّي · مهمة برمجة",
+        headline: "برمج John-Bot",
+        intro: "يعبر John-Bot المسرح إلى Divi. وفي الطريق عليه أن يعزف اللحن المعروض في الأعلى (اضغط «استمع إلى النموذج») بكتل الصوت. الأصوات الصحيحة بالترتيب الصحيح، وإلا فازت تقليدات Divi!",
+        canvasLabel: "المسرح: John-Bot والمربعات الذهبية وDivi واللحن المطلوب",
+      },
+      code: {
+        appels: { avancer: "roll();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();" },
+        arrivee: "atStage()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", doree: "goldenSquare()", obstacle: "obstacleAhead()" },
+      },
+      messages: {
+        running: "John-Bot على المسرح…",
+        reset: "عاد John-Bot إلى نقطة البداية.",
+        win: "أحسنت، اللحن مثالي!",
+        crash: "آخ! اصطدم John-Bot بجدار.",
+        actionfail: "—",
+        short: "توقف John-Bot قبل المسرح. هناك كتل ناقصة أو ليست بالترتيب الصحيح.",
+        faussenote: "لحن خاطئ! وصل John-Bot إلى المسرح لكن Divi سمعت صوتًا خاطئًا أو ناقصًا.",
         targets: (left) => `بقي ${left}.`,
       },
     },
@@ -1427,6 +1468,32 @@ export default {
         consigne: "لوحتان وبابان: لوحة Ronney تفتح باب Farah، ولوحة Farah تفتح باب Ronney. على Ronney الانتظار على لوحته حتى تقف Farah على لوحتها، وعلى Farah الانتظار حتى يصل Ronney إلى الهدف. ستحتاج إلى «أنا Ronney».",
       },
     },
+    chanteur: {
+      "01-do-re-mi": {
+        titre: "ثلاث نغمات",
+        consigne: "اعزف نغمات النموذج الثلاث أثناء عبور المسرح: نغمة على كل مربع ثم تابع التدحرج.",
+      },
+      "02-quatre-fois": {
+        titre: "أربع مرات",
+        consigne: "النغمة نفسها أربع مرات. لا تكتبها أربع مرات: استعمل حلقة.",
+      },
+      "03-deux-notes": {
+        titre: "نغمتان",
+        consigne: "نغمتان مرة بعد مرة. ضع النغمتين داخل الحلقة.",
+      },
+      "04-la-couleur-des-notes": {
+        titre: "لون النغمات",
+        consigne: "تعزف المربعات الذهبية أول نغمة في النموذج، وباقي المربعات النغمة الثانية. انظر إلى المربع قبل أن تعزف.",
+      },
+      "05-le-sonar": {
+        titre: "السونار",
+        consigne: "يصدر John-Bot صفيرًا كلما سدّ جدار الطريق ثم ينعطف يمينًا. استعمل كتلة المؤثر الصوتي.",
+      },
+      "06-la-fausse-note": {
+        titre: "النغمة الخاطئة",
+        consigne: "بدّلت Divi النغمات في برنامج John-Bot: المربعات الذهبية والعادية معكوسة. ابحث عن الخطأ. اضغط «البرنامج الأولي» لاسترجاعه.",
+      },
+    },
   },
   // parcours
   parcours: {
@@ -1453,6 +1520,10 @@ export default {
     "l-equipe-techeroes": {
       titre: "فريق TecHeroes",
       description: "ستة أبطال وست أفكار: قيادة الأصدقاء والرسم والجمع وكشف الرسائل الكاذبة والطبخ والإصلاح. طريق عبر العوالم الجديدة ينتهي بخطأ يجب إصلاحه.",
+    },
+    "nouvelles-facons-de-coder": {
+      titre: "طرق جديدة للبرمجة",
+      description: "ليس المشي فقط: الفرز على سير، والتفاعل في كل دور، والتذكّر من يوم إلى آخر، ونسج الأنماط، ومشاركة برنامج بين بطلين، وعزف الموسيقى. تسعة عوالم وتسع طرق للتفكير.",
     },
   },
   // liens extérieurs de l'accueil

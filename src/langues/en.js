@@ -58,7 +58,7 @@ export default {
     winParcours: "Path complete, well done!",
     stepDone: "completed",
     start: "Start",
-    notions: { sequence: "sequence", orientation: "turning", duree: "note lengths", boucle: "loop", motif: "repeating pattern", action: "acting", condition: "condition", imbrication: "nested conditions", parallele: "at the same time", etat: "instruments", creation: "free creation", debogage: "debugging", variable: "variable", fonction: "function", logique: "logic", calcul: "arithmetic", algorithme: "algorithm", evenement: "event" },
+    notions: { sequence: "sequence", orientation: "turning", duree: "note lengths", boucle: "loop", motif: "repeating pattern", action: "acting", condition: "condition", imbrication: "nested conditions", parallele: "at the same time", etat: "instruments", creation: "free creation", debogage: "debugging", variable: "variable", fonction: "function", logique: "logic", calcul: "arithmetic", algorithme: "algorithm", evenement: "event", son: "sound" },
     credit: "BlockHeroes · Block editor: Blockly (Apache 2.0 license), unmodified. Original game artwork, levels and code.",
     creer: {
       carte: { titre: "Build a maze", accroche: "Draw your own maze, solve it with blocks, and share it with a friend.", bouton: "Create" },
@@ -73,6 +73,9 @@ export default {
       partage: { titre: (n) => `Your maze works with ${n} block${n > 1 ? "s" : ""}!`, texte: "Share this link: your friend will try to beat your number of blocks.", lien: "Link to your maze", copier: "Copy the link", copie: "Copied!" },
       invalide: "This link is not a valid maze.",
     },
+    son: { actif: "Sound on", coupe: "Sound off" },
+    ecouter: "Listen to the model",
+    sonCode: { note: "playNote", bruitage: "playSound" },
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
   blocs: {
@@ -85,6 +88,10 @@ export default {
       if: "if %1 then %2 %3", ifHelp: "Runs the blocks inside only if the condition is true.",
       ifElse: "if %1 then %2 %3 else %4 %5", ifElseHelp: "Chooses between two sets of blocks depending on the condition.",
       atGoal: "at the goal", conditionHelp: "A true-or-false test about the hero and the map, to plug into an “if” or a loop.",
+      jouerNote: "play note %1", jouerNoteAide: "Plays a note of the scale.",
+      notes: { do: "C", re: "D", mi: "E", fa: "F", sol: "G", la: "A", si: "B", do2: "high C" },
+      bruitage: "play sound %1", bruitageAide: "Plays a short sound effect.",
+      bruits: { bip: "beep", succes: "success", erreur: "error", piece: "coin", sifflet: "whistle" },
     },
     crabe: {
       // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
@@ -288,6 +295,14 @@ export default {
       },
       start: "%1 at every turn",
       startHelp: "The blocks below run at every turn, first for Ronney, then for Farah.",
+    },
+    chanteur: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach John-Bot a song" },
+      avancer: "roll",
+      avancerAide: "John-Bot rolls one square forward.",
+      jusqua: "repeat until the stage",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["golden square here", "doree"], ["obstacle ahead", "obstacle"]],
+      actions: {  },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -782,6 +797,32 @@ export default {
         actionfail: "—",
         short: "The twins stopped before reaching their goals. Some blocks are missing, or they are in the wrong order.",
         bloque: "Stuck! Nobody moved during a whole turn: someone is waiting for the other forever.",
+        targets: (left) => `${left} left.`,
+      },
+    },
+    chanteur: {
+      titre: "The Singing Robot",
+      accroche: "Cross the stage and play the exact melody with sound blocks: Divi imitates voices, and one wrong note makes her win.",
+      notions: ["sound", "loops", "conditions"],
+      page: {
+        eyebrow: "The Singing Robot · Coding mission",
+        headline: "Program John-Bot",
+        intro: "John-Bot crosses the stage to Divi. On the way he must play the melody shown at the top (press “Listen to the model”) with the sound blocks. The right sounds in the right order, or Divi’s imitation wins!",
+        canvasLabel: "The stage: John-Bot, the golden squares, Divi and the melody to play",
+      },
+      code: {
+        appels: { avancer: "roll();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();" },
+        arrivee: "atStage()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", doree: "goldenSquare()", obstacle: "obstacleAhead()" },
+      },
+      messages: {
+        running: "John-Bot is on stage…",
+        reset: "John-Bot is back at the start.",
+        win: "Well done, the melody is perfect!",
+        crash: "Ouch! John-Bot bumped into a wall.",
+        actionfail: "—",
+        short: "John-Bot stopped before the stage. Some blocks are missing, or they are in the wrong order.",
+        faussenote: "Wrong melody! John-Bot reached the stage, but Divi heard a wrong or missing sound.",
         targets: (left) => `${left} left.`,
       },
     },
@@ -1418,6 +1459,32 @@ export default {
         consigne: "Two plates, two doors: Ronney’s plate opens Farah’s door, and Farah’s plate opens Ronney’s door. Ronney must wait on his plate until Farah is on hers, and Farah must wait until Ronney is at the goal. You will need “I am Ronney”.",
       },
     },
+    chanteur: {
+      "01-do-re-mi": {
+        titre: "Three notes",
+        consigne: "Play the three notes of the model while crossing the stage: one note on each square, then roll on.",
+      },
+      "02-quatre-fois": {
+        titre: "Four times",
+        consigne: "The same note four times. Don’t write it four times: use a loop.",
+      },
+      "03-deux-notes": {
+        titre: "Two notes",
+        consigne: "Two notes, over and over. Put both notes inside the loop.",
+      },
+      "04-la-couleur-des-notes": {
+        titre: "The color of the notes",
+        consigne: "Golden squares play the first note of the model, the other squares the second one. Look at the square before you play.",
+      },
+      "05-le-sonar": {
+        titre: "The sonar",
+        consigne: "John-Bot beeps each time a wall blocks the way, then turns right. Use the sound effect block.",
+      },
+      "06-la-fausse-note": {
+        titre: "The wrong note",
+        consigne: "Divi swapped the notes in John-Bot’s program: golden squares and plain squares are the wrong way round. Find the bug. Press “Starting program” to get it back.",
+      },
+    },
   },
   // parcours
   parcours: {
@@ -1444,6 +1511,10 @@ export default {
     "l-equipe-techeroes": {
       titre: "The TecHeroes team",
       description: "Six heroes, six ideas: lead the friends, paint, add up, spot the fakes, cook and repair. A path across the new universes, ending with a bug to fix.",
+    },
+    "nouvelles-facons-de-coder": {
+      titre: "New ways to code",
+      description: "Not just walking: sort on a belt, react at every turn, remember from day to day, weave patterns, share a program between two heroes and play music. Nine worlds, nine ways to think.",
     },
   },
   // liens extérieurs de l'accueil

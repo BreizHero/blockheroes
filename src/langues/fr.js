@@ -60,7 +60,7 @@ export default {
     winParcours: "Parcours terminé, bravo !",
     stepDone: "réussie",
     start: "Commencer",
-    notions: { sequence: "séquence", orientation: "s’orienter", duree: "durées", boucle: "boucle", motif: "motif qui se répète", action: "agir", condition: "condition", imbrication: "conditions imbriquées", parallele: "en même temps", etat: "instruments", creation: "création libre", debogage: "débogage", variable: "variable", fonction: "fonction", logique: "logique", calcul: "calcul", algorithme: "algorithme", evenement: "évènement" },
+    notions: { sequence: "séquence", orientation: "s’orienter", duree: "durées", boucle: "boucle", motif: "motif qui se répète", action: "agir", condition: "condition", imbrication: "conditions imbriquées", parallele: "en même temps", etat: "instruments", creation: "création libre", debogage: "débogage", variable: "variable", fonction: "fonction", logique: "logique", calcul: "calcul", algorithme: "algorithme", evenement: "évènement", son: "son" },
     credit: "BlockHeroes · Éditeur de blocs : Blockly (licence Apache 2.0), non modifié. Dessins, niveaux et code des jeux originaux.",
     creer: {
       carte: { titre: "Crée un labyrinthe", accroche: "Dessine ton propre labyrinthe, résous-le avec des blocs et partage-le avec un ami.", bouton: "Créer" },
@@ -75,6 +75,9 @@ export default {
       partage: { titre: (n) => `Ton labyrinthe marche avec ${n} bloc${n > 1 ? "s" : ""} !`, texte: "Partage ce lien : ton ami essaiera de faire mieux que ton nombre de blocs.", lien: "Lien vers ton labyrinthe", copier: "Copier le lien", copie: "Copié !" },
       invalide: "Ce lien n’est pas un labyrinthe valide.",
     },
+    son: { actif: "Son activé", coupe: "Son coupé" },
+    ecouter: "Écouter le modèle",
+    sonCode: { note: "jouerNote", bruitage: "jouerBruitage" },
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
   blocs: {
@@ -87,6 +90,10 @@ export default {
       if: "si %1 alors %2 %3", ifHelp: "Fait les blocs à l’intérieur seulement si la condition est vraie.",
       ifElse: "si %1 alors %2 %3 sinon %4 %5", ifElseHelp: "Choisit entre deux suites de blocs selon la condition.",
       atGoal: "à l’arrivée", conditionHelp: "Un test vrai ou faux sur le héros et la carte, à brancher dans un « si » ou une boucle.",
+      jouerNote: "jouer la note %1", jouerNoteAide: "Joue une note de la gamme.",
+      notes: { do: "do", re: "ré", mi: "mi", fa: "fa", sol: "sol", la: "la", si: "si", do2: "do aigu" },
+      bruitage: "jouer le son %1", bruitageAide: "Joue un court bruitage.",
+      bruits: { bip: "bip", succes: "réussite", erreur: "erreur", piece: "pièce", sifflet: "sifflet" },
     },
     crabe: {
       // libellés des blocs officiels de Blockly (clés Blockly.Msg) propres à ce jeu
@@ -290,6 +297,14 @@ export default {
       },
       start: "%1 à chaque tour",
       startHelp: "Les blocs en dessous s’exécutent à chaque tour, d’abord pour Ronney, puis pour Farah.",
+    },
+    chanteur: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprends une chanson à John-Bot" },
+      avancer: "rouler",
+      avancerAide: "John-Bot roule d’une case vers l’avant.",
+      jusqua: "répéter jusqu’à la scène",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["case dorée ici", "doree"], ["obstacle devant", "obstacle"]],
+      actions: {  },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -793,6 +808,32 @@ export default {
         actionfail: "—",
         short: "Les jumeaux se sont arrêtés avant leurs arrivées. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
         bloque: "Bloqués ! Personne n’a bougé pendant un tour entier : quelqu’un attend l’autre pour toujours.",
+        targets: (left) => `Il en reste ${left}.`,
+      },
+    },
+    chanteur: {
+      titre: "Le robot chanteur",
+      accroche: "Traverse la scène et joue la mélodie exacte avec des blocs de son : Divi imite les voix, et une seule fausse note la fait gagner.",
+      notions: ["son", "boucles", "conditions"],
+      page: {
+        eyebrow: "Le robot chanteur · Mission de code",
+        headline: "Programme John-Bot",
+        intro: "John-Bot traverse la scène jusqu’à Divi. En chemin il doit jouer la mélodie affichée en haut (appuie sur « Écouter le modèle ») avec les blocs de son. Les bons sons dans le bon ordre, sinon l’imitation de Divi gagne !",
+        canvasLabel: "La scène : John-Bot, les cases dorées, Divi et la mélodie à jouer",
+      },
+      code: {
+        appels: { avancer: "rouler();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();" },
+        arrivee: "surLaScene()",
+        conditions: { devant: "cheminDevant()", gauche: "cheminAGauche()", droite: "cheminADroite()", doree: "caseDoree()", obstacle: "obstacleDevant()" },
+      },
+      messages: {
+        running: "John-Bot est sur scène…",
+        reset: "John-Bot est revenu au départ.",
+        win: "Bravo, la mélodie est parfaite !",
+        crash: "Aïe ! John-Bot s’est cogné contre un mur.",
+        actionfail: "—",
+        short: "John-Bot s’est arrêté avant la scène. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
+        faussenote: "Fausse mélodie ! John-Bot est sur la scène, mais Divi a entendu un son faux ou manquant.",
         targets: (left) => `Il en reste ${left}.`,
       },
     },
@@ -1429,6 +1470,32 @@ export default {
         consigne: "Deux plaques, deux portes : la plaque de Ronney ouvre la porte de Farah, et la plaque de Farah ouvre la porte de Ronney. Ronney doit attendre sur sa plaque que Farah soit sur la sienne, et Farah doit attendre que Ronney soit au but. Il te faudra « je suis Ronney ».",
       },
     },
+    chanteur: {
+      "01-do-re-mi": {
+        titre: "Trois notes",
+        consigne: "Joue les trois notes du modèle en traversant la scène : une note sur chaque case, puis avance.",
+      },
+      "02-quatre-fois": {
+        titre: "Quatre fois",
+        consigne: "La même note quatre fois. Ne l’écris pas quatre fois : utilise une boucle.",
+      },
+      "03-deux-notes": {
+        titre: "Deux notes",
+        consigne: "Deux notes, encore et encore. Mets les deux notes dans la boucle.",
+      },
+      "04-la-couleur-des-notes": {
+        titre: "La couleur des notes",
+        consigne: "Les cases dorées jouent la première note du modèle, les autres cases la deuxième. Regarde la case avant de jouer.",
+      },
+      "05-le-sonar": {
+        titre: "Le sonar",
+        consigne: "John-Bot fait un bip chaque fois qu’un mur barre la route, puis tourne à droite. Utilise le bloc de bruitage.",
+      },
+      "06-la-fausse-note": {
+        titre: "La fausse note",
+        consigne: "Divi a échangé les notes dans le programme de John-Bot : les cases dorées et les cases normales sont à l’envers. Trouve le bug. Appuie sur « Programme de départ » pour le retrouver.",
+      },
+    },
   },
   // parcours
   parcours: {
@@ -1455,6 +1522,10 @@ export default {
     "l-equipe-techeroes": {
       titre: "L’équipe TecHeroes",
       description: "Six héros, six idées : guider les amis, peindre, additionner, repérer les fausses infos, cuisiner et réparer. Un parcours à travers les nouveaux univers, avec un bug à corriger pour finir.",
+    },
+    "nouvelles-facons-de-coder": {
+      titre: "Nouvelles façons de coder",
+      description: "Pas seulement marcher : trier sur un tapis, réagir à chaque tour, se souvenir d’un jour à l’autre, tisser des motifs, partager un programme entre deux héros et jouer de la musique. Neuf mondes, neuf façons de réfléchir.",
     },
   },
   // liens extérieurs de l'accueil

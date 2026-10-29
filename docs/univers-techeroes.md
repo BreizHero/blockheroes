@@ -79,7 +79,9 @@ Images : l'utilisation des images des personnages (`Heroes Images/`, `Villains I
 
 ---
 
-# Blocs de son
+# Blocs de son (fait : voir `src/platform/audio.js`, le robot chanteur et le README)
+
+État : retour sonore automatique, blocs `jouer_note` et `bruitage` communs, bouton muet, niveaux de mélodie (jeu « chanteur »). Les jeux existants n'ont pas de blocs de son (décision : conservés tels quels). Restent possibles : sonar de proximité, débogage sonore, option « sous-titrage visuel » plus complète.
 
 ## Objectif
 Faire du son une sortie du programme, comme le mouvement : on l'entend en direct, il est testable, et il aide l'accessibilité (indice sonore).

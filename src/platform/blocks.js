@@ -4,6 +4,7 @@
 
 import { paquet, LANGUE_PAR_DEFAUT } from "./i18n.js";
 import { PAQUETS } from "../langues/index.js";
+import { NOMS_NOTES, NOMS_BRUITS } from "./audio.js";
 
 const FLAG = "data:image/svg+xml," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 3v18" stroke="#45993d" stroke-width="2.6" stroke-linecap="round"/><path d="M6 4c4-2 7 2 13 0v9c-6 2-9-2-13 0z" fill="#4cbf56" stroke="#45993d" stroke-width="1.2"/></svg>'
@@ -43,6 +44,9 @@ function definitions(v) {
     { type: "si", message0: c.if, args0: [{ type: "field_dropdown", name: "COND", options: conditions }, { type: "input_dummy" }, { type: "input_statement", name: "DO" }], ...stmt, style: "control_blocks", tooltip: c.ifHelp },
     // valeur booléenne pour les blocs officiels (si, tant que…) : mêmes conditions que les blocs « si » maison, plus « à l'arrivée »
     { type: "condition_jeu", message0: "%1", args0: [{ type: "field_dropdown", name: "COND", options: [...(conditions ?? []), [c.atGoal, "arrivee"]] }], output: "Boolean", style: "logic_blocks", tooltip: c.conditionHelp },
+    // blocs de son, communs à tous les jeux (proposés par le champ « blocs » d'un niveau)
+    { type: "jouer_note", message0: c.jouerNote, args0: [{ type: "field_dropdown", name: "NOTE", options: NOMS_NOTES.map((n) => [c.notes?.[n] ?? n, n]) }], ...stmt, style: "sound_blocks", tooltip: c.jouerNoteAide },
+    { type: "bruitage", message0: c.bruitage, args0: [{ type: "field_dropdown", name: "BRUIT", options: NOMS_BRUITS.map((n) => [c.bruits?.[n] ?? n, n]) }], ...stmt, style: "sound_blocks", tooltip: c.bruitageAide },
     { type: "si_sinon", message0: c.ifElse, args0: [{ type: "field_dropdown", name: "COND", options: conditions }, { type: "input_dummy" }, { type: "input_statement", name: "DO" }, { type: "input_dummy" }, { type: "input_statement", name: "ELSE" }], ...stmt, style: "control_blocks", tooltip: c.ifElseHelp },
   ];
   for (const [type, a] of Object.entries(v.actions ?? {})) {

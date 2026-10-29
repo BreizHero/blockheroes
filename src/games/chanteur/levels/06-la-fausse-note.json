@@ -1,0 +1,52 @@
+{
+  "carte": [
+    "#########",
+    "#Roo.o.S#",
+    "#########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "jouer_note",
+    "jusqua",
+    "si_sinon"
+  ],
+  "meilleur": 5,
+  "max": 7,
+  "parametres": {
+    "sons": [
+      "re",
+      "do",
+      "do",
+      "re",
+      "do",
+      "re"
+    ]
+  },
+  "depart": [
+    {
+      "type": "jusqua",
+      "body": [
+        {
+          "type": "si_sinon",
+          "cond": "doree",
+          "body": [
+            {
+              "type": "jouer_note",
+              "note": "re"
+            }
+          ],
+          "else": [
+            {
+              "type": "jouer_note",
+              "note": "do"
+            }
+          ]
+        },
+        {
+          "type": "avancer"
+        }
+      ]
+    }
+  ]
+}
