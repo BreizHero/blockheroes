@@ -1,0 +1,18 @@
+{
+  "carte": [
+    "#####",
+    "#M**#",
+    "#F.*#",
+    "#***#",
+    "#####"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "peindre",
+    "tourner_droite",
+    "repeter"
+  ],
+  "meilleur": 7,
+  "max": 8
+}

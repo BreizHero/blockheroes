@@ -58,7 +58,7 @@ export default {
     winParcours: "रास्ता पूरा हुआ, शाबाश!",
     stepDone: "पूरा हुआ",
     start: "शुरू करो",
-    notions: { sequence: "क्रम", orientation: "मुड़ना", duree: "स्वर की लंबाई", boucle: "लूप", motif: "दोहराने वाला पैटर्न", action: "काम करना", condition: "शर्त", imbrication: "शर्त के अंदर शर्त", parallele: "एक साथ", etat: "वाद्य यंत्र", creation: "अपनी रचना", debogage: "डीबगिंग", variable: "चर", fonction: "फ़ंक्शन" },
+    notions: { sequence: "क्रम", orientation: "मुड़ना", duree: "स्वर की लंबाई", boucle: "लूप", motif: "दोहराने वाला पैटर्न", action: "काम करना", condition: "शर्त", imbrication: "शर्त के अंदर शर्त", parallele: "एक साथ", etat: "वाद्य यंत्र", creation: "अपनी रचना", debogage: "डीबगिंग", variable: "चर", fonction: "फ़ंक्शन", logique: "तर्क", calcul: "अंकगणित" },
     credit: "BlockHeroes · ब्लॉक एडिटर: Blockly (Apache 2.0 लाइसेंस), बिना बदलाव के। खेल की तस्वीरें, लेवल और कोड मौलिक हैं।",
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
@@ -130,6 +130,66 @@ export default {
       sons: { boum: "बूम (बड़ा ड्रम)", tchak: "चाक (स्नेयर)", tss: "त्स्स (हाई-हैट)", clap: "ताली" },
       instruments: { piano: "पियानो", synthe: "सिंथ", xylophone: "ज़ाइलोफ़ोन", basse: "बेस" },
       durees: { "0.5": "½ ताल", 1: "1 ताल", 2: "2 ताल", 4: "4 ताल" },
+    },
+    atelier: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Jim को सिखाओ" },
+      avancer: "चलो",
+      avancerAide: "Jim एक खाना आगे चलता है।",
+      jusqua: "वर्कबेंच तक दोहराओ",
+      conditions: [["आगे रास्ता", "devant"], ["बाएँ रास्ता", "gauche"], ["दाएँ रास्ता", "droite"], ["यहाँ ढीला पेंच", "vis"], ["आगे शॉर्ट सर्किट", "court_circuit"]],
+      actions: {
+        visser: { label: "पेंच कसो", tooltip: "Jim के खाने का ढीला पेंच कसता है।" },
+      },
+    },
+    convoi: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "समूह को सिखाओ" },
+      avancer: "चलो",
+      avancerAide: "T-Fox एक खाना आगे चलता है।",
+      jusqua: "आश्रय तक दोहराओ",
+      conditions: [["आगे रास्ता", "devant"], ["बाएँ रास्ता", "gauche"], ["दाएँ रास्ता", "droite"], ["यहाँ दोस्त", "ami"], ["आगे बैरिकेड", "barricade"]],
+      actions: {
+        aider: { label: "दोस्त की मदद करो", tooltip: "T-Fox के खाने पर खड़े दोस्त की मदद करता है।" },
+      },
+    },
+    mira: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Mira को आकार सिखाओ" },
+      avancer: "चलो",
+      avancerAide: "Mira एक खाना आगे चलती है।",
+      jusqua: "पेंसिल तक दोहराओ",
+      conditions: [["आगे रास्ता", "devant"], ["बाएँ रास्ता", "gauche"], ["दाएँ रास्ता", "droite"], ["यहाँ नमूना", "modele"], ["आगे रुकावट", "obstacle"]],
+      actions: {
+        peindre: { label: "खाना रंगो", tooltip: "जिस खाने पर Mira खड़ी है उसे रंगता है।" },
+      },
+    },
+    coffre: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Matheo को सिखाओ" },
+      avancer: "चलो",
+      avancerAide: "Matheo एक खाना आगे चलता है।",
+      jusqua: "तिजोरी तक दोहराओ",
+      conditions: [["आगे रास्ता", "devant"], ["बाएँ रास्ता", "gauche"], ["दाएँ रास्ता", "droite"], ["यहाँ अंक", "chiffre"], ["सम अंक", "pair"], ["विषम अंक", "impair"], ["5 या उससे बड़ा अंक", "grand"], ["जोड़ पूरा", "assez"]],
+      actions: {
+        noter: { label: "अंक नोट करो", tooltip: "इस खाने का अंक जोड़ में जोड़ता है (सिर्फ़ एक बार)।" },
+      },
+    },
+    detecteur: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Anna को सिखाओ" },
+      avancer: "स्क्रॉल करो",
+      avancerAide: "Anna अगले संदेश पर जाती है।",
+      jusqua: "फ़ीड के अंत तक दोहराओ",
+      conditions: [["आगे रास्ता", "devant"], ["बाएँ रास्ता", "gauche"], ["दाएँ रास्ता", "droite"], ["बिना स्रोत", "sans_source"], ["बहुत शेयर किया गया", "tres_partage"]],
+      actions: {
+        signaler: { label: "संदेश रिपोर्ट करो", tooltip: "Anna के खाने के संदेश को झूठा बताकर रिपोर्ट करता है।" },
+      },
+    },
+    cuisine: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "रेसिपी लिखो" },
+      avancer: "चलो",
+      avancerAide: "Goki एक खाना आगे चलता है।",
+      jusqua: "मेज़ तक दोहराओ",
+      conditions: [["आगे रास्ता", "devant"], ["बाएँ रास्ता", "gauche"], ["दाएँ रास्ता", "droite"], ["यहाँ सेहतमंद खाना", "sain"], ["यहाँ जंक फ़ूड", "malbouffe"]],
+      actions: {
+        prendre: { label: "खाना उठाओ", tooltip: "Goki के खाने का खाना ट्रे में रखता है।" },
+      },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -292,6 +352,156 @@ export default {
         vide2: "तुम्हारा संगीत यहाँ दिखेगा",
         piste: (i) => `${i}`,
         pasDeSon: "इस डिवाइस पर आवाज़ नहीं चल सकती, लेकिन धुन का नक्शा फिर भी दिखता है।",
+      },
+    },
+    atelier: {
+      titre: "Jim की वर्कशॉप",
+      accroche: "Jim को मशीन ठीक करने में मदद करो: हर ढीला पेंच कसो और Buggster के बग से सावधान रहो।",
+      notions: ["क्रम", "डीबगिंग", "फ़ंक्शन"],
+      page: {
+        eyebrow: "Jim की वर्कशॉप · कोडिंग मिशन",
+        headline: "Jim को प्रोग्राम करो",
+        intro: "हरे झंडे के नीचे ब्लॉक जोड़ो: Jim मशीन के साथ चलता है, ढीले पेंच कसता है और वर्कबेंच तक पहुँचता है। Buggster ने कुछ प्रोग्राम बिगाड़ दिए हैं: बग ढूँढो और उसे ठीक करो।",
+        canvasLabel: "वर्कशॉप: Jim, ढीले पेंच, शॉर्ट सर्किट और वर्कबेंच",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", visser: "tightenScrew();" },
+        arrivee: "atWorkbench()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", vis: "looseScrewHere()", court_circuit: "shortCircuitAhead()" },
+      },
+      messages: {
+        running: "Jim तुम्हारा प्रोग्राम चला रहा है…",
+        reset: "Jim फिर शुरुआत पर है।",
+        win: "शाबाश, मशीन ठीक हो गई!",
+        crash: "आउच! Jim दीवार या Buggster के शॉर्ट सर्किट से टकरा गया।",
+        actionfail: "इस खाने में कोई ढीला पेंच नहीं है।",
+        short: "Jim वर्कबेंच तक पहुँचने से पहले रुक गया। कुछ ब्लॉक कम हैं, या वे गलत क्रम में हैं।",
+        targets: (left) => `Jim वर्कबेंच पर है, लेकिन अभी ${left} ${left > 1 ? "पेंच ढीले हैं" : "पेंच ढीला है"}।`,
+      },
+    },
+    convoi: {
+      titre: "काफ़िला",
+      accroche: "दोस्तों को आश्रय तक पहुँचाओ: T-Fox किसी को पीछे नहीं छोड़ता, चाहे Lord Me First रास्ता रोके।",
+      notions: ["लूप", "शर्तें", "वेरिएबल"],
+      page: {
+        eyebrow: "काफ़िला · कोडिंग मिशन",
+        headline: "T-Fox को प्रोग्राम करो",
+        intro: "हरे झंडे के नीचे ब्लॉक जोड़ो: T-Fox चलता है, मुड़ता है और पीछे रह गए हर दोस्त की मदद करता है, फिर आश्रय तक पहुँचता है। कोई भी पीछे नहीं छूटना चाहिए!",
+        canvasLabel: "नक्शा: T-Fox, मदद के इंतज़ार में दोस्त, Lord Me First की बैरिकेड और आश्रय",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", aider: "helpFriend();" },
+        arrivee: "atShelter()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", ami: "friendHere()", barricade: "barricadeAhead()" },
+      },
+      messages: {
+        running: "T-Fox तुम्हारा प्रोग्राम चला रहा है…",
+        reset: "T-Fox फिर शुरुआत पर है।",
+        win: "शाबाश, कोई पीछे नहीं छूटा!",
+        crash: "आउच! T-Fox दीवार या Lord Me First की बैरिकेड से टकरा गया।",
+        actionfail: "इस खाने में मदद के लिए कोई दोस्त नहीं है।",
+        short: "T-Fox आश्रय तक पहुँचने से पहले रुक गया। कुछ ब्लॉक कम हैं, या वे गलत क्रम में हैं।",
+        targets: (left) => `T-Fox आश्रय पहुँच गया, लेकिन ${left} ${left > 1 ? "दोस्त" : "दोस्त"} अभी पीछे ${left > 1 ? "हैं" : "है"}। किसी को पीछे मत छोड़ो!`,
+      },
+    },
+    mira: {
+      titre: "Mira की वर्कशॉप",
+      accroche: "Mira के कछुए से चित्र बनाओ: कम से कम ब्लॉक से नमूने को खाना-दर-खाना रंगो।",
+      notions: ["लूप", "फ़ंक्शन", "योजना"],
+      page: {
+        eyebrow: "Mira की वर्कशॉप · कोडिंग मिशन",
+        headline: "Mira को प्रोग्राम करो",
+        intro: "हरे झंडे के नीचे ब्लॉक जोड़ो: Mira चलती है और बिंदीदार नमूने के खाने रंगती है, फिर पेंसिल पर रुकती है। Atalanta बिना सोचे दौड़ती है: चलाने से पहले योजना बनाओ और कम ब्लॉक इस्तेमाल करो!",
+        canvasLabel: "ड्रॉइंग बोर्ड: Mira, बिंदीदार नमूना, रंगे हुए खाने और पेंसिल",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", peindre: "paintSquare();" },
+        arrivee: "atPencil()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", modele: "modelHere()", obstacle: "obstacleAhead()" },
+      },
+      messages: {
+        running: "Mira तुम्हारा प्रोग्राम चला रहा है…",
+        reset: "Mira फिर शुरुआत पर है।",
+        win: "शाबाश, चित्र पूरा हो गया!",
+        crash: "आउच! Mira दीवार या रुकावट से टकरा गई।",
+        actionfail: "यह खाना नमूने का हिस्सा नहीं है: यहाँ रंगने को कुछ नहीं है।",
+        short: "Mira पेंसिल तक पहुँचने से पहले रुक गई। कुछ ब्लॉक कम हैं, या वे गलत क्रम में हैं।",
+        targets: (left) => `Mira पेंसिल तक पहुँच गई, लेकिन नमूने के ${left} ${left > 1 ? "खाने" : "खाना"} अभी रंगे नहीं हैं।`,
+      },
+    },
+    coffre: {
+      titre: "अंकों की तिजोरी",
+      accroche: "रास्ते में मिलने वाले अंक नोट करो और तिजोरी खोलो: जोड़ ठीक कोड के बराबर होना चाहिए।",
+      notions: ["अंकगणित", "शर्तें", "तर्क"],
+      page: {
+        eyebrow: "अंकों की तिजोरी · कोडिंग मिशन",
+        headline: "Matheo को प्रोग्राम करो",
+        intro: "हरे झंडे के नीचे ब्लॉक जोड़ो: Matheo चलता है, अंक नोट करता है और तिजोरी तक पहुँचता है। तिजोरी तभी खुलती है जब नोट किए अंकों का जोड़ ठीक कोड के बराबर हो। 404-Evil Hacker की फ़ायरवॉल कुछ रास्ते रोकती हैं।",
+        canvasLabel: "तिजोरी का गलियारा: Matheo, अंक, फ़ायरवॉल और जोड़ व कोड वाली तिजोरी",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", noter: "noteDigit();" },
+        arrivee: "atVault()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", chiffre: "digitHere()", pair: "isEven()", impair: "isOdd()", grand: "isFiveOrMore()", assez: "totalReached()" },
+      },
+      messages: {
+        running: "Matheo तुम्हारा प्रोग्राम चला रहा है…",
+        reset: "Matheo फिर शुरुआत पर है।",
+        win: "शाबाश, तिजोरी खुल गई!",
+        crash: "आउच! Matheo दीवार या फ़ायरवॉल से टकरा गया।",
+        actionfail: "यहाँ नोट करने को कुछ नहीं है: कोई अंक नहीं है, या तुम उसे पहले ही नोट कर चुके हो।",
+        short: "तिजोरी बंद ही रही। Matheo को जोड़ ठीक कोड के बराबर रखकर वहाँ पहुँचना है।",
+        targets: (left) => `तिजोरी बंद रही: अभी ${left} और बाकी हैं।`,
+      },
+    },
+    detecteur: {
+      titre: "डिटेक्टर",
+      accroche: "फ़ीड स्क्रॉल करो और सिर्फ़ झूठे संदेशों को रिपोर्ट करो: कुछ करने से पहले संकेत जाँचो।",
+      notions: ["तर्क", "शर्तें", "लूप"],
+      page: {
+        eyebrow: "डिटेक्टर · कोडिंग मिशन",
+        headline: "Anna को प्रोग्राम करो",
+        intro: "हरे झंडे के नीचे ब्लॉक जोड़ो: Anna संदेश स्क्रॉल करती है और झूठे संदेशों को रिपोर्ट करती है। “?” का मतलब बिना स्रोत, तीर का मतलब बहुत ज़्यादा शेयर किया गया। सावधान: सच्चे संदेश को रिपोर्ट करना गलती है!",
+        canvasLabel: "फ़ीड: Anna, संकेतों वाले संदेश और फ़ीड का अंत",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", signaler: "flagMessage();" },
+        arrivee: "atEndOfFeed()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", sans_source: "noSource()", tres_partage: "widelyShared()" },
+      },
+      messages: {
+        running: "Anna तुम्हारा प्रोग्राम चला रहा है…",
+        reset: "Anna फिर शुरुआत पर है।",
+        win: "शाबाश, सभी झूठे संदेश रिपोर्ट हो गए!",
+        crash: "आउच! Anna दीवार या Mr. Brain Thief की स्क्रीन से टकरा गई।",
+        actionfail: "इस संदेश को रिपोर्ट नहीं करना चाहिए: तुमने सच्चे संदेश को रिपोर्ट कर दिया!",
+        short: "Anna फ़ीड के अंत तक पहुँचने से पहले रुक गई। कुछ ब्लॉक कम हैं, या वे गलत क्रम में हैं।",
+        targets: (left) => `Anna अंत तक पहुँच गई, लेकिन ${left} ${left > 1 ? "झूठे संदेश" : "झूठा संदेश"} बच निकले।`,
+      },
+    },
+    cuisine: {
+      titre: "Goki की रसोई",
+      accroche: "ट्रे में सेहतमंद खाना भरो, जंक फ़ूड छोड़ दो और सब कुछ मेज़ तक ले जाओ।",
+      notions: ["वेरिएबल", "फ़ंक्शन", "शर्तें"],
+      page: {
+        eyebrow: "Goki की रसोई · कोडिंग मिशन",
+        headline: "Goki को प्रोग्राम करो",
+        intro: "हरे झंडे के नीचे ब्लॉक जोड़ो: Goki रसोई में चलता है, सेहतमंद खाना (हरे सेब) उठाता है, जंक फ़ूड छोड़ता है और सब कुछ मेज़ तक ले जाता है।",
+        canvasLabel: "रसोई: Goki, सेहतमंद खाना, जंक फ़ूड और मेज़",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", prendre: "takeFood();" },
+        arrivee: "atTable()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", sain: "healthyHere()", malbouffe: "junkHere()" },
+      },
+      messages: {
+        running: "Goki तुम्हारा प्रोग्राम चला रहा है…",
+        reset: "Goki फिर शुरुआत पर है।",
+        win: "शाबाश, ट्रे संतुलित है!",
+        crash: "आउच! Goki दीवार से टकरा गया।",
+        actionfail: "यह सेहतमंद खाना नहीं है: Goki को इसे नहीं उठाना चाहिए!",
+        short: "Goki मेज़ तक पहुँचने से पहले रुक गया। कुछ ब्लॉक कम हैं, या वे गलत क्रम में हैं।",
+        targets: (left) => `मेज़ सज गई, लेकिन ट्रे में अभी ${left} ${left > 1 ? "सेहतमंद चीज़ें" : "सेहतमंद चीज़"} कम ${left > 1 ? "हैं" : "है"}।`,
       },
     },
   },
@@ -569,6 +779,194 @@ export default {
         consigne: "अब तुम्हारी बारी है संगीत बनाने की! सारे ब्लॉक यहाँ हैं। कम से कम 8 ताल लंबा संगीत बनाओ, जितने चाहो उतने ट्रैक के साथ।",
       },
     },
+    atelier: {
+      "01-une-vis-desserree": {
+        titre: "एक ढीला पेंच",
+        consigne: "Jim को वर्कबेंच तक पहुँचना है, लेकिन रास्ते में एक पेंच ढीला है। उस तक चलो, “पेंच कसो” ब्लॉक खींचो और आगे बढ़ो।",
+      },
+      "02-la-chaine-de-montage": {
+        titre: "असेंबली लाइन",
+        consigne: "चार पेंच, एक के बाद एक। वही ब्लॉक चार बार मत लिखो: उन्हें “दोहराओ” में रखो।",
+      },
+      "03-la-vis-trop-tot": {
+        titre: "बहुत जल्दी",
+        consigne: "यह प्रोग्राम पहले से लिखा है, लेकिन Jim पेंच बहुत जल्दी कसता है। इसे चलाओ, देखो Jim कहाँ खड़ा है, फिर ब्लॉक ठीक करो। “शुरुआती प्रोग्राम” बटन इसे वापस ले आता है।",
+      },
+      "04-la-boucle-trop-courte": {
+        titre: "छोटा लूप",
+        consigne: "Jim अपने लूप का एक चक्कर कम लगाता है। पता करो कौन सी संख्या गलत है और उसे ठीक करो।",
+      },
+      "05-le-mauvais-virage": {
+        titre: "गलत मोड़",
+        consigne: "Jim मोड़ पर गलत तरफ़ मुड़ता है और दीवार से टकराता है। कौन सा ब्लॉक बदलना चाहिए?",
+      },
+      "06-la-condition-a-l-envers": {
+        titre: "उल्टी शर्त",
+        consigne: "यह प्रोग्राम हर पेंच कसे और गलियारे पर चले, लेकिन एक जाँच उल्टी है। इसे चलाओ और देखो Jim क्या करता है।",
+      },
+      "07-la-vis-oubliee": {
+        titre: "भूला हुआ पेंच",
+        consigne: "फ़ंक्शन “tighten_screw” को चलना, पेंच कसना और फिर चलना चाहिए, लेकिन उसके अंदर एक ब्लॉक कम है। उसे एक बार ठीक करो तो तीनों कॉल ठीक हो जाते हैं।",
+      },
+      "08-le-grand-atelier": {
+        titre: "बड़ी वर्कशॉप",
+        consigne: "हर जगह पेंच, मोड़ वाला गलियारा और Buggster का शॉर्ट सर्किट। “वर्कबेंच तक दोहराओ”, “यदि यहाँ ढीला पेंच” और दिशा चुनने का इस्तेमाल करो।",
+      },
+    },
+    convoi: {
+      "01-un-ami-en-retard": {
+        titre: "पीछे रह गया दोस्त",
+        consigne: "एक दोस्त रास्ते में फँसा है। उस तक चलो, “दोस्त की मदद करो” खींचो और फिर सबको आश्रय तक ले जाओ।",
+      },
+      "02-deux-amis": {
+        titre: "दो दोस्त",
+        consigne: "दो दोस्त, एक ही क्रिया: चलो, मदद करो, चलो। उसे “दोहराओ” में रखो।",
+      },
+      "03-la-barricade": {
+        titre: "बैरिकेड",
+        consigne: "Lord Me First ने गलियारे में बैरिकेड लगा दी है। बगल का रास्ता लो, दोस्त की मदद करो और आश्रय पहुँचो। बाएँ और दाएँ इस पर निर्भर करते हैं कि T-Fox किधर देख रहा है।",
+      },
+      "04-l-escalier-des-amis": {
+        titre: "सीढ़ियाँ",
+        consigne: "हर सीढ़ी पर एक दोस्त! जो क्रिया दोहराती है उसे ढूँढो (चलो, मदद करो, दाएँ मुड़ो, चलो, बाएँ मुड़ो) और उसे दोहराओ।",
+      },
+      "05-un-oeil-sur-les-amis": {
+        titre: "दोस्तों पर नज़र",
+        consigne: "तुम्हें पहले से नहीं पता कि दोस्त कहाँ हैं। “यदि यहाँ दोस्त हो तो मदद करो” दोहराओ और आश्रय तक चलो।",
+      },
+      "06-le-labyrinthe-de-lord": {
+        titre: "Lord की भूलभुलैया",
+        consigne: "काफ़िला दाईं ओर से आता है और घुमावदार गलियारे पर चलना है। “आश्रय तक दोहराओ”, “यदि यहाँ दोस्त” और दिशा चुनना मिलाओ।",
+      },
+      "07-le-compte-est-bon": {
+        titre: "समूह गिनना",
+        consigne: "एक वेरिएबल “group” रखो जो मदद किए दोस्त गिने: 0 से शुरू करो, हर बार 1 जोड़ो और जब समूह में 3 हो जाएँ तो रुक जाओ।",
+      },
+      "08-la-fonction-du-convoi": {
+        titre: "काफ़िले का फ़ंक्शन",
+        consigne: "एक फ़ंक्शन “join_friend” लिखो (चलो, मदद करो, चलो), फिर हर दोस्त के लिए उसे बुलाओ और आश्रय पर खत्म करो।",
+      },
+    },
+    mira: {
+      "01-le-premier-trait": {
+        titre: "पहली रेखा",
+        consigne: "Mira की पेंसिल उस खाने को रंगती है जिस पर वह खड़ी है। बिंदीदार खाने तक चलो, “खाना रंगो” से उसे रंगो और फिर पेंसिल तक पहुँचो।",
+      },
+      "02-la-ligne": {
+        titre: "रेखा",
+        consigne: "एक कतार में पाँच खाने रंगने हैं। उसे पाँच बार लिखने की जगह “चलो, रंगो” दोहराओ।",
+      },
+      "03-l-escalier": {
+        titre: "सीढ़ियाँ",
+        consigne: "सीढ़ियाँ बनाओ: चलो, रंगो, दाएँ मुड़ो, चलो, रंगो, बाएँ मुड़ो। यह क्रिया दोहराती है! Atalanta दौड़ती है, इसलिए तुम्हारे पास सिर्फ़ 9 ब्लॉक हैं।",
+      },
+      "04-le-carre": {
+        titre: "वर्ग",
+        consigne: "वर्ग की रूपरेखा बनाओ: चार भुजाएँ। जो दोहराता है उसे ढूँढो और “दोहराओ” में रखो।",
+      },
+      "05-le-grand-cadre": {
+        titre: "बड़ा फ़्रेम",
+        consigne: "बड़ा वर्ग: हर भुजा में तीन खाने रंगने हैं। एक “दोहराओ” को दूसरे “दोहराओ” के अंदर रखो।",
+      },
+      "06-trois-carres": {
+        titre: "तीन वर्ग",
+        consigne: "एक फ़ंक्शन “draw_square” लिखो जो छोटा वर्ग रंगे, फिर उसे कतार में तीन बार बुलाओ।",
+      },
+      "07-le-carre-qui-deborde": {
+        titre: "बाहर निकलता वर्ग",
+        consigne: "Mira का वर्ग बंद नहीं होता: वह मुड़ना भूल जाती है और दीवार से टकराती है। कमी वाला ब्लॉक जोड़ो।",
+      },
+    },
+    coffre: {
+      "01-le-premier-code": {
+        titre: "पहला कोड",
+        consigne: "तिजोरी को कोड 7 चाहिए। अंकों पर चलो, हर एक को “अंक नोट करो” से नोट करो (2 + 5) और तिजोरी तक पहुँचो।",
+      },
+      "02-additionner": {
+        titre: "जोड़ना",
+        consigne: "तिजोरी को 15 चाहिए। सारे अंक रास्ते में हैं: “चलो, नोट करो” दोहराओ।",
+      },
+      "03-sauter-les-pairs": {
+        titre: "सम अंक छोड़ो",
+        consigne: "सिर्फ़ विषम अंक गिने जाते हैं: 1 + 3 + 5 + 7 = 16। “यदि विषम अंक” इस्तेमाल करो।",
+      },
+      "04-le-bon-total": {
+        titre: "सही जोड़",
+        consigne: "जोड़ पूरा होते ही रुक जाओ: “जोड़ पूरा” तक दोहराओ (कोड 9), फिर तिजोरी पर कदम रखो।",
+      },
+      "05-impair-et-grand": {
+        titre: "विषम और बड़ा",
+        consigne: "कोड 21 उन अंकों से बनता है जो विषम और साथ ही 5 या उससे बड़े हैं। दो जाँचें “और” से मिलाओ।",
+      },
+      "06-le-grand-coffre": {
+        titre: "बड़ी तिजोरी",
+        consigne: "घुमावदार गलियारा, एक फ़ायरवॉल और हर जगह अंक: सबको नोट करो (कोड 20) और गलियारे पर चलो।",
+      },
+      "07-le-code-faux": {
+        titre: "गलत कोड",
+        consigne: "प्रोग्राम सम अंक जोड़ता है, लेकिन तिजोरी को विषम अंक चाहिए (कोड 16)। गलत जाँच ढूँढो और ठीक करो।",
+      },
+    },
+    detecteur: {
+      "01-le-premier-faux": {
+        titre: "पहला झूठ",
+        consigne: "एक संदेश पर “?” और तीर है: वह झूठा है। उस तक स्क्रॉल करो और “संदेश रिपोर्ट करो” खींचो।",
+      },
+      "02-le-fil": {
+        titre: "फ़ीड",
+        consigne: "हर दूसरा संदेश झूठा है। “स्क्रॉल करो, रिपोर्ट करो, स्क्रॉल करो” दोहराओ।",
+      },
+      "03-tout-n-est-pas-faux": {
+        titre: "सब झूठ नहीं है",
+        consigne: "बिना स्रोत वाला या बहुत शेयर किया गया संदेश ज़रूरी नहीं कि झूठा हो: सिर्फ़ उन्हें रिपोर्ट करो जो दोनों हों। “और” इस्तेमाल करो।",
+      },
+      "04-ou-bien-ou-bien": {
+        titre: "एक संकेत काफ़ी है",
+        consigne: "इस बार कोई एक संदिग्ध संकेत काफ़ी है: बिना स्रोत या बहुत शेयर किया गया। “या” इस्तेमाल करो।",
+      },
+      "05-sans-source-mais-calme": {
+        titre: "बिना स्रोत, पर शांत",
+        consigne: "उन संदेशों को रिपोर्ट करो जिनका स्रोत नहीं है लेकिन जो बहुत शेयर नहीं हुए। “और” के साथ “नहीं” इस्तेमाल करो।",
+      },
+      "06-le-grand-fil": {
+        titre: "बड़ी फ़ीड",
+        consigne: "एक लंबी घुमावदार फ़ीड। बिना स्रोत और बहुत शेयर किए गए संदेश रिपोर्ट करो और रास्ते पर चलते रहो।",
+      },
+      "07-le-filtre-troue": {
+        titre: "छेद वाला फ़िल्टर",
+        consigne: "फ़िल्टर बहुत ज़्यादा संदेश रिपोर्ट करता है: जहाँ नियम में “और” है वहाँ वह “या” इस्तेमाल करता है। उसे ठीक करो।",
+      },
+    },
+    cuisine: {
+      "01-le-premier-fruit": {
+        titre: "पहला फल",
+        consigne: "Goki को एक सेहतमंद सेब मेज़ तक लाना है। उस तक चलो, “खाना उठाओ” खींचो और आगे बढ़ो।",
+      },
+      "02-le-panier": {
+        titre: "टोकरी",
+        consigne: "तीन सेब बराबर दूरी पर हैं। “चलो, उठाओ, चलो” दोहराओ।",
+      },
+      "03-pas-de-malbouffe": {
+        titre: "जंक फ़ूड नहीं",
+        consigne: "सेहतमंद खाना और जंक फ़ूड मिले हुए हैं। सिर्फ़ सेहतमंद खाना उठाओ: “यदि यहाँ सेहतमंद खाना हो तो उठाओ”।",
+      },
+      "04-les-portions": {
+        titre: "हिस्से",
+        consigne: "ट्रे में 3 हिस्से आते हैं। उन्हें वेरिएबल “portions” से गिनो: 0 से शुरू करो, Goki के खाना उठाने पर हर बार 1 जोड़ो और 3 पर रुक जाओ।",
+      },
+      "05-la-recette": {
+        titre: "रेसिपी",
+        consigne: "एक रेसिपी लिखो: फ़ंक्शन “pick_food” (चलो, उठाओ, दाएँ मुड़ो, चलो, उठाओ, बाएँ मुड़ो)। फिर उसे तीन बार बुलाओ।",
+      },
+      "06-le-marche": {
+        titre: "बाज़ार",
+        consigne: "रास्ते में जंक फ़ूड वाला लंबा घुमावदार बाज़ार। सिर्फ़ सेहतमंद खाना उठाओ और रास्ते पर चलो।",
+      },
+      "07-le-plat-incomplet": {
+        titre: "अधूरी थाली",
+        consigne: "Goki जंक फ़ूड उठाता है और सेहतमंद खाना छोड़ देता है: जाँच गलत है। उसे ठीक करो।",
+      },
+    },
   },
   // parcours
   parcours: {
@@ -591,6 +989,10 @@ export default {
     "la-chasse-aux-bugs": {
       titre: "बग की खोज",
       description: "हर प्रोग्राम पहले से लिखा है, पर उसमें एक बग है। उसे चलाओ, देखो कहाँ गड़बड़ होती है और ब्लॉक ठीक करो। केकड़ा, ड्रैगन, फ़ुटबॉल और अंतरिक्ष बारी-बारी से आते हैं।",
+    },
+    "l-equipe-techeroes": {
+      titre: "TecHeroes टीम",
+      description: "छह नायक, छह विचार: दोस्तों को ले जाना, रंगना, जोड़ना, झूठ पहचानना, खाना बनाना और मरम्मत करना। नई दुनियाओं से होकर एक रास्ता, अंत में ठीक करने के लिए एक बग।",
     },
   },
   // liens extérieurs de l'accueil

@@ -1,0 +1,49 @@
+{
+  "carte": [
+    "##########",
+    "#J*.*.*.E#",
+    "##########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "visser",
+    "procedures_defnoreturn",
+    "procedures_callnoreturn"
+  ],
+  "meilleur": 8,
+  "max": 10,
+  "depart": [
+    {
+      "type": "procedures_defnoreturn",
+      "name": "tighten_screw",
+      "params": [],
+      "body": [
+        {
+          "type": "avancer"
+        },
+        {
+          "type": "avancer"
+        }
+      ]
+    },
+    {
+      "type": "procedures_callnoreturn",
+      "name": "tighten_screw",
+      "args": []
+    },
+    {
+      "type": "procedures_callnoreturn",
+      "name": "tighten_screw",
+      "args": []
+    },
+    {
+      "type": "procedures_callnoreturn",
+      "name": "tighten_screw",
+      "args": []
+    },
+    {
+      "type": "avancer"
+    }
+  ]
+}

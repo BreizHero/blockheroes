@@ -1,0 +1,34 @@
+{
+  "carte": [
+    "########",
+    "#J..*.E#",
+    "########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "visser"
+  ],
+  "meilleur": 6,
+  "max": 8,
+  "depart": [
+    {
+      "type": "avancer"
+    },
+    {
+      "type": "avancer"
+    },
+    {
+      "type": "visser"
+    },
+    {
+      "type": "avancer"
+    },
+    {
+      "type": "avancer"
+    },
+    {
+      "type": "avancer"
+    }
+  ]
+}

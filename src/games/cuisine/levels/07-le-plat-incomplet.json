@@ -1,0 +1,35 @@
+{
+  "carte": [
+    "###########",
+    "#G*x*x*x*T#",
+    "###########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "prendre",
+    "jusqua",
+    "si"
+  ],
+  "meilleur": 4,
+  "max": 5,
+  "depart": [
+    {
+      "type": "jusqua",
+      "body": [
+        {
+          "type": "si",
+          "cond": "malbouffe",
+          "body": [
+            {
+              "type": "prendre"
+            }
+          ]
+        },
+        {
+          "type": "avancer"
+        }
+      ]
+    }
+  ]
+}

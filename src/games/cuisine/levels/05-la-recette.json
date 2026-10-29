@@ -1,0 +1,21 @@
+{
+  "carte": [
+    "#######",
+    "#G*####",
+    "##**###",
+    "###**##",
+    "####*T#",
+    "#######"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "prendre",
+    "tourner_gauche",
+    "tourner_droite",
+    "procedures_defnoreturn",
+    "procedures_callnoreturn"
+  ],
+  "meilleur": 11,
+  "max": 12
+}

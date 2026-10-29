@@ -1,0 +1,23 @@
+{
+  "carte": [
+    "#########",
+    "#J.*..x##",
+    "#####*###",
+    "##..*.###",
+    "##*######",
+    "##...*.E#",
+    "#########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "tourner_gauche",
+    "tourner_droite",
+    "visser",
+    "jusqua",
+    "si",
+    "si_sinon"
+  ],
+  "meilleur": 8,
+  "max": 10
+}

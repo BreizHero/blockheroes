@@ -1,0 +1,21 @@
+{
+  "carte": [
+    "#############",
+    "#M123456789C#",
+    "#############"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "noter",
+    "repeter",
+    "controls_if",
+    "logic_operation",
+    "condition_jeu"
+  ],
+  "meilleur": 8,
+  "max": 9,
+  "parametres": {
+    "code": 21
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "carte": [
+    "##############",
+    "#A.s*v.*vs*.F#",
+    "##############"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "signaler",
+    "jusqua",
+    "controls_if",
+    "logic_operation",
+    "condition_jeu"
+  ],
+  "meilleur": 7,
+  "max": 8,
+  "depart": [
+    {
+      "type": "jusqua",
+      "body": [
+        {
+          "type": "controls_if",
+          "ifs": [
+            {
+              "cond": {
+                "type": "logic_operation",
+                "op": "OR",
+                "a": {
+                  "type": "condition_jeu",
+                  "cond": "sans_source"
+                },
+                "b": {
+                  "type": "condition_jeu",
+                  "cond": "tres_partage"
+                }
+              },
+              "body": [
+                {
+                  "type": "signaler"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "avancer"
+        }
+      ]
+    }
+  ]
+}

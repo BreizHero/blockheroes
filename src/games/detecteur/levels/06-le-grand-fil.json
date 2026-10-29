@@ -1,0 +1,25 @@
+{
+  "carte": [
+    "#########",
+    "#A.*v.x##",
+    "#####*###",
+    "##s.*v###",
+    "##*######",
+    "##..v*.F#",
+    "#########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "tourner_gauche",
+    "tourner_droite",
+    "signaler",
+    "jusqua",
+    "si_sinon",
+    "controls_if",
+    "logic_operation",
+    "condition_jeu"
+  ],
+  "meilleur": 11,
+  "max": 13
+}

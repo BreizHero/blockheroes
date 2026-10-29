@@ -58,7 +58,7 @@ export default {
     winParcours: "Path complete, well done!",
     stepDone: "completed",
     start: "Start",
-    notions: { sequence: "sequence", orientation: "turning", duree: "note lengths", boucle: "loop", motif: "repeating pattern", action: "acting", condition: "condition", imbrication: "nested conditions", parallele: "at the same time", etat: "instruments", creation: "free creation", debogage: "debugging", variable: "variable", fonction: "function" },
+    notions: { sequence: "sequence", orientation: "turning", duree: "note lengths", boucle: "loop", motif: "repeating pattern", action: "acting", condition: "condition", imbrication: "nested conditions", parallele: "at the same time", etat: "instruments", creation: "free creation", debogage: "debugging", variable: "variable", fonction: "function", logique: "logic", calcul: "arithmetic" },
     credit: "BlockHeroes · Block editor: Blockly (Apache 2.0 license), unmodified. Original game artwork, levels and code.",
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
@@ -130,6 +130,66 @@ export default {
       sons: { boum: "boom (bass drum)", tchak: "tchak (snare)", tss: "tss (hi-hat)", clap: "clap" },
       instruments: { piano: "piano", synthe: "synth", xylophone: "xylophone", basse: "bass" },
       durees: { "0.5": "½ beat", 1: "1 beat", 2: "2 beats", 4: "4 beats" },
+    },
+    atelier: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach Jim" },
+      avancer: "walk",
+      avancerAide: "Jim walks one square forward.",
+      jusqua: "repeat until the workbench",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["loose screw here", "vis"], ["short circuit ahead", "court_circuit"]],
+      actions: {
+        visser: { label: "tighten the screw", tooltip: "Tightens the loose screw on Jim’s square." },
+      },
+    },
+    convoi: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach the group" },
+      avancer: "walk",
+      avancerAide: "T-Fox walks one square forward.",
+      jusqua: "repeat until the shelter",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["friend here", "ami"], ["barricade ahead", "barricade"]],
+      actions: {
+        aider: { label: "help the friend", tooltip: "Helps the friend standing on T-Fox’s square." },
+      },
+    },
+    mira: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach Mira a shape" },
+      avancer: "walk",
+      avancerAide: "Mira walks one square forward.",
+      jusqua: "repeat until the pencil",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["model here", "modele"], ["obstacle ahead", "obstacle"]],
+      actions: {
+        peindre: { label: "paint the square", tooltip: "Paints the square Mira is standing on." },
+      },
+    },
+    coffre: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach Matheo" },
+      avancer: "walk",
+      avancerAide: "Matheo walks one square forward.",
+      jusqua: "repeat until the vault",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["digit here", "chiffre"], ["even digit", "pair"], ["odd digit", "impair"], ["digit 5 or more", "grand"], ["total reached", "assez"]],
+      actions: {
+        noter: { label: "note the digit", tooltip: "Adds the digit on this square to the total (once only)." },
+      },
+    },
+    detecteur: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach Anna" },
+      avancer: "scroll",
+      avancerAide: "Anna moves on to the next message.",
+      jusqua: "repeat until the end of the feed",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["no source", "sans_source"], ["widely shared", "tres_partage"]],
+      actions: {
+        signaler: { label: "flag the message", tooltip: "Flags the message on Anna’s square as false." },
+      },
+    },
+    cuisine: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "write a recipe" },
+      avancer: "walk",
+      avancerAide: "Goki walks one square forward.",
+      jusqua: "repeat until the table",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["healthy food here", "sain"], ["junk food here", "malbouffe"]],
+      actions: {
+        prendre: { label: "take the food", tooltip: "Puts the food on Goki’s square on the tray." },
+      },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -292,6 +352,156 @@ export default {
         vide2: "Your music will appear here",
         piste: (i) => `${i}`,
         pasDeSon: "Sound isn’t available on this device, but the score is still shown.",
+      },
+    },
+    atelier: {
+      titre: "Jim’s Workshop",
+      accroche: "Help Jim repair the machine: tighten every loose screw, and watch out for Buggster’s bugs.",
+      notions: ["sequences", "debugging", "functions"],
+      page: {
+        eyebrow: "Jim’s Workshop · Coding mission",
+        headline: "Program Jim",
+        intro: "Put blocks under the green flag: Jim walks along the machine, tightens the loose screws and reaches the workbench. Buggster has messed up some programs: find the bug and fix it.",
+        canvasLabel: "The workshop: Jim, the loose screws, the short circuits and the workbench",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", visser: "tightenScrew();" },
+        arrivee: "atWorkbench()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", vis: "looseScrewHere()", court_circuit: "shortCircuitAhead()" },
+      },
+      messages: {
+        running: "Jim is following your program…",
+        reset: "Jim is back at the start.",
+        win: "Well done, the machine is repaired!",
+        crash: "Ouch! Jim bumped into a wall or a short circuit set by Buggster.",
+        actionfail: "There is no loose screw on this square.",
+        short: "Jim stopped before reaching the workbench. Some blocks are missing, or they are in the wrong order.",
+        targets: (left) => `Jim is at the workbench, but ${left} screw${left > 1 ? "s are" : " is"} still loose.`,
+      },
+    },
+    convoi: {
+      titre: "The Convoy",
+      accroche: "Lead your friends to the shelter: T-Fox leaves no one behind, even when Lord Me First blocks the way.",
+      notions: ["loops", "conditions", "variables"],
+      page: {
+        eyebrow: "The Convoy · Coding mission",
+        headline: "Program T-Fox",
+        intro: "Put blocks under the green flag: T-Fox walks, turns and helps each friend who fell behind, then reaches the shelter. Nobody must be left behind!",
+        canvasLabel: "The map: T-Fox, the friends to help, Lord Me First’s barricades and the shelter",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", aider: "helpFriend();" },
+        arrivee: "atShelter()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", ami: "friendHere()", barricade: "barricadeAhead()" },
+      },
+      messages: {
+        running: "T-Fox is following your program…",
+        reset: "T-Fox is back at the start.",
+        win: "Well done, nobody was left behind!",
+        crash: "Ouch! T-Fox bumped into a wall or one of Lord Me First’s barricades.",
+        actionfail: "There is no friend to help on this square.",
+        short: "T-Fox stopped before reaching the shelter. Some blocks are missing, or they are in the wrong order.",
+        targets: (left) => `T-Fox reached the shelter, but ${left} friend${left > 1 ? "s are" : " is"} still behind. Leave no one behind!`,
+      },
+    },
+    mira: {
+      titre: "Mira’s Workshop",
+      accroche: "Draw with Mira’s turtle: paint the model square by square, with as few blocks as possible.",
+      notions: ["loops", "functions", "planning"],
+      page: {
+        eyebrow: "Mira’s Workshop · Coding mission",
+        headline: "Program Mira",
+        intro: "Put blocks under the green flag: Mira walks and paints the squares of the dotted model, then ends on the pencil. Atalanta rushes without thinking: plan before you run, and use few blocks!",
+        canvasLabel: "The drawing board: Mira, the dotted model, the painted squares and the pencil",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", peindre: "paintSquare();" },
+        arrivee: "atPencil()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", modele: "modelHere()", obstacle: "obstacleAhead()" },
+      },
+      messages: {
+        running: "Mira is following your program…",
+        reset: "Mira is back at the start.",
+        win: "Well done, the drawing is complete!",
+        crash: "Ouch! Mira bumped into a wall or an obstacle.",
+        actionfail: "This square is not part of the model: there is nothing to paint here.",
+        short: "Mira stopped before reaching the pencil. Some blocks are missing, or they are in the wrong order.",
+        targets: (left) => `Mira reached the pencil, but ${left} square${left > 1 ? "s" : ""} of the model ${left > 1 ? "are" : "is"} still unpainted.`,
+      },
+    },
+    coffre: {
+      titre: "The Number Vault",
+      accroche: "Note the digits you meet and open the vault: the total must be exactly the code.",
+      notions: ["arithmetic", "conditions", "logic"],
+      page: {
+        eyebrow: "The Number Vault · Coding mission",
+        headline: "Program Matheo",
+        intro: "Put blocks under the green flag: Matheo walks, notes digits and reaches the vault. The vault opens only if the total of the noted digits is exactly the code. 404-Evil Hacker’s firewalls block some passages.",
+        canvasLabel: "The vault corridor: Matheo, the digits, the firewalls and the vault with its total and its code",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", noter: "noteDigit();" },
+        arrivee: "atVault()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", chiffre: "digitHere()", pair: "isEven()", impair: "isOdd()", grand: "isFiveOrMore()", assez: "totalReached()" },
+      },
+      messages: {
+        running: "Matheo is following your program…",
+        reset: "Matheo is back at the start.",
+        win: "Well done, the vault is open!",
+        crash: "Ouch! Matheo bumped into a wall or a firewall.",
+        actionfail: "Nothing to note here: there is no digit, or you already noted it.",
+        short: "The vault stays closed. Matheo must reach it with a total exactly equal to the code.",
+        targets: (left) => `The vault stays closed: ${left} more to go.`,
+      },
+    },
+    detecteur: {
+      titre: "The Detector",
+      accroche: "Scroll through the feed and flag only the false messages: check the signs before you act.",
+      notions: ["logic", "conditions", "loops"],
+      page: {
+        eyebrow: "The Detector · Coding mission",
+        headline: "Program Anna",
+        intro: "Put blocks under the green flag: Anna scrolls through the messages and flags the false ones. A “?” means no source, an arrow means widely shared. Careful: flagging a true message is a mistake!",
+        canvasLabel: "The feed: Anna, the messages with their signs and the end of the feed",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", signaler: "flagMessage();" },
+        arrivee: "atEndOfFeed()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", sans_source: "noSource()", tres_partage: "widelyShared()" },
+      },
+      messages: {
+        running: "Anna is following your program…",
+        reset: "Anna is back at the start.",
+        win: "Well done, every false message is flagged!",
+        crash: "Ouch! Anna bumped into a wall or one of Mr. Brain Thief’s screens.",
+        actionfail: "This message must not be flagged: you flagged a true one!",
+        short: "Anna stopped before the end of the feed. Some blocks are missing, or they are in the wrong order.",
+        targets: (left) => `Anna reached the end, but ${left} false message${left > 1 ? "s" : ""} slipped through.`,
+      },
+    },
+    cuisine: {
+      titre: "Goki’s Kitchen",
+      accroche: "Fill the tray with healthy food, leave the junk food and bring it all to the table.",
+      notions: ["variables", "functions", "conditions"],
+      page: {
+        eyebrow: "Goki’s Kitchen · Coding mission",
+        headline: "Program Goki",
+        intro: "Put blocks under the green flag: Goki walks through the kitchen, takes the healthy food (green apples), leaves the junk food and brings everything to the table.",
+        canvasLabel: "The kitchen: Goki, the healthy food, the junk food and the table",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", prendre: "takeFood();" },
+        arrivee: "atTable()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", sain: "healthyHere()", malbouffe: "junkHere()" },
+      },
+      messages: {
+        running: "Goki is following your program…",
+        reset: "Goki is back at the start.",
+        win: "Well done, the tray is balanced!",
+        crash: "Ouch! Goki bumped into a wall.",
+        actionfail: "That is not healthy food: Goki shouldn’t take it!",
+        short: "Goki stopped before reaching the table. Some blocks are missing, or they are in the wrong order.",
+        targets: (left) => `The table is set, but ${left} healthy item${left > 1 ? "s" : ""} still missing from the tray.`,
       },
     },
   },
@@ -569,6 +779,194 @@ export default {
         consigne: "Your turn to compose! All the blocks are here. Make a piece of music at least 8 beats long, with as many tracks as you like.",
       },
     },
+    atelier: {
+      "01-une-vis-desserree": {
+        titre: "A loose screw",
+        consigne: "Jim must reach the workbench, but a screw is loose on the way. Walk onto it, drag “tighten the screw”, then keep going.",
+      },
+      "02-la-chaine-de-montage": {
+        titre: "The assembly line",
+        consigne: "Four screws, one after the other. Don’t write the same blocks four times: put them in a “repeat”.",
+      },
+      "03-la-vis-trop-tot": {
+        titre: "Too early",
+        consigne: "This program is already written, but Jim tightens the screw too early. Run it, see where Jim stands, then fix the blocks. The “Starting program” button brings it back.",
+      },
+      "04-la-boucle-trop-courte": {
+        titre: "The short loop",
+        consigne: "Jim goes round his loop one time too few. Find which number is wrong, then fix it.",
+      },
+      "05-le-mauvais-virage": {
+        titre: "The wrong turn",
+        consigne: "Jim turns the wrong way at the bend and bumps into the wall. Which block should you change?",
+      },
+      "06-la-condition-a-l-envers": {
+        titre: "The upside-down condition",
+        consigne: "This program should tighten every screw it meets and follow the corridor, but one test is the wrong way round. Run it and watch what Jim does.",
+      },
+      "07-la-vis-oubliee": {
+        titre: "The forgotten screw",
+        consigne: "The function “tighten_screw” should walk, tighten a screw and walk on, but one block is missing inside it. Fixing it once fixes all three calls.",
+      },
+      "08-le-grand-atelier": {
+        titre: "The big workshop",
+        consigne: "Screws everywhere, a corridor with bends and a short circuit set by Buggster. Use “repeat until the workbench”, “if loose screw here” and a choice of where to turn.",
+      },
+    },
+    convoi: {
+      "01-un-ami-en-retard": {
+        titre: "A friend behind",
+        consigne: "A friend is stuck on the way. Walk to them, drag “help the friend”, then lead everyone to the shelter.",
+      },
+      "02-deux-amis": {
+        titre: "Two friends",
+        consigne: "Two friends, same gesture: walk, help, walk. Put it in a “repeat”.",
+      },
+      "03-la-barricade": {
+        titre: "The barricade",
+        consigne: "Lord Me First blocked the corridor with a barricade. Take the side path, help your friend and reach the shelter. Left and right depend on where T-Fox is facing.",
+      },
+      "04-l-escalier-des-amis": {
+        titre: "The staircase",
+        consigne: "A friend on every step! Find the gesture that repeats (walk, help, turn right, walk, turn left) and repeat it.",
+      },
+      "05-un-oeil-sur-les-amis": {
+        titre: "An eye on the friends",
+        consigne: "You don’t know in advance where the friends are. Repeat “if friend here, help them” and walk until you reach the shelter.",
+      },
+      "06-le-labyrinthe-de-lord": {
+        titre: "Lord Me First’s maze",
+        consigne: "The convoy comes in from the right and has to follow the winding corridor. Combine “repeat until the shelter”, “if friend here” and a choice of where to turn.",
+      },
+      "07-le-compte-est-bon": {
+        titre: "Counting the group",
+        consigne: "Keep a variable “group” that counts the friends you helped: start at 0, add 1 each time and stop when the group has 3.",
+      },
+      "08-la-fonction-du-convoi": {
+        titre: "The convoy function",
+        consigne: "Write a function “join_friend” (walk, help, walk), then call it for each friend and finish at the shelter.",
+      },
+    },
+    mira: {
+      "01-le-premier-trait": {
+        titre: "The first stroke",
+        consigne: "Mira’s pencil paints the square she stands on. Walk onto the dotted square, paint it with “paint the square”, then reach the pencil.",
+      },
+      "02-la-ligne": {
+        titre: "The line",
+        consigne: "Five squares to paint in a row. Repeat “walk, paint” instead of writing it out five times.",
+      },
+      "03-l-escalier": {
+        titre: "The staircase",
+        consigne: "Draw the staircase: walk, paint, turn right, walk, paint, turn left. That gesture repeats! Atalanta rushes, so you only get 9 blocks.",
+      },
+      "04-le-carre": {
+        titre: "The square",
+        consigne: "Draw the outline of a square: four sides. Find what repeats and put it in a “repeat”.",
+      },
+      "05-le-grand-cadre": {
+        titre: "The big frame",
+        consigne: "A bigger square: each side is three squares to paint. Put a “repeat” inside another “repeat”.",
+      },
+      "06-trois-carres": {
+        titre: "Three squares",
+        consigne: "Write a function “draw_square” that paints a small square, then call it three times along the row.",
+      },
+      "07-le-carre-qui-deborde": {
+        titre: "The square that goes too far",
+        consigne: "Mira’s square doesn’t close: she forgets to turn and walks into the wall. Add the missing block.",
+      },
+    },
+    coffre: {
+      "01-le-premier-code": {
+        titre: "The first code",
+        consigne: "The vault needs the code 7. Walk onto the digits, note each one with “note the digit” (2 + 5), then reach the vault.",
+      },
+      "02-additionner": {
+        titre: "Adding up",
+        consigne: "The vault needs 15. All the digits are on the way: repeat “walk, note”.",
+      },
+      "03-sauter-les-pairs": {
+        titre: "Skip the even digits",
+        consigne: "Only the odd digits count: 1 + 3 + 5 + 7 = 16. Use “if odd digit”.",
+      },
+      "04-le-bon-total": {
+        titre: "The right total",
+        consigne: "Stop as soon as the total is enough: repeat until “total reached” (code 9), then step onto the vault.",
+      },
+      "05-impair-et-grand": {
+        titre: "Odd and big",
+        consigne: "The code 21 is made of the digits that are odd AND 5 or more. Combine two tests with “and”.",
+      },
+      "06-le-grand-coffre": {
+        titre: "The big vault",
+        consigne: "A winding corridor, a firewall and digits everywhere: note them all (code 20) and follow the corridor.",
+      },
+      "07-le-code-faux": {
+        titre: "The wrong code",
+        consigne: "The program adds up the even digits, but the vault needs the odd ones (code 16). Find the wrong test and fix it.",
+      },
+    },
+    detecteur: {
+      "01-le-premier-faux": {
+        titre: "The first fake",
+        consigne: "One message has a “?” and an arrow: it’s a fake. Scroll to it and drag “flag the message”.",
+      },
+      "02-le-fil": {
+        titre: "The feed",
+        consigne: "Fakes show up every other message. Repeat “scroll, flag, scroll”.",
+      },
+      "03-tout-n-est-pas-faux": {
+        titre: "Not everything is fake",
+        consigne: "A message with no source, or widely shared, is not necessarily fake: only flag the ones that are BOTH. Use “and”.",
+      },
+      "04-ou-bien-ou-bien": {
+        titre: "One sign is enough",
+        consigne: "This time any suspicious sign is enough: no source OR widely shared. Use “or”.",
+      },
+      "05-sans-source-mais-calme": {
+        titre: "No source, but calm",
+        consigne: "Flag the messages that have no source but are NOT widely shared. Use “and” with “not”.",
+      },
+      "06-le-grand-fil": {
+        titre: "The big feed",
+        consigne: "A long winding feed. Flag the messages with no source AND widely shared, and keep following the path.",
+      },
+      "07-le-filtre-troue": {
+        titre: "The leaky filter",
+        consigne: "The filter flags too many messages: it uses “or” where the rule says “and”. Fix it.",
+      },
+    },
+    cuisine: {
+      "01-le-premier-fruit": {
+        titre: "The first fruit",
+        consigne: "Goki has to bring a healthy apple to the table. Walk onto it, drag “take the food”, then go on.",
+      },
+      "02-le-panier": {
+        titre: "The basket",
+        consigne: "Three apples, evenly spaced. Repeat “walk, take, walk”.",
+      },
+      "03-pas-de-malbouffe": {
+        titre: "No junk food",
+        consigne: "Healthy food and junk food are mixed. Take only the healthy food: “if healthy food here, take it”.",
+      },
+      "04-les-portions": {
+        titre: "The portions",
+        consigne: "The tray holds 3 portions. Count them with a variable “portions”: start at 0, add 1 each time Goki takes food and stop at 3.",
+      },
+      "05-la-recette": {
+        titre: "The recipe",
+        consigne: "Write a recipe: a function “pick_food” (walk, take, turn right, walk, take, turn left). Then call it three times.",
+      },
+      "06-le-marche": {
+        titre: "The market",
+        consigne: "A long winding market with junk food on the way. Take only the healthy food and follow the path.",
+      },
+      "07-le-plat-incomplet": {
+        titre: "The incomplete dish",
+        consigne: "Goki takes the junk food and leaves the healthy food: the test is wrong. Fix it.",
+      },
+    },
   },
   // parcours
   parcours: {
@@ -591,6 +989,10 @@ export default {
     "la-chasse-aux-bugs": {
       titre: "The bug hunt",
       description: "Each program is already written, but it has a bug. Run it, spot where it goes wrong and fix the blocks. The crab, the dragon, football and space take turns.",
+    },
+    "l-equipe-techeroes": {
+      titre: "The TecHeroes team",
+      description: "Six heroes, six ideas: lead the friends, paint, add up, spot the fakes, cook and repair. A path across the new universes, ending with a bug to fix.",
     },
   },
   // liens extérieurs de l'accueil

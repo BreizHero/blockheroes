@@ -1,0 +1,19 @@
+{
+  "carte": [
+    "#########",
+    "#M234C56#",
+    "#########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "noter",
+    "controls_whileUntil",
+    "condition_jeu"
+  ],
+  "meilleur": 5,
+  "max": 6,
+  "parametres": {
+    "code": 9
+  }
+}

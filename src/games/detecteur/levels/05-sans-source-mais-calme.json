@@ -1,0 +1,20 @@
+{
+  "carte": [
+    "###############",
+    "#A.s*.s*.v.s.F#",
+    "###############"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "signaler",
+    "jusqua",
+    "controls_if",
+    "logic_operation",
+    "logic_negate",
+    "condition_jeu"
+  ],
+  "meilleur": 8,
+  "max": 9,
+  "cibles": "s"
+}

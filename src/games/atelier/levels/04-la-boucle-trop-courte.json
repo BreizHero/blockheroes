@@ -1,0 +1,44 @@
+{
+  "carte": [
+    "#########",
+    "#J*.*.*.#",
+    "#######.#",
+    "#######E#",
+    "#########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "visser",
+    "tourner_droite",
+    "repeter"
+  ],
+  "meilleur": 7,
+  "max": 8,
+  "depart": [
+    {
+      "type": "repeter",
+      "n": 2,
+      "body": [
+        {
+          "type": "avancer"
+        },
+        {
+          "type": "visser"
+        },
+        {
+          "type": "avancer"
+        }
+      ]
+    },
+    {
+      "type": "tourner_droite"
+    },
+    {
+      "type": "avancer"
+    },
+    {
+      "type": "avancer"
+    }
+  ]
+}

@@ -60,7 +60,7 @@ export default {
     winParcours: "Parcours terminé, bravo !",
     stepDone: "réussie",
     start: "Commencer",
-    notions: { sequence: "séquence", orientation: "s’orienter", duree: "durées", boucle: "boucle", motif: "motif qui se répète", action: "agir", condition: "condition", imbrication: "conditions imbriquées", parallele: "en même temps", etat: "instruments", creation: "création libre", debogage: "débogage", variable: "variable", fonction: "fonction" },
+    notions: { sequence: "séquence", orientation: "s’orienter", duree: "durées", boucle: "boucle", motif: "motif qui se répète", action: "agir", condition: "condition", imbrication: "conditions imbriquées", parallele: "en même temps", etat: "instruments", creation: "création libre", debogage: "débogage", variable: "variable", fonction: "fonction", logique: "logique", calcul: "calcul" },
     credit: "BlockHeroes · Éditeur de blocs : Blockly (licence Apache 2.0), non modifié. Dessins, niveaux et code des jeux originaux.",
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
@@ -132,6 +132,66 @@ export default {
       sons: { boum: "boum (grosse caisse)", tchak: "tchak (caisse claire)", tss: "tss (charleston)", clap: "clap" },
       instruments: { piano: "piano", synthe: "synthé", xylophone: "xylophone", basse: "basse" },
       durees: { "0.5": "½ temps", 1: "1 temps", 2: "2 temps", 4: "4 temps" },
+    },
+    atelier: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre à Jim" },
+      avancer: "marcher",
+      avancerAide: "Jim avance d’une case.",
+      jusqua: "répéter jusqu’à l’établi",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["vis desserrée ici", "vis"], ["court-circuit devant", "court_circuit"]],
+      actions: {
+        visser: { label: "visser la vis", tooltip: "Visse la vis desserrée sur la case de Jim." },
+      },
+    },
+    convoi: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre au groupe" },
+      avancer: "avancer",
+      avancerAide: "T-Fox avance d’une case.",
+      jusqua: "répéter jusqu’au refuge",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["ami ici", "ami"], ["barricade devant", "barricade"]],
+      actions: {
+        aider: { label: "aider l’ami", tooltip: "Aide l’ami qui se trouve sur la case de T-Fox." },
+      },
+    },
+    mira: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre une forme à Mira" },
+      avancer: "avancer",
+      avancerAide: "Mira avance d’une case.",
+      jusqua: "répéter jusqu’au crayon",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["modèle ici", "modele"], ["obstacle devant", "obstacle"]],
+      actions: {
+        peindre: { label: "peindre la case", tooltip: "Peint la case sur laquelle se trouve Mira." },
+      },
+    },
+    coffre: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre à Matheo" },
+      avancer: "avancer",
+      avancerAide: "Matheo avance d’une case.",
+      jusqua: "répéter jusqu’au coffre",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["chiffre ici", "chiffre"], ["chiffre pair", "pair"], ["chiffre impair", "impair"], ["chiffre 5 ou plus", "grand"], ["total atteint", "assez"]],
+      actions: {
+        noter: { label: "noter le chiffre", tooltip: "Ajoute le chiffre de cette case au total (une seule fois)." },
+      },
+    },
+    detecteur: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre à Anna" },
+      avancer: "faire défiler",
+      avancerAide: "Anna passe au message suivant.",
+      jusqua: "répéter jusqu’à la fin du fil",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["sans source", "sans_source"], ["très partagé", "tres_partage"]],
+      actions: {
+        signaler: { label: "signaler le message", tooltip: "Signale comme faux le message sur la case d’Anna." },
+      },
+    },
+    cuisine: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "écrire une recette" },
+      avancer: "avancer",
+      avancerAide: "Goki avance d’une case.",
+      jusqua: "répéter jusqu’à la table",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["aliment sain ici", "sain"], ["malbouffe ici", "malbouffe"]],
+      actions: {
+        prendre: { label: "prendre l’aliment", tooltip: "Met sur le plateau l’aliment qui se trouve sur la case de Goki." },
+      },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -294,6 +354,156 @@ export default {
         vide2: "Ta musique apparaîtra ici",
         piste: (i) => `${i}`,
         pasDeSon: "Le son n’est pas disponible sur cet appareil, mais la partition s’affiche.",
+      },
+    },
+    atelier: {
+      titre: "L’atelier de Jim",
+      accroche: "Aide Jim à réparer la machine : visse chaque vis desserrée, et méfie-toi des bugs de Buggster.",
+      notions: ["séquences", "débogage", "fonctions"],
+      page: {
+        eyebrow: "L’atelier de Jim · Mission de code",
+        headline: "Programme Jim",
+        intro: "Assemble des blocs sous le drapeau vert : Jim longe la machine, visse les vis desserrées et rejoint l’établi. Buggster a brouillé certains programmes : trouve le bug et répare-le.",
+        canvasLabel: "L’atelier : Jim, les vis desserrées, les courts-circuits et l’établi",
+      },
+      code: {
+        appels: { avancer: "marcher();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", visser: "visser();" },
+        arrivee: "etabliAtteint()",
+        conditions: { devant: "cheminDevant()", gauche: "cheminAGauche()", droite: "cheminADroite()", vis: "visDesserreeIci()", court_circuit: "courtCircuitDevant()" },
+      },
+      messages: {
+        running: "Jim suit ton programme…",
+        reset: "Jim est revenu au départ.",
+        win: "Bravo, la machine est réparée !",
+        crash: "Aïe ! Jim s’est cogné contre un mur ou un court-circuit de Buggster.",
+        actionfail: "Il n’y a pas de vis desserrée sur cette case.",
+        short: "Jim s’est arrêté avant l’établi. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
+        targets: (left) => `Jim est à l’établi, mais il reste ${left} vis desserrée${left > 1 ? "s" : ""}.`,
+      },
+    },
+    convoi: {
+      titre: "Le convoi",
+      accroche: "Mène tes amis jusqu’au refuge : T-Fox n’abandonne personne, même quand Lord Me First bloque le passage.",
+      notions: ["boucles", "conditions", "variables"],
+      page: {
+        eyebrow: "Le convoi · Mission de code",
+        headline: "Programme T-Fox",
+        intro: "Assemble des blocs sous le drapeau vert : T-Fox avance, tourne et aide chaque ami resté en arrière, puis rejoint le refuge. Personne ne doit rester derrière !",
+        canvasLabel: "La carte : T-Fox, les amis à aider, les barricades de Lord Me First et le refuge",
+      },
+      code: {
+        appels: { avancer: "avancer();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", aider: "aiderAmi();" },
+        arrivee: "refugeAtteint()",
+        conditions: { devant: "cheminDevant()", gauche: "cheminAGauche()", droite: "cheminADroite()", ami: "amiIci()", barricade: "barricadeDevant()" },
+      },
+      messages: {
+        running: "T-Fox suit ton programme…",
+        reset: "T-Fox est revenu au départ.",
+        win: "Bravo, personne n’est resté derrière !",
+        crash: "Aïe ! T-Fox s’est cogné contre un mur ou une barricade de Lord Me First.",
+        actionfail: "Il n’y a pas d’ami à aider sur cette case.",
+        short: "T-Fox s’est arrêté avant le refuge. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
+        targets: (left) => `T-Fox est au refuge, mais il reste ${left} ami${left > 1 ? "s" : ""} derrière. Ne laisse personne en arrière !`,
+      },
+    },
+    mira: {
+      titre: "L’atelier de Mira",
+      accroche: "Dessine avec la tortue de Mira : peins le modèle case par case, avec le moins de blocs possible.",
+      notions: ["boucles", "fonctions", "planification"],
+      page: {
+        eyebrow: "L’atelier de Mira · Mission de code",
+        headline: "Programme Mira",
+        intro: "Assemble des blocs sous le drapeau vert : Mira avance et peint les cases du modèle en pointillés, puis finit sur le crayon. Atalanta fonce sans réfléchir : prépare ton plan avant de lancer, et utilise peu de blocs !",
+        canvasLabel: "La planche à dessin : Mira, le modèle en pointillés, les cases peintes et le crayon",
+      },
+      code: {
+        appels: { avancer: "avancer();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", peindre: "peindreCase();" },
+        arrivee: "crayonAtteint()",
+        conditions: { devant: "cheminDevant()", gauche: "cheminAGauche()", droite: "cheminADroite()", modele: "modeleIci()", obstacle: "obstacleDevant()" },
+      },
+      messages: {
+        running: "Mira suit ton programme…",
+        reset: "Mira est revenue au départ.",
+        win: "Bravo, le dessin est terminé !",
+        crash: "Aïe ! Mira s’est cognée contre un mur ou un obstacle.",
+        actionfail: "Cette case ne fait pas partie du modèle : il n’y a rien à peindre ici.",
+        short: "Mira s’est arrêtée avant le crayon. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
+        targets: (left) => `Mira a atteint le crayon, mais il reste ${left} case${left > 1 ? "s" : ""} du modèle à peindre.`,
+      },
+    },
+    coffre: {
+      titre: "Le coffre aux chiffres",
+      accroche: "Note les chiffres que tu croises et ouvre le coffre : le total doit être exactement le code.",
+      notions: ["calcul", "conditions", "logique"],
+      page: {
+        eyebrow: "Le coffre aux chiffres · Mission de code",
+        headline: "Programme Matheo",
+        intro: "Assemble des blocs sous le drapeau vert : Matheo avance, note des chiffres et rejoint le coffre. Le coffre ne s’ouvre que si le total des chiffres notés est exactement le code. Les pare-feu de 404-Evil Hacker bloquent certains passages.",
+        canvasLabel: "Le couloir du coffre : Matheo, les chiffres, les pare-feu et le coffre avec son total et son code",
+      },
+      code: {
+        appels: { avancer: "avancer();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", noter: "noterChiffre();" },
+        arrivee: "coffreAtteint()",
+        conditions: { devant: "cheminDevant()", gauche: "cheminAGauche()", droite: "cheminADroite()", chiffre: "chiffreIci()", pair: "estPair()", impair: "estImpair()", grand: "estCinqOuPlus()", assez: "totalAtteint()" },
+      },
+      messages: {
+        running: "Matheo suit ton programme…",
+        reset: "Matheo est revenu au départ.",
+        win: "Bravo, le coffre est ouvert !",
+        crash: "Aïe ! Matheo s’est cogné contre un mur ou un pare-feu.",
+        actionfail: "Rien à noter ici : il n’y a pas de chiffre, ou tu l’as déjà noté.",
+        short: "Le coffre reste fermé. Matheo doit l’atteindre avec un total exactement égal au code.",
+        targets: (left) => `Le coffre reste fermé : encore ${left} à faire.`,
+      },
+    },
+    detecteur: {
+      titre: "Le détecteur",
+      accroche: "Fais défiler le fil et signale uniquement les faux messages : vérifie les signes avant d’agir.",
+      notions: ["logique", "conditions", "boucles"],
+      page: {
+        eyebrow: "Le détecteur · Mission de code",
+        headline: "Programme Anna",
+        intro: "Assemble des blocs sous le drapeau vert : Anna parcourt les messages et signale les faux. Un « ? » veut dire sans source, une flèche veut dire très partagé. Attention : signaler un vrai message est une erreur !",
+        canvasLabel: "Le fil : Anna, les messages avec leurs signes et la fin du fil",
+      },
+      code: {
+        appels: { avancer: "faireDefiler();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", signaler: "signalerMessage();" },
+        arrivee: "finDuFilAtteinte()",
+        conditions: { devant: "cheminDevant()", gauche: "cheminAGauche()", droite: "cheminADroite()", sans_source: "sansSource()", tres_partage: "tresPartage()" },
+      },
+      messages: {
+        running: "Anna suit ton programme…",
+        reset: "Anna est revenue au départ.",
+        win: "Bravo, tous les faux messages sont signalés !",
+        crash: "Aïe ! Anna s’est cognée contre un mur ou un écran de Mr. Brain Thief.",
+        actionfail: "Ce message ne doit pas être signalé : tu as signalé un vrai message !",
+        short: "Anna s’est arrêtée avant la fin du fil. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
+        targets: (left) => `Anna est au bout du fil, mais ${left} faux message${left > 1 ? "s" : ""} ${left > 1 ? "sont" : "est"} passé${left > 1 ? "s" : ""} entre les mailles.`,
+      },
+    },
+    cuisine: {
+      titre: "La cuisine de Goki",
+      accroche: "Remplis le plateau d’aliments sains, laisse la malbouffe et apporte le tout à table.",
+      notions: ["variables", "fonctions", "conditions"],
+      page: {
+        eyebrow: "La cuisine de Goki · Mission de code",
+        headline: "Programme Goki",
+        intro: "Assemble des blocs sous le drapeau vert : Goki traverse la cuisine, prend les aliments sains (les pommes vertes), laisse la malbouffe et apporte tout à table.",
+        canvasLabel: "La cuisine : Goki, les aliments sains, la malbouffe et la table",
+      },
+      code: {
+        appels: { avancer: "avancer();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", prendre: "prendreAliment();" },
+        arrivee: "tableAtteinte()",
+        conditions: { devant: "cheminDevant()", gauche: "cheminAGauche()", droite: "cheminADroite()", sain: "sainIci()", malbouffe: "malbouffeIci()" },
+      },
+      messages: {
+        running: "Goki suit ton programme…",
+        reset: "Goki est revenu au départ.",
+        win: "Bravo, le plateau est équilibré !",
+        crash: "Aïe ! Goki s’est cogné contre un mur.",
+        actionfail: "Ce n’est pas un aliment sain : Goki ne doit pas le prendre !",
+        short: "Goki s’est arrêté avant la table. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
+        targets: (left) => `La table est mise, mais il manque ${left} aliment${left > 1 ? "s" : ""} sain${left > 1 ? "s" : ""} sur le plateau.`,
       },
     },
   },
@@ -571,6 +781,194 @@ export default {
         consigne: "À toi de composer ! Tous les blocs sont là. Crée une musique d’au moins 8 temps, avec autant de pistes que tu veux.",
       },
     },
+    atelier: {
+      "01-une-vis-desserree": {
+        titre: "Une vis desserrée",
+        consigne: "Jim doit rejoindre l’établi, mais une vis est desserrée sur le chemin. Avance jusqu’à elle, glisse « visser la vis », puis continue.",
+      },
+      "02-la-chaine-de-montage": {
+        titre: "La chaîne de montage",
+        consigne: "Quatre vis, l’une après l’autre. N’écris pas quatre fois les mêmes blocs : mets-les dans un « répéter ».",
+      },
+      "03-la-vis-trop-tot": {
+        titre: "Trop tôt",
+        consigne: "Ce programme est déjà écrit, mais Jim visse la vis trop tôt. Lance-le, regarde où Jim se trouve, puis corrige les blocs. Le bouton « Programme de départ » le remet.",
+      },
+      "04-la-boucle-trop-courte": {
+        titre: "La boucle trop courte",
+        consigne: "Jim fait un tour de boucle de trop peu. Trouve quel nombre est faux, puis corrige-le.",
+      },
+      "05-le-mauvais-virage": {
+        titre: "Le mauvais virage",
+        consigne: "Jim tourne du mauvais côté au virage et se cogne contre le mur. Quel bloc faut-il changer ?",
+      },
+      "06-la-condition-a-l-envers": {
+        titre: "La condition à l’envers",
+        consigne: "Ce programme devrait visser chaque vis rencontrée et suivre le couloir, mais un test est à l’envers. Lance-le et regarde ce que fait Jim.",
+      },
+      "07-la-vis-oubliee": {
+        titre: "La vis oubliée",
+        consigne: "La fonction « tighten_screw » devrait avancer, visser une vis et avancer encore, mais il manque un bloc dedans. En la réparant une fois, tu répares les trois appels.",
+      },
+      "08-le-grand-atelier": {
+        titre: "Le grand atelier",
+        consigne: "Des vis partout, un couloir avec des virages et un court-circuit de Buggster. Utilise « répéter jusqu’à l’établi », « si vis desserrée ici » et un choix de direction.",
+      },
+    },
+    convoi: {
+      "01-un-ami-en-retard": {
+        titre: "Un ami en retard",
+        consigne: "Un ami est coincé sur le chemin. Avance jusqu’à lui, glisse « aider l’ami », puis mène tout le monde au refuge.",
+      },
+      "02-deux-amis": {
+        titre: "Deux amis",
+        consigne: "Deux amis, le même geste : avancer, aider, avancer. Mets-le dans un « répéter ».",
+      },
+      "03-la-barricade": {
+        titre: "La barricade",
+        consigne: "Lord Me First a bloqué le couloir avec une barricade. Prends le chemin de côté, aide ton ami et rejoins le refuge. La gauche et la droite dépendent de la direction où regarde T-Fox.",
+      },
+      "04-l-escalier-des-amis": {
+        titre: "L’escalier des amis",
+        consigne: "Un ami sur chaque marche ! Trouve le geste qui se répète (avancer, aider, tourner à droite, avancer, tourner à gauche) et répète-le.",
+      },
+      "05-un-oeil-sur-les-amis": {
+        titre: "Un œil sur les amis",
+        consigne: "Tu ne sais pas à l’avance où sont les amis. Répète « si ami ici, l’aider » et avance jusqu’au refuge.",
+      },
+      "06-le-labyrinthe-de-lord": {
+        titre: "Le labyrinthe de Lord",
+        consigne: "Le convoi arrive par la droite et doit suivre le couloir sinueux. Combine « répéter jusqu’au refuge », « si ami ici » et un choix de direction.",
+      },
+      "07-le-compte-est-bon": {
+        titre: "Le compte est bon",
+        consigne: "Garde une variable « group » qui compte les amis aidés : commence à 0, ajoute 1 à chaque fois et arrête-toi quand le groupe en a 3.",
+      },
+      "08-la-fonction-du-convoi": {
+        titre: "La fonction du convoi",
+        consigne: "Écris une fonction « join_friend » (avancer, aider, avancer), puis appelle-la pour chaque ami et termine au refuge.",
+      },
+    },
+    mira: {
+      "01-le-premier-trait": {
+        titre: "Le premier trait",
+        consigne: "Le crayon de Mira peint la case où elle se trouve. Avance jusqu’à la case en pointillés, peins-la avec « peindre la case », puis rejoins le crayon.",
+      },
+      "02-la-ligne": {
+        titre: "La ligne",
+        consigne: "Cinq cases à peindre à la suite. Répète « avancer, peindre » au lieu de l’écrire cinq fois.",
+      },
+      "03-l-escalier": {
+        titre: "L’escalier",
+        consigne: "Dessine l’escalier : avancer, peindre, tourner à droite, avancer, peindre, tourner à gauche. Ce geste se répète ! Atalanta fonce, donc tu n’as que 9 blocs.",
+      },
+      "04-le-carre": {
+        titre: "Le carré",
+        consigne: "Dessine le contour d’un carré : quatre côtés. Trouve ce qui se répète et mets-le dans un « répéter ».",
+      },
+      "05-le-grand-cadre": {
+        titre: "Le grand cadre",
+        consigne: "Un carré plus grand : chaque côté compte trois cases à peindre. Mets un « répéter » dans un autre « répéter ».",
+      },
+      "06-trois-carres": {
+        titre: "Trois carrés",
+        consigne: "Écris une fonction « draw_square » qui peint un petit carré, puis appelle-la trois fois le long de la rangée.",
+      },
+      "07-le-carre-qui-deborde": {
+        titre: "Le carré qui déborde",
+        consigne: "Le carré de Mira ne se ferme pas : elle oublie de tourner et fonce dans le mur. Ajoute le bloc qui manque.",
+      },
+    },
+    coffre: {
+      "01-le-premier-code": {
+        titre: "Le premier code",
+        consigne: "Le coffre demande le code 7. Avance sur les chiffres, note chacun avec « noter le chiffre » (2 + 5), puis rejoins le coffre.",
+      },
+      "02-additionner": {
+        titre: "Additionner",
+        consigne: "Le coffre demande 15. Tous les chiffres sont sur le chemin : répète « avancer, noter ».",
+      },
+      "03-sauter-les-pairs": {
+        titre: "Sauter les pairs",
+        consigne: "Seuls les chiffres impairs comptent : 1 + 3 + 5 + 7 = 16. Utilise « si chiffre impair ».",
+      },
+      "04-le-bon-total": {
+        titre: "Le bon total",
+        consigne: "Arrête-toi dès que le total suffit : répète jusqu’à « total atteint » (code 9), puis passe sur le coffre.",
+      },
+      "05-impair-et-grand": {
+        titre: "Impair et grand",
+        consigne: "Le code 21 est fait des chiffres impairs ET d’au moins 5. Combine deux tests avec « et ».",
+      },
+      "06-le-grand-coffre": {
+        titre: "Le grand coffre",
+        consigne: "Un couloir sinueux, un pare-feu et des chiffres partout : note-les tous (code 20) et suis le couloir.",
+      },
+      "07-le-code-faux": {
+        titre: "Le mauvais code",
+        consigne: "Le programme additionne les chiffres pairs, mais le coffre veut les impairs (code 16). Trouve le mauvais test et corrige-le.",
+      },
+    },
+    detecteur: {
+      "01-le-premier-faux": {
+        titre: "Le premier faux",
+        consigne: "Un message porte un « ? » et une flèche : c’est un faux. Fais défiler jusqu’à lui et glisse « signaler le message ».",
+      },
+      "02-le-fil": {
+        titre: "Le fil",
+        consigne: "Un faux apparaît un message sur deux. Répète « faire défiler, signaler, faire défiler ».",
+      },
+      "03-tout-n-est-pas-faux": {
+        titre: "Tout n’est pas faux",
+        consigne: "Un message sans source, ou très partagé, n’est pas forcément faux : signale seulement ceux qui sont les DEUX. Utilise « et ».",
+      },
+      "04-ou-bien-ou-bien": {
+        titre: "Un seul signe suffit",
+        consigne: "Cette fois, un seul signe suspect suffit : sans source OU très partagé. Utilise « ou ».",
+      },
+      "05-sans-source-mais-calme": {
+        titre: "Sans source, mais calme",
+        consigne: "Signale les messages sans source qui ne sont PAS très partagés. Utilise « et » avec « non ».",
+      },
+      "06-le-grand-fil": {
+        titre: "Le grand fil",
+        consigne: "Un long fil sinueux. Signale les messages sans source ET très partagés, et continue de suivre le chemin.",
+      },
+      "07-le-filtre-troue": {
+        titre: "Le filtre troué",
+        consigne: "Le filtre signale trop de messages : il utilise « ou » là où la règle dit « et ». Corrige-le.",
+      },
+    },
+    cuisine: {
+      "01-le-premier-fruit": {
+        titre: "Le premier fruit",
+        consigne: "Goki doit apporter une pomme saine à table. Avance jusqu’à elle, glisse « prendre l’aliment », puis continue.",
+      },
+      "02-le-panier": {
+        titre: "Le panier",
+        consigne: "Trois pommes à égale distance. Répète « avancer, prendre, avancer ».",
+      },
+      "03-pas-de-malbouffe": {
+        titre: "Pas de malbouffe",
+        consigne: "Les aliments sains et la malbouffe sont mélangés. Ne prends que les aliments sains : « si aliment sain ici, le prendre ».",
+      },
+      "04-les-portions": {
+        titre: "Les portions",
+        consigne: "Le plateau contient 3 portions. Compte-les avec une variable « portions » : commence à 0, ajoute 1 à chaque aliment pris et arrête-toi à 3.",
+      },
+      "05-la-recette": {
+        titre: "La recette",
+        consigne: "Écris une recette : une fonction « pick_food » (avancer, prendre, tourner à droite, avancer, prendre, tourner à gauche). Appelle-la ensuite trois fois.",
+      },
+      "06-le-marche": {
+        titre: "Le marché",
+        consigne: "Un long marché sinueux avec de la malbouffe sur le chemin. Ne prends que les aliments sains et suis le chemin.",
+      },
+      "07-le-plat-incomplet": {
+        titre: "Le plat incomplet",
+        consigne: "Goki prend la malbouffe et laisse les aliments sains : le test est faux. Corrige-le.",
+      },
+    },
   },
   // parcours
   parcours: {
@@ -593,6 +991,10 @@ export default {
     "la-chasse-aux-bugs": {
       titre: "La chasse aux bugs",
       description: "Chaque programme est déjà écrit, mais il contient un bug. Lance-le, repère où ça déraille et corrige les blocs. Le crabe, le dragon, le football et l’espace se relaient.",
+    },
+    "l-equipe-techeroes": {
+      titre: "L’équipe TecHeroes",
+      description: "Six héros, six idées : guider les amis, peindre, additionner, repérer les fausses infos, cuisiner et réparer. Un parcours à travers les nouveaux univers, avec un bug à corriger pour finir.",
     },
   },
   // liens extérieurs de l'accueil

@@ -58,7 +58,7 @@ export default {
     winParcours: "Weg geschafft, super gemacht!",
     stepDone: "geschafft",
     start: "Los geht’s",
-    notions: { sequence: "Reihenfolge", orientation: "Drehen", duree: "Notenlängen", boucle: "Schleife", motif: "Wiederholtes Muster", action: "Handeln", condition: "Bedingung", imbrication: "Verschachtelte Bedingungen", parallele: "Gleichzeitig", etat: "Instrumente", creation: "Freies Gestalten", debogage: "Fehlersuche", variable: "Variable", fonction: "Funktion" },
+    notions: { sequence: "Reihenfolge", orientation: "Drehen", duree: "Notenlängen", boucle: "Schleife", motif: "Wiederholtes Muster", action: "Handeln", condition: "Bedingung", imbrication: "Verschachtelte Bedingungen", parallele: "Gleichzeitig", etat: "Instrumente", creation: "Freies Gestalten", debogage: "Fehlersuche", variable: "Variable", fonction: "Funktion", logique: "Logik", calcul: "Rechnen" },
     credit: "BlockHeroes · Block-Editor: Blockly (Apache-2.0-Lizenz), unverändert. Eigene Grafiken, Level und eigener Code.",
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
@@ -130,6 +130,66 @@ export default {
       sons: { boum: "bumm (große Trommel)", tchak: "tschak (Snare)", tss: "tss (Hi-Hat)", clap: "klatsch" },
       instruments: { piano: "Klavier", synthe: "Synthesizer", xylophone: "Xylofon", basse: "Bass" },
       durees: { "0.5": "½ Schlag", 1: "1 Schlag", 2: "2 Schläge", 4: "4 Schläge" },
+    },
+    atelier: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Jim etwas beibringen" },
+      avancer: "gehen",
+      avancerAide: "Jim geht ein Feld vorwärts.",
+      jusqua: "wiederhole bis zur Werkbank",
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["lockere Schraube hier", "vis"], ["Kurzschluss voraus", "court_circuit"]],
+      actions: {
+        visser: { label: "Schraube festziehen", tooltip: "Zieht die lockere Schraube auf Jims Feld fest." },
+      },
+    },
+    convoi: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "der Gruppe etwas beibringen" },
+      avancer: "gehen",
+      avancerAide: "T-Fox geht ein Feld vorwärts.",
+      jusqua: "wiederhole bis zum Unterschlupf",
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Freund hier", "ami"], ["Barrikade voraus", "barricade"]],
+      actions: {
+        aider: { label: "dem Freund helfen", tooltip: "Hilft dem Freund auf T-Fox’ Feld." },
+      },
+    },
+    mira: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Mira eine Form beibringen" },
+      avancer: "gehen",
+      avancerAide: "Mira geht ein Feld vorwärts.",
+      jusqua: "wiederhole bis zum Stift",
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Vorbild hier", "modele"], ["Hindernis voraus", "obstacle"]],
+      actions: {
+        peindre: { label: "Feld malen", tooltip: "Malt das Feld, auf dem Mira steht." },
+      },
+    },
+    coffre: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Matheo etwas beibringen" },
+      avancer: "gehen",
+      avancerAide: "Matheo geht ein Feld vorwärts.",
+      jusqua: "wiederhole bis zum Tresor",
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Ziffer hier", "chiffre"], ["gerade Ziffer", "pair"], ["ungerade Ziffer", "impair"], ["Ziffer ab 5", "grand"], ["Summe erreicht", "assez"]],
+      actions: {
+        noter: { label: "Ziffer notieren", tooltip: "Addiert die Ziffer dieses Felds zur Summe (nur einmal)." },
+      },
+    },
+    detecteur: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Anna etwas beibringen" },
+      avancer: "scrollen",
+      avancerAide: "Anna geht zur nächsten Nachricht.",
+      jusqua: "wiederhole bis zum Ende des Feeds",
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["keine Quelle", "sans_source"], ["weit verbreitet", "tres_partage"]],
+      actions: {
+        signaler: { label: "Nachricht melden", tooltip: "Meldet die Nachricht auf Annas Feld als falsch." },
+      },
+    },
+    cuisine: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "ein Rezept schreiben" },
+      avancer: "gehen",
+      avancerAide: "Goki geht ein Feld vorwärts.",
+      jusqua: "wiederhole bis zum Tisch",
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["gesundes Essen hier", "sain"], ["Junkfood hier", "malbouffe"]],
+      actions: {
+        prendre: { label: "Essen nehmen", tooltip: "Legt das Essen auf Gokis Feld auf das Tablett." },
+      },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -292,6 +352,156 @@ export default {
         vide2: "Hier erscheint deine Musik",
         piste: (i) => `${i}`,
         pasDeSon: "Auf diesem Gerät gibt es keinen Ton, aber die Partitur wird trotzdem angezeigt.",
+      },
+    },
+    atelier: {
+      titre: "Jims Werkstatt",
+      accroche: "Hilf Jim, die Maschine zu reparieren: Zieh jede lockere Schraube fest und nimm dich vor Buggsters Fehlern in Acht.",
+      notions: ["Abfolgen", "Fehlersuche", "Funktionen"],
+      page: {
+        eyebrow: "Jims Werkstatt · Programmiermission",
+        headline: "Programmiere Jim",
+        intro: "Setze Blöcke unter die grüne Flagge: Jim geht an der Maschine entlang, zieht die lockeren Schrauben fest und erreicht die Werkbank. Buggster hat einige Programme durcheinandergebracht: Finde den Fehler und behebe ihn.",
+        canvasLabel: "Die Werkstatt: Jim, die lockeren Schrauben, die Kurzschlüsse und die Werkbank",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", visser: "tightenScrew();" },
+        arrivee: "atWorkbench()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", vis: "looseScrewHere()", court_circuit: "shortCircuitAhead()" },
+      },
+      messages: {
+        running: "Jim folgt deinem Programm …",
+        reset: "Jim ist wieder am Start.",
+        win: "Super, die Maschine ist repariert!",
+        crash: "Autsch! Jim ist gegen eine Wand oder einen Kurzschluss von Buggster gestoßen.",
+        actionfail: "Auf diesem Feld gibt es keine lockere Schraube.",
+        short: "Jim ist stehen geblieben, bevor er die Werkbank erreicht hat. Es fehlen Blöcke, oder sie stehen in der falschen Reihenfolge.",
+        targets: (left) => `Jim ist an der Werkbank, aber ${left} ${left > 1 ? "Schrauben sind" : "Schraube ist"} noch locker.`,
+      },
+    },
+    convoi: {
+      titre: "Der Konvoi",
+      accroche: "Führe deine Freunde zum Unterschlupf: T-Fox lässt niemanden zurück, auch wenn Lord Me First den Weg versperrt.",
+      notions: ["Schleifen", "Bedingungen", "Variablen"],
+      page: {
+        eyebrow: "Der Konvoi · Programmiermission",
+        headline: "Programmiere T-Fox",
+        intro: "Setze Blöcke unter die grüne Flagge: T-Fox geht, dreht sich und hilft jedem Freund, der zurückgeblieben ist, und erreicht dann den Unterschlupf. Niemand darf zurückbleiben!",
+        canvasLabel: "Die Karte: T-Fox, die Freunde, denen er helfen muss, Lord Me Firsts Barrikaden und der Unterschlupf",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", aider: "helpFriend();" },
+        arrivee: "atShelter()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", ami: "friendHere()", barricade: "barricadeAhead()" },
+      },
+      messages: {
+        running: "T-Fox folgt deinem Programm …",
+        reset: "T-Fox ist wieder am Start.",
+        win: "Super, niemand ist zurückgeblieben!",
+        crash: "Autsch! T-Fox ist gegen eine Wand oder eine Barrikade von Lord Me First gestoßen.",
+        actionfail: "Auf diesem Feld gibt es keinen Freund, dem man helfen könnte.",
+        short: "T-Fox ist stehen geblieben, bevor er den Unterschlupf erreicht hat. Es fehlen Blöcke, oder sie stehen in der falschen Reihenfolge.",
+        targets: (left) => `T-Fox hat den Unterschlupf erreicht, aber ${left} ${left > 1 ? "Freunde sind" : "Freund ist"} noch zurück. Lass niemanden zurück!`,
+      },
+    },
+    mira: {
+      titre: "Miras Werkstatt",
+      accroche: "Zeichne mit Miras Schildkröte: Male das Vorbild Feld für Feld, mit möglichst wenigen Blöcken.",
+      notions: ["Schleifen", "Funktionen", "Planen"],
+      page: {
+        eyebrow: "Miras Werkstatt · Programmiermission",
+        headline: "Programmiere Mira",
+        intro: "Setze Blöcke unter die grüne Flagge: Mira geht und malt die Felder des gestrichelten Vorbilds und endet dann beim Stift. Atalanta stürmt los, ohne nachzudenken: Plane, bevor du startest, und nutze wenige Blöcke!",
+        canvasLabel: "Das Zeichenbrett: Mira, das gestrichelte Vorbild, die gemalten Felder und der Stift",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", peindre: "paintSquare();" },
+        arrivee: "atPencil()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", modele: "modelHere()", obstacle: "obstacleAhead()" },
+      },
+      messages: {
+        running: "Mira folgt deinem Programm …",
+        reset: "Mira ist wieder am Start.",
+        win: "Super, die Zeichnung ist fertig!",
+        crash: "Autsch! Mira ist gegen eine Wand oder ein Hindernis gestoßen.",
+        actionfail: "Dieses Feld gehört nicht zum Vorbild: Hier gibt es nichts zu malen.",
+        short: "Mira ist stehen geblieben, bevor sie den Stift erreicht hat. Es fehlen Blöcke, oder sie stehen in der falschen Reihenfolge.",
+        targets: (left) => `Mira hat den Stift erreicht, aber ${left} ${left > 1 ? "Felder des Vorbilds sind" : "Feld des Vorbilds ist"} noch nicht gemalt.`,
+      },
+    },
+    coffre: {
+      titre: "Der Zahlentresor",
+      accroche: "Notiere die Ziffern, die du triffst, und öffne den Tresor: Die Summe muss genau der Code sein.",
+      notions: ["Rechnen", "Bedingungen", "Logik"],
+      page: {
+        eyebrow: "Der Zahlentresor · Programmiermission",
+        headline: "Programmiere Matheo",
+        intro: "Setze Blöcke unter die grüne Flagge: Matheo geht, notiert Ziffern und erreicht den Tresor. Der Tresor öffnet sich nur, wenn die Summe der notierten Ziffern genau der Code ist. Die Firewalls von 404-Evil Hacker versperren manche Wege.",
+        canvasLabel: "Der Tresorgang: Matheo, die Ziffern, die Firewalls und der Tresor mit Summe und Code",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", noter: "noteDigit();" },
+        arrivee: "atVault()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", chiffre: "digitHere()", pair: "isEven()", impair: "isOdd()", grand: "isFiveOrMore()", assez: "totalReached()" },
+      },
+      messages: {
+        running: "Matheo folgt deinem Programm …",
+        reset: "Matheo ist wieder am Start.",
+        win: "Super, der Tresor ist offen!",
+        crash: "Autsch! Matheo ist gegen eine Wand oder eine Firewall gestoßen.",
+        actionfail: "Hier gibt es nichts zu notieren: keine Ziffer, oder du hast sie schon notiert.",
+        short: "Der Tresor bleibt zu. Matheo muss ihn mit einer Summe erreichen, die genau dem Code entspricht.",
+        targets: (left) => `Der Tresor bleibt zu: Es fehlen noch ${left}.`,
+      },
+    },
+    detecteur: {
+      titre: "Der Detektor",
+      accroche: "Scrolle durch den Feed und melde nur die falschen Nachrichten: Prüfe die Zeichen, bevor du handelst.",
+      notions: ["Logik", "Bedingungen", "Schleifen"],
+      page: {
+        eyebrow: "Der Detektor · Programmiermission",
+        headline: "Programmiere Anna",
+        intro: "Setze Blöcke unter die grüne Flagge: Anna scrollt durch die Nachrichten und meldet die falschen. Ein „?“ heißt keine Quelle, ein Pfeil heißt weit verbreitet. Vorsicht: Eine wahre Nachricht zu melden ist ein Fehler!",
+        canvasLabel: "Der Feed: Anna, die Nachrichten mit ihren Zeichen und das Ende des Feeds",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", signaler: "flagMessage();" },
+        arrivee: "atEndOfFeed()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", sans_source: "noSource()", tres_partage: "widelyShared()" },
+      },
+      messages: {
+        running: "Anna folgt deinem Programm …",
+        reset: "Anna ist wieder am Start.",
+        win: "Super, alle falschen Nachrichten sind gemeldet!",
+        crash: "Autsch! Anna ist gegen eine Wand oder einen Bildschirm von Mr. Brain Thief gestoßen.",
+        actionfail: "Diese Nachricht darf nicht gemeldet werden: Du hast eine wahre gemeldet!",
+        short: "Anna ist stehen geblieben, bevor sie das Ende des Feeds erreicht hat. Es fehlen Blöcke, oder sie stehen in der falschen Reihenfolge.",
+        targets: (left) => `Anna hat das Ende erreicht, aber ${left} ${left > 1 ? "falsche Nachrichten sind" : "falsche Nachricht ist"} durchgerutscht.`,
+      },
+    },
+    cuisine: {
+      titre: "Gokis Küche",
+      accroche: "Fülle das Tablett mit gesundem Essen, lass das Junkfood liegen und bring alles zum Tisch.",
+      notions: ["Variablen", "Funktionen", "Bedingungen"],
+      page: {
+        eyebrow: "Gokis Küche · Programmiermission",
+        headline: "Programmiere Goki",
+        intro: "Setze Blöcke unter die grüne Flagge: Goki geht durch die Küche, nimmt das gesunde Essen (grüne Äpfel), lässt das Junkfood liegen und bringt alles zum Tisch.",
+        canvasLabel: "Die Küche: Goki, das gesunde Essen, das Junkfood und der Tisch",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", prendre: "takeFood();" },
+        arrivee: "atTable()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", sain: "healthyHere()", malbouffe: "junkHere()" },
+      },
+      messages: {
+        running: "Goki folgt deinem Programm …",
+        reset: "Goki ist wieder am Start.",
+        win: "Super, das Tablett ist ausgewogen!",
+        crash: "Autsch! Goki ist gegen eine Wand gestoßen.",
+        actionfail: "Das ist kein gesundes Essen: Goki darf es nicht nehmen!",
+        short: "Goki ist stehen geblieben, bevor er den Tisch erreicht hat. Es fehlen Blöcke, oder sie stehen in der falschen Reihenfolge.",
+        targets: (left) => `Der Tisch ist gedeckt, aber auf dem Tablett ${left > 1 ? "fehlen" : "fehlt"} noch ${left} ${left > 1 ? "gesunde Dinge" : "gesundes Ding"}.`,
       },
     },
   },
@@ -569,6 +779,194 @@ export default {
         consigne: "Jetzt komponierst du! Alle Blöcke sind da. Mach ein Musikstück, das mindestens 8 Schläge lang ist, mit so vielen Spuren, wie du willst.",
       },
     },
+    atelier: {
+      "01-une-vis-desserree": {
+        titre: "Eine lockere Schraube",
+        consigne: "Jim muss die Werkbank erreichen, aber auf dem Weg ist eine Schraube locker. Geh bis zu ihr, ziehe „Schraube festziehen“ hinein und geh weiter.",
+      },
+      "02-la-chaine-de-montage": {
+        titre: "Das Fließband",
+        consigne: "Vier Schrauben, eine nach der anderen. Schreibe nicht viermal dieselben Blöcke: Setze sie in ein „wiederhole“.",
+      },
+      "03-la-vis-trop-tot": {
+        titre: "Zu früh",
+        consigne: "Dieses Programm ist schon geschrieben, aber Jim zieht die Schraube zu früh fest. Starte es, sieh, wo Jim steht, und korrigiere dann die Blöcke. Der Knopf „Startprogramm“ stellt es wieder her.",
+      },
+      "04-la-boucle-trop-courte": {
+        titre: "Die zu kurze Schleife",
+        consigne: "Jim läuft einen Schleifendurchgang zu wenig. Finde heraus, welche Zahl falsch ist, und korrigiere sie.",
+      },
+      "05-le-mauvais-virage": {
+        titre: "Die falsche Kurve",
+        consigne: "Jim biegt in der Kurve falsch ab und stößt gegen die Wand. Welchen Block musst du ändern?",
+      },
+      "06-la-condition-a-l-envers": {
+        titre: "Die verdrehte Bedingung",
+        consigne: "Dieses Programm sollte jede Schraube festziehen und dem Gang folgen, aber ein Test ist verkehrt herum. Starte es und beobachte Jim.",
+      },
+      "07-la-vis-oubliee": {
+        titre: "Die vergessene Schraube",
+        consigne: "Die Funktion „tighten_screw“ sollte gehen, eine Schraube festziehen und weitergehen, aber ein Block fehlt darin. Wenn du sie einmal reparierst, sind alle drei Aufrufe repariert.",
+      },
+      "08-le-grand-atelier": {
+        titre: "Die große Werkstatt",
+        consigne: "Überall Schrauben, ein Gang mit Kurven und ein Kurzschluss von Buggster. Nutze „wiederhole bis zur Werkbank“, „wenn lockere Schraube hier“ und eine Wahl der Richtung.",
+      },
+    },
+    convoi: {
+      "01-un-ami-en-retard": {
+        titre: "Ein Freund hinten",
+        consigne: "Ein Freund steckt auf dem Weg fest. Geh zu ihm, ziehe „dem Freund helfen“ hinein und führe dann alle zum Unterschlupf.",
+      },
+      "02-deux-amis": {
+        titre: "Zwei Freunde",
+        consigne: "Zwei Freunde, dieselbe Geste: gehen, helfen, gehen. Setze sie in ein „wiederhole“.",
+      },
+      "03-la-barricade": {
+        titre: "Die Barrikade",
+        consigne: "Lord Me First hat den Gang mit einer Barrikade versperrt. Nimm den Seitenweg, hilf deinem Freund und erreiche den Unterschlupf. Links und rechts hängen davon ab, wohin T-Fox schaut.",
+      },
+      "04-l-escalier-des-amis": {
+        titre: "Die Treppe",
+        consigne: "Auf jeder Stufe ein Freund! Finde die Geste, die sich wiederholt (gehen, helfen, rechts drehen, gehen, links drehen), und wiederhole sie.",
+      },
+      "05-un-oeil-sur-les-amis": {
+        titre: "Ein Auge auf die Freunde",
+        consigne: "Du weißt nicht im Voraus, wo die Freunde sind. Wiederhole „wenn Freund hier, ihm helfen“ und geh weiter bis zum Unterschlupf.",
+      },
+      "06-le-labyrinthe-de-lord": {
+        titre: "Lord Me Firsts Labyrinth",
+        consigne: "Der Konvoi kommt von rechts und muss dem gewundenen Gang folgen. Kombiniere „wiederhole bis zum Unterschlupf“, „wenn Freund hier“ und eine Wahl der Richtung.",
+      },
+      "07-le-compte-est-bon": {
+        titre: "Die Gruppe zählen",
+        consigne: "Halte eine Variable „group“, die die geholfenen Freunde zählt: Beginne bei 0, addiere jedes Mal 1 und hör auf, wenn die Gruppe 3 hat.",
+      },
+      "08-la-fonction-du-convoi": {
+        titre: "Die Konvoi-Funktion",
+        consigne: "Schreibe eine Funktion „join_friend“ (gehen, helfen, gehen), rufe sie für jeden Freund auf und ende am Unterschlupf.",
+      },
+    },
+    mira: {
+      "01-le-premier-trait": {
+        titre: "Der erste Strich",
+        consigne: "Miras Stift malt das Feld, auf dem sie steht. Geh zum gestrichelten Feld, male es mit „Feld malen“ und erreiche dann den Stift.",
+      },
+      "02-la-ligne": {
+        titre: "Die Linie",
+        consigne: "Fünf Felder in einer Reihe zu malen. Wiederhole „gehen, malen“, statt es fünfmal hinzuschreiben.",
+      },
+      "03-l-escalier": {
+        titre: "Die Treppe",
+        consigne: "Zeichne die Treppe: gehen, malen, rechts drehen, gehen, malen, links drehen. Diese Geste wiederholt sich! Atalanta stürmt los, daher hast du nur 9 Blöcke.",
+      },
+      "04-le-carre": {
+        titre: "Das Quadrat",
+        consigne: "Zeichne den Umriss eines Quadrats: vier Seiten. Finde heraus, was sich wiederholt, und setze es in ein „wiederhole“.",
+      },
+      "05-le-grand-cadre": {
+        titre: "Der große Rahmen",
+        consigne: "Ein größeres Quadrat: Jede Seite besteht aus drei Feldern. Setze ein „wiederhole“ in ein anderes „wiederhole“.",
+      },
+      "06-trois-carres": {
+        titre: "Drei Quadrate",
+        consigne: "Schreibe eine Funktion „draw_square“, die ein kleines Quadrat malt, und rufe sie dreimal entlang der Reihe auf.",
+      },
+      "07-le-carre-qui-deborde": {
+        titre: "Das Quadrat, das übersteht",
+        consigne: "Miras Quadrat schließt sich nicht: Sie vergisst abzubiegen und läuft gegen die Wand. Füge den fehlenden Block hinzu.",
+      },
+    },
+    coffre: {
+      "01-le-premier-code": {
+        titre: "Der erste Code",
+        consigne: "Der Tresor verlangt den Code 7. Geh über die Ziffern, notiere jede mit „Ziffer notieren“ (2 + 5) und erreiche dann den Tresor.",
+      },
+      "02-additionner": {
+        titre: "Addieren",
+        consigne: "Der Tresor verlangt 15. Alle Ziffern liegen auf dem Weg: Wiederhole „gehen, notieren“.",
+      },
+      "03-sauter-les-pairs": {
+        titre: "Gerade Ziffern überspringen",
+        consigne: "Nur die ungeraden Ziffern zählen: 1 + 3 + 5 + 7 = 16. Nutze „wenn ungerade Ziffer“.",
+      },
+      "04-le-bon-total": {
+        titre: "Die richtige Summe",
+        consigne: "Hör auf, sobald die Summe reicht: Wiederhole bis „Summe erreicht“ (Code 9) und geh dann auf den Tresor.",
+      },
+      "05-impair-et-grand": {
+        titre: "Ungerade und groß",
+        consigne: "Der Code 21 besteht aus den Ziffern, die ungerade UND mindestens 5 sind. Kombiniere zwei Tests mit „und“.",
+      },
+      "06-le-grand-coffre": {
+        titre: "Der große Tresor",
+        consigne: "Ein gewundener Gang, eine Firewall und überall Ziffern: Notiere alle (Code 20) und folge dem Gang.",
+      },
+      "07-le-code-faux": {
+        titre: "Der falsche Code",
+        consigne: "Das Programm addiert die geraden Ziffern, aber der Tresor will die ungeraden (Code 16). Finde den falschen Test und korrigiere ihn.",
+      },
+    },
+    detecteur: {
+      "01-le-premier-faux": {
+        titre: "Die erste Fälschung",
+        consigne: "Eine Nachricht trägt ein „?“ und einen Pfeil: Sie ist falsch. Scrolle bis zu ihr und ziehe „Nachricht melden“ hinein.",
+      },
+      "02-le-fil": {
+        titre: "Der Feed",
+        consigne: "Jede zweite Nachricht ist falsch. Wiederhole „scrollen, melden, scrollen“.",
+      },
+      "03-tout-n-est-pas-faux": {
+        titre: "Nicht alles ist falsch",
+        consigne: "Eine Nachricht ohne Quelle oder weit verbreitet ist nicht unbedingt falsch: Melde nur die, die BEIDES sind. Nutze „und“.",
+      },
+      "04-ou-bien-ou-bien": {
+        titre: "Ein Zeichen genügt",
+        consigne: "Diesmal genügt ein verdächtiges Zeichen: keine Quelle ODER weit verbreitet. Nutze „oder“.",
+      },
+      "05-sans-source-mais-calme": {
+        titre: "Ohne Quelle, aber ruhig",
+        consigne: "Melde die Nachrichten ohne Quelle, die NICHT weit verbreitet sind. Nutze „und“ mit „nicht“.",
+      },
+      "06-le-grand-fil": {
+        titre: "Der große Feed",
+        consigne: "Ein langer, gewundener Feed. Melde die Nachrichten ohne Quelle UND weit verbreitet und folge weiter dem Weg.",
+      },
+      "07-le-filtre-troue": {
+        titre: "Der löchrige Filter",
+        consigne: "Der Filter meldet zu viele Nachrichten: Er nutzt „oder“, wo die Regel „und“ sagt. Korrigiere ihn.",
+      },
+    },
+    cuisine: {
+      "01-le-premier-fruit": {
+        titre: "Die erste Frucht",
+        consigne: "Goki muss einen gesunden Apfel zum Tisch bringen. Geh bis zu ihm, ziehe „Essen nehmen“ hinein und geh weiter.",
+      },
+      "02-le-panier": {
+        titre: "Der Korb",
+        consigne: "Drei Äpfel im gleichen Abstand. Wiederhole „gehen, nehmen, gehen“.",
+      },
+      "03-pas-de-malbouffe": {
+        titre: "Kein Junkfood",
+        consigne: "Gesundes Essen und Junkfood sind gemischt. Nimm nur das gesunde Essen: „wenn gesundes Essen hier, nimm es“.",
+      },
+      "04-les-portions": {
+        titre: "Die Portionen",
+        consigne: "Das Tablett fasst 3 Portionen. Zähle sie mit einer Variablen „portions“: Beginne bei 0, addiere jedes Mal 1, wenn Goki Essen nimmt, und hör bei 3 auf.",
+      },
+      "05-la-recette": {
+        titre: "Das Rezept",
+        consigne: "Schreibe ein Rezept: eine Funktion „pick_food“ (gehen, nehmen, rechts drehen, gehen, nehmen, links drehen). Rufe sie dann dreimal auf.",
+      },
+      "06-le-marche": {
+        titre: "Der Markt",
+        consigne: "Ein langer, gewundener Markt mit Junkfood auf dem Weg. Nimm nur das gesunde Essen und folge dem Weg.",
+      },
+      "07-le-plat-incomplet": {
+        titre: "Das unvollständige Gericht",
+        consigne: "Goki nimmt das Junkfood und lässt das gesunde Essen liegen: Der Test ist falsch. Korrigiere ihn.",
+      },
+    },
   },
   // parcours
   parcours: {
@@ -591,6 +989,10 @@ export default {
     "la-chasse-aux-bugs": {
       titre: "Die Fehlerjagd",
       description: "Jedes Programm ist schon geschrieben, enthält aber einen Fehler. Starte es, finde die Stelle, an der es schiefgeht, und repariere die Blöcke. Krabbe, Drache, Fußball und Weltraum wechseln sich ab.",
+    },
+    "l-equipe-techeroes": {
+      titre: "Das TecHeroes-Team",
+      description: "Sechs Helden, sechs Ideen: Freunde führen, malen, addieren, Fälschungen erkennen, kochen und reparieren. Ein Weg durch die neuen Welten, am Ende mit einem Fehler zum Beheben.",
     },
   },
   // liens extérieurs de l'accueil

@@ -67,7 +67,7 @@ export default {
     winParcours: "اكتمل المسار، أحسنت!",
     stepDone: "مكتملة",
     start: "ابدأ",
-    notions: { sequence: "التسلسل", orientation: "الاستدارة", duree: "مدة النغمات", boucle: "الحلقة", motif: "النمط المتكرر", action: "الفعل", condition: "الشرط", imbrication: "الشروط المتداخلة", parallele: "في الوقت نفسه", etat: "الآلات الموسيقية", creation: "الإبداع الحر", debogage: "تصحيح الأخطاء", variable: "متغيّر", fonction: "دالة" },
+    notions: { sequence: "التسلسل", orientation: "الاستدارة", duree: "مدة النغمات", boucle: "الحلقة", motif: "النمط المتكرر", action: "الفعل", condition: "الشرط", imbrication: "الشروط المتداخلة", parallele: "في الوقت نفسه", etat: "الآلات الموسيقية", creation: "الإبداع الحر", debogage: "تصحيح الأخطاء", variable: "متغيّر", fonction: "دالة", logique: "المنطق", calcul: "الحساب" },
     credit: "BlockHeroes · محرر اللبنات: Blockly (رخصة Apache 2.0)، دون تعديل. رسوم اللعبة ومستوياتها وشيفرتها أصلية.",
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
@@ -139,6 +139,66 @@ export default {
       sons: { boum: "بوم (الطبل الكبير)", tchak: "تشاك (طبل الإيقاع)", tss: "تسس (الصنج)", clap: "تصفيق" },
       instruments: { piano: "بيانو", synthe: "مُركِّب صوتي", xylophone: "إكسيليفون", basse: "باص" },
       durees: { "0.5": "½ نبضة", 1: "نبضة واحدة", 2: "نبضتان", 4: "4 نبضات" },
+    },
+    atelier: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم Jim" },
+      avancer: "امشِ",
+      avancerAide: "يمشي Jim مربعًا واحدًا إلى الأمام.",
+      jusqua: "كرّر حتى طاولة العمل",
+      conditions: [["طريق أمامك", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["برغي مرتخٍ هنا", "vis"], ["دائرة قصيرة أمامك", "court_circuit"]],
+      actions: {
+        visser: { label: "شدّ البرغي", tooltip: "يشدّ البرغي المرتخي في مربع Jim." },
+      },
+    },
+    convoi: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم المجموعة" },
+      avancer: "امشِ",
+      avancerAide: "يمشي T-Fox مربعًا واحدًا إلى الأمام.",
+      jusqua: "كرّر حتى الملجأ",
+      conditions: [["طريق أمامك", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["صديق هنا", "ami"], ["حاجز أمامك", "barricade"]],
+      actions: {
+        aider: { label: "ساعد الصديق", tooltip: "يساعد الصديق الواقف في مربع T-Fox." },
+      },
+    },
+    mira: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم Mira شكلًا" },
+      avancer: "امشِ",
+      avancerAide: "تمشي Mira مربعًا واحدًا إلى الأمام.",
+      jusqua: "كرّر حتى القلم",
+      conditions: [["طريق أمامك", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["نموذج هنا", "modele"], ["عائق أمامك", "obstacle"]],
+      actions: {
+        peindre: { label: "لوّن المربع", tooltip: "يلوّن المربع الذي تقف عليه Mira." },
+      },
+    },
+    coffre: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم Matheo" },
+      avancer: "امشِ",
+      avancerAide: "يمشي Matheo مربعًا واحدًا إلى الأمام.",
+      jusqua: "كرّر حتى الخزنة",
+      conditions: [["طريق أمامك", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["رقم هنا", "chiffre"], ["رقم زوجي", "pair"], ["رقم فردي", "impair"], ["رقم 5 أو أكبر", "grand"], ["اكتمل المجموع", "assez"]],
+      actions: {
+        noter: { label: "دوّن الرقم", tooltip: "يضيف رقم هذا المربع إلى المجموع (مرة واحدة فقط)." },
+      },
+    },
+    detecteur: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم Anna" },
+      avancer: "تصفّح",
+      avancerAide: "تنتقل Anna إلى الرسالة التالية.",
+      jusqua: "كرّر حتى نهاية الموجز",
+      conditions: [["طريق أمامك", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["بلا مصدر", "sans_source"], ["منتشرة كثيرًا", "tres_partage"]],
+      actions: {
+        signaler: { label: "بلّغ عن الرسالة", tooltip: "يبلّغ أن الرسالة في مربع Anna كاذبة." },
+      },
+    },
+    cuisine: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "اكتب وصفة" },
+      avancer: "امشِ",
+      avancerAide: "يمشي Goki مربعًا واحدًا إلى الأمام.",
+      jusqua: "كرّر حتى الطاولة",
+      conditions: [["طريق أمامك", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["طعام صحي هنا", "sain"], ["وجبة سريعة هنا", "malbouffe"]],
+      actions: {
+        prendre: { label: "خذ الطعام", tooltip: "يضع الطعام الموجود في مربع Goki على الصينية." },
+      },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -301,6 +361,156 @@ export default {
         vide2: "ستظهر موسيقاك هنا",
         piste: (i) => `${i}`,
         pasDeSon: "الصوت غير متاح على هذا الجهاز، لكن النوتة الموسيقية ما زالت معروضة.",
+      },
+    },
+    atelier: {
+      titre: "ورشة Jim",
+      accroche: "ساعد Jim على إصلاح الآلة: شدّ كل برغي مرتخٍ واحذر أخطاء Buggster.",
+      notions: ["التسلسل", "تصحيح الأخطاء", "الدوال"],
+      page: {
+        eyebrow: "ورشة Jim · مهمة برمجة",
+        headline: "برمج Jim",
+        intro: "ضع الكتل تحت العلم الأخضر: يمشي Jim بجانب الآلة ويشدّ البراغي المرتخية ثم يصل إلى طاولة العمل. أفسد Buggster بعض البرامج: ابحث عن الخطأ وأصلحه.",
+        canvasLabel: "الورشة: Jim والبراغي المرتخية والدوائر القصيرة وطاولة العمل",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", visser: "tightenScrew();" },
+        arrivee: "atWorkbench()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", vis: "looseScrewHere()", court_circuit: "shortCircuitAhead()" },
+      },
+      messages: {
+        running: "Jim ينفّذ برنامجك…",
+        reset: "Jim عاد إلى نقطة البداية.",
+        win: "أحسنت، تم إصلاح الآلة!",
+        crash: "آه! اصطدم Jim بجدار أو بدائرة قصيرة وضعها Buggster.",
+        actionfail: "لا يوجد برغي مرتخٍ في هذا المربع.",
+        short: "توقف Jim قبل أن يصل إلى طاولة العمل. هناك كتل ناقصة أو أنها ليست بالترتيب الصحيح.",
+        targets: (left) => `وصل Jim إلى طاولة العمل، لكن ${countAr(left, ["بقي برغي واحد مرتخيًا", "بقي برغيان مرتخيان", "براغٍ مرتخية", "برغيًا مرتخيًا"])}.`,
+      },
+    },
+    convoi: {
+      titre: "القافلة",
+      accroche: "قُد أصدقاءك إلى الملجأ: لا يترك T-Fox أحدًا خلفه، حتى لو سدّ Lord Me First الطريق.",
+      notions: ["الحلقات", "الشروط", "المتغيرات"],
+      page: {
+        eyebrow: "القافلة · مهمة برمجة",
+        headline: "برمج T-Fox",
+        intro: "ضع الكتل تحت العلم الأخضر: يمشي T-Fox ويدور ويساعد كل صديق تأخر، ثم يصل إلى الملجأ. يجب ألا يبقى أحد خلفنا!",
+        canvasLabel: "الخريطة: T-Fox والأصدقاء الذين يحتاجون إلى مساعدة وحواجز Lord Me First والملجأ",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", aider: "helpFriend();" },
+        arrivee: "atShelter()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", ami: "friendHere()", barricade: "barricadeAhead()" },
+      },
+      messages: {
+        running: "T-Fox ينفّذ برنامجك…",
+        reset: "T-Fox عاد إلى نقطة البداية.",
+        win: "أحسنت، لم يبقَ أحد خلفنا!",
+        crash: "آه! اصطدم T-Fox بجدار أو بحاجز وضعه Lord Me First.",
+        actionfail: "لا يوجد صديق لمساعدته في هذا المربع.",
+        short: "توقف T-Fox قبل أن يصل إلى الملجأ. هناك كتل ناقصة أو أنها ليست بالترتيب الصحيح.",
+        targets: (left) => `وصل T-Fox إلى الملجأ، لكن ${countAr(left, ["بقي صديق واحد", "بقي صديقان", "أصدقاء", "صديقًا"])} خلفه. لا تترك أحدًا!`,
+      },
+    },
+    mira: {
+      titre: "ورشة Mira",
+      accroche: "ارسم مع سلحفاة Mira: لوّن النموذج مربعًا بعد مربع بأقل عدد من الكتل.",
+      notions: ["الحلقات", "الدوال", "التخطيط"],
+      page: {
+        eyebrow: "ورشة Mira · مهمة برمجة",
+        headline: "برمج Mira",
+        intro: "ضع الكتل تحت العلم الأخضر: تمشي Mira وتلوّن مربعات النموذج المنقّط ثم تنتهي عند القلم. تندفع Atalanta دون تفكير: خطّط قبل أن تشغّل واستعمل كتلًا قليلة!",
+        canvasLabel: "لوحة الرسم: Mira والنموذج المنقّط والمربعات الملوّنة والقلم",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", peindre: "paintSquare();" },
+        arrivee: "atPencil()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", modele: "modelHere()", obstacle: "obstacleAhead()" },
+      },
+      messages: {
+        running: "Mira ينفّذ برنامجك…",
+        reset: "Mira عاد إلى نقطة البداية.",
+        win: "أحسنت، اكتمل الرسم!",
+        crash: "آه! اصطدمت Mira بجدار أو بعائق.",
+        actionfail: "هذا المربع ليس من النموذج: لا شيء للتلوين هنا.",
+        short: "توقفت Mira قبل أن تصل إلى القلم. هناك كتل ناقصة أو أنها ليست بالترتيب الصحيح.",
+        targets: (left) => `وصلت Mira إلى القلم، لكن ${countAr(left, ["بقي مربع واحد", "بقي مربعان", "مربعات", "مربعًا"])} من النموذج دون تلوين.`,
+      },
+    },
+    coffre: {
+      titre: "خزنة الأرقام",
+      accroche: "دوّن الأرقام التي تصادفها وافتح الخزنة: يجب أن يكون المجموع هو الرمز تمامًا.",
+      notions: ["الحساب", "الشروط", "المنطق"],
+      page: {
+        eyebrow: "خزنة الأرقام · مهمة برمجة",
+        headline: "برمج Matheo",
+        intro: "ضع الكتل تحت العلم الأخضر: يمشي Matheo ويدوّن الأرقام ويصل إلى الخزنة. لا تُفتح الخزنة إلا إذا كان مجموع الأرقام المدوّنة هو الرمز تمامًا. تسد جدران الحماية الخاصة بـ 404-Evil Hacker بعض الممرات.",
+        canvasLabel: "ممر الخزنة: Matheo والأرقام وجدران الحماية والخزنة مع مجموعها ورمزها",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", noter: "noteDigit();" },
+        arrivee: "atVault()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", chiffre: "digitHere()", pair: "isEven()", impair: "isOdd()", grand: "isFiveOrMore()", assez: "totalReached()" },
+      },
+      messages: {
+        running: "Matheo ينفّذ برنامجك…",
+        reset: "Matheo عاد إلى نقطة البداية.",
+        win: "أحسنت، فُتحت الخزنة!",
+        crash: "آه! اصطدم Matheo بجدار أو بجدار حماية.",
+        actionfail: "لا شيء لتدوينه هنا: لا يوجد رقم أو أنك دوّنته من قبل.",
+        short: "بقيت الخزنة مغلقة. يجب أن يصل Matheo إليها ومجموعه يساوي الرمز تمامًا.",
+        targets: (left) => `بقيت الخزنة مغلقة: ما زال ${left} متبقيًا.`,
+      },
+    },
+    detecteur: {
+      titre: "الكاشف",
+      accroche: "تصفّح الموجز وبلّغ فقط عن الرسائل الكاذبة: تحقّق من العلامات قبل أن تتصرف.",
+      notions: ["المنطق", "الشروط", "الحلقات"],
+      page: {
+        eyebrow: "الكاشف · مهمة برمجة",
+        headline: "برمج Anna",
+        intro: "ضع الكتل تحت العلم الأخضر: تتصفح Anna الرسائل وتبلّغ عن الكاذبة. علامة «؟» تعني بلا مصدر، والسهم يعني منتشرة كثيرًا. احذر: التبليغ عن رسالة صحيحة خطأ!",
+        canvasLabel: "الموجز: Anna والرسائل بعلاماتها ونهاية الموجز",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", signaler: "flagMessage();" },
+        arrivee: "atEndOfFeed()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", sans_source: "noSource()", tres_partage: "widelyShared()" },
+      },
+      messages: {
+        running: "Anna ينفّذ برنامجك…",
+        reset: "Anna عاد إلى نقطة البداية.",
+        win: "أحسنت، تم التبليغ عن كل الرسائل الكاذبة!",
+        crash: "آه! اصطدمت Anna بجدار أو بشاشة Mr. Brain Thief.",
+        actionfail: "لا يجب التبليغ عن هذه الرسالة: لقد بلّغت عن رسالة صحيحة!",
+        short: "توقفت Anna قبل نهاية الموجز. هناك كتل ناقصة أو أنها ليست بالترتيب الصحيح.",
+        targets: (left) => `وصلت Anna إلى النهاية، لكن ${countAr(left, ["رسالة كاذبة واحدة", "رسالتين كاذبتين", "رسائل كاذبة", "رسالة كاذبة"])} أفلتت.`,
+      },
+    },
+    cuisine: {
+      titre: "مطبخ Goki",
+      accroche: "املأ الصينية بطعام صحي واترك الوجبات السريعة وأحضر كل شيء إلى الطاولة.",
+      notions: ["المتغيرات", "الدوال", "الشروط"],
+      page: {
+        eyebrow: "مطبخ Goki · مهمة برمجة",
+        headline: "برمج Goki",
+        intro: "ضع الكتل تحت العلم الأخضر: يمشي Goki في المطبخ ويأخذ الطعام الصحي (التفاح الأخضر) ويترك الوجبات السريعة ويحضر كل شيء إلى الطاولة.",
+        canvasLabel: "المطبخ: Goki والطعام الصحي والوجبات السريعة والطاولة",
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", prendre: "takeFood();" },
+        arrivee: "atTable()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", sain: "healthyHere()", malbouffe: "junkHere()" },
+      },
+      messages: {
+        running: "Goki ينفّذ برنامجك…",
+        reset: "Goki عاد إلى نقطة البداية.",
+        win: "أحسنت، الصينية متوازنة!",
+        crash: "آه! اصطدم Goki بجدار.",
+        actionfail: "هذا ليس طعامًا صحيًا: يجب ألا يأخذه Goki!",
+        short: "توقف Goki قبل أن يصل إلى الطاولة. هناك كتل ناقصة أو أنها ليست بالترتيب الصحيح.",
+        targets: (left) => `الطاولة جاهزة، لكن ${countAr(left, ["ينقص الصينية طعام صحي واحد", "ينقص الصينية طعامان صحيان", "أطعمة صحية", "طعامًا صحيًا"])}.`,
       },
     },
   },
@@ -578,6 +788,194 @@ export default {
         consigne: "حان دورك لتؤلّف! كل اللبنات هنا. اصنع قطعة موسيقية طولها 8 نبضات على الأقل، بعدد المسارات الذي تريده.",
       },
     },
+    atelier: {
+      "01-une-vis-desserree": {
+        titre: "برغي مرتخٍ",
+        consigne: "يجب أن يصل Jim إلى طاولة العمل، لكن برغيًا مرتخيًا في الطريق. امشِ إليه واسحب «شدّ البرغي» ثم تابع.",
+      },
+      "02-la-chaine-de-montage": {
+        titre: "خط التجميع",
+        consigne: "أربعة براغٍ واحدًا بعد الآخر. لا تكتب الكتل نفسها أربع مرات: ضعها داخل «كرّر».",
+      },
+      "03-la-vis-trop-tot": {
+        titre: "مبكرًا جدًا",
+        consigne: "هذا البرنامج مكتوب مسبقًا، لكن Jim يشدّ البرغي مبكرًا جدًا. شغّله وانظر أين يقف Jim ثم صحّح الكتل. زر «البرنامج الأصلي» يعيده.",
+      },
+      "04-la-boucle-trop-courte": {
+        titre: "الحلقة القصيرة",
+        consigne: "يدور Jim في حلقته دورة أقل من اللازم. ابحث عن الرقم الخاطئ وصحّحه.",
+      },
+      "05-le-mauvais-virage": {
+        titre: "المنعطف الخاطئ",
+        consigne: "يدور Jim في الاتجاه الخطأ عند المنعطف ويصطدم بالجدار. أي كتلة يجب تغييرها؟",
+      },
+      "06-la-condition-a-l-envers": {
+        titre: "الشرط المقلوب",
+        consigne: "يجب أن يشدّ هذا البرنامج كل برغي يصادفه ويتبع الممر، لكن أحد الاختبارات مقلوب. شغّله وراقب ما يفعله Jim.",
+      },
+      "07-la-vis-oubliee": {
+        titre: "البرغي المنسي",
+        consigne: "يجب أن تمشي الدالة «tighten_screw» وتشدّ برغيًا ثم تتابع، لكن ينقصها كتلة بداخلها. أصلحها مرة واحدة فتُصلَح الاستدعاءات الثلاثة.",
+      },
+      "08-le-grand-atelier": {
+        titre: "الورشة الكبيرة",
+        consigne: "براغٍ في كل مكان وممر بمنعطفات ودائرة قصيرة وضعها Buggster. استعمل «كرّر حتى طاولة العمل» و«إذا كان هنا برغي مرتخٍ» واختيار الاتجاه.",
+      },
+    },
+    convoi: {
+      "01-un-ami-en-retard": {
+        titre: "صديق متأخر",
+        consigne: "صديق عالق في الطريق. امشِ إليه واسحب «ساعد الصديق» ثم قُد الجميع إلى الملجأ.",
+      },
+      "02-deux-amis": {
+        titre: "صديقان",
+        consigne: "صديقان وحركة واحدة: امشِ وساعد وامشِ. ضعها داخل «كرّر».",
+      },
+      "03-la-barricade": {
+        titre: "الحاجز",
+        consigne: "سدّ Lord Me First الممر بحاجز. خذ الطريق الجانبي وساعد صديقك ثم اصل إلى الملجأ. اليسار واليمين يعتمدان على اتجاه نظر T-Fox.",
+      },
+      "04-l-escalier-des-amis": {
+        titre: "الدرج",
+        consigne: "صديق على كل درجة! ابحث عن الحركة التي تتكرر (امشِ، ساعد، در يمينًا، امشِ، در يسارًا) وكرّرها.",
+      },
+      "05-un-oeil-sur-les-amis": {
+        titre: "عين على الأصدقاء",
+        consigne: "لا تعرف مسبقًا أين الأصدقاء. كرّر «إذا كان هنا صديق فساعده» وامشِ حتى الملجأ.",
+      },
+      "06-le-labyrinthe-de-lord": {
+        titre: "متاهة Lord",
+        consigne: "تدخل القافلة من اليمين ويجب أن تتبع الممر المتعرج. اجمع «كرّر حتى الملجأ» و«إذا كان هنا صديق» واختيار الاتجاه.",
+      },
+      "07-le-compte-est-bon": {
+        titre: "عدّ المجموعة",
+        consigne: "احتفظ بمتغير «group» يعدّ الأصدقاء الذين ساعدتهم: ابدأ من 0 وأضف 1 في كل مرة وتوقف عندما يصبح في المجموعة 3.",
+      },
+      "08-la-fonction-du-convoi": {
+        titre: "دالة القافلة",
+        consigne: "اكتب دالة «join_friend» (امشِ، ساعد، امشِ) ثم استدعها لكل صديق وانته عند الملجأ.",
+      },
+    },
+    mira: {
+      "01-le-premier-trait": {
+        titre: "الخط الأول",
+        consigne: "قلم Mira يلوّن المربع الذي تقف عليه. امشِ إلى المربع المنقّط ولوّنه بـ «لوّن المربع» ثم اصل إلى القلم.",
+      },
+      "02-la-ligne": {
+        titre: "الخط",
+        consigne: "خمسة مربعات متتالية للتلوين. كرّر «امشِ، لوّن» بدل كتابتها خمس مرات.",
+      },
+      "03-l-escalier": {
+        titre: "الدرج",
+        consigne: "ارسم الدرج: امشِ، لوّن، در يمينًا، امشِ، لوّن، در يسارًا. هذه الحركة تتكرر! تندفع Atalanta، لذلك لديك 9 كتل فقط.",
+      },
+      "04-le-carre": {
+        titre: "المربع",
+        consigne: "ارسم إطار مربع: أربعة أضلاع. ابحث عمّا يتكرر وضعه داخل «كرّر».",
+      },
+      "05-le-grand-cadre": {
+        titre: "الإطار الكبير",
+        consigne: "مربع أكبر: كل ضلع فيه ثلاثة مربعات للتلوين. ضع «كرّر» داخل «كرّر» آخر.",
+      },
+      "06-trois-carres": {
+        titre: "ثلاثة مربعات",
+        consigne: "اكتب دالة «draw_square» تلوّن مربعًا صغيرًا ثم استدعها ثلاث مرات على طول الصف.",
+      },
+      "07-le-carre-qui-deborde": {
+        titre: "المربع الذي يتجاوز",
+        consigne: "مربع Mira لا يُغلق: تنسى أن تدور وتصطدم بالجدار. أضف الكتلة الناقصة.",
+      },
+    },
+    coffre: {
+      "01-le-premier-code": {
+        titre: "الرمز الأول",
+        consigne: "تحتاج الخزنة إلى الرمز 7. امشِ على الأرقام ودوّن كل رقم بـ «دوّن الرقم» (2 + 5) ثم اصل إلى الخزنة.",
+      },
+      "02-additionner": {
+        titre: "الجمع",
+        consigne: "تحتاج الخزنة إلى 15. كل الأرقام في الطريق: كرّر «امشِ، دوّن».",
+      },
+      "03-sauter-les-pairs": {
+        titre: "تجاوز الأرقام الزوجية",
+        consigne: "الأرقام الفردية فقط تُحسب: 1 + 3 + 5 + 7 = 16. استعمل «إذا كان الرقم فرديًا».",
+      },
+      "04-le-bon-total": {
+        titre: "المجموع الصحيح",
+        consigne: "توقف بمجرد أن يكفي المجموع: كرّر حتى «اكتمل المجموع» (الرمز 9) ثم اصعد إلى الخزنة.",
+      },
+      "05-impair-et-grand": {
+        titre: "فردي وكبير",
+        consigne: "الرمز 21 يتكون من الأرقام الفردية والتي هي 5 أو أكبر معًا. اجمع اختبارين بـ «و».",
+      },
+      "06-le-grand-coffre": {
+        titre: "الخزنة الكبيرة",
+        consigne: "ممر متعرج وجدار حماية وأرقام في كل مكان: دوّنها كلها (الرمز 20) واتبع الممر.",
+      },
+      "07-le-code-faux": {
+        titre: "الرمز الخاطئ",
+        consigne: "يجمع البرنامج الأرقام الزوجية، لكن الخزنة تريد الفردية (الرمز 16). ابحث عن الاختبار الخاطئ وصحّحه.",
+      },
+    },
+    detecteur: {
+      "01-le-premier-faux": {
+        titre: "أول رسالة كاذبة",
+        consigne: "رسالة عليها «؟» وسهم: إنها كاذبة. تصفّح حتى تصل إليها واسحب «بلّغ عن الرسالة».",
+      },
+      "02-le-fil": {
+        titre: "الموجز",
+        consigne: "تظهر رسالة كاذبة كل رسالتين. كرّر «تصفّح، بلّغ، تصفّح».",
+      },
+      "03-tout-n-est-pas-faux": {
+        titre: "ليس كل شيء كاذبًا",
+        consigne: "الرسالة بلا مصدر أو المنتشرة كثيرًا ليست بالضرورة كاذبة: بلّغ فقط عن التي تجمع الاثنين. استعمل «و».",
+      },
+      "04-ou-bien-ou-bien": {
+        titre: "علامة واحدة تكفي",
+        consigne: "هذه المرة تكفي علامة مشبوهة واحدة: بلا مصدر أو منتشرة كثيرًا. استعمل «أو».",
+      },
+      "05-sans-source-mais-calme": {
+        titre: "بلا مصدر لكن هادئة",
+        consigne: "بلّغ عن الرسائل التي لا مصدر لها لكنها ليست منتشرة كثيرًا. استعمل «و» مع «ليس».",
+      },
+      "06-le-grand-fil": {
+        titre: "الموجز الكبير",
+        consigne: "موجز طويل متعرج. بلّغ عن الرسائل بلا مصدر والمنتشرة كثيرًا وتابع اتباع الطريق.",
+      },
+      "07-le-filtre-troue": {
+        titre: "المرشّح المثقوب",
+        consigne: "يبلّغ المرشّح عن رسائل كثيرة جدًا: يستعمل «أو» حيث تقول القاعدة «و». صحّحه.",
+      },
+    },
+    cuisine: {
+      "01-le-premier-fruit": {
+        titre: "أول ثمرة",
+        consigne: "على Goki أن يحضر تفاحة صحية إلى الطاولة. امشِ إليها واسحب «خذ الطعام» ثم تابع.",
+      },
+      "02-le-panier": {
+        titre: "السلة",
+        consigne: "ثلاث تفاحات على مسافات متساوية. كرّر «امشِ، خذ، امشِ».",
+      },
+      "03-pas-de-malbouffe": {
+        titre: "لا وجبات سريعة",
+        consigne: "الطعام الصحي والوجبات السريعة مختلطان. خذ الطعام الصحي فقط: «إذا كان هنا طعام صحي فخذه».",
+      },
+      "04-les-portions": {
+        titre: "الحصص",
+        consigne: "تتسع الصينية لثلاث حصص. عُدّها بمتغير «portions»: ابدأ من 0 وأضف 1 كلما أخذ Goki طعامًا وتوقف عند 3.",
+      },
+      "05-la-recette": {
+        titre: "الوصفة",
+        consigne: "اكتب وصفة: دالة «pick_food» (امشِ، خذ، در يمينًا، امشِ، خذ، در يسارًا). ثم استدعها ثلاث مرات.",
+      },
+      "06-le-marche": {
+        titre: "السوق",
+        consigne: "سوق طويل متعرج فيه وجبات سريعة في الطريق. خذ الطعام الصحي فقط واتبع الطريق.",
+      },
+      "07-le-plat-incomplet": {
+        titre: "الطبق الناقص",
+        consigne: "يأخذ Goki الوجبات السريعة ويترك الطعام الصحي: الاختبار خاطئ. صحّحه.",
+      },
+    },
   },
   // parcours
   parcours: {
@@ -600,6 +998,10 @@ export default {
     "la-chasse-aux-bugs": {
       titre: "مطاردة الأخطاء",
       description: "كل برنامج مكتوب بالفعل لكنه يحتوي على خطأ. شغّله وحدّد أين يحدث الخلل وأصلح اللبنات. يتناوب السلطعون والتنين وكرة القدم والفضاء.",
+    },
+    "l-equipe-techeroes": {
+      titre: "فريق TecHeroes",
+      description: "ستة أبطال وست أفكار: قيادة الأصدقاء والرسم والجمع وكشف الرسائل الكاذبة والطبخ والإصلاح. طريق عبر العوالم الجديدة ينتهي بخطأ يجب إصلاحه.",
     },
   },
   // liens extérieurs de l'accueil

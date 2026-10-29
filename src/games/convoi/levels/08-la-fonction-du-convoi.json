@@ -1,0 +1,16 @@
+{
+  "carte": [
+    "############",
+    "#T*.*.*.*.G#",
+    "############"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "aider",
+    "procedures_defnoreturn",
+    "procedures_callnoreturn"
+  ],
+  "meilleur": 9,
+  "max": 11
+}

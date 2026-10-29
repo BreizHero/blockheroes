@@ -1,0 +1,51 @@
+{
+  "carte": [
+    "#########",
+    "#J.*.*..#",
+    "#######.#",
+    "#E..*...#",
+    "#########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "tourner_gauche",
+    "tourner_droite",
+    "visser",
+    "jusqua",
+    "si",
+    "si_sinon"
+  ],
+  "meilleur": 6,
+  "max": 7,
+  "depart": [
+    {
+      "type": "jusqua",
+      "body": [
+        {
+          "type": "si",
+          "cond": "vis",
+          "body": [
+            {
+              "type": "visser"
+            }
+          ]
+        },
+        {
+          "type": "si_sinon",
+          "cond": "devant",
+          "body": [
+            {
+              "type": "tourner_droite"
+            }
+          ],
+          "else": [
+            {
+              "type": "avancer"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

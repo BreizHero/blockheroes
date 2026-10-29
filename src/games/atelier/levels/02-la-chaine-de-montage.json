@@ -1,0 +1,15 @@
+{
+  "carte": [
+    "############",
+    "#J*.*.*.*.E#",
+    "############"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "visser",
+    "repeter"
+  ],
+  "meilleur": 5,
+  "max": 6
+}

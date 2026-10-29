@@ -1,0 +1,43 @@
+{
+  "carte": [
+    "###########",
+    "#M4725381C#",
+    "###########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "noter",
+    "repeter",
+    "si",
+    "si_sinon"
+  ],
+  "meilleur": 5,
+  "max": 6,
+  "parametres": {
+    "code": 16
+  },
+  "depart": [
+    {
+      "type": "repeter",
+      "n": 7,
+      "body": [
+        {
+          "type": "avancer"
+        },
+        {
+          "type": "si",
+          "cond": "pair",
+          "body": [
+            {
+              "type": "noter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "avancer"
+    }
+  ]
+}

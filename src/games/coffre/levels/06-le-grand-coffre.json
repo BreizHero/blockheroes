@@ -1,0 +1,26 @@
+{
+  "carte": [
+    "#########",
+    "#M.3..x##",
+    "#####4###",
+    "##..6.###",
+    "##2######",
+    "##...5.C#",
+    "#########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "tourner_gauche",
+    "tourner_droite",
+    "noter",
+    "jusqua",
+    "si",
+    "si_sinon"
+  ],
+  "meilleur": 8,
+  "max": 10,
+  "parametres": {
+    "code": 20
+  }
+}

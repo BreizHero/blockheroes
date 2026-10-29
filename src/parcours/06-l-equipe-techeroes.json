@@ -1,0 +1,12 @@
+{
+  "etapes": [
+    {"jeu": "convoi", "niveau": "01-un-ami-en-retard", "notion": "sequence"},
+    {"jeu": "mira", "niveau": "02-la-ligne", "notion": "boucle"},
+    {"jeu": "cuisine", "niveau": "03-pas-de-malbouffe", "notion": "condition"},
+    {"jeu": "coffre", "niveau": "02-additionner", "notion": "calcul"},
+    {"jeu": "detecteur", "niveau": "03-tout-n-est-pas-faux", "notion": "logique"},
+    {"jeu": "cuisine", "niveau": "04-les-portions", "notion": "variable"},
+    {"jeu": "mira", "niveau": "06-trois-carres", "notion": "fonction"},
+    {"jeu": "atelier", "niveau": "06-la-condition-a-l-envers", "notion": "debogage"}
+  ]
+}

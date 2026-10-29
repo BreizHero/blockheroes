@@ -1,0 +1,18 @@
+{
+  "carte": [
+    "#########",
+    "#M12345C#",
+    "#########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "noter",
+    "repeter"
+  ],
+  "meilleur": 4,
+  "max": 5,
+  "parametres": {
+    "code": 15
+  }
+}

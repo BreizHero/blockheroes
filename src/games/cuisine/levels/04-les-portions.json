@@ -1,0 +1,20 @@
+{
+  "carte": [
+    "############",
+    "#G.*x.*.x*T#",
+    "############"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "prendre",
+    "si",
+    "controls_whileUntil",
+    "logic_compare",
+    "variables_set",
+    "variables_get",
+    "math_change"
+  ],
+  "meilleur": 8,
+  "max": 10
+}

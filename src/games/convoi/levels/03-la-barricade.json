@@ -1,0 +1,18 @@
+{
+  "carte": [
+    "#######",
+    "#T*..x#",
+    "####.##",
+    "####*G#",
+    "#######"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "tourner_gauche",
+    "tourner_droite",
+    "aider"
+  ],
+  "meilleur": 10,
+  "max": 12
+}
