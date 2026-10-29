@@ -62,6 +62,19 @@ export default {
     start: "Commencer",
     notions: { sequence: "séquence", orientation: "s’orienter", duree: "durées", boucle: "boucle", motif: "motif qui se répète", action: "agir", condition: "condition", imbrication: "conditions imbriquées", parallele: "en même temps", etat: "instruments", creation: "création libre", debogage: "débogage", variable: "variable", fonction: "fonction", logique: "logique", calcul: "calcul", algorithme: "algorithme", evenement: "évènement" },
     credit: "BlockHeroes · Éditeur de blocs : Blockly (licence Apache 2.0), non modifié. Dessins, niveaux et code des jeux originaux.",
+    creer: {
+      carte: { titre: "Crée un labyrinthe", accroche: "Dessine ton propre labyrinthe, résous-le avec des blocs et partage-le avec un ami.", bouton: "Créer" },
+      titre: "Crée un labyrinthe",
+      intro: "Dessine un labyrinthe, puis résous-le toi-même avec des blocs. Si ton programme en sort, tu obtiens un lien à partager : un ami pourra jouer ton labyrinthe !",
+      grilleLabel: "Éditeur de labyrinthe : clique ou glisse pour dessiner",
+      outils: { mur: "Mur", chemin: "Chemin", depart: "Départ", sortie: "Sortie" },
+      vider: "Tout effacer",
+      tester: "Tester mon labyrinthe",
+      retour: "← Retour à l’éditeur",
+      erreurs: { taille: "Ce labyrinthe n’est pas valide.", departSortie: "Place exactement un départ et une sortie.", chemin: "La sortie n’est pas accessible depuis le départ : ouvre un chemin !" },
+      partage: { titre: (n) => `Ton labyrinthe marche avec ${n} bloc${n > 1 ? "s" : ""} !`, texte: "Partage ce lien : ton ami essaiera de faire mieux que ton nombre de blocs.", lien: "Lien vers ton labyrinthe", copier: "Copier le lien", copie: "Copié !" },
+      invalide: "Ce lien n’est pas un labyrinthe valide.",
+    },
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
   blocs: {
@@ -1270,6 +1283,10 @@ export default {
       "06-le-robot-qui-tourne": {
         titre: "Le robot qui tourne en rond",
         consigne: "Dans certains labyrinthes, John-Bot tourne en rond. Trouve le bug : la règle regarde un côté mais tourne de l’autre. Appuie sur « Programme de départ » pour le retrouver.",
+      },
+      "partage": {
+        titre: "Le labyrinthe d’un ami",
+        consigne: "Quelqu’un a dessiné ce labyrinthe pour toi. Écris un programme qui en sort, avec le moins de blocs possible !",
       },
     },
     usine: {

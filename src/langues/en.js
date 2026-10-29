@@ -60,6 +60,19 @@ export default {
     start: "Start",
     notions: { sequence: "sequence", orientation: "turning", duree: "note lengths", boucle: "loop", motif: "repeating pattern", action: "acting", condition: "condition", imbrication: "nested conditions", parallele: "at the same time", etat: "instruments", creation: "free creation", debogage: "debugging", variable: "variable", fonction: "function", logique: "logic", calcul: "arithmetic", algorithme: "algorithm", evenement: "event" },
     credit: "BlockHeroes · Block editor: Blockly (Apache 2.0 license), unmodified. Original game artwork, levels and code.",
+    creer: {
+      carte: { titre: "Build a maze", accroche: "Draw your own maze, solve it with blocks, and share it with a friend.", bouton: "Create" },
+      titre: "Build a maze",
+      intro: "Draw a maze, then solve it yourself with blocks. If your program gets out, you get a link to share: a friend can play your maze!",
+      grilleLabel: "Maze editor: click or drag to draw",
+      outils: { mur: "Wall", chemin: "Path", depart: "Start", sortie: "Exit" },
+      vider: "Clear all",
+      tester: "Test my maze",
+      retour: "← Back to the editor",
+      erreurs: { taille: "This maze is not valid.", departSortie: "Place exactly one start and one exit.", chemin: "The exit cannot be reached from the start: open a path!" },
+      partage: { titre: (n) => `Your maze works with ${n} block${n > 1 ? "s" : ""}!`, texte: "Share this link: your friend will try to beat your number of blocks.", lien: "Link to your maze", copier: "Copy the link", copie: "Copied!" },
+      invalide: "This link is not a valid maze.",
+    },
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
   blocs: {
@@ -1259,6 +1272,10 @@ export default {
       "06-le-robot-qui-tourne": {
         titre: "The robot going in circles",
         consigne: "In some mazes John-Bot turns in circles. Find the bug: the rule looks at one side but turns to the other. Press “Starting program” to get it back.",
+      },
+      "partage": {
+        titre: "A friend’s maze",
+        consigne: "Someone drew this maze for you. Write a program that gets out of it, with as few blocks as possible!",
       },
     },
     usine: {

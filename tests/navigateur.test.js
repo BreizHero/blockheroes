@@ -98,6 +98,24 @@ test("navigateur", { skip: !chromium || typeof WebSocket === "undefined" ? "Chro
       const r = await lire();
       await t.test(`langue ${lang} : le jeu s'affiche, sens d'écriture ${dir}`, () => { assert.ok(r.titre); assert.equal(r.dir, dir); assert.equal(r.lang, lang); });
     }
+    // 3. « Crée ton niveau » (#creer) et un niveau partagé (#partage/<code>)
+    await nav.ouvrir(`${base}index.html?lang=en#creer`);
+    await pause(600);
+    const cases = await nav.evaluer(`document.querySelectorAll(".bh-creer-case").length`);
+    await t.test("créer : l'éditeur affiche la grille de 13 × 9 cases", () => assert.equal(cases, 117));
+    await nav.evaluer(`document.querySelector("[data-ref=tester]").click()`);
+    await pause(1000);
+    const test = await nav.evaluer(`({ jeu: !!document.querySelector(".blockheroes [data-ref=run]"), titre: document.querySelector("[data-ref=levelTitle]")?.textContent?.trim() })`);
+    await t.test("créer : « Test my maze » monte le labyrinthe dessiné", () => { assert.ok(test.jeu); assert.equal(test.titre, "A friend’s maze"); });
+    const code = await nav.evaluer(`import("/src/platform/partage.js").then((m) => m.encoder(["#####", "#R..#", "###.#", "#S..#", "#####"], 6))`);
+    await nav.evaluer(`location.hash = "partage/${code}"`);
+    await pause(800);
+    const partage = await nav.evaluer(`({ jeu: !!document.querySelector(".blockheroes [data-ref=run]"), niveaux: document.querySelectorAll(".bh-lvl").length })`);
+    await t.test("partage : un code valide monte un niveau jouable", () => { assert.ok(partage.jeu); assert.equal(partage.niveaux, 1); });
+    await nav.evaluer(`location.hash = "partage/pas-un-code"`);
+    await pause(500);
+    const invalide = await nav.evaluer(`document.querySelector("h1")?.textContent?.trim()`);
+    await t.test("partage : un code invalide affiche un message", () => assert.equal(invalide, "This link is not a valid maze."));
     await t.test("aucune exception dans l'application", () => assert.deepEqual(nav.erreurs, []));
   } finally {
     await nav?.fermer();

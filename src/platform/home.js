@@ -15,8 +15,9 @@ const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
  * @param {Array}  [options.liens]     activités extérieures ({ id, url, textes }) affichées après les jeux
  * @param {Array}  [options.parcours]  parcours (src/parcours) affichés avant les jeux
  * @param {(id: string) => string} [options.lienParcours]  lien vers un parcours (par défaut : "#parcours/<id>")
+ * @param {string} [options.creer]    adresse de la page « Crée ton niveau » : ajoute sa carte après les jeux
  */
-export function mountHome(root, games, linkTo = (id) => `#${id}`, { liens = [], parcours = [], lienParcours = (id) => `#parcours/${id}` } = {}) {
+export function mountHome(root, games, linkTo = (id) => `#${id}`, { liens = [], parcours = [], lienParcours = (id) => `#parcours/${id}`, creer = null } = {}) {
   const M = messages();
   root.innerHTML = `
     <section class="bh-home">
@@ -84,6 +85,19 @@ export function mountHome(root, games, linkTo = (id) => `#${id}`, { liens = [], 
     renderer.setLevel(level);
     const view = { x: level.start.x, y: level.start.y, ang: level.dir * 90, targets: new Set(level.targets), bump: 0, flash: 0, walk: 0, done: false, effect: null };
     frames.push(() => renderer.draw(view, performance.now() / 1000));
+  }
+  if (creer) {
+    const C = M.creer.carte;
+    const card = document.createElement("a");
+    card.className = "bh-game-card bh-link-card";
+    card.href = creer;
+    card.innerHTML = `
+      <h2></h2>
+      <p></p>
+      <div class="bh-game-foot"><small></small><span class="bh-btn">${ICON_PLAY}${C.bouton}</span></div>`;
+    card.querySelector("h2").textContent = C.titre;
+    card.querySelector("p").textContent = C.accroche;
+    list.append(card);
   }
   for (const lien of liens) {
     const T = textesDu(lien);

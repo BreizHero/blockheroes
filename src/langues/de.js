@@ -60,6 +60,19 @@ export default {
     start: "Los geht’s",
     notions: { sequence: "Reihenfolge", orientation: "Drehen", duree: "Notenlängen", boucle: "Schleife", motif: "Wiederholtes Muster", action: "Handeln", condition: "Bedingung", imbrication: "Verschachtelte Bedingungen", parallele: "Gleichzeitig", etat: "Instrumente", creation: "Freies Gestalten", debogage: "Fehlersuche", variable: "Variable", fonction: "Funktion", logique: "Logik", calcul: "Rechnen", algorithme: "Algorithmus", evenement: "Ereignis" },
     credit: "BlockHeroes · Block-Editor: Blockly (Apache-2.0-Lizenz), unverändert. Eigene Grafiken, Level und eigener Code.",
+    creer: {
+      carte: { titre: "Baue ein Labyrinth", accroche: "Zeichne dein eigenes Labyrinth, löse es mit Blöcken und teile es mit einem Freund.", bouton: "Erstellen" },
+      titre: "Baue ein Labyrinth",
+      intro: "Zeichne ein Labyrinth und löse es dann selbst mit Blöcken. Findet dein Programm hinaus, bekommst du einen Link zum Teilen: Ein Freund kann dein Labyrinth spielen!",
+      grilleLabel: "Labyrinth-Editor: klicken oder ziehen zum Zeichnen",
+      outils: { mur: "Wand", chemin: "Weg", depart: "Start", sortie: "Ausgang" },
+      vider: "Alles löschen",
+      tester: "Mein Labyrinth testen",
+      retour: "← Zurück zum Editor",
+      erreurs: { taille: "Dieses Labyrinth ist nicht gültig.", departSortie: "Setze genau einen Start und einen Ausgang.", chemin: "Der Ausgang ist vom Start aus nicht erreichbar: Öffne einen Weg!" },
+      partage: { titre: (n) => `Dein Labyrinth funktioniert mit ${n} Block${n > 1 ? "en" : ""}!`, texte: "Teile diesen Link: Dein Freund versucht, deine Blockzahl zu unterbieten.", lien: "Link zu deinem Labyrinth", copier: "Link kopieren", copie: "Kopiert!" },
+      invalide: "Dieser Link ist kein gültiges Labyrinth.",
+    },
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
   blocs: {
@@ -1259,6 +1272,10 @@ export default {
       "06-le-robot-qui-tourne": {
         titre: "Der Roboter, der im Kreis fährt",
         consigne: "In manchen Labyrinthen fährt John-Bot im Kreis. Finde den Fehler: Die Regel schaut auf eine Seite, biegt aber zur anderen ab. Drücke „Startprogramm“, um es zurückzubekommen.",
+      },
+      "partage": {
+        titre: "Das Labyrinth eines Freundes",
+        consigne: "Jemand hat dieses Labyrinth für dich gezeichnet. Schreibe ein Programm, das hinausfindet, mit möglichst wenigen Blöcken!",
       },
     },
     usine: {

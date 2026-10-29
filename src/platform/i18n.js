@@ -52,9 +52,11 @@ export const textesDu = (obj) => {
   return blocks ? { ...textes, blocks } : textes;
 };
 
-/** Titre ou consigne d'un niveau : champ "titre" ou "consigne". */
-export const texteNiveau = (game, level, champ) =>
-  paquet()?.niveaux?.[game.id]?.[level.id]?.[champ] ?? base().niveaux[game.id][level.id][champ];
+/** Titre ou consigne d'un niveau : champ "titre" ou "consigne". Un niveau fabriqué (niveau partagé) emprunte ceux de « texteId ». */
+export const texteNiveau = (game, level, champ) => {
+  const id = level.texteId ?? level.id;
+  return paquet()?.niveaux?.[game.id]?.[id]?.[champ] ?? base().niveaux[game.id][id][champ];
+};
 
 /** Titre ou description d'un parcours. */
 export const texteParcours = (p, champ) => paquet()?.parcours?.[p.id]?.[champ] ?? base().parcours[p.id][champ];

@@ -69,6 +69,19 @@ export default {
     start: "ابدأ",
     notions: { sequence: "التسلسل", orientation: "الاستدارة", duree: "مدة النغمات", boucle: "الحلقة", motif: "النمط المتكرر", action: "الفعل", condition: "الشرط", imbrication: "الشروط المتداخلة", parallele: "في الوقت نفسه", etat: "الآلات الموسيقية", creation: "الإبداع الحر", debogage: "تصحيح الأخطاء", variable: "متغيّر", fonction: "دالة", logique: "المنطق", calcul: "الحساب", algorithme: "خوارزمية", evenement: "حدث" },
     credit: "BlockHeroes · محرر اللبنات: Blockly (رخصة Apache 2.0)، دون تعديل. رسوم اللعبة ومستوياتها وشيفرتها أصلية.",
+    creer: {
+      carte: { titre: "ابنِ متاهة", accroche: "ارسم متاهتك بنفسك، وحلّها بالكتل، وشاركها مع صديق.", bouton: "أنشئ" },
+      titre: "ابنِ متاهة",
+      intro: "ارسم متاهة ثم حلّها بنفسك بالكتل. إذا خرج برنامجك منها تحصل على رابط للمشاركة: يستطيع صديق أن يلعب متاهتك!",
+      grilleLabel: "محرّر المتاهة: انقر أو اسحب للرسم",
+      outils: { mur: "جدار", chemin: "طريق", depart: "بداية", sortie: "مخرج" },
+      vider: "امسح الكل",
+      tester: "اختبر متاهتي",
+      retour: "← العودة إلى المحرّر",
+      erreurs: { taille: "هذه المتاهة غير صالحة.", departSortie: "ضع بداية واحدة ومخرجًا واحدًا بالضبط.", chemin: "لا يمكن الوصول إلى المخرج من البداية: افتح طريقًا!" },
+      partage: { titre: (n) => `تعمل متاهتك بـ ${n} من الكتل!`, texte: "شارك هذا الرابط: سيحاول صديقك تحسين عدد كتلك.", lien: "رابط متاهتك", copier: "انسخ الرابط", copie: "تم النسخ!" },
+      invalide: "هذا الرابط ليس متاهة صالحة.",
+    },
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
   blocs: {
@@ -1268,6 +1281,10 @@ export default {
       "06-le-robot-qui-tourne": {
         titre: "الروبوت الذي يدور في حلقة",
         consigne: "في بعض المتاهات يدور John-Bot في حلقة. ابحث عن الخطأ: القاعدة تنظر إلى جهة لكنها تنعطف إلى الأخرى. اضغط «البرنامج الأولي» لاسترجاعه.",
+      },
+      "partage": {
+        titre: "متاهة صديق",
+        consigne: "رسم أحدهم هذه المتاهة من أجلك. اكتب برنامجًا يخرج منها بأقل عدد ممكن من الكتل!",
       },
     },
     usine: {

@@ -7,6 +7,8 @@ import { PARCOURS } from "./parcours/index.js";
 import { mountParcours, etapesDu } from "./platform/parcours.js";
 import { mountHome } from "./platform/home.js";
 import { mountGame } from "./platform/mount-game.js";
+import { mountCreer } from "./platform/creer.js";
+import { decoder, niveauPartage } from "./platform/partage.js";
 import { LANGUES, getLang, setLang, appliquerALaPage, texteParcours, textesDu } from "./platform/i18n.js";
 import { messages } from "./platform/ui/messages.js";
 
@@ -37,13 +39,31 @@ function route({ garderNiveau = false } = {}) {
       },
     });
     document.title = `${texteParcours(parcours, "titre")} · BlockHeroes`;
+  } else if (id === "creer") {
+    // « Crée ton niveau » : un labyrinthe dessiné par l'élève (voir platform/creer.js)
+    current = mountCreer(root, GAMES.find((g) => g.id === "labyrinthe"), { onHome: accueil });
+    document.title = `${messages().creer.titre} · BlockHeroes`;
+  } else if (id === "partage") {
+    // le labyrinthe d'un ami, d'après le code dans l'adresse (#partage/<code>)
+    const labyrinthe = GAMES.find((g) => g.id === "labyrinthe");
+    const partage = decoder(pid);
+    if (partage) {
+      current = mountGame(root, { ...labyrinthe, levels: [niveauPartage(labyrinthe, partage, pid)] }, { onHome: accueil, storageKey: "blockheroes-partage" });
+    } else {
+      const M = messages();
+      root.innerHTML = `<section class="bh-home"><header class="bh-home-head"><p class="bh-eyebrow"><a class="bh-back" href="#"></a></p><h1></h1></header></section>`;
+      root.querySelector("a").textContent = M.back;
+      root.querySelector("h1").textContent = M.creer.invalide;
+      current = { destroy() { root.innerHTML = ""; } };
+    }
+    document.title = "BlockHeroes";
   } else if (parcours) {
     current = mountParcours(root, parcours, GAMES, { linkTo: (n) => `#parcours/${pid}/${n}`, onHome: accueil });
     document.title = `${texteParcours(parcours, "titre")} · BlockHeroes`;
   } else {
     current = game
       ? (game.mount ?? mountGame)(root, game, { startLevel: niveau, onHome: accueil })
-      : mountHome(root, GAMES, undefined, { liens: LIENS, parcours: PARCOURS });
+      : mountHome(root, GAMES, undefined, { liens: LIENS, parcours: PARCOURS, creer: "#creer" });
     document.title = game ? `${textesDu(game).titre} · BlockHeroes` : "BlockHeroes";
   }
   // Accessible depuis la console du navigateur (ex. blockheroes.loadLevel(3)) pour tester ou démontrer.

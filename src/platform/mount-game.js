@@ -39,6 +39,7 @@ let theme = null;
  * @param {number}   [options.startLevel]  index du niveau de départ (sinon : premier non réussi)
  * @param {Function} [options.onHome]      si fourni, affiche « ← Tous les jeux » et l'appelle au clic
  * @param {object}   [options.parcours]    { label, retour(), suivant() | null } : le jeu est une étape d'un parcours
+ * @param {Function} [options.onWin]       appelée à chaque victoire avec { level, blocks, stars, program } (ex. « Crée ton niveau »)
  * La langue est celle de i18n.js au moment du montage : pour en changer, appeler destroy() puis remonter le jeu.
  */
 export function mountGame(root, game, options = {}) {
@@ -183,6 +184,7 @@ export function mountGame(root, game, options = {}) {
     progress = { ...progress, [level.id]: Math.max(progress[level.id] || 0, stars) };
     storage.setProgress(progress);
     renderLevels();
+    options.onWin?.({ level, blocks: n, stars, program: currentProgram() });
     showWin(n, stars);
   }
 
