@@ -25,18 +25,20 @@ export function parseLevel(data, id, rules) {
     best: data.meilleur,
     max: data.max ?? null,
     depart: data.depart ?? null, // programme bogué de départ (niveaux de débogage)
+    params: data.parametres ?? {}, // réglages propres au niveau, lus par les règles du jeu (ex. code d'un coffre)
     targets: [],
     start: null,
     goal: null,
   };
   if (level.dir === undefined) throw new Error(`Niveau ${id} : direction inconnue « ${data.direction} »`);
   const { start, goal, target } = rules.chars;
+  const targets = data.cibles ?? target; // « cibles » : caractères de la carte qui sont des objectifs dans ce niveau
   map.forEach((row, y) => {
     if (row.length !== level.cols) throw new Error(`Niveau ${id} : la ligne ${y + 1} de la carte n’a pas la bonne longueur`);
     [...row].forEach((ch, x) => {
       if (ch === start) level.start = { x, y };
       if (ch === goal) level.goal = { x, y };
-      if (ch === target) level.targets.push(`${x},${y}`);
+      if (targets.includes(ch)) level.targets.push(`${x},${y}`);
     });
   });
   if (!level.start) throw new Error(`Niveau ${id} : pas de départ « ${start} » sur la carte`);
@@ -152,7 +154,7 @@ export function simulate(level, program, rules, { maxSteps = 400 } = {}) {
         break;
       case "controls_if": {
         const branch = n.ifs.find((b) => val(b.cond));
-        run(branch ? branch.body : n.else);
+        run(branch ? branch.body : n.else ?? []);
         break;
       }
       case "variables_set": setVar(n.name, val(n.value)); push("think", n); break;

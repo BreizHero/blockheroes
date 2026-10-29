@@ -242,12 +242,12 @@ export function mountGame(root, game, options = {}) {
     else if (!startBlock()) poserDepart();
     else startBlock().setDeletable(false);
     Blockly.Events.enable();
+    updateBudget(); // la limite de blocs du niveau doit être posée avant la palette, sinon elle s'affiche grisée
     palette = "";
     majPalette();
 
     animator.reset(level);
     renderLevels();
-    updateBudget();
     setFeedback(MESSAGES.ready);
     $.codeBox.open = false;
     $.pyBox.open = false;
