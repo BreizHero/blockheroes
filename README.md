@@ -13,6 +13,18 @@ Jeux inclus :
 | Le petit dragon / The Little Dragon (6 niveaux) | un dragon qui allume des lanternes en soufflant du feu | séquences, boucles, conditions, agir devant soi |
 | Football (6 niveaux) | un joueur qui dribble, fait des passes à ses coéquipiers et tire au but | séquences, boucles imbriquées, conditions, agir à distance |
 | Studio musique / Music Studio (7 niveaux) | on compose : notes, batterie, instruments, pistes jouées ensemble | séquences, boucles, parallélisme |
+| Labo des blocs / Block Lab (15 niveaux) | banc d'essai des blocs officiels de Blockly, un par niveau | boucles, logique, variables, procédures |
+| L'atelier de Jim (8 niveaux) | Jim visse les vis desserrées et répare les programmes bogués de Buggster | séquences, débogage, fonctions |
+| Le convoi (8 niveaux) | T-Fox aide les amis restés en arrière, malgré les barricades de Lord Me First | boucles, conditions, variables |
+| L'atelier de Mira (7 niveaux) | Mira peint un modèle case par case (Atalanta : peu de blocs) | boucles, fonctions, planification |
+| Le coffre aux chiffres (7 niveaux) | Matheo note des chiffres : le total doit être exactement le code (404-Evil Hacker) | calcul, conditions, logique |
+| Le détecteur (7 niveaux) | Anna signale les faux messages (Mr. Brain Thief) | logique (et, ou, non), conditions, boucles |
+| La cuisine de Goki (7 niveaux) | Goki remplit son plateau d'aliments sains et laisse la malbouffe | variables, fonctions, conditions |
+
+Les six derniers univers viennent des personnages de TecHeroes (images dans `src/games/<jeu>/hero.png` et `villain.png`).
+Ils partagent le dessin `src/platform/grid-renderer.js` : chaque jeu ne fournit que son « thème » (images, couleur, cases spéciales).
+Deux réglages de niveau utiles : `"cibles": "sv*"` (les caractères de la carte qui sont des objectifs dans ce niveau) et
+`"parametres": { "code": 7 }` (valeurs lues par les règles du jeu, par exemple le code d'un coffre).
 
 L'accueil propose aussi un lien vers [Music Lab](https://code.org/music) de Code.org (sur leur site, internet nécessaire).
 Music Lab ne peut pas être intégré dans BlockHeroes : ses sons (morceaux d'artistes) sont des contenus propriétaires
@@ -207,7 +219,7 @@ Un parcours est un fichier JSON dans `src/parcours/` (ordre d'affichage = ordre 
 
 Adresses : `#parcours/premiers-pas` (la liste des étapes), `#parcours/premiers-pas/3` (la 4e étape).
 
-Parcours fournis : **Premiers pas** (11 étapes), **Décider seul** (10 étapes), **Le grand voyage** (19 étapes).
+Parcours fournis : Premiers pas, Décider seul, Le grand voyage, La chasse aux bugs, Les super-pouvoirs du code et L'équipe TecHeroes (un niveau de chacun des six nouveaux univers).
 
 ## Langues
 
