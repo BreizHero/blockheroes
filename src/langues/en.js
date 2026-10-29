@@ -264,6 +264,18 @@ export default {
       start: "%1 every day",
       startHelp: "The blocks below run once a day.",
     },
+    jumeaux: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach the twins" },
+      avancer: "run",
+      avancerAide: "The hero runs one square forward.",
+      jusqua: "repeat until both are at the goal",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["I am Ronney", "moi_ronney"], ["I am Farah", "moi_farah"], ["I am on a plate", "plaque_ici"], ["my friend is at the goal", "ami_au_but"], ["my friend is on a plate", "ami_sur_plaque"]],
+      actions: {
+        attendre: { label: "wait", tooltip: "The hero stays still for this turn." },
+      },
+      start: "%1 at every turn",
+      startHelp: "The blocks below run at every turn, first for Ronney, then for Farah.",
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -731,6 +743,32 @@ export default {
         short: "The week is over but the goal is not reached: Goki needs more fitness, or he has no energy left.",
         epuise: "Goki is exhausted: he started a day with no energy, or tried to exercise with less than 4.",
         courbature: "Sore muscles! Exercising two days in a row is too much.",
+        targets: (left) => `${left} left.`,
+      },
+    },
+    jumeaux: {
+      titre: "The Twins",
+      accroche: "Ronney and Farah run the same program, one after the other: make them cooperate to open the doors.",
+      notions: ["cooperation", "conditions", "waiting"],
+      page: {
+        eyebrow: "The Twins · Coding mission",
+        headline: "Program the twins",
+        intro: "Ronney and Farah follow the same program: at every turn, Ronney runs all of it, then Farah does. Both must reach a golden circle. A plate opens the door of the same color as long as someone stands on it, so they must work together! If nobody moves during a whole turn, they are stuck.",
+        canvasLabel: "The map: Ronney, Farah, the plates, the doors and the two goals",
+      },
+      code: {
+        appels: { avancer: "run();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", attendre: "wait();" },
+        arrivee: "bothAtGoal()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", moi_ronney: "iAmRonney()", moi_farah: "iAmFarah()", plaque_ici: "onPlate()", ami_au_but: "friendAtGoal()", ami_sur_plaque: "friendOnPlate()" },
+      },
+      messages: {
+        running: "The twins are on the move…",
+        reset: "The twins are back at the start.",
+        win: "Well done, both reached their goal!",
+        crash: "Ouch! A hero bumped into a wall or a closed door.",
+        actionfail: "—",
+        short: "The twins stopped before reaching their goals. Some blocks are missing, or they are in the wrong order.",
+        bloque: "Stuck! Nobody moved during a whole turn: someone is waiting for the other forever.",
         targets: (left) => `${left} left.`,
       },
     },
@@ -1343,6 +1381,24 @@ export default {
       "05-le-planning-oublie": {
         titre: "The forgotten planning",
         consigne: "Goki’s planning exercises once, then forgets to reset its memory. Find the bug. Press “Starting program” to get it back.",
+      },
+    },
+    jumeaux: {
+      "01-deux-couloirs": {
+        titre: "Two corridors",
+        consigne: "Ronney and Farah follow the same program at every turn. Each walks along their own corridor: they only advance while the path is clear.",
+      },
+      "02-la-porte": {
+        titre: "The door",
+        consigne: "A door blocks Ronney’s way. It stays open only while someone stands on the plate of the same color. Farah must stay on the plate until Ronney reaches the goal. Use “I am on a plate” and “my friend is at the goal”.",
+      },
+      "03-la-plaque-oubliee": {
+        titre: "The forgotten plate",
+        consigne: "Farah leaves the plate too early and the door closes on Ronney. Find the bug. Press “Starting program” to get it back.",
+      },
+      "04-la-chaine": {
+        titre: "The chain",
+        consigne: "Two plates, two doors: Ronney’s plate opens Farah’s door, and Farah’s plate opens Ronney’s door. Ronney must wait on his plate until Farah is on hers, and Farah must wait until Ronney is at the goal. You will need “I am Ronney”.",
       },
     },
   },

@@ -266,6 +266,18 @@ export default {
       start: "%1 chaque jour",
       startHelp: "Les blocs en dessous s’exécutent une fois par jour.",
     },
+    jumeaux: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprends aux jumeaux" },
+      avancer: "courir",
+      avancerAide: "Le héros court d’une case vers l’avant.",
+      jusqua: "répéter jusqu’à ce que les deux soient au but",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["je suis Ronney", "moi_ronney"], ["je suis Farah", "moi_farah"], ["je suis sur une plaque", "plaque_ici"], ["mon ami est au but", "ami_au_but"], ["mon ami est sur une plaque", "ami_sur_plaque"]],
+      actions: {
+        attendre: { label: "attendre", tooltip: "Le héros reste immobile pendant ce tour." },
+      },
+      start: "%1 à chaque tour",
+      startHelp: "Les blocs en dessous s’exécutent à chaque tour, d’abord pour Ronney, puis pour Farah.",
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -733,6 +745,41 @@ export default {
         short: "La semaine est finie mais l’objectif n’est pas atteint : Goki manque de forme, ou il n’a plus d’énergie.",
         epuise: "Goki est épuisé : il a commencé un jour sans énergie, ou voulu faire du sport avec moins de 4.",
         courbature: "Courbatures ! Faire du sport deux jours de suite, c’est trop.",
+        targets: (left) => `Il en reste ${left}.`,
+      },
+    },
+    jumeaux: {
+      titre: "Les jumeaux",
+      accroche: "Ronney et Farah exécutent le même programme, l’un après l’autre : fais-les coopérer pour ouvrir les portes.",
+      notions: ["coopération", "conditions", "attente"],
+      page: {
+        eyebrow: "Les jumeaux · Mission de code",
+        headline: "Programme les jumeaux",
+        intro: "Ronney et Farah suivent le même programme : à chaque tour, Ronney l’exécute en entier, puis Farah. Tous les deux doivent atteindre un cercle doré. Une plaque ouvre la porte de la même couleur tant que quelqu’un se tient dessus : ils doivent donc travailler ensemble ! Si personne ne bouge pendant un tour entier, ils sont bloqués.",
+        canvasLabel: "La carte : Ronney, Farah, les plaques, les portes et les deux arrivées",
+      },
+      code: {
+        appels: { avancer: "courir();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", attendre: "attendre();" },
+        arrivee: "lesDeuxAuBut()",
+        conditions: {
+          devant: "cheminDevant()",
+          gauche: "cheminAGauche()",
+          droite: "cheminADroite()",
+          moi_ronney: "jeSuisRonney()",
+          moi_farah: "jeSuisFarah()",
+          plaque_ici: "surUnePlaque()",
+          ami_au_but: "amiAuBut()",
+          ami_sur_plaque: "amiSurUnePlaque()",
+        },
+      },
+      messages: {
+        running: "Les jumeaux se mettent en route…",
+        reset: "Les jumeaux sont revenus au départ.",
+        win: "Bravo, les deux ont atteint leur but !",
+        crash: "Aïe ! Un héros s’est cogné contre un mur ou une porte fermée.",
+        actionfail: "—",
+        short: "Les jumeaux se sont arrêtés avant leurs arrivées. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
+        bloque: "Bloqués ! Personne n’a bougé pendant un tour entier : quelqu’un attend l’autre pour toujours.",
         targets: (left) => `Il en reste ${left}.`,
       },
     },
@@ -1345,6 +1392,24 @@ export default {
       "05-le-planning-oublie": {
         titre: "Le planning oublié",
         consigne: "Le planning de Goki fait du sport une fois, puis oublie de remettre sa mémoire à zéro. Trouve le bug. Appuie sur « Programme de départ » pour le retrouver.",
+      },
+    },
+    jumeaux: {
+      "01-deux-couloirs": {
+        titre: "Deux couloirs",
+        consigne: "Ronney et Farah suivent le même programme à chaque tour. Chacun suit son couloir : ils n’avancent que tant que le chemin est libre.",
+      },
+      "02-la-porte": {
+        titre: "La porte",
+        consigne: "Une porte barre la route de Ronney. Elle reste ouverte seulement tant que quelqu’un se tient sur la plaque de la même couleur. Farah doit rester sur la plaque jusqu’à ce que Ronney soit au but. Utilise « je suis sur une plaque » et « mon ami est au but ».",
+      },
+      "03-la-plaque-oubliee": {
+        titre: "La plaque oubliée",
+        consigne: "Farah quitte la plaque trop tôt et la porte se referme sur Ronney. Trouve le bug. Appuie sur « Programme de départ » pour le retrouver.",
+      },
+      "04-la-chaine": {
+        titre: "La chaîne",
+        consigne: "Deux plaques, deux portes : la plaque de Ronney ouvre la porte de Farah, et la plaque de Farah ouvre la porte de Ronney. Ronney doit attendre sur sa plaque que Farah soit sur la sienne, et Farah doit attendre que Ronney soit au but. Il te faudra « je suis Ronney ».",
       },
     },
   },

@@ -264,6 +264,18 @@ export default {
       start: "%1 हर दिन",
       startHelp: "नीचे के ब्लॉक दिन में एक बार चलते हैं।",
     },
+    jumeaux: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "जुड़वाँ को सिखाओ" },
+      avancer: "दौड़ो",
+      avancerAide: "नायक एक खाना आगे दौड़ता है।",
+      jusqua: "दोनों के लक्ष्य पर पहुँचने तक दोहराओ",
+      conditions: [["आगे रास्ता", "devant"], ["बाईं ओर रास्ता", "gauche"], ["दाईं ओर रास्ता", "droite"], ["मैं Ronney हूँ", "moi_ronney"], ["मैं Farah हूँ", "moi_farah"], ["मैं प्लेट पर हूँ", "plaque_ici"], ["मेरा दोस्त लक्ष्य पर है", "ami_au_but"], ["मेरा दोस्त प्लेट पर है", "ami_sur_plaque"]],
+      actions: {
+        attendre: { label: "रुको", tooltip: "नायक इस बारी में स्थिर रहता है।" },
+      },
+      start: "%1 हर बारी में",
+      startHelp: "नीचे के ब्लॉक हर बारी में चलते हैं, पहले Ronney के लिए, फिर Farah के लिए।",
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -731,6 +743,32 @@ export default {
         short: "सप्ताह खत्म हुआ पर लक्ष्य नहीं मिला: Goki को और फिटनेस चाहिए, या उसकी ऊर्जा खत्म है।",
         epuise: "Goki थक चुका है: उसने बिना ऊर्जा के दिन शुरू किया, या 4 से कम ऊर्जा में कसरत करनी चाही।",
         courbature: "बदन दर्द! लगातार दो दिन कसरत बहुत ज़्यादा है।",
+        targets: (left) => `${left} बाकी हैं।`,
+      },
+    },
+    jumeaux: {
+      titre: "जुड़वाँ",
+      accroche: "Ronney और Farah एक के बाद एक वही प्रोग्राम चलाते हैं: दरवाज़े खोलने के लिए उन्हें मिलकर काम कराओ।",
+      notions: ["सहयोग", "शर्तें", "प्रतीक्षा"],
+      page: {
+        eyebrow: "जुड़वाँ · कोडिंग मिशन",
+        headline: "जुड़वाँ को प्रोग्राम करो",
+        intro: "Ronney और Farah एक ही प्रोग्राम का पालन करते हैं: हर बारी में पहले Ronney उसे पूरा चलाता है, फिर Farah। दोनों को एक सुनहरे घेरे तक पहुँचना है। जब तक कोई प्लेट पर खड़ा रहे, वह प्लेट अपने रंग का दरवाज़ा खोले रखती है, इसलिए उन्हें साथ काम करना होगा! अगर पूरी बारी में कोई न हिले तो वे अटक जाते हैं।",
+        canvasLabel: "नक्शा: Ronney, Farah, प्लेटें, दरवाज़े और दो लक्ष्य",
+      },
+      code: {
+        appels: { avancer: "run();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", attendre: "wait();" },
+        arrivee: "bothAtGoal()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", moi_ronney: "iAmRonney()", moi_farah: "iAmFarah()", plaque_ici: "onPlate()", ami_au_but: "friendAtGoal()", ami_sur_plaque: "friendOnPlate()" },
+      },
+      messages: {
+        running: "जुड़वाँ चल पड़े हैं…",
+        reset: "जुड़वाँ फिर शुरुआत पर हैं।",
+        win: "शाबाश, दोनों अपने लक्ष्य तक पहुँच गए!",
+        crash: "आउच! एक नायक दीवार या बंद दरवाज़े से टकरा गया।",
+        actionfail: "—",
+        short: "जुड़वाँ अपने लक्ष्य से पहले ही रुक गए। कुछ ब्लॉक कम हैं या गलत क्रम में हैं।",
+        bloque: "अटक गए! पूरी बारी में कोई नहीं हिला: कोई हमेशा दूसरे का इंतज़ार कर रहा है।",
         targets: (left) => `${left} बाकी हैं।`,
       },
     },
@@ -1343,6 +1381,24 @@ export default {
       "05-le-planning-oublie": {
         titre: "भूली हुई योजना",
         consigne: "Goki की योजना एक बार कसरत करती है, फिर अपनी याददाश्त रीसेट करना भूल जाती है। गलती ढूँढो। उसे वापस पाने के लिए “शुरुआती प्रोग्राम” दबाओ।",
+      },
+    },
+    jumeaux: {
+      "01-deux-couloirs": {
+        titre: "दो गलियारे",
+        consigne: "Ronney और Farah हर बारी में एक ही प्रोग्राम का पालन करते हैं। हर कोई अपने गलियारे में चलता है: वे तभी आगे बढ़ते हैं जब रास्ता खुला हो।",
+      },
+      "02-la-porte": {
+        titre: "दरवाज़ा",
+        consigne: "एक दरवाज़ा Ronney का रास्ता रोकता है। वह तभी तक खुला रहता है जब तक कोई उसी रंग की प्लेट पर खड़ा हो। Farah को प्लेट पर तब तक रहना है जब तक Ronney लक्ष्य तक न पहुँच जाए। “मैं प्लेट पर हूँ” और “मेरा दोस्त लक्ष्य पर है” इस्तेमाल करो।",
+      },
+      "03-la-plaque-oubliee": {
+        titre: "भूली हुई प्लेट",
+        consigne: "Farah प्लेट बहुत जल्दी छोड़ देती है और दरवाज़ा Ronney के सामने बंद हो जाता है। गलती ढूँढो। उसे वापस पाने के लिए “शुरुआती प्रोग्राम” दबाओ।",
+      },
+      "04-la-chaine": {
+        titre: "शृंखला",
+        consigne: "दो प्लेटें, दो दरवाज़े: Ronney की प्लेट Farah का दरवाज़ा खोलती है और Farah की प्लेट Ronney का। Ronney को अपनी प्लेट पर तब तक रुकना है जब तक Farah अपनी प्लेट पर न पहुँचे, और Farah को तब तक रुकना है जब तक Ronney लक्ष्य पर न पहुँच जाए। तुम्हें “मैं Ronney हूँ” चाहिए होगा।",
       },
     },
   },

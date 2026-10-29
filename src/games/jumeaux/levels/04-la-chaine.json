@@ -1,0 +1,21 @@
+{
+  "carte": [
+    "###########",
+    "#R.p..E..G#",
+    "###########",
+    "#F.D.q...G#",
+    "###########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "attendre",
+    "si",
+    "si_sinon"
+  ],
+  "meilleur": 10,
+  "max": 12,
+  "parametres": {
+    "direction": "est"
+  }
+}

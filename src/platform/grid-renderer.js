@@ -8,7 +8,8 @@
 //   villainChars: caractères de la carte où apparaît le méchant (ex. "x"),
 //   accent: couleur de la grille (ex. "#14cbca"),
 //   void(ch): true pour une case sans sol (par défaut « # »),
-//   deco(ctx, info): dessine le contenu d'une case ; info = { ch, cell, t, left, used, level, x, y }
+//   noHero: vrai si le jeu dessine lui-même ses héros (overlay)
+//   deco(ctx, info): dessine le contenu d'une case ; info = { ch, cell, t, left, used, level, x, y, view }
 //                    (ctx est centré sur la case ; left : objectif encore présent ; used : action déjà faite)
 //   goal(ctx, t, cell, { view, level, glow, noGlow }): dessine l'arrivée (ctx centré sur la case)
 //   overlay(ctx, { view, t, cell, level, figure, glow, noGlow }): dessiné par-dessus tout (ctx en pixels du canevas) : un méchant qui
@@ -91,11 +92,11 @@ export function createGridRenderer(theme) {
         }
         if (!theme.deco) continue;
         ctx.save(); ctx.translate(cx, cy);
-        theme.deco(ctx, { ch, cell, t, left: view.targets.has(key), used: used.has(key), level, x, y, glow, noGlow });
+        theme.deco(ctx, { ch, cell, t, left: view.targets.has(key), used: used.has(key), level, x, y, view, glow, noGlow });
         ctx.restore();
       }
       if (theme.goal) { ctx.save(); ctx.translate(level.goal.x * cell + cell / 2, level.goal.y * cell + cell / 2); theme.goal(ctx, t, cell, { glow, noGlow, view, level }); ctx.restore(); }
-      drawHero(view, t);
+      if (!theme.noHero) drawHero(view, t);
       theme.overlay?.(ctx, { view, t, cell, level, figure: (who, cx, cy, hauteur, flip) => { const img = who === "hero" ? hero : villain; if (ready(img)) drawFigure(img, cx, cy, hauteur, flip); }, glow, noGlow });
     }
 

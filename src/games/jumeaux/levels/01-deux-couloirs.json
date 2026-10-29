@@ -1,0 +1,19 @@
+{
+  "carte": [
+    "########",
+    "#R....G#",
+    "########",
+    "#F..G###",
+    "########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "si"
+  ],
+  "meilleur": 2,
+  "max": 3,
+  "parametres": {
+    "direction": "est"
+  }
+}

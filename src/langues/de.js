@@ -264,6 +264,18 @@ export default {
       start: "%1 jeden Tag",
       startHelp: "Die Blöcke darunter laufen einmal pro Tag.",
     },
+    jumeaux: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe den Zwillingen bei" },
+      avancer: "renne",
+      avancerAide: "Der Held rennt ein Feld vorwärts.",
+      jusqua: "wiederhole, bis beide am Ziel sind",
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["ich bin Ronney", "moi_ronney"], ["ich bin Farah", "moi_farah"], ["ich stehe auf einer Platte", "plaque_ici"], ["mein Freund ist am Ziel", "ami_au_but"], ["mein Freund steht auf einer Platte", "ami_sur_plaque"]],
+      actions: {
+        attendre: { label: "warte", tooltip: "Der Held bleibt in dieser Runde stehen." },
+      },
+      start: "%1 in jeder Runde",
+      startHelp: "Die Blöcke darunter laufen in jeder Runde, zuerst für Ronney, dann für Farah.",
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -731,6 +743,32 @@ export default {
         short: "Die Woche ist vorbei, aber das Ziel ist nicht erreicht: Goki braucht mehr Fitness oder hat keine Energie mehr.",
         epuise: "Goki ist erschöpft: Er hat einen Tag ohne Energie begonnen oder wollte mit weniger als 4 Energie Sport treiben.",
         courbature: "Muskelkater! Zwei Tage hintereinander Sport ist zu viel.",
+        targets: (left) => `Es bleiben noch ${left}.`,
+      },
+    },
+    jumeaux: {
+      titre: "Die Zwillinge",
+      accroche: "Ronney und Farah führen dasselbe Programm nacheinander aus: Bringe sie dazu, zusammenzuarbeiten, um die Türen zu öffnen.",
+      notions: ["Zusammenarbeit", "Bedingungen", "Warten"],
+      page: {
+        eyebrow: "Die Zwillinge · Programmiermission",
+        headline: "Programmiere die Zwillinge",
+        intro: "Ronney und Farah folgen demselben Programm: In jeder Runde führt Ronney es ganz aus, danach Farah. Beide müssen einen goldenen Kreis erreichen. Eine Platte öffnet die Tür derselben Farbe, solange jemand darauf steht – sie müssen also zusammenarbeiten! Bewegt sich eine ganze Runde lang niemand, sind sie festgefahren.",
+        canvasLabel: "Die Karte: Ronney, Farah, die Platten, die Türen und die zwei Ziele",
+      },
+      code: {
+        appels: { avancer: "run();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", attendre: "wait();" },
+        arrivee: "bothAtGoal()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", moi_ronney: "iAmRonney()", moi_farah: "iAmFarah()", plaque_ici: "onPlate()", ami_au_but: "friendAtGoal()", ami_sur_plaque: "friendOnPlate()" },
+      },
+      messages: {
+        running: "Die Zwillinge sind unterwegs …",
+        reset: "Die Zwillinge sind wieder am Start.",
+        win: "Super, beide haben ihr Ziel erreicht!",
+        crash: "Autsch! Ein Held ist gegen eine Wand oder eine geschlossene Tür gerannt.",
+        actionfail: "—",
+        short: "Die Zwillinge sind vor ihren Zielen stehen geblieben. Es fehlen Blöcke oder sie sind in der falschen Reihenfolge.",
+        bloque: "Festgefahren! Eine ganze Runde lang hat sich niemand bewegt: Jemand wartet ewig auf den anderen.",
         targets: (left) => `Es bleiben noch ${left}.`,
       },
     },
@@ -1343,6 +1381,24 @@ export default {
       "05-le-planning-oublie": {
         titre: "Der vergessene Plan",
         consigne: "Gokis Plan treibt einmal Sport und vergisst dann, sein Gedächtnis zurückzusetzen. Finde den Fehler. Drücke „Startprogramm“, um es zurückzubekommen.",
+      },
+    },
+    jumeaux: {
+      "01-deux-couloirs": {
+        titre: "Zwei Gänge",
+        consigne: "Ronney und Farah folgen in jeder Runde demselben Programm. Jeder geht durch seinen Gang: Sie gehen nur weiter, solange der Weg frei ist.",
+      },
+      "02-la-porte": {
+        titre: "Die Tür",
+        consigne: "Eine Tür versperrt Ronney den Weg. Sie bleibt nur offen, solange jemand auf der Platte derselben Farbe steht. Farah muss auf der Platte bleiben, bis Ronney am Ziel ist. Nutze „ich stehe auf einer Platte“ und „mein Freund ist am Ziel“.",
+      },
+      "03-la-plaque-oubliee": {
+        titre: "Die vergessene Platte",
+        consigne: "Farah verlässt die Platte zu früh und die Tür schließt sich vor Ronney. Finde den Fehler. Drücke „Startprogramm“, um es zurückzubekommen.",
+      },
+      "04-la-chaine": {
+        titre: "Die Kette",
+        consigne: "Zwei Platten, zwei Türen: Ronneys Platte öffnet Farahs Tür, und Farahs Platte öffnet Ronneys Tür. Ronney muss auf seiner Platte warten, bis Farah auf ihrer steht, und Farah muss warten, bis Ronney am Ziel ist. Du brauchst „ich bin Ronney“.",
       },
     },
   },

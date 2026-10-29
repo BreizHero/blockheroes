@@ -83,7 +83,8 @@ export function makeHelpers(level, rules) {
  *   left    : objectifs restants (coquillages, lanternes…)
  */
 export function simulate(level, program, rules, { maxSteps = level.maxSteps } = {}) {
-  const { passable } = makeHelpers(level, rules);
+  // case libre ? rules.isBlocked(caractère, x, y, état) : l'état permet des cases qui s'ouvrent et se ferment (portes à plaque)
+  const passable = (x, y) => y >= 0 && y < level.rows && x >= 0 && x < level.cols && !rules.isBlocked(level.map[y][x], x, y, s);
   const s = { x: level.start.x, y: level.start.y, dir: level.dir, ang: level.dir * 90, targets: new Set(level.targets) };
   rules.init?.(s, level); // état propre au jeu (ennemis, cellules, réserves…)
   const trace = [];

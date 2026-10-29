@@ -273,6 +273,18 @@ export default {
       start: "%1 كل يوم",
       startHelp: "تعمل الكتل أدناه مرة واحدة في اليوم.",
     },
+    jumeaux: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم التوأمين" },
+      avancer: "اركض",
+      avancerAide: "يركض البطل مربعًا واحدًا إلى الأمام.",
+      jusqua: "كرّر حتى يصل كلاهما إلى الهدف",
+      conditions: [["طريق أمامك", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["أنا Ronney", "moi_ronney"], ["أنا Farah", "moi_farah"], ["أنا على لوحة", "plaque_ici"], ["صديقي عند الهدف", "ami_au_but"], ["صديقي على لوحة", "ami_sur_plaque"]],
+      actions: {
+        attendre: { label: "انتظر", tooltip: "يبقى البطل ساكنًا في هذا الدور." },
+      },
+      start: "%1 في كل دور",
+      startHelp: "تعمل الكتل أدناه في كل دور، أولًا لـRonney ثم لـFarah.",
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -740,6 +752,32 @@ export default {
         short: "انتهى الأسبوع لكن الهدف لم يتحقق: يحتاج Goki إلى مزيد من اللياقة أو نفدت طاقته.",
         epuise: "Goki منهك: بدأ يومًا بلا طاقة أو أراد ممارسة الرياضة بأقل من 4 طاقة.",
         courbature: "آلام عضلية! الرياضة يومين متتاليين كثيرة جدًا.",
+        targets: (left) => `بقي ${left}.`,
+      },
+    },
+    jumeaux: {
+      titre: "التوأمان",
+      accroche: "ينفّذ Ronney وFarah البرنامج نفسه الواحد بعد الآخر: اجعلهما يتعاونان لفتح الأبواب.",
+      notions: ["التعاون", "الشروط", "الانتظار"],
+      page: {
+        eyebrow: "التوأمان · مهمة برمجة",
+        headline: "برمج التوأمين",
+        intro: "يتبع Ronney وFarah البرنامج نفسه: في كل دور ينفّذه Ronney كاملًا ثم Farah. على كليهما الوصول إلى دائرة ذهبية. تفتح اللوحة الباب الذي بلونها ما دام أحدهما واقفًا عليها، لذلك عليهما العمل معًا! وإذا لم يتحرك أحد خلال دور كامل فقد علقا.",
+        canvasLabel: "الخريطة: Ronney وFarah واللوحات والأبواب والهدفان",
+      },
+      code: {
+        appels: { avancer: "run();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", attendre: "wait();" },
+        arrivee: "bothAtGoal()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", moi_ronney: "iAmRonney()", moi_farah: "iAmFarah()", plaque_ici: "onPlate()", ami_au_but: "friendAtGoal()", ami_sur_plaque: "friendOnPlate()" },
+      },
+      messages: {
+        running: "التوأمان في طريقهما…",
+        reset: "عاد التوأمان إلى البداية.",
+        win: "أحسنت، وصل كلاهما إلى هدفه!",
+        crash: "آخ! اصطدم بطل بجدار أو بباب مغلق.",
+        actionfail: "—",
+        short: "توقف التوأمان قبل هدفيهما. هناك كتل ناقصة أو ليست بالترتيب الصحيح.",
+        bloque: "علقا! لم يتحرك أحد خلال دور كامل: أحدهما ينتظر الآخر إلى الأبد.",
         targets: (left) => `بقي ${left}.`,
       },
     },
@@ -1352,6 +1390,24 @@ export default {
       "05-le-planning-oublie": {
         titre: "الجدول المنسي",
         consigne: "جدول Goki يمارس الرياضة مرة واحدة ثم ينسى إعادة ضبط ذاكرته. ابحث عن الخطأ. اضغط «البرنامج الأولي» لاسترجاعه.",
+      },
+    },
+    jumeaux: {
+      "01-deux-couloirs": {
+        titre: "ممران",
+        consigne: "يتبع Ronney وFarah البرنامج نفسه في كل دور. يسير كل منهما في ممره: يتقدمان فقط ما دام الطريق خاليًا.",
+      },
+      "02-la-porte": {
+        titre: "الباب",
+        consigne: "يسدّ بابٌ طريق Ronney. يبقى مفتوحًا فقط ما دام أحدهما واقفًا على اللوحة التي بلونه. على Farah أن تبقى على اللوحة حتى يصل Ronney إلى الهدف. استعمل «أنا على لوحة» و«صديقي عند الهدف».",
+      },
+      "03-la-plaque-oubliee": {
+        titre: "اللوحة المنسية",
+        consigne: "تغادر Farah اللوحة مبكرًا جدًا فيُغلق الباب أمام Ronney. ابحث عن الخطأ. اضغط «البرنامج الأولي» لاسترجاعه.",
+      },
+      "04-la-chaine": {
+        titre: "السلسلة",
+        consigne: "لوحتان وبابان: لوحة Ronney تفتح باب Farah، ولوحة Farah تفتح باب Ronney. على Ronney الانتظار على لوحته حتى تقف Farah على لوحتها، وعلى Farah الانتظار حتى يصل Ronney إلى الهدف. ستحتاج إلى «أنا Ronney».",
       },
     },
   },

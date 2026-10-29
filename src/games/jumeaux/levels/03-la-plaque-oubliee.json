@@ -1,0 +1,54 @@
+{
+  "carte": [
+    "##########",
+    "#R....D.G#",
+    "##########",
+    "#F.p....G#",
+    "##########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "attendre",
+    "si",
+    "si_sinon"
+  ],
+  "meilleur": 6,
+  "max": 8,
+  "parametres": {
+    "direction": "est"
+  },
+  "depart": [
+    {
+      "type": "si_sinon",
+      "cond": "plaque_ici",
+      "body": [
+        {
+          "type": "si_sinon",
+          "cond": "ami_au_but",
+          "body": [
+            {
+              "type": "attendre"
+            }
+          ],
+          "else": [
+            {
+              "type": "avancer"
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "type": "si",
+          "cond": "devant",
+          "body": [
+            {
+              "type": "avancer"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
