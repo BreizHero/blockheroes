@@ -249,6 +249,16 @@ export default {
       start: "%1 لكل خيط",
       startHelp: "تعمل الكتل أدناه لكل خيط في الصف وفي كل جيل.",
     },
+    course: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم Ronney" },
+      avancer: "اركض",
+      avancerAide: "يركض Ronney مربعًا واحدًا إلى الأمام.",
+      jusqua: "كرّر حتى الهدف",
+      conditions: [["طريق أمامك", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"], ["خطر أمامك", "danger_devant"]],
+      actions: {
+        attendre: { label: "انتظر", tooltip: "يبقى Ronney ساكنًا لخطوة واحدة (تتقدم Atalanta)." },
+      },
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -663,6 +673,32 @@ export default {
         crash: "—",
         actionfail: "—",
         short: "النسيج ليس النموذج: الخيوط الخاطئة حمراء والناقصة محاطة بالأحمر.",
+        targets: (left) => `بقي ${left}.`,
+      },
+    },
+    course: {
+      titre: "السباق مع Atalanta",
+      accroche: "اعبر الملعب دون أن يُمسك بك: Atalanta سريعة، فكل شيء في التوقيت.",
+      notions: ["التوقيت", "الشروط", "الحلقات"],
+      page: {
+        eyebrow: "السباق مع Atalanta · مهمة برمجة",
+        headline: "برمج Ronney",
+        intro: "يعبر Ronney الملعب حتى الهدف. تتبع Atalanta دورية (تُظهر الأرقام الحمراء مكانها في كل خطوة: 0 هو الآن) وتتقدم خطوة كلما تحرك Ronney أو انعطف أو انتظر. إذا وصلا إلى المربع نفسه أو تبادلا المربعين فقد أُمسك Ronney!",
+        canvasLabel: "الملعب: Ronney ودورية Atalanta المرقّمة والهدف",
+      },
+      code: {
+        appels: { avancer: "run();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", attendre: "wait();" },
+        arrivee: "atGoal()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", danger_devant: "dangerAhead()" },
+      },
+      messages: {
+        running: "Ronney في طريقه…",
+        reset: "عاد Ronney إلى نقطة البداية.",
+        win: "أحسنت، وصل Ronney إلى الهدف!",
+        crash: "آخ! اصطدم Ronney بجدار.",
+        actionfail: "—",
+        short: "توقف Ronney قبل الهدف. هناك كتل ناقصة أو ليست بالترتيب الصحيح.",
+        pris: "أُمسك به! أمسكت Atalanta بـRonney: وصلا إلى المربع نفسه أو تبادلا المربعين.",
         targets: (left) => `بقي ${left}.`,
       },
     },
@@ -1231,6 +1267,28 @@ export default {
       "06-le-tissage-chaotique": {
         titre: "النسيج الفوضوي",
         consigne: "أصعب نمط. سيكون الخيط ملوّنًا إذا تحقق واحد فقط من الاثنين: جاره الأيسر ملوّن؛ الخيط نفسه أو جاره الأيمن ملوّن. استعمل الكتل الرسمية «إذا» و«أو» والشرط.",
+      },
+    },
+    course: {
+      "01-le-feu-rouge": {
+        titre: "الضوء الأحمر",
+        consigne: "تعبر Atalanta الممر في منتصفه. تُظهر الأرقام الحمراء متى تكون على كل مربع (0 = الآن). لا تصطدم بها: انتظر اللحظة المناسبة.",
+      },
+      "02-le-bon-moment": {
+        titre: "اللحظة المناسبة",
+        consigne: "تغيّر Atalanta إيقاعها في كل مرة (عدة دوريات متتابعة). لا تعدّ الخطوات: اسأل «خطر أمامك؟» وانتظر عند الحاجة فقط.",
+      },
+      "03-le-virage": {
+        titre: "المنعطف",
+        consigne: "الفكرة نفسها، مع منعطف في الممر. تحقق من الخطر أولًا ثم تابع الممر.",
+      },
+      "04-deux-passages": {
+        titre: "معبران",
+        consigne: "صارت Atalanta تعبر في مكانين، واحدًا بعد الآخر. يكفي برنامج قصير واحد لكل إيقاع!",
+      },
+      "05-le-feu-vert": {
+        titre: "الضوء الأخضر",
+        consigne: "يفعل Ronney عكس المطلوب: يركض حين يكون هناك خطر! أصلح البرنامج. اضغط «البرنامج الأولي» لاسترجاعه.",
       },
     },
   },

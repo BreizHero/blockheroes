@@ -240,6 +240,16 @@ export default {
       start: "%1 हर धागे के लिए",
       startHelp: "नीचे के ब्लॉक पंक्ति के हर धागे के लिए, हर पीढ़ी में चलते हैं।",
     },
+    course: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Ronney को सिखाओ" },
+      avancer: "दौड़ो",
+      avancerAide: "Ronney एक खाना आगे दौड़ता है।",
+      jusqua: "लक्ष्य तक दोहराओ",
+      conditions: [["आगे रास्ता", "devant"], ["बाईं ओर रास्ता", "gauche"], ["दाईं ओर रास्ता", "droite"], ["आगे खतरा", "danger_devant"]],
+      actions: {
+        attendre: { label: "रुको", tooltip: "Ronney एक कदम के लिए स्थिर रहता है (Atalanta आगे बढ़ती है)।" },
+      },
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -654,6 +664,32 @@ export default {
         crash: "—",
         actionfail: "—",
         short: "कालीन नमूना नहीं है: गलत धागे लाल हैं, छूटे हुए धागे लाल घेरे में हैं।",
+        targets: (left) => `${left} बाकी हैं।`,
+      },
+    },
+    course: {
+      titre: "Atalanta के साथ दौड़",
+      accroche: "पकड़े गए बिना स्टेडियम पार करो: Atalanta तेज़ है, इसलिए सही समय ही सब कुछ है।",
+      notions: ["समय", "शर्तें", "लूप"],
+      page: {
+        eyebrow: "Atalanta के साथ दौड़ · कोडिंग मिशन",
+        headline: "Ronney को प्रोग्राम करो",
+        intro: "Ronney स्टेडियम पार करके लक्ष्य तक जाता है। Atalanta एक गश्त पर चलती है (लाल संख्याएँ दिखाती हैं कि हर कदम पर वह कहाँ है: 0 मतलब अभी) और Ronney के हर बार चलने, मुड़ने या रुकने पर एक कदम चलती है। अगर दोनों एक ही खाने में पहुँचें, या खाने बदल लें, तो Ronney पकड़ा जाता है!",
+        canvasLabel: "स्टेडियम: Ronney, Atalanta की क्रमांकित गश्त और लक्ष्य",
+      },
+      code: {
+        appels: { avancer: "run();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", attendre: "wait();" },
+        arrivee: "atGoal()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", danger_devant: "dangerAhead()" },
+      },
+      messages: {
+        running: "Ronney चल पड़ा है…",
+        reset: "Ronney फिर शुरुआत पर है।",
+        win: "शाबाश, Ronney लक्ष्य तक पहुँच गया!",
+        crash: "आउच! Ronney दीवार से टकरा गया।",
+        actionfail: "—",
+        short: "Ronney लक्ष्य से पहले ही रुक गया। कुछ ब्लॉक कम हैं या गलत क्रम में हैं।",
+        pris: "पकड़ा गया! Atalanta ने Ronney को पकड़ लिया: वे एक ही खाने में आ गए या खाने बदल लिए।",
         targets: (left) => `${left} बाकी हैं।`,
       },
     },
@@ -1222,6 +1258,28 @@ export default {
       "06-le-tissage-chaotique": {
         titre: "अराजक बुनाई",
         consigne: "सबसे कठिन पैटर्न। धागा तब रंगेगा जब इनमें से ठीक एक बात सच हो: उसका बायाँ पड़ोसी रंगा है; खुद धागा या उसका दायाँ पड़ोसी रंगा है। आधिकारिक “अगर”, “या” और शर्त ब्लॉक इस्तेमाल करो।",
+      },
+    },
+    course: {
+      "01-le-feu-rouge": {
+        titre: "लाल बत्ती",
+        consigne: "Atalanta बीच में गलियारा पार करती है। लाल संख्याएँ दिखाती हैं कि वह कब किस खाने में होगी (0 = अभी)। उससे मत टकराओ: सही पल का इंतज़ार करो।",
+      },
+      "02-le-bon-moment": {
+        titre: "सही पल",
+        consigne: "Atalanta हर बार अपनी लय बदलती है (कई गश्तें, एक के बाद एक)। कदम मत गिनो: “आगे खतरा?” पूछो और ज़रूरत हो तभी रुको।",
+      },
+      "03-le-virage": {
+        titre: "मोड़",
+        consigne: "वही विचार, पर गलियारे में एक मोड़ के साथ। पहले खतरा जाँचो, फिर गलियारे के साथ चलो।",
+      },
+      "04-deux-passages": {
+        titre: "दो रास्ते",
+        consigne: "अब Atalanta दो जगहों से, एक के बाद एक, पार करती है। हर लय के लिए एक छोटा प्रोग्राम काफी है!",
+      },
+      "05-le-feu-vert": {
+        titre: "हरी बत्ती",
+        consigne: "Ronney उलटा करता है: खतरा हो तब दौड़ता है! प्रोग्राम ठीक करो। उसे वापस पाने के लिए “शुरुआती प्रोग्राम” दबाओ।",
       },
     },
   },

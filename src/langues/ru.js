@@ -250,6 +250,16 @@ export default {
       start: "%1 для каждой нити",
       startHelp: "Блоки ниже выполняются для каждой нити ряда на каждом поколении.",
     },
+    course: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "научи Ronney" },
+      avancer: "беги",
+      avancerAide: "Ronney бежит на одну клетку вперёд.",
+      jusqua: "повторяй до цели",
+      conditions: [["путь впереди", "devant"], ["путь слева", "gauche"], ["путь справа", "droite"], ["опасность впереди", "danger_devant"]],
+      actions: {
+        attendre: { label: "жди", tooltip: "Ronney стоит на месте один шаг (Atalanta идёт дальше)." },
+      },
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -664,6 +674,32 @@ export default {
         crash: "—",
         actionfail: "—",
         short: "Гобелен не совпадает с образцом: неверные нити красные, пропущенные обведены красным.",
+        targets: (left) => `Осталось: ${left}.`,
+      },
+    },
+    course: {
+      titre: "Гонка с Atalanta",
+      accroche: "Пересеки стадион, не попавшись: Atalanta быстрая, поэтому всё решает выбор момента.",
+      notions: ["тайминг", "условия", "циклы"],
+      page: {
+        eyebrow: "Гонка с Atalanta · Задание по программированию",
+        headline: "Запрограммируй Ronney",
+        intro: "Ronney пересекает стадион до цели. Atalanta идёт по маршруту (красные цифры показывают, где она на каждом шаге: 0 — сейчас) и делает шаг каждый раз, когда Ronney идёт, поворачивает или ждёт. Если они окажутся на одной клетке или поменяются клетками, Ronney пойман!",
+        canvasLabel: "Стадион: Ronney, пронумерованный маршрут Atalanta и цель",
+      },
+      code: {
+        appels: { avancer: "run();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", attendre: "wait();" },
+        arrivee: "atGoal()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", danger_devant: "dangerAhead()" },
+      },
+      messages: {
+        running: "Ronney отправился в путь…",
+        reset: "Ronney снова в начале.",
+        win: "Отлично, Ronney добежал до цели!",
+        crash: "Ой! Ronney врезался в стену.",
+        actionfail: "—",
+        short: "Ronney остановился, не дойдя до цели. Не хватает блоков, или они стоят не в том порядке.",
+        pris: "Поймали! Atalanta поймала Ronney: они оказались на одной клетке или поменялись клетками.",
         targets: (left) => `Осталось: ${left}.`,
       },
     },
@@ -1232,6 +1268,28 @@ export default {
       "06-le-tissage-chaotique": {
         titre: "Хаотичная ткань",
         consigne: "Самый трудный узор. Нить будет окрашена, если верно ровно одно из двух: её левый сосед окрашен; сама нить или её правый сосед окрашены. Используй официальные блоки «если», «или» и условие.",
+      },
+    },
+    course: {
+      "01-le-feu-rouge": {
+        titre: "Красный свет",
+        consigne: "Atalanta пересекает коридор посередине. Красные цифры показывают, когда она на какой клетке (0 — сейчас). Не бегите ей навстречу: дождись нужного момента.",
+      },
+      "02-le-bon-moment": {
+        titre: "Нужный момент",
+        consigne: "Atalanta каждый раз меняет ритм (несколько маршрутов подряд). Не считай шаги: спроси «опасность впереди?» и жди только при необходимости.",
+      },
+      "03-le-virage": {
+        titre: "Поворот",
+        consigne: "Та же идея, но с поворотом в коридоре. Сначала проверь опасность, потом иди по коридору.",
+      },
+      "04-deux-passages": {
+        titre: "Два перехода",
+        consigne: "Теперь Atalanta пересекает коридор в двух местах по очереди. Одной короткой программы хватит для любого ритма!",
+      },
+      "05-le-feu-vert": {
+        titre: "Зелёный свет",
+        consigne: "Ronney делает наоборот: бежит, когда есть опасность! Исправь программу. Нажми «Начальная программа», чтобы вернуть её.",
       },
     },
   },

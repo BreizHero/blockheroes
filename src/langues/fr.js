@@ -242,6 +242,16 @@ export default {
       start: "%1 pour chaque fil",
       startHelp: "Les blocs en dessous s’exécutent pour chaque fil de la rangée, à chaque génération.",
     },
+    course: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprends à Ronney" },
+      avancer: "courir",
+      avancerAide: "Ronney court d’une case vers l’avant.",
+      jusqua: "répéter jusqu’au but",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["danger devant", "danger_devant"]],
+      actions: {
+        attendre: { label: "attendre", tooltip: "Ronney reste immobile pendant un pas (Atalanta avance)." },
+      },
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -656,6 +666,32 @@ export default {
         crash: "—",
         actionfail: "—",
         short: "La tapisserie n’est pas le modèle : les fils faux sont en rouge, les fils manquants sont entourés de rouge.",
+        targets: (left) => `Il en reste ${left}.`,
+      },
+    },
+    course: {
+      titre: "La course contre Atalanta",
+      accroche: "Traverse le stade sans te faire prendre : Atalanta est rapide, tout est une question de timing.",
+      notions: ["timing", "conditions", "boucles"],
+      page: {
+        eyebrow: "La course contre Atalanta · Mission de code",
+        headline: "Programme Ronney",
+        intro: "Ronney traverse le stade jusqu’au but. Atalanta suit une ronde (les nombres rouges montrent où elle est à chaque pas : 0, c’est maintenant) et avance d’un pas chaque fois que Ronney avance, tourne ou attend. Si elle et lui se retrouvent sur la même case, ou échangent leurs cases, Ronney est pris !",
+        canvasLabel: "Le stade : Ronney, la ronde numérotée d’Atalanta et le but",
+      },
+      code: {
+        appels: { avancer: "courir();", tourner_gauche: "tournerAGauche();", tourner_droite: "tournerADroite();", attendre: "attendre();" },
+        arrivee: "auBut()",
+        conditions: { devant: "cheminDevant()", gauche: "cheminAGauche()", droite: "cheminADroite()", danger_devant: "dangerDevant()" },
+      },
+      messages: {
+        running: "Ronney se met en route…",
+        reset: "Ronney est revenu au départ.",
+        win: "Bravo, Ronney a atteint le but !",
+        crash: "Aïe ! Ronney s’est cogné contre un mur.",
+        actionfail: "—",
+        short: "Ronney s’est arrêté avant le but. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
+        pris: "Pris ! Atalanta a rattrapé Ronney : ils se sont retrouvés sur la même case ou ont échangé leurs cases.",
         targets: (left) => `Il en reste ${left}.`,
       },
     },
@@ -1224,6 +1260,28 @@ export default {
       "06-le-tissage-chaotique": {
         titre: "Le tissage chaotique",
         consigne: "Le motif le plus difficile. Un fil sera coloré si exactement une de ces choses est vraie : son voisin de gauche est coloré ; le fil lui-même ou son voisin de droite est coloré. Utilise les blocs officiels « si », « ou » et condition.",
+      },
+    },
+    course: {
+      "01-le-feu-rouge": {
+        titre: "Feu rouge",
+        consigne: "Atalanta traverse le couloir au milieu. Les nombres rouges montrent quand elle est sur chaque case (0 = maintenant). Ne lui fonce pas dedans : attends le bon moment.",
+      },
+      "02-le-bon-moment": {
+        titre: "Le bon moment",
+        consigne: "Atalanta change de rythme à chaque essai (plusieurs rondes, l’une après l’autre). Ne compte pas les pas : demande « danger devant ? » et n’attends que si c’est nécessaire.",
+      },
+      "03-le-virage": {
+        titre: "Le virage",
+        consigne: "Même idée, avec un virage dans le couloir. Vérifie d’abord le danger, puis suis le couloir.",
+      },
+      "04-deux-passages": {
+        titre: "Deux passages",
+        consigne: "Atalanta traverse maintenant à deux endroits, l’un après l’autre. Un seul programme court suffit pour tous les rythmes !",
+      },
+      "05-le-feu-vert": {
+        titre: "Feu vert",
+        consigne: "Ronney fait le contraire de ce qu’il faut : il court quand il y a du danger ! Répare le programme. Appuie sur « Programme de départ » pour le retrouver.",
       },
     },
   },

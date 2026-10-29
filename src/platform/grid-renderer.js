@@ -11,6 +11,8 @@
 //   deco(ctx, info): dessine le contenu d'une case ; info = { ch, cell, t, left, used, level, x, y }
 //                    (ctx est centré sur la case ; left : objectif encore présent ; used : action déjà faite)
 //   goal(ctx, t, cell, { view, level, glow, noGlow }): dessine l'arrivée (ctx centré sur la case)
+//   overlay(ctx, { view, t, cell, level, figure, glow, noGlow }): dessiné par-dessus tout (ctx en pixels du canevas) : un méchant qui
+//                    bouge, d'après view.snap / view.prev / view.p (voir animator.js) ; figure("hero" | "villain", cx, cy, hauteur, flip)
 // }
 
 const loadImage = (url) => {
@@ -94,6 +96,7 @@ export function createGridRenderer(theme) {
       }
       if (theme.goal) { ctx.save(); ctx.translate(level.goal.x * cell + cell / 2, level.goal.y * cell + cell / 2); theme.goal(ctx, t, cell, { glow, noGlow, view, level }); ctx.restore(); }
       drawHero(view, t);
+      theme.overlay?.(ctx, { view, t, cell, level, figure: (who, cx, cy, hauteur, flip) => { const img = who === "hero" ? hero : villain; if (ready(img)) drawFigure(img, cx, cy, hauteur, flip); }, glow, noGlow });
     }
 
     function drawHero(view, t) {

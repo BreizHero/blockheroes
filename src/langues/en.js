@@ -240,6 +240,16 @@ export default {
       start: "%1 for each thread",
       startHelp: "The blocks below run for every thread of the row, at every generation.",
     },
+    course: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach Ronney" },
+      avancer: "run",
+      avancerAide: "Ronney runs one square forward.",
+      jusqua: "repeat until the goal",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["danger ahead", "danger_devant"]],
+      actions: {
+        attendre: { label: "wait", tooltip: "Ronney stays still for one step (Atalanta moves on)." },
+      },
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -654,6 +664,32 @@ export default {
         crash: "—",
         actionfail: "—",
         short: "The tapestry is not the model: wrong threads are red, missing ones are outlined in red.",
+        targets: (left) => `${left} left.`,
+      },
+    },
+    course: {
+      titre: "Racing Atalanta",
+      accroche: "Cross the stadium without being caught: Atalanta is fast, so timing is everything.",
+      notions: ["timing", "conditions", "loops"],
+      page: {
+        eyebrow: "Racing Atalanta · Coding mission",
+        headline: "Program Ronney",
+        intro: "Ronney crosses the stadium to the goal. Atalanta follows a patrol (the red numbers show where she is at each step: 0 is now) and moves one step every time Ronney moves, turns or waits. If they end up on the same square, or swap squares, Ronney is caught!",
+        canvasLabel: "The stadium: Ronney, Atalanta’s numbered patrol and the goal",
+      },
+      code: {
+        appels: { avancer: "run();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", attendre: "wait();" },
+        arrivee: "atGoal()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", danger_devant: "dangerAhead()" },
+      },
+      messages: {
+        running: "Ronney is on the move…",
+        reset: "Ronney is back at the start.",
+        win: "Well done, Ronney reached the goal!",
+        crash: "Ouch! Ronney bumped into a wall.",
+        actionfail: "—",
+        short: "Ronney stopped before the goal. Some blocks are missing, or they are in the wrong order.",
+        pris: "Caught! Atalanta got Ronney: they ended up on the same square or swapped squares.",
         targets: (left) => `${left} left.`,
       },
     },
@@ -1222,6 +1258,28 @@ export default {
       "06-le-tissage-chaotique": {
         titre: "The chaotic weaving",
         consigne: "The hardest pattern. A thread will be colored if exactly one of these is true: its left neighbor is colored; the thread itself or its right neighbor is colored. Use the official “if”, “or” and condition blocks.",
+      },
+    },
+    course: {
+      "01-le-feu-rouge": {
+        titre: "Red light",
+        consigne: "Atalanta crosses the corridor in the middle. The red numbers show when she is on each square (0 = now). Don’t run into her: wait for the right moment.",
+      },
+      "02-le-bon-moment": {
+        titre: "The right moment",
+        consigne: "Atalanta changes her rhythm each time (several patrols, one after the other). Don’t count the steps: ask “danger ahead?” and wait only when needed.",
+      },
+      "03-le-virage": {
+        titre: "The turn",
+        consigne: "Same idea, with a turn in the corridor. Check for danger first, then follow the corridor.",
+      },
+      "04-deux-passages": {
+        titre: "Two crossings",
+        consigne: "Atalanta now crosses in two places, one after the other. One short program is enough for every rhythm!",
+      },
+      "05-le-feu-vert": {
+        titre: "Green light",
+        consigne: "Ronney does the opposite of what he should: he runs when there is danger! Fix the program. Press “Starting program” to get it back.",
       },
     },
   },

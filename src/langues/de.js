@@ -240,6 +240,16 @@ export default {
       start: "%1 für jeden Faden",
       startHelp: "Die Blöcke darunter laufen für jeden Faden der Reihe, in jeder Generation.",
     },
+    course: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe Ronney bei" },
+      avancer: "renne",
+      avancerAide: "Ronney rennt ein Feld vorwärts.",
+      jusqua: "wiederhole bis zum Ziel",
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Gefahr voraus", "danger_devant"]],
+      actions: {
+        attendre: { label: "warte", tooltip: "Ronney bleibt einen Schritt lang stehen (Atalanta geht weiter)." },
+      },
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -654,6 +664,32 @@ export default {
         crash: "—",
         actionfail: "—",
         short: "Der Wandteppich entspricht nicht der Vorlage: falsche Fäden sind rot, fehlende rot umrandet.",
+        targets: (left) => `Es bleiben noch ${left}.`,
+      },
+    },
+    course: {
+      titre: "Das Rennen gegen Atalanta",
+      accroche: "Durchquere das Stadion, ohne erwischt zu werden: Atalanta ist schnell, auf das richtige Timing kommt es an.",
+      notions: ["Timing", "Bedingungen", "Schleifen"],
+      page: {
+        eyebrow: "Das Rennen gegen Atalanta · Programmiermission",
+        headline: "Programmiere Ronney",
+        intro: "Ronney durchquert das Stadion bis zum Ziel. Atalanta folgt einer Runde (die roten Zahlen zeigen, wo sie bei jedem Schritt ist: 0 ist jetzt) und macht einen Schritt, jedes Mal wenn Ronney sich bewegt, dreht oder wartet. Stehen beide auf demselben Feld oder tauschen sie die Felder, ist Ronney erwischt!",
+        canvasLabel: "Das Stadion: Ronney, Atalantas nummerierte Runde und das Ziel",
+      },
+      code: {
+        appels: { avancer: "run();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", attendre: "wait();" },
+        arrivee: "atGoal()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", danger_devant: "dangerAhead()" },
+      },
+      messages: {
+        running: "Ronney ist unterwegs …",
+        reset: "Ronney ist wieder am Start.",
+        win: "Super, Ronney hat das Ziel erreicht!",
+        crash: "Autsch! Ronney ist gegen eine Wand gerannt.",
+        actionfail: "—",
+        short: "Ronney ist vor dem Ziel stehen geblieben. Es fehlen Blöcke oder sie sind in der falschen Reihenfolge.",
+        pris: "Erwischt! Atalanta hat Ronney gefangen: Sie standen auf demselben Feld oder haben die Felder getauscht.",
         targets: (left) => `Es bleiben noch ${left}.`,
       },
     },
@@ -1222,6 +1258,28 @@ export default {
       "06-le-tissage-chaotique": {
         titre: "Das chaotische Gewebe",
         consigne: "Das schwierigste Muster. Ein Faden wird gefärbt, wenn genau eines davon zutrifft: sein linker Nachbar ist gefärbt; der Faden selbst oder sein rechter Nachbar ist gefärbt. Nutze die offiziellen Blöcke „wenn“, „oder“ und Bedingung.",
+      },
+    },
+    course: {
+      "01-le-feu-rouge": {
+        titre: "Rote Ampel",
+        consigne: "Atalanta quert den Gang in der Mitte. Die roten Zahlen zeigen, wann sie auf welchem Feld ist (0 = jetzt). Renne ihr nicht in die Arme: Warte auf den richtigen Moment.",
+      },
+      "02-le-bon-moment": {
+        titre: "Der richtige Moment",
+        consigne: "Atalanta ändert jedes Mal ihren Rhythmus (mehrere Runden nacheinander). Zähle die Schritte nicht: Frage „Gefahr voraus?“ und warte nur, wenn nötig.",
+      },
+      "03-le-virage": {
+        titre: "Die Kurve",
+        consigne: "Gleiche Idee, mit einer Kurve im Gang. Prüfe zuerst die Gefahr und folge dann dem Gang.",
+      },
+      "04-deux-passages": {
+        titre: "Zwei Übergänge",
+        consigne: "Atalanta quert jetzt an zwei Stellen nacheinander. Ein kurzes Programm genügt für jeden Rhythmus!",
+      },
+      "05-le-feu-vert": {
+        titre: "Grüne Ampel",
+        consigne: "Ronney macht das Gegenteil von dem, was er soll: Er rennt, wenn Gefahr droht! Repariere das Programm. Drücke „Startprogramm“, um es zurückzubekommen.",
       },
     },
   },

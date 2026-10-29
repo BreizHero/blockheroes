@@ -1,0 +1,23 @@
+{
+  "carte": [
+    "###.###",
+    "#R...G#",
+    "###.###"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "attendre",
+    "repeter"
+  ],
+  "meilleur": 4,
+  "max": 6,
+  "parametres": {
+    "ronde": [
+      "3,0",
+      "3,0",
+      "3,1",
+      "3,2"
+    ]
+  }
+}
