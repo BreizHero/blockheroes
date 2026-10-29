@@ -23,3 +23,11 @@ body {
 .lang button:focus-visible { outline: 3px solid #ffd85a; outline-offset: 2px; }
 .lang button.son { display: inline-flex; align-items: center; padding: 6px 9px; }
 .lang button.son[aria-pressed="false"] { color: #ff9d9d; }
+.lang { align-items: center; }
+.lang button.retour { margin-inline-end: auto; }
+.lang button.retour[hidden] { display: none; }
+.lang select {
+  font: 700 .8rem/1.2 "Inter", "Noto Sans Devanagari", "Nirmala UI", "Noto Sans Arabic", system-ui, sans-serif; color: #e9f6ff;
+  background: rgba(10, 22, 44, .9); border: 1.5px solid rgba(18, 243, 255, .35); border-radius: 999px; padding: 6px 12px; cursor: pointer;
+}
+.lang select:focus-visible { outline: 3px solid #ffd85a; outline-offset: 2px; }

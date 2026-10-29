@@ -43,12 +43,12 @@ export const gameTemplate = (M) => `
         <p class="bh-budget" data-ref="budget"></p>
       </div>
       <div class="bh-blockly" data-ref="blockly"></div>
-      <details class="bh-code" data-ref="codeBox">
+      <details class="bh-code" data-ref="codeBox" hidden>
         <summary>${M.codeSummary}</summary>
         <p>${M.codeHelp}</p>
         <pre data-ref="code"></pre>
       </details>
-      <details class="bh-code" data-ref="pyBox">
+      <details class="bh-code" data-ref="pyBox" hidden>
         <summary>${M.pythonSummary}</summary>
         <p>${M.pythonHelp}</p>
         <pre data-ref="py"></pre>
@@ -62,7 +62,7 @@ export const gameTemplate = (M) => `
     <div class="bh-stars" data-ref="stars"></div>
     <h2 data-ref="modalTitle"></h2>
     <p data-ref="modalText"></p>
-    <pre data-ref="modalCode"></pre>
+    <pre data-ref="modalCode" hidden></pre>
     <div class="bh-controls">
       <button class="bh-btn" data-ref="stay">${M.stay}</button>
       <button class="bh-btn primary" data-ref="next">${M.next}</button>

@@ -77,6 +77,11 @@ function afficherLangues() {
   appliquerALaPage();
   choixLangue.setAttribute("aria-label", M.language);
   choixLangue.textContent = "";
+  const retour = document.createElement("button");
+  retour.type = "button"; retour.className = "retour"; retour.textContent = M.back;
+  retour.hidden = !location.hash.slice(1);
+  retour.addEventListener("click", () => { location.hash = ""; });
+  choixLangue.append(retour);
   // bouton muet : le son (retour des pas, blocs de son) est coupé ou remis pour tous les jeux
   const son = document.createElement("button");
   son.type = "button"; son.className = "son";
@@ -89,26 +94,29 @@ function afficherLangues() {
   son.addEventListener("click", () => { audio.regler(!audio.muet); majSon(); });
   majSon();
   choixLangue.append(son);
+  const choix = document.createElement("select");
+  choix.setAttribute("aria-label", M.language);
   for (const [code, nom] of Object.entries(LANGUES)) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.lang = code;
-    b.textContent = nom; // chaque langue écrite dans sa propre langue
-    b.setAttribute("aria-pressed", String(code === getLang()));
-    b.addEventListener("click", () => {
-      if (code === getLang()) return;
-      setLang(code);
-      // si la langue est dans l'adresse (?lang=fr), la mettre à jour pour qu'un rechargement la garde
-      const url = new URL(location.href);
-      if (url.searchParams.has("lang")) { url.searchParams.set("lang", code); history.replaceState(null, "", url); }
-      afficherLangues();
-      route({ garderNiveau: true }); // le jeu est remonté dans la nouvelle langue, au même niveau, avec le même programme
-    });
-    choixLangue.append(b);
+    const o = document.createElement("option");
+    o.value = code; o.lang = code;
+    o.textContent = nom; // chaque langue écrite dans sa propre langue
+    o.selected = code === getLang();
+    choix.append(o);
   }
+  choix.addEventListener("change", () => {
+    const code = choix.value;
+    if (code === getLang()) return;
+    setLang(code);
+    // si la langue est dans l'adresse (?lang=fr), la mettre à jour pour qu'un rechargement la garde
+    const url = new URL(location.href);
+    if (url.searchParams.has("lang")) { url.searchParams.set("lang", code); history.replaceState(null, "", url); }
+    afficherLangues();
+    route({ garderNiveau: true }); // le jeu est remonté dans la nouvelle langue, au même niveau, avec le même programme
+  });
+  choixLangue.append(choix);
   credit.textContent = M.credit;
 }
 
-window.addEventListener("hashchange", route);
+window.addEventListener("hashchange", () => { const r = choixLangue.querySelector(".retour"); if (r) r.hidden = !location.hash.slice(1); route(); });
 afficherLangues();
 route();

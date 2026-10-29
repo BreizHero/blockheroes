@@ -34,8 +34,8 @@ export default {
     levelNum: (i, n) => `Level ${i} of ${n}`,
     winTitle: (last) => (last ? "You finished every level!" : "Well done!"),
     winText: (n, best, perfect) => perfect
-      ? `Perfect program: ${n} block${n > 1 ? "s" : ""}, the shortest solution. Here is your code written in JavaScript:`
-      : `Solved with ${n} blocks. It can be done in ${best} blocks: can you find how? Here is your code written in JavaScript:`,
+      ? `Perfect program: ${n} block${n > 1 ? "s" : ""}, the shortest solution.`
+      : `Solved with ${n} blocks. It can be done in ${best} blocks: can you find how?`,
     emptyCode: "// Your program is empty for now.\n",
     emptyPython: "# Your program is empty for now.\n",
     departBtn: "Starting program",

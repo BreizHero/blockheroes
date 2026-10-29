@@ -34,8 +34,8 @@ export default {
     levelNum: (i, n) => `Level ${i} von ${n}`,
     winTitle: (last) => (last ? "Du hast alle Level geschafft!" : "Super gemacht!"),
     winText: (n, best, perfect) => perfect
-      ? `Perfektes Programm: ${n} ${n > 1 ? "Blöcke" : "Block"}, die kürzeste Lösung. Hier ist dein Code in JavaScript:`
-      : `Gelöst mit ${n} Blöcken. Es geht auch mit ${best} Blöcken: Findest du heraus, wie? Hier ist dein Code in JavaScript:`,
+      ? `Perfektes Programm: ${n} ${n > 1 ? "Blöcke" : "Block"}, die kürzeste Lösung.`
+      : `Gelöst mit ${n} Blöcken. Es geht auch mit ${best} Blöcken: Findest du heraus, wie?`,
     emptyCode: "// Dein Programm ist noch leer.\n",
     emptyPython: "# Dein Programm ist noch leer.\n",
     departBtn: "Startprogramm",

@@ -43,8 +43,8 @@ export default {
     levelNum: (i, n) => `المستوى ${i} من ${n}`,
     winTitle: (last) => (last ? "لقد أنهيت كل المستويات!" : "أحسنت!"),
     winText: (n, best, perfect) => perfect
-      ? `برنامج مثالي: ${countAr(n, LABINAT)}، وهذا أقصر حل. ها هي شيفرتك مكتوبة بلغة JavaScript:`
-      : `حللته باستخدام ${countAr(n, LABINAT)}. يمكن حله باستخدام ${countAr(best, LABINAT)}: هل تكتشف كيف؟ ها هي شيفرتك مكتوبة بلغة JavaScript:`,
+      ? `برنامج مثالي: ${countAr(n, LABINAT)}، وهذا أقصر حل.`
+      : `حللته باستخدام ${countAr(n, LABINAT)}. يمكن حله باستخدام ${countAr(best, LABINAT)}: هل تكتشف كيف؟`,
     emptyCode: "// برنامجك فارغ حاليًا.\n",
     emptyPython: "# برنامجك فارغ حاليًا.\n",
     departBtn: "البرنامج الأصلي",
