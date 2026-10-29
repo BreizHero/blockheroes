@@ -19,7 +19,7 @@ import { workspaceToProgram } from "./program.js";
 import { programToJs } from "./javascript.js";
 import { programToPython } from "./python.js";
 import { chargerProgramme } from "./depart.js";
-import { simulate } from "./engine.js";
+import { simulateAll } from "./engine.js";
 import { createAnimator } from "./animator.js";
 import { createStorage } from "./storage.js";
 import { gameTemplate, collectRefs, STAR } from "./ui/template.js";
@@ -89,6 +89,7 @@ export function mountGame(root, game, options = {}) {
     speed: reduceMotion ? 2 : 1,
     onStep: (st) => ws.highlightBlock(st.id),
     onFinish: finishRun,
+    onScene: (lv) => renderer.setLevel(lv), // autre carte du même niveau (variantes)
   });
 
   let progress = storage.getProgress();
@@ -146,7 +147,7 @@ export function mountGame(root, game, options = {}) {
     }
     const program = currentProgram();
     if (!startBlock()?.getNextBlock()) { setFeedback(MESSAGES.empty, "bad"); return; }
-    animator.play(level, simulate(level, program, game.rules));
+    animator.play(level, simulateAll(level, program, game.rules));
     setRunning(true);
     setFeedback(say.running);
   });

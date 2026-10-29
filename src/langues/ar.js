@@ -67,7 +67,7 @@ export default {
     winParcours: "اكتمل المسار، أحسنت!",
     stepDone: "مكتملة",
     start: "ابدأ",
-    notions: { sequence: "التسلسل", orientation: "الاستدارة", duree: "مدة النغمات", boucle: "الحلقة", motif: "النمط المتكرر", action: "الفعل", condition: "الشرط", imbrication: "الشروط المتداخلة", parallele: "في الوقت نفسه", etat: "الآلات الموسيقية", creation: "الإبداع الحر", debogage: "تصحيح الأخطاء", variable: "متغيّر", fonction: "دالة", logique: "المنطق", calcul: "الحساب" },
+    notions: { sequence: "التسلسل", orientation: "الاستدارة", duree: "مدة النغمات", boucle: "الحلقة", motif: "النمط المتكرر", action: "الفعل", condition: "الشرط", imbrication: "الشروط المتداخلة", parallele: "في الوقت نفسه", etat: "الآلات الموسيقية", creation: "الإبداع الحر", debogage: "تصحيح الأخطاء", variable: "متغيّر", fonction: "دالة", logique: "المنطق", calcul: "الحساب", algorithme: "خوارزمية" },
     credit: "BlockHeroes · محرر اللبنات: Blockly (رخصة Apache 2.0)، دون تعديل. رسوم اللعبة ومستوياتها وشيفرتها أصلية.",
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
@@ -199,6 +199,14 @@ export default {
       actions: {
         prendre: { label: "خذ الطعام", tooltip: "يضع الطعام الموجود في مربع Goki على الصينية." },
       },
+    },
+    labyrinthe: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم John-Bot" },
+      avancer: "تدحرج",
+      avancerAide: "يتدحرج John-Bot مربعًا واحدًا إلى الأمام.",
+      jusqua: "كرّر حتى المخرج",
+      conditions: [["طريق أمامك", "devant"], ["طريق على اليسار", "gauche"], ["طريق على اليمين", "droite"]],
+      actions: {  },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -511,6 +519,31 @@ export default {
         actionfail: "هذا ليس طعامًا صحيًا: يجب ألا يأخذه Goki!",
         short: "توقف Goki قبل أن يصل إلى الطاولة. هناك كتل ناقصة أو أنها ليست بالترتيب الصحيح.",
         targets: (left) => `الطاولة جاهزة، لكن ${countAr(left, ["ينقص الصينية طعام صحي واحد", "ينقص الصينية طعامان صحيان", "أطعمة صحية", "طعامًا صحيًا"])}.`,
+      },
+    },
+    labyrinthe: {
+      titre: "الروبوت الأعمى",
+      accroche: "لا يرى John-Bot الخريطة، ويعيد Dex تشغيل اللعبة باستمرار: اكتب برنامجًا واحدًا يخرج من كل متاهة.",
+      notions: ["الخوارزميات", "الشروط", "الحلقات"],
+      page: {
+        eyebrow: "الروبوت الأعمى · مهمة برمجة",
+        headline: "برمج John-Bot",
+        intro: "ضع الكتل تحت العلم الأخضر: يتدحرج John-Bot في المتاهة حتى المخرج. لكن بعد كل محاولة يعيد Dex تشغيل اللعبة بمتاهات أخرى: يجب أن يعمل برنامجك في جميعها، لذلك اكتب قواعد لا مسارًا.",
+        canvasLabel: "المتاهة: John-Bot والجدران وبوابة المخرج",
+      },
+      code: {
+        appels: { avancer: "roll();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();" },
+        arrivee: "atExit()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()" },
+      },
+      messages: {
+        running: "John-Bot ينفّذ برنامجك…",
+        reset: "عاد John-Bot إلى نقطة البداية.",
+        win: "أحسنت، John-Bot يخرج من كل متاهة!",
+        crash: "آخ! اصطدم John-Bot بجدار.",
+        actionfail: "—",
+        short: "توقف John-Bot قبل المخرج. هناك كتل ناقصة أو ليست بالترتيب الصحيح. وربما غيّر Dex المتاهة أيضًا!",
+        targets: (left) => `وصل John-Bot إلى المخرج، لكن بقي ${left}.`,
       },
     },
   },
@@ -974,6 +1007,32 @@ export default {
       "07-le-plat-incomplet": {
         titre: "الطبق الناقص",
         consigne: "يأخذ Goki الوجبات السريعة ويترك الطعام الصحي: الاختبار خاطئ. صحّحه.",
+      },
+    },
+    labyrinthe: {
+      "01-deux-couloirs": {
+        titre: "ممران",
+        consigne: "يعيد Dex تشغيل اللعبة بممر آخر. لا تعدّ المربعات: تدحرج ما دام الطريق خاليًا، وانعطف يمينًا عندما لا يكون كذلك.",
+      },
+      "02-droite-ou-gauche": {
+        titre: "يمينًا أو يسارًا",
+        consigne: "صارت الممرات تنعطف في الاتجاهين. عندما يكون الطريق أمامك مسدودًا، انظر إلى يسارك: هل هناك طريق؟",
+      },
+      "03-la-main-sur-le-mur": {
+        titre: "يد على الجدار",
+        consigne: "في المتاهات الحقيقية طرق مسدودة. الحيلة: أبقِ يدك على الجدار الأيمن. إن وُجد طريق على يمينك فاسلكه، وإلا فتابع مستقيمًا، وإلا فانعطف يسارًا.",
+      },
+      "04-les-grands-labyrinthes": {
+        titre: "متاهات ضخمة",
+        consigne: "جعل Dex المتاهات أكبر، لكن القاعدة نفسها. يكفي برنامج قصير!",
+      },
+      "05-le-defi-du-jour": {
+        titre: "تحدي اليوم",
+        consigne: "كل يوم يبني Dex متاهات جديدة. يجب أن يخرج برنامجك من جميعها. عد غدًا: سيكون عليه أن يعمل مجددًا!",
+      },
+      "06-le-robot-qui-tourne": {
+        titre: "الروبوت الذي يدور في حلقة",
+        consigne: "في بعض المتاهات يدور John-Bot في حلقة. ابحث عن الخطأ: القاعدة تنظر إلى جهة لكنها تنعطف إلى الأخرى. اضغط «البرنامج الأولي» لاسترجاعه.",
       },
     },
   },

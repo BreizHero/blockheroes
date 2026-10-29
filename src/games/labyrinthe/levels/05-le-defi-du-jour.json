@@ -1,0 +1,29 @@
+{
+  "carte": [
+    "#########",
+    "#R..#...#",
+    "###.#.#.#",
+    "#.#...#.#",
+    "#.#####.#",
+    "#......S#",
+    "#########"
+  ],
+  "direction": "est",
+  "blocs": [
+    "avancer",
+    "tourner_gauche",
+    "tourner_droite",
+    "jusqua",
+    "si",
+    "si_sinon"
+  ],
+  "meilleur": 6,
+  "max": 8,
+  "genere": {
+    "nombre": 5,
+    "largeur": 6,
+    "hauteur": 4,
+    "graine": "jour"
+  },
+  "maxPas": 3000
+}

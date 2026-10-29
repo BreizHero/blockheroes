@@ -26,6 +26,8 @@ export function parseLevel(data, id, rules) {
     max: data.max ?? null,
     depart: data.depart ?? null, // programme bogué de départ (niveaux de débogage)
     params: data.parametres ?? {}, // réglages propres au niveau, lus par les règles du jeu (ex. code d'un coffre)
+    maxSteps: data.maxPas ?? 400, // pas d'animation au plus (au-delà : boucle infinie)
+    variants: [], // autres scénarios (« variantes ») sur lesquels le même programme doit aussi gagner
     targets: [],
     start: null,
     goal: null,
@@ -43,6 +45,11 @@ export function parseLevel(data, id, rules) {
   });
   if (!level.start) throw new Error(`Niveau ${id} : pas de départ « ${start} » sur la carte`);
   if (!level.goal) throw new Error(`Niveau ${id} : pas d’arrivée « ${goal} » sur la carte`);
+  // variantes : mêmes blocs, autre carte ou autres réglages (champs du niveau à remplacer : carte, direction, cibles, parametres)
+  const { variantes: ecrites, genere, ...base } = data;
+  const variantes = [...(ecrites ?? []), ...(genere ? rules.generer(genere) : [])]; // « genere » : variantes fabriquées par le jeu (labyrinthes…)
+  if (!variantes.length) return level;
+  level.variants = variantes.map((v, i) => parseLevel({ ...base, ...v }, `${id}#${i + 2}`, rules));
   return level;
 }
 
@@ -73,14 +80,17 @@ export function makeHelpers(level, rules) {
  *   outcome : win | targets | short | crash | actionfail | boucle
  *   left    : objectifs restants (coquillages, lanternes…)
  */
-export function simulate(level, program, rules, { maxSteps = 400 } = {}) {
+export function simulate(level, program, rules, { maxSteps = level.maxSteps } = {}) {
   const { passable } = makeHelpers(level, rules);
   const s = { x: level.start.x, y: level.start.y, dir: level.dir, ang: level.dir * 90, targets: new Set(level.targets) };
+  rules.init?.(s, level); // état propre au jeu (ennemis, cellules, réserves…)
   const trace = [];
   const fail = (reason) => { const e = new Error(reason); e.reason = reason; throw e; };
   const push = (kind, node, extra) => {
-    trace.push({ kind, id: node.id, x: s.x, y: s.y, ang: s.ang, ...extra });
+    if (kind === "move" || kind === "turn" || kind === "action") rules.afterStep?.(s, api, kind); // le monde réagit (ronde d'un méchant…)
+    trace.push({ kind, id: node.id, x: s.x, y: s.y, ang: s.ang, snap: rules.snap?.(s, level), ...extra });
     if (trace.length > maxSteps) fail("boucle");
+    if (s.over) fail(s.over); // le jeu a mis fin à la partie (attrapé, base détruite…)
   };
   // arrivée : être sur la case d'arrivée, sauf si le jeu définit autre chose (football : avoir marqué)
   const atGoal = () => (rules.atGoal ? rules.atGoal(s, level) : s.x === level.goal.x && s.y === level.goal.y);
@@ -91,6 +101,7 @@ export function simulate(level, program, rules, { maxSteps = 400 } = {}) {
     ahead: () => { const c = cellAt(s.dir); return `${c.x},${c.y}`; },
     push: (kind, node, extra) => push(kind, node, extra),
     fail: (node) => { push("actionfail", node); fail("actionfail"); },
+    tick: (extra) => push("tick", {}, extra), // le monde avance d'un temps (jeux « par tours »)
   };
   const cond = (c) => {
     if (c === "arrivee") return atGoal();
@@ -198,13 +209,32 @@ export function simulate(level, program, rules, { maxSteps = 400 } = {}) {
   };
   let outcome;
   try {
-    run(program);
+    if (rules.play) {
+      // jeu « par tours » : rules.play(s, api, executer) fait avancer le monde d'un tour (en exécutant le programme une ou plusieurs fois) ; vrai quand c'est fini
+      let tours = 0;
+      while (!rules.play(s, api, () => run(program))) if (++tours >= (rules.maxRounds ?? 60)) fail("boucle");
+    } else run(program);
     outcome = atGoal() ? (s.targets.size ? "targets" : "win") : "short";
   } catch (e) {
     if (!e.reason) throw e;
     outcome = e.reason;
   }
   return { trace, outcome, left: s.targets.size };
+}
+
+/**
+ * Joue le niveau puis ses variantes (autres cartes sur lesquelles le même programme doit aussi gagner) ;
+ * s'arrête à la première qui échoue. Renvoie { outcome, left, trace, runs: [{ level, result }] }.
+ */
+export function simulateAll(level, program, rules, opts) {
+  const runs = [];
+  for (const lv of [level, ...level.variants]) {
+    const result = simulate(lv, program, rules, opts ?? {});
+    runs.push({ level: lv, result });
+    if (result.outcome !== "win") break;
+  }
+  const last = runs[runs.length - 1].result;
+  return { outcome: last.outcome, left: last.left, trace: runs[0].result.trace, runs };
 }
 
 /** Nombre de blocs d'un programme (étoiles et limite de blocs). Les valeurs directes (blocs ombres) ne comptent pas. */

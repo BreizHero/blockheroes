@@ -68,7 +68,7 @@ export default {
     winParcours: "Маршрут пройден, молодец!",
     stepDone: "пройдено",
     start: "Начать",
-    notions: { sequence: "последовательность", orientation: "повороты", duree: "длительность нот", boucle: "цикл", motif: "повторяющийся узор", action: "действия", condition: "условие", imbrication: "вложенные условия", parallele: "одновременно", etat: "инструменты", creation: "свободное творчество", debogage: "отладка", variable: "переменная", fonction: "функция", logique: "логика", calcul: "арифметика" },
+    notions: { sequence: "последовательность", orientation: "повороты", duree: "длительность нот", boucle: "цикл", motif: "повторяющийся узор", action: "действия", condition: "условие", imbrication: "вложенные условия", parallele: "одновременно", etat: "инструменты", creation: "свободное творчество", debogage: "отладка", variable: "переменная", fonction: "функция", logique: "логика", calcul: "арифметика", algorithme: "алгоритм" },
     credit: "BlockHeroes · Редактор блоков: Blockly (лицензия Apache 2.0), без изменений. Рисунки, уровни и код игры — оригинальные.",
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
@@ -200,6 +200,14 @@ export default {
       actions: {
         prendre: { label: "взять еду", tooltip: "Кладёт еду с клетки Гоки на поднос." },
       },
+    },
+    labyrinthe: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "научи John-Bot" },
+      avancer: "кати",
+      avancerAide: "John-Bot катится на одну клетку вперёд.",
+      jusqua: "повторяй до выхода",
+      conditions: [["путь впереди", "devant"], ["путь слева", "gauche"], ["путь справа", "droite"]],
+      actions: {  },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -512,6 +520,31 @@ export default {
         actionfail: "Это не полезная еда: Гоки не должен её брать!",
         short: "Гоки остановился, не дойдя до стола. Не хватает блоков, или они стоят не в том порядке.",
         targets: (left) => `Стол накрыт, но на подносе ${plural(left, "не хватает", "не хватает", "не хватает")} ещё ${left} ${plural(left, "полезного продукта", "полезных продуктов", "полезных продуктов")}.`,
+      },
+    },
+    labyrinthe: {
+      titre: "Слепой робот",
+      accroche: "John-Bot не видит карту, а Dex постоянно перезапускает игру: напиши одну программу, которая выведет из любого лабиринта.",
+      notions: ["алгоритмы", "условия", "циклы"],
+      page: {
+        eyebrow: "Слепой робот · Задание по программированию",
+        headline: "Запрограммируй John-Bot",
+        intro: "Поставь блоки под зелёный флажок: John-Bot катится по лабиринту к выходу. Но после каждого запуска Dex перезапускает игру с другими лабиринтами: твоя программа должна работать во всех, поэтому пиши правила, а не маршрут.",
+        canvasLabel: "Лабиринт: John-Bot, стены и портал выхода",
+      },
+      code: {
+        appels: { avancer: "roll();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();" },
+        arrivee: "atExit()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()" },
+      },
+      messages: {
+        running: "John-Bot выполняет твою программу…",
+        reset: "John-Bot снова в начале.",
+        win: "Отлично, John-Bot выбирается из любого лабиринта!",
+        crash: "Ой! John-Bot врезался в стену.",
+        actionfail: "—",
+        short: "John-Bot остановился, не дойдя до выхода. Не хватает блоков, или они стоят не в том порядке. Возможно, Dex ещё и поменял лабиринт!",
+        targets: (left) => `John-Bot у выхода, но осталось ещё: ${left}.`,
       },
     },
   },
@@ -975,6 +1008,32 @@ export default {
       "07-le-plat-incomplet": {
         titre: "Неполное блюдо",
         consigne: "Гоки берёт вредную еду и оставляет полезную: проверка неверна. Исправь её.",
+      },
+    },
+    labyrinthe: {
+      "01-deux-couloirs": {
+        titre: "Два коридора",
+        consigne: "Dex перезапускает игру с другим коридором. Не считай клетки: катись, пока путь свободен, и поворачивай направо, когда он закрыт.",
+      },
+      "02-droite-ou-gauche": {
+        titre: "Направо или налево",
+        consigne: "Теперь коридоры поворачивают в обе стороны. Когда путь впереди закрыт, посмотри налево: там есть проход?",
+      },
+      "03-la-main-sur-le-mur": {
+        titre: "Рука на стене",
+        consigne: "В настоящих лабиринтах бывают тупики. Хитрость: держи руку на правой стене. Если справа есть проход, иди в него; иначе иди прямо; иначе поверни налево.",
+      },
+      "04-les-grands-labyrinthes": {
+        titre: "Огромные лабиринты",
+        consigne: "Dex сделал лабиринты больше, но правило то же. Хватит короткой программы!",
+      },
+      "05-le-defi-du-jour": {
+        titre: "Задача дня",
+        consigne: "Каждый день Dex строит новые лабиринты. Твоя программа должна выйти из всех. Приходи завтра: она должна сработать снова!",
+      },
+      "06-le-robot-qui-tourne": {
+        titre: "Робот ходит по кругу",
+        consigne: "В некоторых лабиринтах John-Bot ходит по кругу. Найди ошибку: правило смотрит в одну сторону, а поворачивает в другую. Нажми «Начальная программа», чтобы вернуть её.",
       },
     },
   },

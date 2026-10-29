@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseLevel, simulate, countNodes, walkNodes } from "../src/platform/engine.js";
+import { parseLevel, simulate, simulateAll, countNodes, walkNodes } from "../src/platform/engine.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const gamesDir = path.join(here, "../src/games");
@@ -27,7 +27,7 @@ for (const id of games) {
     test(`${id} / ${l.id} : la solution de référence gagne avec le nombre de blocs annoncé`, () => {
       const program = SOLUTIONS[l.id];
       assert.ok(program, `solution manquante dans tests/solutions/${id}.js`);
-      assert.equal(simulate(l, program, rules).outcome, "win");
+      assert.equal(simulateAll(l, program, rules).outcome, "win");
       assert.equal(countNodes(program), l.best, "« meilleur » ne correspond pas à la solution");
       if (l.max) assert.ok(countNodes(program) <= l.max, "la solution dépasse « max »");
     });

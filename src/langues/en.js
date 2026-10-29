@@ -58,7 +58,7 @@ export default {
     winParcours: "Path complete, well done!",
     stepDone: "completed",
     start: "Start",
-    notions: { sequence: "sequence", orientation: "turning", duree: "note lengths", boucle: "loop", motif: "repeating pattern", action: "acting", condition: "condition", imbrication: "nested conditions", parallele: "at the same time", etat: "instruments", creation: "free creation", debogage: "debugging", variable: "variable", fonction: "function", logique: "logic", calcul: "arithmetic" },
+    notions: { sequence: "sequence", orientation: "turning", duree: "note lengths", boucle: "loop", motif: "repeating pattern", action: "acting", condition: "condition", imbrication: "nested conditions", parallele: "at the same time", etat: "instruments", creation: "free creation", debogage: "debugging", variable: "variable", fonction: "function", logique: "logic", calcul: "arithmetic", algorithme: "algorithm" },
     credit: "BlockHeroes · Block editor: Blockly (Apache 2.0 license), unmodified. Original game artwork, levels and code.",
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
@@ -190,6 +190,14 @@ export default {
       actions: {
         prendre: { label: "take the food", tooltip: "Puts the food on Goki’s square on the tray." },
       },
+    },
+    labyrinthe: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach John-Bot" },
+      avancer: "roll",
+      avancerAide: "John-Bot rolls one square forward.",
+      jusqua: "repeat until the exit",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"]],
+      actions: {  },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -502,6 +510,31 @@ export default {
         actionfail: "That is not healthy food: Goki shouldn’t take it!",
         short: "Goki stopped before reaching the table. Some blocks are missing, or they are in the wrong order.",
         targets: (left) => `The table is set, but ${left} healthy item${left > 1 ? "s" : ""} still missing from the tray.`,
+      },
+    },
+    labyrinthe: {
+      titre: "The Blind Robot",
+      accroche: "John-Bot can’t see the map and Dex keeps restarting the game: write one program that gets out of every maze.",
+      notions: ["algorithms", "conditions", "loops"],
+      page: {
+        eyebrow: "The Blind Robot · Coding mission",
+        headline: "Program John-Bot",
+        intro: "Put blocks under the green flag: John-Bot rolls through the maze to the exit. But after each run Dex restarts the game with other mazes: your program must work in all of them, so write rules, not a route.",
+        canvasLabel: "The maze: John-Bot, the walls and the exit portal",
+      },
+      code: {
+        appels: { avancer: "roll();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();" },
+        arrivee: "atExit()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()" },
+      },
+      messages: {
+        running: "John-Bot is following your program…",
+        reset: "John-Bot is back at the start.",
+        win: "Well done, John-Bot gets out of every maze!",
+        crash: "Ouch! John-Bot bumped into a wall.",
+        actionfail: "—",
+        short: "John-Bot stopped before the exit. Some blocks are missing, or they are in the wrong order. Dex may also have changed the maze!",
+        targets: (left) => `John-Bot reached the exit, but ${left} thing${left > 1 ? "s are" : " is"} left.`,
       },
     },
   },
@@ -965,6 +998,32 @@ export default {
       "07-le-plat-incomplet": {
         titre: "The incomplete dish",
         consigne: "Goki takes the junk food and leaves the healthy food: the test is wrong. Fix it.",
+      },
+    },
+    labyrinthe: {
+      "01-deux-couloirs": {
+        titre: "Two corridors",
+        consigne: "Dex restarts the game with another corridor. Don’t count squares: roll while the path is clear, and turn right when it isn’t.",
+      },
+      "02-droite-ou-gauche": {
+        titre: "Right or left",
+        consigne: "The corridors now turn both ways. When the way ahead is blocked, look to your left: is there a path?",
+      },
+      "03-la-main-sur-le-mur": {
+        titre: "A hand on the wall",
+        consigne: "Real mazes have dead ends. The trick: keep a hand on the right wall. If there is a path on your right, take it; otherwise go straight; otherwise turn left.",
+      },
+      "04-les-grands-labyrinthes": {
+        titre: "Huge mazes",
+        consigne: "Dex made the mazes bigger, but the rule is the same. A short program is enough!",
+      },
+      "05-le-defi-du-jour": {
+        titre: "The daily challenge",
+        consigne: "Every day Dex builds new mazes. Your program must get out of all of them. Come back tomorrow: it will have to work again!",
+      },
+      "06-le-robot-qui-tourne": {
+        titre: "The robot going in circles",
+        consigne: "In some mazes John-Bot turns in circles. Find the bug: the rule looks at one side but turns to the other. Press “Starting program” to get it back.",
       },
     },
   },

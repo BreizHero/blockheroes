@@ -58,7 +58,7 @@ export default {
     winParcours: "रास्ता पूरा हुआ, शाबाश!",
     stepDone: "पूरा हुआ",
     start: "शुरू करो",
-    notions: { sequence: "क्रम", orientation: "मुड़ना", duree: "स्वर की लंबाई", boucle: "लूप", motif: "दोहराने वाला पैटर्न", action: "काम करना", condition: "शर्त", imbrication: "शर्त के अंदर शर्त", parallele: "एक साथ", etat: "वाद्य यंत्र", creation: "अपनी रचना", debogage: "डीबगिंग", variable: "चर", fonction: "फ़ंक्शन", logique: "तर्क", calcul: "अंकगणित" },
+    notions: { sequence: "क्रम", orientation: "मुड़ना", duree: "स्वर की लंबाई", boucle: "लूप", motif: "दोहराने वाला पैटर्न", action: "काम करना", condition: "शर्त", imbrication: "शर्त के अंदर शर्त", parallele: "एक साथ", etat: "वाद्य यंत्र", creation: "अपनी रचना", debogage: "डीबगिंग", variable: "चर", fonction: "फ़ंक्शन", logique: "तर्क", calcul: "अंकगणित", algorithme: "एल्गोरिदम" },
     credit: "BlockHeroes · ब्लॉक एडिटर: Blockly (Apache 2.0 लाइसेंस), बिना बदलाव के। खेल की तस्वीरें, लेवल और कोड मौलिक हैं।",
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
@@ -190,6 +190,14 @@ export default {
       actions: {
         prendre: { label: "खाना उठाओ", tooltip: "Goki के खाने का खाना ट्रे में रखता है।" },
       },
+    },
+    labyrinthe: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "John-Bot को सिखाओ" },
+      avancer: "लुढ़को",
+      avancerAide: "John-Bot एक खाना आगे लुढ़कता है।",
+      jusqua: "निकास तक दोहराओ",
+      conditions: [["आगे रास्ता", "devant"], ["बाईं ओर रास्ता", "gauche"], ["दाईं ओर रास्ता", "droite"]],
+      actions: {  },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -502,6 +510,31 @@ export default {
         actionfail: "यह सेहतमंद खाना नहीं है: Goki को इसे नहीं उठाना चाहिए!",
         short: "Goki मेज़ तक पहुँचने से पहले रुक गया। कुछ ब्लॉक कम हैं, या वे गलत क्रम में हैं।",
         targets: (left) => `मेज़ सज गई, लेकिन ट्रे में अभी ${left} ${left > 1 ? "सेहतमंद चीज़ें" : "सेहतमंद चीज़"} कम ${left > 1 ? "हैं" : "है"}।`,
+      },
+    },
+    labyrinthe: {
+      titre: "अंधा रोबोट",
+      accroche: "John-Bot को नक्शा नहीं दिखता और Dex खेल बार-बार नए सिरे से शुरू कर देता है: ऐसा एक प्रोग्राम लिखो जो हर भूलभुलैया से बाहर निकल जाए।",
+      notions: ["एल्गोरिदम", "शर्तें", "लूप"],
+      page: {
+        eyebrow: "अंधा रोबोट · कोडिंग मिशन",
+        headline: "John-Bot को प्रोग्राम करो",
+        intro: "हरे झंडे के नीचे ब्लॉक जोड़ो: John-Bot भूलभुलैया में लुढ़कते हुए निकास तक जाता है। पर हर कोशिश के बाद Dex दूसरी भूलभुलैयाओं के साथ खेल फिर शुरू कर देता है: तुम्हारा प्रोग्राम सब में चलना चाहिए, इसलिए रास्ता नहीं, नियम लिखो।",
+        canvasLabel: "भूलभुलैया: John-Bot, दीवारें और निकास का द्वार",
+      },
+      code: {
+        appels: { avancer: "roll();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();" },
+        arrivee: "atExit()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()" },
+      },
+      messages: {
+        running: "John-Bot तुम्हारे प्रोग्राम का पालन कर रहा है…",
+        reset: "John-Bot फिर शुरुआत पर है।",
+        win: "शाबाश, John-Bot हर भूलभुलैया से बाहर निकल गया!",
+        crash: "आउच! John-Bot दीवार से टकरा गया।",
+        actionfail: "—",
+        short: "John-Bot निकास से पहले ही रुक गया। कुछ ब्लॉक कम हैं या गलत क्रम में हैं। हो सकता है Dex ने भूलभुलैया बदल दी हो!",
+        targets: (left) => `John-Bot निकास पर पहुँच गया, पर ${left} बाकी है।`,
       },
     },
   },
@@ -965,6 +998,32 @@ export default {
       "07-le-plat-incomplet": {
         titre: "अधूरी थाली",
         consigne: "Goki जंक फ़ूड उठाता है और सेहतमंद खाना छोड़ देता है: जाँच गलत है। उसे ठीक करो।",
+      },
+    },
+    labyrinthe: {
+      "01-deux-couloirs": {
+        titre: "दो गलियारे",
+        consigne: "Dex दूसरे गलियारे के साथ खेल फिर शुरू करता है। खाने मत गिनो: रास्ता खुला हो तब तक लुढ़को, और बंद हो तो दाएँ मुड़ो।",
+      },
+      "02-droite-ou-gauche": {
+        titre: "दाएँ या बाएँ",
+        consigne: "अब गलियारे दोनों ओर मुड़ते हैं। जब आगे का रास्ता बंद हो, तो बाईं ओर देखो: क्या वहाँ रास्ता है?",
+      },
+      "03-la-main-sur-le-mur": {
+        titre: "दीवार पर एक हाथ",
+        consigne: "असली भूलभुलैयाओं में बंद गलियाँ होती हैं। तरकीब: एक हाथ दाईं दीवार पर रखो। दाईं ओर रास्ता हो तो उसी पर जाओ; नहीं तो सीधे जाओ; नहीं तो बाएँ मुड़ो।",
+      },
+      "04-les-grands-labyrinthes": {
+        titre: "विशाल भूलभुलैयाएँ",
+        consigne: "Dex ने भूलभुलैयाएँ बड़ी कर दी हैं, पर नियम वही है। एक छोटा प्रोग्राम काफी है!",
+      },
+      "05-le-defi-du-jour": {
+        titre: "आज की चुनौती",
+        consigne: "हर दिन Dex नई भूलभुलैयाएँ बनाता है। तुम्हारा प्रोग्राम सबसे बाहर निकलना चाहिए। कल फिर आओ: उसे फिर चलना होगा!",
+      },
+      "06-le-robot-qui-tourne": {
+        titre: "चक्कर काटता रोबोट",
+        consigne: "कुछ भूलभुलैयाओं में John-Bot चक्कर काटता रहता है। गलती ढूँढो: नियम एक तरफ देखता है पर दूसरी तरफ मुड़ता है। उसे वापस पाने के लिए “शुरुआती प्रोग्राम” दबाओ।",
       },
     },
   },

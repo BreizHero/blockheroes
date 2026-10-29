@@ -58,7 +58,7 @@ export default {
     winParcours: "Weg geschafft, super gemacht!",
     stepDone: "geschafft",
     start: "Los geht’s",
-    notions: { sequence: "Reihenfolge", orientation: "Drehen", duree: "Notenlängen", boucle: "Schleife", motif: "Wiederholtes Muster", action: "Handeln", condition: "Bedingung", imbrication: "Verschachtelte Bedingungen", parallele: "Gleichzeitig", etat: "Instrumente", creation: "Freies Gestalten", debogage: "Fehlersuche", variable: "Variable", fonction: "Funktion", logique: "Logik", calcul: "Rechnen" },
+    notions: { sequence: "Reihenfolge", orientation: "Drehen", duree: "Notenlängen", boucle: "Schleife", motif: "Wiederholtes Muster", action: "Handeln", condition: "Bedingung", imbrication: "Verschachtelte Bedingungen", parallele: "Gleichzeitig", etat: "Instrumente", creation: "Freies Gestalten", debogage: "Fehlersuche", variable: "Variable", fonction: "Funktion", logique: "Logik", calcul: "Rechnen", algorithme: "Algorithmus" },
     credit: "BlockHeroes · Block-Editor: Blockly (Apache-2.0-Lizenz), unverändert. Eigene Grafiken, Level und eigener Code.",
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
@@ -190,6 +190,14 @@ export default {
       actions: {
         prendre: { label: "Essen nehmen", tooltip: "Legt das Essen auf Gokis Feld auf das Tablett." },
       },
+    },
+    labyrinthe: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe John-Bot bei" },
+      avancer: "rolle",
+      avancerAide: "John-Bot rollt ein Feld vorwärts.",
+      jusqua: "wiederhole bis zum Ausgang",
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"]],
+      actions: {  },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -502,6 +510,31 @@ export default {
         actionfail: "Das ist kein gesundes Essen: Goki darf es nicht nehmen!",
         short: "Goki ist stehen geblieben, bevor er den Tisch erreicht hat. Es fehlen Blöcke, oder sie stehen in der falschen Reihenfolge.",
         targets: (left) => `Der Tisch ist gedeckt, aber auf dem Tablett ${left > 1 ? "fehlen" : "fehlt"} noch ${left} ${left > 1 ? "gesunde Dinge" : "gesundes Ding"}.`,
+      },
+    },
+    labyrinthe: {
+      titre: "Der blinde Roboter",
+      accroche: "John-Bot sieht die Karte nicht und Dex startet das Spiel ständig neu: Schreibe ein einziges Programm, das aus jedem Labyrinth herausfindet.",
+      notions: ["Algorithmen", "Bedingungen", "Schleifen"],
+      page: {
+        eyebrow: "Der blinde Roboter · Programmiermission",
+        headline: "Programmiere John-Bot",
+        intro: "Setze Blöcke unter die grüne Flagge: John-Bot rollt durch das Labyrinth zum Ausgang. Doch nach jedem Versuch startet Dex das Spiel mit anderen Labyrinthen neu: Dein Programm muss in allen funktionieren – schreibe also Regeln, keinen Weg.",
+        canvasLabel: "Das Labyrinth: John-Bot, die Wände und das Ausgangsportal",
+      },
+      code: {
+        appels: { avancer: "roll();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();" },
+        arrivee: "atExit()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()" },
+      },
+      messages: {
+        running: "John-Bot folgt deinem Programm …",
+        reset: "John-Bot ist wieder am Start.",
+        win: "Super, John-Bot findet aus jedem Labyrinth heraus!",
+        crash: "Autsch! John-Bot ist gegen eine Wand gestoßen.",
+        actionfail: "—",
+        short: "John-Bot ist vor dem Ausgang stehen geblieben. Es fehlen Blöcke oder sie sind in der falschen Reihenfolge. Vielleicht hat Dex auch das Labyrinth geändert!",
+        targets: (left) => `John-Bot hat den Ausgang erreicht, aber es bleibt noch ${left}.`,
       },
     },
   },
@@ -965,6 +998,32 @@ export default {
       "07-le-plat-incomplet": {
         titre: "Das unvollständige Gericht",
         consigne: "Goki nimmt das Junkfood und lässt das gesunde Essen liegen: Der Test ist falsch. Korrigiere ihn.",
+      },
+    },
+    labyrinthe: {
+      "01-deux-couloirs": {
+        titre: "Zwei Gänge",
+        consigne: "Dex startet das Spiel mit einem anderen Gang neu. Zähle keine Felder: Rolle, solange der Weg frei ist, und biege rechts ab, wenn er es nicht mehr ist.",
+      },
+      "02-droite-ou-gauche": {
+        titre: "Rechts oder links",
+        consigne: "Die Gänge biegen jetzt in beide Richtungen ab. Wenn der Weg voraus versperrt ist, schau nach links: Gibt es dort einen Weg?",
+      },
+      "03-la-main-sur-le-mur": {
+        titre: "Eine Hand an der Wand",
+        consigne: "Echte Labyrinthe haben Sackgassen. Der Trick: Lass eine Hand an der rechten Wand. Gibt es rechts einen Weg, nimm ihn; sonst geh geradeaus; sonst biege links ab.",
+      },
+      "04-les-grands-labyrinthes": {
+        titre: "Riesige Labyrinthe",
+        consigne: "Dex hat die Labyrinthe vergrößert, aber die Regel bleibt dieselbe. Ein kurzes Programm genügt!",
+      },
+      "05-le-defi-du-jour": {
+        titre: "Die Tagesaufgabe",
+        consigne: "Jeden Tag baut Dex neue Labyrinthe. Dein Programm muss aus allen herausfinden. Komm morgen wieder: Es muss dann wieder funktionieren!",
+      },
+      "06-le-robot-qui-tourne": {
+        titre: "Der Roboter, der im Kreis fährt",
+        consigne: "In manchen Labyrinthen fährt John-Bot im Kreis. Finde den Fehler: Die Regel schaut auf eine Seite, biegt aber zur anderen ab. Drücke „Startprogramm“, um es zurückzubekommen.",
       },
     },
   },
