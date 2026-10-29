@@ -9,7 +9,7 @@ test("labyrinthe : la main droite gagne sur 150 labyrinthes de tailles différen
   const programme = SOLUTIONS["03-la-main-sur-le-mur"];
   for (let i = 0; i < 150; i++) {
     const [{ carte }] = rules.generer({ nombre: 1, largeur: 2 + (i % 7), hauteur: 2 + (i % 5), graine: `essai-${i}` });
-    const niveau = parseLevel({ carte, blocs: [], meilleur: 1, maxPas: 5000 }, "test", rules);
+    const niveau = parseLevel({ carte, blocs: [], meilleur: 1, maxPas: 800 }, "test", rules);
     assert.equal(simulate(niveau, programme, rules).outcome, "win", carte.join("\n"));
   }
 });

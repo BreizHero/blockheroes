@@ -25,7 +25,7 @@
     "hauteur": 4,
     "graine": "bug"
   },
-  "maxPas": 3000,
+  "maxPas": 800,
   "depart": [
     {
       "type": "jusqua",

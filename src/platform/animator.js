@@ -23,8 +23,10 @@ export function createAnimator({ onStep = () => {}, onFinish = () => {}, onScene
   function play(level, result) {
     reset(level);
     // un seul scénario : sa trace ; plusieurs : toutes les traces, séparées par un pas « scene »
-    const steps = result.runs?.length > 1 ? result.runs.flatMap((r) => [{ kind: "scene", level: r.level, x: r.level.start.x, y: r.level.start.y, ang: r.level.dir * 90 }, ...r.result.trace]) : result.trace;
-    const boost = Math.min(4, Math.max(1, steps.length / 80)); // longs parcours (labyrinthes) : on accélère
+    let steps = result.runs?.length > 1 ? result.runs.flatMap((r) => [{ kind: "scene", level: r.level, x: r.level.start.x, y: r.level.start.y, ang: r.level.dir * 90 }, ...r.result.trace]) : result.trace;
+    if (result.outcome === "boucle") steps = steps.slice(0, 150); // une boucle infinie : on en montre assez pour la reconnaître
+    // longs parcours (labyrinthes) : on accélère pour que l'animation dure une dizaine de secondes au plus
+    const boost = Math.min(16, Math.max(1, steps.reduce((t, st) => t + (DURATIONS[st.kind] ?? 0.3), 0) / 12));
     Object.assign(state, { steps, i: 0, t: 0, result, running: true, boost, from: { x: view.x, y: view.y, ang: view.ang } });
   }
 
