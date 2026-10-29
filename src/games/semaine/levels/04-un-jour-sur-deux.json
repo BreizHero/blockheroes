@@ -1,0 +1,26 @@
+{
+  "carte": [
+    "."
+  ],
+  "direction": "est",
+  "blocs": [
+    "manger",
+    "dormir",
+    "sport",
+    "controls_if",
+    "logic_compare",
+    "variables_get",
+    "variables_set",
+    "math_change",
+    "condition_jeu"
+  ],
+  "meilleur": 8,
+  "max": 10,
+  "parametres": {
+    "jours": 8,
+    "energie": 6,
+    "conso": 2,
+    "forme": 4,
+    "courbature": true
+  }
+}

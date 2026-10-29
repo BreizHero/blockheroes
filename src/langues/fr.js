@@ -252,6 +252,20 @@ export default {
         attendre: { label: "attendre", tooltip: "Ronney reste immobile pendant un pas (Atalanta avance)." },
       },
     },
+    semaine: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprends une journée à Goki" },
+      avancer: "continuer",
+      avancerAide: "La journée continue.",
+      jusqua: "répéter jusqu’à la fin de la semaine",
+      conditions: [["énergie basse", "energie_basse"], ["énergie haute", "energie_haute"], ["dernier jour", "dernier_jour"]],
+      actions: {
+        manger: { label: "manger", tooltip: "Goki mange : +2 énergie. Utilise un des 3 créneaux du jour." },
+        dormir: { label: "dormir", tooltip: "Goki se repose : +3 énergie. Utilise un créneau." },
+        sport: { label: "faire du sport", tooltip: "Goki fait du sport : −4 énergie, +1 forme. Demande au moins 4 d’énergie. Utilise un créneau." },
+      },
+      start: "%1 chaque jour",
+      startHelp: "Les blocs en dessous s’exécutent une fois par jour.",
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -692,6 +706,33 @@ export default {
         actionfail: "—",
         short: "Ronney s’est arrêté avant le but. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
         pris: "Pris ! Atalanta a rattrapé Ronney : ils se sont retrouvés sur la même case ou ont échangé leurs cases.",
+        targets: (left) => `Il en reste ${left}.`,
+      },
+    },
+    semaine: {
+      titre: "La semaine de Goki",
+      accroche: "Organise les journées de Goki : manger, dormir et faire du sport avec la bonne énergie, pendant que Dex essaie de le garder éveillé à jouer.",
+      notions: ["variables", "conditions", "routines"],
+      page: {
+        eyebrow: "La semaine de Goki · Mission de code",
+        headline: "Programme Goki",
+        intro: "Ton programme est la journée type de Goki : il s’exécute une fois par jour, et les variables se souviennent des choses d’un jour à l’autre. Chaque matin, Goki perd de l’énergie. Il peut faire jusqu’à 3 activités par jour : manger (+2 énergie), dormir (+3) ou faire du sport (−4 énergie, +1 forme). Atteins l’objectif de forme sans tomber à court d’énergie !",
+        canvasLabel: "Goki, ses jauges d’énergie et de forme, les jours de la semaine et les trois créneaux de la journée",
+      },
+      code: {
+        appels: { manger: "manger();", dormir: "dormir();", sport: "faireDuSport();" },
+        arrivee: "semaineFinie()",
+        conditions: { energie_basse: "energieBasse()", energie_haute: "energieHaute()", dernier_jour: "dernierJour()" },
+      },
+      messages: {
+        running: "La semaine commence…",
+        reset: "La semaine est revenue au départ.",
+        win: "Bravo, Goki a fait une super semaine !",
+        crash: "Aïe ! Quelque chose a mal tourné.",
+        actionfail: "Plus de temps aujourd’hui : seulement 3 activités par jour.",
+        short: "La semaine est finie mais l’objectif n’est pas atteint : Goki manque de forme, ou il n’a plus d’énergie.",
+        epuise: "Goki est épuisé : il a commencé un jour sans énergie, ou voulu faire du sport avec moins de 4.",
+        courbature: "Courbatures ! Faire du sport deux jours de suite, c’est trop.",
         targets: (left) => `Il en reste ${left}.`,
       },
     },
@@ -1282,6 +1323,28 @@ export default {
       "05-le-feu-vert": {
         titre: "Feu vert",
         consigne: "Ronney fait le contraire de ce qu’il faut : il court quand il y a du danger ! Répare le programme. Appuie sur « Programme de départ » pour le retrouver.",
+      },
+    },
+    semaine: {
+      "01-une-journee-normale": {
+        titre: "Une journée normale",
+        consigne: "Goki perd de l’énergie chaque jour. Sans rien manger ni dormir, il est épuisé dès le jour 3. Donne-lui une routine quotidienne !",
+      },
+      "02-du-sport": {
+        titre: "Du sport",
+        consigne: "Goki veut se mettre en forme : du sport 3 jours sur 4. L’ordre compte : le sport demande de l’énergie, alors mange et dors d’abord.",
+      },
+      "03-garder-de-l-energie": {
+        titre: "Garder de l’énergie",
+        consigne: "Une semaine entière de sport ! Mais chaque jour épuiserait Goki. Fais du sport seulement les jours où son énergie est haute.",
+      },
+      "04-un-jour-sur-deux": {
+        titre: "Un jour sur deux",
+        consigne: "Ordre du médecin : pas de sport deux jours de suite (courbatures !). Goki doit se souvenir s’il a fait du sport hier : utilise une variable.",
+      },
+      "05-le-planning-oublie": {
+        titre: "Le planning oublié",
+        consigne: "Le planning de Goki fait du sport une fois, puis oublie de remettre sa mémoire à zéro. Trouve le bug. Appuie sur « Programme de départ » pour le retrouver.",
       },
     },
   },

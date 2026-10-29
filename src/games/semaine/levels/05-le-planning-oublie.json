@@ -1,0 +1,60 @@
+{
+  "carte": [
+    "."
+  ],
+  "direction": "est",
+  "blocs": [
+    "manger",
+    "dormir",
+    "sport",
+    "controls_if",
+    "logic_compare",
+    "variables_get",
+    "variables_set",
+    "math_change",
+    "condition_jeu"
+  ],
+  "meilleur": 8,
+  "max": 10,
+  "parametres": {
+    "jours": 8,
+    "energie": 6,
+    "conso": 2,
+    "forme": 4,
+    "courbature": true
+  },
+  "depart": [
+    {
+      "type": "manger"
+    },
+    {
+      "type": "dormir"
+    },
+    {
+      "type": "controls_if",
+      "ifs": [
+        {
+          "cond": {
+            "type": "logic_compare",
+            "op": "EQ",
+            "a": {
+              "type": "variables_get",
+              "name": "hier"
+            },
+            "b": 0
+          },
+          "body": [
+            {
+              "type": "sport"
+            },
+            {
+              "type": "variables_set",
+              "name": "hier",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -250,6 +250,20 @@ export default {
         attendre: { label: "warte", tooltip: "Ronney bleibt einen Schritt lang stehen (Atalanta geht weiter)." },
       },
     },
+    semaine: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe Goki einen Tag bei" },
+      avancer: "weiter",
+      avancerAide: "Der Tag geht weiter.",
+      jusqua: "wiederhole bis zum Ende der Woche",
+      conditions: [["wenig Energie", "energie_basse"], ["viel Energie", "energie_haute"], ["letzter Tag", "dernier_jour"]],
+      actions: {
+        manger: { label: "essen", tooltip: "Goki isst: +2 Energie. Belegt eines der 3 Zeitfenster des Tages." },
+        dormir: { label: "schlafen", tooltip: "Goki ruht sich aus: +3 Energie. Belegt ein Zeitfenster." },
+        sport: { label: "Sport treiben", tooltip: "Goki treibt Sport: −4 Energie, +1 Fitness. Braucht mindestens 4 Energie. Belegt ein Zeitfenster." },
+      },
+      start: "%1 jeden Tag",
+      startHelp: "Die Blöcke darunter laufen einmal pro Tag.",
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -690,6 +704,33 @@ export default {
         actionfail: "—",
         short: "Ronney ist vor dem Ziel stehen geblieben. Es fehlen Blöcke oder sie sind in der falschen Reihenfolge.",
         pris: "Erwischt! Atalanta hat Ronney gefangen: Sie standen auf demselben Feld oder haben die Felder getauscht.",
+        targets: (left) => `Es bleiben noch ${left}.`,
+      },
+    },
+    semaine: {
+      titre: "Gokis Woche",
+      accroche: "Plane Gokis Tage: essen, schlafen und Sport mit der richtigen Energie, während Dex ihn zum Spielen wachhalten will.",
+      notions: ["Variablen", "Bedingungen", "Routinen"],
+      page: {
+        eyebrow: "Gokis Woche · Programmiermission",
+        headline: "Programmiere Goki",
+        intro: "Dein Programm ist Gokis typischer Tag: Es läuft einmal pro Tag, und Variablen merken sich Dinge von einem Tag zum nächsten. Jeden Morgen verliert Goki Energie. Er kann bis zu 3 Aktivitäten pro Tag machen: essen (+2 Energie), schlafen (+3) oder Sport treiben (−4 Energie, +1 Fitness). Erreiche das Fitnessziel, ohne dass die Energie ausgeht!",
+        canvasLabel: "Goki, seine Energie- und Fitnessanzeigen, die Wochentage und die drei Zeitfenster des Tages",
+      },
+      code: {
+        appels: { manger: "eat();", dormir: "sleep();", sport: "exercise();" },
+        arrivee: "weekOver()",
+        conditions: { energie_basse: "lowEnergy()", energie_haute: "highEnergy()", dernier_jour: "lastDay()" },
+      },
+      messages: {
+        running: "Die Woche beginnt …",
+        reset: "Die Woche ist wieder am Anfang.",
+        win: "Super, Goki hatte eine tolle Woche!",
+        crash: "Autsch! Etwas ist schiefgegangen.",
+        actionfail: "Heute ist keine Zeit mehr: nur 3 Aktivitäten pro Tag.",
+        short: "Die Woche ist vorbei, aber das Ziel ist nicht erreicht: Goki braucht mehr Fitness oder hat keine Energie mehr.",
+        epuise: "Goki ist erschöpft: Er hat einen Tag ohne Energie begonnen oder wollte mit weniger als 4 Energie Sport treiben.",
+        courbature: "Muskelkater! Zwei Tage hintereinander Sport ist zu viel.",
         targets: (left) => `Es bleiben noch ${left}.`,
       },
     },
@@ -1280,6 +1321,28 @@ export default {
       "05-le-feu-vert": {
         titre: "Grüne Ampel",
         consigne: "Ronney macht das Gegenteil von dem, was er soll: Er rennt, wenn Gefahr droht! Repariere das Programm. Drücke „Startprogramm“, um es zurückzubekommen.",
+      },
+    },
+    semaine: {
+      "01-une-journee-normale": {
+        titre: "Ein normaler Tag",
+        consigne: "Goki verliert jeden Tag Energie. Ohne Essen und Schlaf ist er an Tag 3 erschöpft. Gib ihm eine tägliche Routine!",
+      },
+      "02-du-sport": {
+        titre: "Sport",
+        consigne: "Goki will fit werden: Sport an 3 von 4 Tagen. Die Reihenfolge zählt: Sport braucht Energie, also erst essen und schlafen.",
+      },
+      "03-garder-de-l-energie": {
+        titre: "Energie sparen",
+        consigne: "Eine ganze Woche Sport! Aber jeden Tag würde Goki erschöpfen. Treibe nur an Tagen Sport, an denen seine Energie hoch ist.",
+      },
+      "04-un-jour-sur-deux": {
+        titre: "Jeden zweiten Tag",
+        consigne: "Ärztliche Anweisung: kein Sport an zwei Tagen hintereinander (Muskelkater!). Goki muss sich merken, ob er gestern Sport getrieben hat: Nutze eine Variable.",
+      },
+      "05-le-planning-oublie": {
+        titre: "Der vergessene Plan",
+        consigne: "Gokis Plan treibt einmal Sport und vergisst dann, sein Gedächtnis zurückzusetzen. Finde den Fehler. Drücke „Startprogramm“, um es zurückzubekommen.",
       },
     },
   },

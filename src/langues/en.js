@@ -250,6 +250,20 @@ export default {
         attendre: { label: "wait", tooltip: "Ronney stays still for one step (Atalanta moves on)." },
       },
     },
+    semaine: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach Goki a day" },
+      avancer: "go on",
+      avancerAide: "The day goes on.",
+      jusqua: "repeat until the end of the week",
+      conditions: [["low energy", "energie_basse"], ["high energy", "energie_haute"], ["last day", "dernier_jour"]],
+      actions: {
+        manger: { label: "eat", tooltip: "Goki eats: +2 energy. Uses one of the day’s 3 slots." },
+        dormir: { label: "sleep", tooltip: "Goki rests: +3 energy. Uses one slot." },
+        sport: { label: "exercise", tooltip: "Goki exercises: −4 energy, +1 fitness. Needs at least 4 energy. Uses one slot." },
+      },
+      start: "%1 every day",
+      startHelp: "The blocks below run once a day.",
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -690,6 +704,33 @@ export default {
         actionfail: "—",
         short: "Ronney stopped before the goal. Some blocks are missing, or they are in the wrong order.",
         pris: "Caught! Atalanta got Ronney: they ended up on the same square or swapped squares.",
+        targets: (left) => `${left} left.`,
+      },
+    },
+    semaine: {
+      titre: "Goki’s Week",
+      accroche: "Plan Goki’s days: eat, sleep and exercise with the right energy, while Dex tries to keep him up playing.",
+      notions: ["variables", "conditions", "routines"],
+      page: {
+        eyebrow: "Goki’s Week · Coding mission",
+        headline: "Program Goki",
+        intro: "Your program is Goki’s typical day: it runs once a day, and variables remember things from one day to the next. Each morning Goki loses energy. He can do up to 3 activities a day: eat (+2 energy), sleep (+3) or exercise (−4 energy, +1 fitness). Reach the fitness goal without running out of energy!",
+        canvasLabel: "Goki, his energy and fitness gauges, the days of the week and the three slots of the day",
+      },
+      code: {
+        appels: { manger: "eat();", dormir: "sleep();", sport: "exercise();" },
+        arrivee: "weekOver()",
+        conditions: { energie_basse: "lowEnergy()", energie_haute: "highEnergy()", dernier_jour: "lastDay()" },
+      },
+      messages: {
+        running: "The week has begun…",
+        reset: "The week is back to the start.",
+        win: "Well done, Goki had a great week!",
+        crash: "Ouch! Something went wrong.",
+        actionfail: "No time left today: only 3 activities a day.",
+        short: "The week is over but the goal is not reached: Goki needs more fitness, or he has no energy left.",
+        epuise: "Goki is exhausted: he started a day with no energy, or tried to exercise with less than 4.",
+        courbature: "Sore muscles! Exercising two days in a row is too much.",
         targets: (left) => `${left} left.`,
       },
     },
@@ -1280,6 +1321,28 @@ export default {
       "05-le-feu-vert": {
         titre: "Green light",
         consigne: "Ronney does the opposite of what he should: he runs when there is danger! Fix the program. Press “Starting program” to get it back.",
+      },
+    },
+    semaine: {
+      "01-une-journee-normale": {
+        titre: "A normal day",
+        consigne: "Goki loses energy every day. With nothing to eat and no sleep, he is exhausted by day 3. Give him a daily routine!",
+      },
+      "02-du-sport": {
+        titre: "Exercise",
+        consigne: "Goki wants to get fit: exercise on 3 of the 4 days. Order matters: exercise needs energy, so eat and sleep first.",
+      },
+      "03-garder-de-l-energie": {
+        titre: "Saving energy",
+        consigne: "A whole week of exercise! But every single day would exhaust Goki. Exercise only on days when his energy is high.",
+      },
+      "04-un-jour-sur-deux": {
+        titre: "Every other day",
+        consigne: "Doctor’s orders: no exercise two days in a row (sore muscles!). Goki must remember whether he exercised yesterday: use a variable.",
+      },
+      "05-le-planning-oublie": {
+        titre: "The forgotten planning",
+        consigne: "Goki’s planning exercises once, then forgets to reset its memory. Find the bug. Press “Starting program” to get it back.",
       },
     },
   },

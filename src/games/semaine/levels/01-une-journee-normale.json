@@ -1,0 +1,18 @@
+{
+  "carte": [
+    "."
+  ],
+  "direction": "est",
+  "blocs": [
+    "manger",
+    "dormir"
+  ],
+  "meilleur": 2,
+  "max": 3,
+  "parametres": {
+    "jours": 3,
+    "energie": 6,
+    "conso": 2,
+    "forme": 0
+  }
+}
