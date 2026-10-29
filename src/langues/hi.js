@@ -58,7 +58,7 @@ export default {
     winParcours: "रास्ता पूरा हुआ, शाबाश!",
     stepDone: "पूरा हुआ",
     start: "शुरू करो",
-    notions: { sequence: "क्रम", orientation: "मुड़ना", duree: "स्वर की लंबाई", boucle: "लूप", motif: "दोहराने वाला पैटर्न", action: "काम करना", condition: "शर्त", imbrication: "शर्त के अंदर शर्त", parallele: "एक साथ", etat: "वाद्य यंत्र", creation: "अपनी रचना", debogage: "डीबगिंग", variable: "चर", fonction: "फ़ंक्शन", logique: "तर्क", calcul: "अंकगणित", algorithme: "एल्गोरिदम" },
+    notions: { sequence: "क्रम", orientation: "मुड़ना", duree: "स्वर की लंबाई", boucle: "लूप", motif: "दोहराने वाला पैटर्न", action: "काम करना", condition: "शर्त", imbrication: "शर्त के अंदर शर्त", parallele: "एक साथ", etat: "वाद्य यंत्र", creation: "अपनी रचना", debogage: "डीबगिंग", variable: "चर", fonction: "फ़ंक्शन", logique: "तर्क", calcul: "अंकगणित", algorithme: "एल्गोरिदम", evenement: "घटना" },
     credit: "BlockHeroes · ब्लॉक एडिटर: Blockly (Apache 2.0 लाइसेंस), बिना बदलाव के। खेल की तस्वीरें, लेवल और कोड मौलिक हैं।",
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
@@ -211,6 +211,21 @@ export default {
       },
       start: "%1 हर पुर्ज़े के लिए",
       startHelp: "नीचे के ब्लॉक Jim तक पहुँचने वाले हर पुर्ज़े के लिए एक बार चलते हैं।",
+    },
+    defense: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Farah को सिखाओ" },
+      avancer: "हिलो",
+      avancerAide: "Farah हिलती है।",
+      jusqua: "खेल के अंत तक दोहराओ",
+      conditions: [["मेरी लेन में खिलाड़ी", "ennemi_ici"], ["ऊपर खिलाड़ी", "ennemi_haut"], ["नीचे खिलाड़ी", "ennemi_bas"], ["गेंदें खत्म", "balles_vides"]],
+      actions: {
+        monter: { label: "ऊपर जाओ", tooltip: "Farah एक लेन ऊपर जाती है।" },
+        descendre: { label: "नीचे जाओ", tooltip: "Farah एक लेन नीचे जाती है।" },
+        tirer: { label: "शॉट मारो", tooltip: "Farah की लेन के सबसे पास वाले खिलाड़ी पर शॉट मारती है (हर बारी में एक बार)।" },
+        recharger: { label: "दोबारा भरो", tooltip: "Farah की गेंदें फिर भर देता है (यह बारी का शॉट गिना जाता है)।" },
+      },
+      start: "%1 हर बारी में",
+      startHelp: "नीचे के ब्लॉक मैच की हर बारी में एक बार चलते हैं।",
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -575,6 +590,33 @@ export default {
         erreur: "अरे! एक पुर्ज़ा गलत डिब्बे में चला गया और पट्टी रुक गई।",
         oubli: "एक पुर्ज़ा बिना छँटे निकल गया। हर पुर्ज़े को रखना या हटाना ज़रूरी है।",
         targets: (left) => `अभी ${left} पुर्ज़े बाकी हैं।`,
+      },
+    },
+    defense: {
+      titre: "Farah का बचाव",
+      accroche: "LaZYY के खिलाड़ी धीरे-धीरे पर पक्का गोल की ओर बढ़ते हैं: ऐसा नियम लिखो जिससे Farah हर बारी प्रतिक्रिया दे।",
+      notions: ["घटनाएँ", "शर्तें", "प्राथमिकताएँ"],
+      page: {
+        eyebrow: "Farah का बचाव · कोडिंग मिशन",
+        headline: "Farah को प्रोग्राम करो",
+        intro: "तुम्हारा प्रोग्राम हर बारी में एक बार चलता है: पहले LaZYY के खिलाड़ी गोल की ओर एक कॉलम बढ़ते हैं, फिर Farah प्रतिक्रिया देती है। वह एक लेन ऊपर या नीचे जा सकती है और हर बारी में अपनी लेन के सबसे पास वाले खिलाड़ी पर एक बार शॉट मार सकती है। कोई खिलाड़ी गोल तक पहुँच गया तो हार जाओगे!",
+        canvasLabel: "मैदान: लेनें, Farah, LaZYY के खिलाड़ी और गोल",
+      },
+      code: {
+        appels: { monter: "moveUp();", descendre: "moveDown();", tirer: "shoot();", recharger: "reload();" },
+        arrivee: "matchOver()",
+        conditions: { ennemi_ici: "playerInLane()", ennemi_haut: "playerAbove()", ennemi_bas: "playerBelow()", balles_vides: "outOfBalls()" },
+      },
+      messages: {
+        running: "मैच चल रहा है…",
+        reset: "मैदान फिर शुरुआत पर है।",
+        win: "शाबाश, किसी ने गोल नहीं किया!",
+        crash: "आउच! Farah मैदान के किनारे से टकरा गई।",
+        actionfail: "इस लेन में निशाना लगाने को कुछ नहीं है, या गेंद तैयार नहीं है: हर बारी में एक शॉट।",
+        short: "मैच बहुत जल्दी रुक गया।",
+        but: "गोल! LaZYY का एक खिलाड़ी गोल तक पहुँच गया।",
+        sansballe: "गेंदें खत्म! शॉट से पहले दोबारा भरो।",
+        targets: (left) => `${left} बाकी हैं।`,
       },
     },
   },
@@ -1090,6 +1132,32 @@ export default {
       "06-le-tri-de-buggster": {
         titre: "Buggster की छँटाई",
         consigne: "Buggster ने नियम बदल दिया: अच्छे पुर्ज़े हटाए जा रहे हैं! नियम “लाल या बड़ा” होना चाहिए। गलती ढूँढो। उसे वापस पाने के लिए “शुरुआती प्रोग्राम” दबाओ।",
+      },
+    },
+    defense: {
+      "01-un-seul-couloir": {
+        titre: "बस एक लेन",
+        consigne: "खिलाड़ी Farah की लेन में आते हैं। खाली जगह शॉट मारना गलती है: तभी शॉट मारो जब तुम्हारी लेन में खिलाड़ी हो।",
+      },
+      "02-haut-et-bas": {
+        titre: "ऊपर और नीचे",
+        consigne: "अब खिलाड़ी दूसरी लेनों से भी आते हैं। उनकी ओर जाओ (“ऊपर खिलाड़ी”, “नीचे खिलाड़ी”), फिर शॉट मारो।",
+      },
+      "03-tout-le-terrain": {
+        titre: "पूरा मैदान",
+        consigne: "खिलाड़ी एक साथ कई लेनों में आते हैं। लगातार दो “अगर” Farah को आगे-पीछे दौड़ाते हैं! हर बारी में एक ही काम करो: शॉट मारो, नहीं तो हिलो।",
+      },
+      "04-les-balles": {
+        titre: "गेंदें",
+        consigne: "Farah के पास सिर्फ़ 3 गेंदें हैं। खत्म होने पर उसे दोबारा भरना पड़ता है (पूरी बारी लगती है)। शॉट से पहले जाँचो।",
+      },
+      "05-le-plan-de-lazyy": {
+        titre: "LaZYY की योजना",
+        consigne: "LaZYY का प्रोग्राम आसान दिनों में चलता है, आज नहीं: दोनों ओर खिलाड़ी हों तो Farah आगे-पीछे दौड़ती है। इसे ठीक करो। उसे वापस पाने के लिए “शुरुआती प्रोग्राम” दबाओ।",
+      },
+      "06-le-grand-match": {
+        titre: "बड़ा मैच",
+        consigne: "तेज़ खिलाड़ी, ऊँघते खिलाड़ी (z z z), तीन लेनें और सिर्फ़ 3 गेंदें। जो कुछ सीखा है सब मिलाओ!",
       },
     },
   },

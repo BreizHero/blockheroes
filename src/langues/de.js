@@ -58,7 +58,7 @@ export default {
     winParcours: "Weg geschafft, super gemacht!",
     stepDone: "geschafft",
     start: "Los geht’s",
-    notions: { sequence: "Reihenfolge", orientation: "Drehen", duree: "Notenlängen", boucle: "Schleife", motif: "Wiederholtes Muster", action: "Handeln", condition: "Bedingung", imbrication: "Verschachtelte Bedingungen", parallele: "Gleichzeitig", etat: "Instrumente", creation: "Freies Gestalten", debogage: "Fehlersuche", variable: "Variable", fonction: "Funktion", logique: "Logik", calcul: "Rechnen", algorithme: "Algorithmus" },
+    notions: { sequence: "Reihenfolge", orientation: "Drehen", duree: "Notenlängen", boucle: "Schleife", motif: "Wiederholtes Muster", action: "Handeln", condition: "Bedingung", imbrication: "Verschachtelte Bedingungen", parallele: "Gleichzeitig", etat: "Instrumente", creation: "Freies Gestalten", debogage: "Fehlersuche", variable: "Variable", fonction: "Funktion", logique: "Logik", calcul: "Rechnen", algorithme: "Algorithmus", evenement: "Ereignis" },
     credit: "BlockHeroes · Block-Editor: Blockly (Apache-2.0-Lizenz), unverändert. Eigene Grafiken, Level und eigener Code.",
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
@@ -211,6 +211,21 @@ export default {
       },
       start: "%1 für jedes Teil",
       startHelp: "Die Blöcke darunter laufen einmal für jedes Teil, das bei Jim ankommt.",
+    },
+    defense: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe Farah bei" },
+      avancer: "bewegen",
+      avancerAide: "Farah bewegt sich.",
+      jusqua: "wiederhole bis zum Spielende",
+      conditions: [["Spieler auf meiner Bahn", "ennemi_ici"], ["Spieler oberhalb", "ennemi_haut"], ["Spieler unterhalb", "ennemi_bas"], ["keine Bälle mehr", "balles_vides"]],
+      actions: {
+        monter: { label: "nach oben", tooltip: "Farah wechselt eine Bahn nach oben." },
+        descendre: { label: "nach unten", tooltip: "Farah wechselt eine Bahn nach unten." },
+        tirer: { label: "schießen", tooltip: "Schießt auf den nächsten Spieler auf Farahs Bahn (einmal pro Runde)." },
+        recharger: { label: "nachladen", tooltip: "Füllt Farahs Bälle auf (zählt als Schuss der Runde)." },
+      },
+      start: "%1 in jeder Runde",
+      startHelp: "Die Blöcke darunter laufen in jeder Runde des Spiels einmal.",
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -575,6 +590,33 @@ export default {
         erreur: "Hoppla! Ein Teil ist im falschen Behälter gelandet und das Band ist stehen geblieben.",
         oubli: "Ein Teil ist unsortiert vorbeigelaufen. Jedes Teil muss behalten oder aussortiert werden.",
         targets: (left) => `Es ${left > 1 ? "bleiben" : "bleibt"} noch ${left} Teil${left > 1 ? "e" : ""}.`,
+      },
+    },
+    defense: {
+      titre: "Farahs Verteidigung",
+      accroche: "LaZYYs Spieler laufen langsam, aber sicher aufs Tor zu: Schreibe die Regel, mit der Farah in jeder Runde reagiert.",
+      notions: ["Ereignisse", "Bedingungen", "Prioritäten"],
+      page: {
+        eyebrow: "Farahs Verteidigung · Programmiermission",
+        headline: "Programmiere Farah",
+        intro: "Dein Programm läuft in jeder Runde einmal: Zuerst rücken LaZYYs Spieler eine Spalte näher ans Tor, dann reagiert Farah. Sie kann eine Bahn nach oben oder unten wechseln und pro Runde einmal auf den nächsten Spieler ihrer Bahn schießen. Erreicht ein Spieler das Tor, hast du verloren!",
+        canvasLabel: "Das Spielfeld: Bahnen, Farah, LaZYYs Spieler und das Tor",
+      },
+      code: {
+        appels: { monter: "moveUp();", descendre: "moveDown();", tirer: "shoot();", recharger: "reload();" },
+        arrivee: "matchOver()",
+        conditions: { ennemi_ici: "playerInLane()", ennemi_haut: "playerAbove()", ennemi_bas: "playerBelow()", balles_vides: "outOfBalls()" },
+      },
+      messages: {
+        running: "Das Spiel läuft …",
+        reset: "Das Spielfeld ist wieder am Anfang.",
+        win: "Super, niemand hat ein Tor erzielt!",
+        crash: "Autsch! Farah ist gegen den Spielfeldrand gelaufen.",
+        actionfail: "Auf dieser Bahn gibt es nichts zu treffen, oder der Ball ist noch nicht bereit: ein Schuss pro Runde.",
+        short: "Das Spiel wurde zu früh beendet.",
+        but: "Tor! Ein Spieler von LaZYY hat das Tor erreicht.",
+        sansballe: "Keine Bälle mehr! Lade nach, bevor du schießt.",
+        targets: (left) => `Es bleiben noch ${left}.`,
       },
     },
   },
@@ -1090,6 +1132,32 @@ export default {
       "06-le-tri-de-buggster": {
         titre: "Buggsters Sortierung",
         consigne: "Buggster hat die Regel geändert: Gute Teile werden aussortiert! Die Regel sollte „rot ODER groß“ lauten. Finde den Fehler. Drücke „Startprogramm“, um es zurückzubekommen.",
+      },
+    },
+    defense: {
+      "01-un-seul-couloir": {
+        titre: "Eine einzige Bahn",
+        consigne: "Die Spieler kommen auf Farahs Bahn. Ins Leere zu schießen ist ein Fehler: Schieße nur, wenn ein Spieler auf deiner Bahn ist.",
+      },
+      "02-haut-et-bas": {
+        titre: "Hoch und runter",
+        consigne: "Jetzt kommen Spieler auch auf den anderen Bahnen. Gehe zu ihnen („Spieler oberhalb“, „Spieler unterhalb“) und schieße dann.",
+      },
+      "03-tout-le-terrain": {
+        titre: "Das ganze Spielfeld",
+        consigne: "Spieler kommen auf mehreren Bahnen gleichzeitig. Zwei „wenn“ hintereinander lassen Farah hin- und herlaufen! Tu pro Runde nur eine Sache: schießen, sonst bewegen.",
+      },
+      "04-les-balles": {
+        titre: "Die Bälle",
+        consigne: "Farah hat nur 3 Bälle. Sind sie weg, muss sie nachladen (das dauert die ganze Runde). Prüfe, bevor du schießt.",
+      },
+      "05-le-plan-de-lazyy": {
+        titre: "LaZYYs Plan",
+        consigne: "LaZYYs Programm klappt an leichten Tagen, aber heute nicht: Farah läuft hin und her, wenn auf beiden Seiten Spieler stehen. Repariere es. Drücke „Startprogramm“, um es zurückzubekommen.",
+      },
+      "06-le-grand-match": {
+        titre: "Das große Spiel",
+        consigne: "Schnelle Spieler, schläfrige Spieler (z z z), drei Bahnen und nur 3 Bälle. Kombiniere alles, was du gelernt hast!",
       },
     },
   },

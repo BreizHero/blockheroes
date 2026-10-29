@@ -68,7 +68,7 @@ export default {
     winParcours: "Маршрут пройден, молодец!",
     stepDone: "пройдено",
     start: "Начать",
-    notions: { sequence: "последовательность", orientation: "повороты", duree: "длительность нот", boucle: "цикл", motif: "повторяющийся узор", action: "действия", condition: "условие", imbrication: "вложенные условия", parallele: "одновременно", etat: "инструменты", creation: "свободное творчество", debogage: "отладка", variable: "переменная", fonction: "функция", logique: "логика", calcul: "арифметика", algorithme: "алгоритм" },
+    notions: { sequence: "последовательность", orientation: "повороты", duree: "длительность нот", boucle: "цикл", motif: "повторяющийся узор", action: "действия", condition: "условие", imbrication: "вложенные условия", parallele: "одновременно", etat: "инструменты", creation: "свободное творчество", debogage: "отладка", variable: "переменная", fonction: "функция", logique: "логика", calcul: "арифметика", algorithme: "алгоритм", evenement: "событие" },
     credit: "BlockHeroes · Редактор блоков: Blockly (лицензия Apache 2.0), без изменений. Рисунки, уровни и код игры — оригинальные.",
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
@@ -221,6 +221,21 @@ export default {
       },
       start: "%1 для каждой детали",
       startHelp: "Блоки ниже выполняются один раз для каждой детали, которая доехала до Jim.",
+    },
+    defense: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "научи Farah" },
+      avancer: "двигайся",
+      avancerAide: "Farah двигается.",
+      jusqua: "повторяй до конца матча",
+      conditions: [["игрок на моей дорожке", "ennemi_ici"], ["игрок выше", "ennemi_haut"], ["игрок ниже", "ennemi_bas"], ["мячи кончились", "balles_vides"]],
+      actions: {
+        monter: { label: "подняться", tooltip: "Farah переходит на дорожку выше." },
+        descendre: { label: "спуститься", tooltip: "Farah переходит на дорожку ниже." },
+        tirer: { label: "ударить", tooltip: "Бьёт по ближайшему игроку на дорожке Farah (один раз за ход)." },
+        recharger: { label: "перезарядить", tooltip: "Пополняет мячи Farah (считается ударом этого хода)." },
+      },
+      start: "%1 на каждом ходу",
+      startHelp: "Блоки ниже выполняются один раз на каждом ходу матча.",
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -585,6 +600,33 @@ export default {
         erreur: "Ой! Деталь попала не в тот ящик, и лента остановилась.",
         oubli: "Деталь проехала несортированной. Каждую деталь нужно оставить или отбраковать.",
         targets: (left) => `Осталось деталей: ${left}.`,
+      },
+    },
+    defense: {
+      titre: "Защита Farah",
+      accroche: "Игроки LaZYY медленно, но верно идут к воротам: напиши правило, по которому Farah реагирует на каждом ходу.",
+      notions: ["события", "условия", "приоритеты"],
+      page: {
+        eyebrow: "Защита Farah · Задание по программированию",
+        headline: "Запрограммируй Farah",
+        intro: "Твоя программа выполняется один раз на каждом ходу: сначала игроки LaZYY приближаются к воротам на одну колонку, потом реагирует Farah. Она может перейти на дорожку выше или ниже и сделать один удар за ход по ближайшему игроку на своей дорожке. Если игрок дойдёт до ворот, ты проиграл!",
+        canvasLabel: "Поле: дорожки, Farah, игроки LaZYY и ворота",
+      },
+      code: {
+        appels: { monter: "moveUp();", descendre: "moveDown();", tirer: "shoot();", recharger: "reload();" },
+        arrivee: "matchOver()",
+        conditions: { ennemi_ici: "playerInLane()", ennemi_haut: "playerAbove()", ennemi_bas: "playerBelow()", balles_vides: "outOfBalls()" },
+      },
+      messages: {
+        running: "Матч идёт…",
+        reset: "Поле снова в начале.",
+        win: "Отлично, никто не забил!",
+        crash: "Ой! Farah врезалась в край поля.",
+        actionfail: "На этой дорожке не в кого бить, или мяч не готов: один удар за ход.",
+        short: "Матч остановился слишком рано.",
+        but: "Гол! Игрок LaZYY добрался до ворот.",
+        sansballe: "Мячи кончились! Перезаряди перед ударом.",
+        targets: (left) => `Осталось: ${left}.`,
       },
     },
   },
@@ -1100,6 +1142,32 @@ export default {
       "06-le-tri-de-buggster": {
         titre: "Сортировка Buggster",
         consigne: "Buggster изменил правило: хорошие детали отбраковываются! Правило должно быть «красная ИЛИ большая». Найди ошибку. Нажми «Начальная программа», чтобы вернуть её.",
+      },
+    },
+    defense: {
+      "01-un-seul-couloir": {
+        titre: "Одна дорожка",
+        consigne: "Игроки приходят на дорожку Farah. Бить в пустоту — ошибка: бей, только когда на твоей дорожке есть игрок.",
+      },
+      "02-haut-et-bas": {
+        titre: "Вверх и вниз",
+        consigne: "Теперь игроки идут и по другим дорожкам. Иди к ним («игрок выше», «игрок ниже»), потом бей.",
+      },
+      "03-tout-le-terrain": {
+        titre: "Всё поле",
+        consigne: "Игроки приходят сразу по нескольким дорожкам. Два «если» подряд заставляют Farah метаться туда-сюда! Делай одно дело за ход: бей, а иначе двигайся.",
+      },
+      "04-les-balles": {
+        titre: "Мячи",
+        consigne: "У Farah всего 3 мяча. Когда они кончаются, нужно перезарядить (это занимает весь ход). Проверяй перед ударом.",
+      },
+      "05-le-plan-de-lazyy": {
+        titre: "План LaZYY",
+        consigne: "Программа LaZYY работает в лёгкие дни, но не сегодня: Farah мечется, когда игроки с обеих сторон. Исправь это. Нажми «Начальная программа», чтобы вернуть её.",
+      },
+      "06-le-grand-match": {
+        titre: "Большой матч",
+        consigne: "Быстрые игроки, сонные игроки (z z z), три дорожки и всего 3 мяча. Объедини всё, чему научился!",
       },
     },
   },

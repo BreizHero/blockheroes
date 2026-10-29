@@ -67,7 +67,7 @@ export default {
     winParcours: "اكتمل المسار، أحسنت!",
     stepDone: "مكتملة",
     start: "ابدأ",
-    notions: { sequence: "التسلسل", orientation: "الاستدارة", duree: "مدة النغمات", boucle: "الحلقة", motif: "النمط المتكرر", action: "الفعل", condition: "الشرط", imbrication: "الشروط المتداخلة", parallele: "في الوقت نفسه", etat: "الآلات الموسيقية", creation: "الإبداع الحر", debogage: "تصحيح الأخطاء", variable: "متغيّر", fonction: "دالة", logique: "المنطق", calcul: "الحساب", algorithme: "خوارزمية" },
+    notions: { sequence: "التسلسل", orientation: "الاستدارة", duree: "مدة النغمات", boucle: "الحلقة", motif: "النمط المتكرر", action: "الفعل", condition: "الشرط", imbrication: "الشروط المتداخلة", parallele: "في الوقت نفسه", etat: "الآلات الموسيقية", creation: "الإبداع الحر", debogage: "تصحيح الأخطاء", variable: "متغيّر", fonction: "دالة", logique: "المنطق", calcul: "الحساب", algorithme: "خوارزمية", evenement: "حدث" },
     credit: "BlockHeroes · محرر اللبنات: Blockly (رخصة Apache 2.0)، دون تعديل. رسوم اللعبة ومستوياتها وشيفرتها أصلية.",
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
@@ -220,6 +220,21 @@ export default {
       },
       start: "%1 لكل قطعة",
       startHelp: "تعمل الكتل أدناه مرة واحدة لكل قطعة تصل إلى Jim.",
+    },
+    defense: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم Farah" },
+      avancer: "تحرّك",
+      avancerAide: "تتحرك Farah.",
+      jusqua: "كرّر حتى نهاية المباراة",
+      conditions: [["لاعب في مساري", "ennemi_ici"], ["لاعب في الأعلى", "ennemi_haut"], ["لاعب في الأسفل", "ennemi_bas"], ["نفدت الكرات", "balles_vides"]],
+      actions: {
+        monter: { label: "اصعد", tooltip: "تنتقل Farah إلى المسار الأعلى." },
+        descendre: { label: "انزل", tooltip: "تنتقل Farah إلى المسار الأسفل." },
+        tirer: { label: "سدّد", tooltip: "تسدّد نحو أقرب لاعب في مسار Farah (مرة واحدة في الدور)." },
+        recharger: { label: "أعد التعبئة", tooltip: "يملأ كرات Farah من جديد (يُحسب تسديدة الدور)." },
+      },
+      start: "%1 في كل دور",
+      startHelp: "تعمل الكتل أدناه مرة واحدة في كل دور من المباراة.",
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -584,6 +599,33 @@ export default {
         erreur: "عفوًا! وقعت قطعة في الصندوق الخطأ وتوقف السير.",
         oubli: "مرّت قطعة دون أن تُفرز. يجب إبقاء كل قطعة أو استبعادها.",
         targets: (left) => `بقي ${left} من القطع.`,
+      },
+    },
+    defense: {
+      titre: "دفاع Farah",
+      accroche: "يتقدم لاعبو LaZYY ببطء لكن بثبات نحو المرمى: اكتب القاعدة التي تجعل Farah تتصرف في كل دور.",
+      notions: ["الأحداث", "الشروط", "الأولويات"],
+      page: {
+        eyebrow: "دفاع Farah · مهمة برمجة",
+        headline: "برمج Farah",
+        intro: "يعمل برنامجك مرة واحدة في كل دور: أولًا يقترب لاعبو LaZYY من المرمى بعمود واحد، ثم تتصرف Farah. يمكنها الانتقال إلى مسار أعلى أو أسفل وتسديدة واحدة في كل دور نحو أقرب لاعب في مسارها. إذا وصل لاعب إلى المرمى فقد خسرت!",
+        canvasLabel: "الملعب: المسارات وFarah ولاعبو LaZYY والمرمى",
+      },
+      code: {
+        appels: { monter: "moveUp();", descendre: "moveDown();", tirer: "shoot();", recharger: "reload();" },
+        arrivee: "matchOver()",
+        conditions: { ennemi_ici: "playerInLane()", ennemi_haut: "playerAbove()", ennemi_bas: "playerBelow()", balles_vides: "outOfBalls()" },
+      },
+      messages: {
+        running: "المباراة جارية…",
+        reset: "عاد الملعب إلى البداية.",
+        win: "أحسنت، لم يسجّل أحد!",
+        crash: "آخ! اصطدمت Farah بحافة الملعب.",
+        actionfail: "لا شيء لتسديده في هذا المسار، أو الكرة ليست جاهزة: تسديدة واحدة في الدور.",
+        short: "توقفت المباراة مبكرًا.",
+        but: "هدف! وصل أحد لاعبي LaZYY إلى المرمى.",
+        sansballe: "نفدت الكرات! أعد التعبئة قبل التسديد.",
+        targets: (left) => `بقي ${left}.`,
       },
     },
   },
@@ -1099,6 +1141,32 @@ export default {
       "06-le-tri-de-buggster": {
         titre: "فرز Buggster",
         consigne: "غيّر Buggster القاعدة: تُستبعد قطع جيدة! يجب أن تكون القاعدة «حمراء أو كبيرة». ابحث عن الخطأ. اضغط «البرنامج الأولي» لاسترجاعه.",
+      },
+    },
+    defense: {
+      "01-un-seul-couloir": {
+        titre: "مسار واحد",
+        consigne: "يصل اللاعبون في مسار Farah. التسديد في الفراغ خطأ: سدّد فقط حين يكون في مسارك لاعب.",
+      },
+      "02-haut-et-bas": {
+        titre: "إلى الأعلى والأسفل",
+        consigne: "الآن يأتي لاعبون من المسارات الأخرى. اتجه نحوهم («لاعب في الأعلى»، «لاعب في الأسفل») ثم سدّد.",
+      },
+      "03-tout-le-terrain": {
+        titre: "الملعب كله",
+        consigne: "يصل لاعبون في عدة مسارات معًا. شرطان «إذا» متتاليان يجعلان Farah تذهب وتجيء! افعل شيئًا واحدًا في الدور: سدّد، وإلا فتحرّك.",
+      },
+      "04-les-balles": {
+        titre: "الكرات",
+        consigne: "لدى Farah ثلاث كرات فقط. عندما تنفد عليها إعادة التعبئة (تستغرق الدور كله). تحقق قبل أن تسدّد.",
+      },
+      "05-le-plan-de-lazyy": {
+        titre: "خطة LaZYY",
+        consigne: "برنامج LaZYY ينجح في الأيام السهلة لكن ليس اليوم: Farah تذهب وتجيء حين يكون اللاعبون على الجانبين. أصلحه. اضغط «البرنامج الأولي» لاسترجاعه.",
+      },
+      "06-le-grand-match": {
+        titre: "المباراة الكبرى",
+        consigne: "لاعبون سريعون ولاعبون نعسانون (z z z) وثلاثة مسارات وثلاث كرات فقط. اجمع كل ما تعلمته!",
       },
     },
   },

@@ -1,0 +1,57 @@
+{
+  "carte": [
+    "FB"
+  ],
+  "direction": "est",
+  "blocs": [
+    "si",
+    "si_sinon",
+    "tirer",
+    "monter",
+    "descendre",
+    "recharger"
+  ],
+  "meilleur": 8,
+  "max": 10,
+  "parametres": {
+    "voies": 3,
+    "colonnes": 7,
+    "voieDepart": 1,
+    "vagues": [
+      {
+        "tour": 0,
+        "voie": 0
+      },
+      {
+        "tour": 3,
+        "voie": 2
+      },
+      {
+        "tour": 6,
+        "voie": 1
+      },
+      {
+        "tour": 8,
+        "voie": 0
+      },
+      {
+        "tour": 10,
+        "voie": 2,
+        "lent": true
+      },
+      {
+        "tour": 13,
+        "voie": 1
+      },
+      {
+        "tour": 15,
+        "voie": 0
+      },
+      {
+        "tour": 18,
+        "voie": 2
+      }
+    ],
+    "balles": 3
+  }
+}

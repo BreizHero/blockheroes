@@ -1,0 +1,71 @@
+{
+  "carte": [
+    "FB"
+  ],
+  "direction": "est",
+  "blocs": [
+    "si",
+    "si_sinon",
+    "tirer",
+    "monter",
+    "descendre"
+  ],
+  "meilleur": 6,
+  "max": 8,
+  "parametres": {
+    "voies": 3,
+    "colonnes": 7,
+    "voieDepart": 1,
+    "vagues": [
+      {
+        "tour": 0,
+        "voie": 0
+      },
+      {
+        "tour": 0,
+        "voie": 2
+      },
+      {
+        "tour": 4,
+        "voie": 1
+      },
+      {
+        "tour": 6,
+        "voie": 0
+      },
+      {
+        "tour": 6,
+        "voie": 2
+      }
+    ]
+  },
+  "depart": [
+    {
+      "type": "si",
+      "cond": "ennemi_haut",
+      "body": [
+        {
+          "type": "monter"
+        }
+      ]
+    },
+    {
+      "type": "si",
+      "cond": "ennemi_bas",
+      "body": [
+        {
+          "type": "descendre"
+        }
+      ]
+    },
+    {
+      "type": "si",
+      "cond": "ennemi_ici",
+      "body": [
+        {
+          "type": "tirer"
+        }
+      ]
+    }
+  ]
+}

@@ -58,7 +58,7 @@ export default {
     winParcours: "Path complete, well done!",
     stepDone: "completed",
     start: "Start",
-    notions: { sequence: "sequence", orientation: "turning", duree: "note lengths", boucle: "loop", motif: "repeating pattern", action: "acting", condition: "condition", imbrication: "nested conditions", parallele: "at the same time", etat: "instruments", creation: "free creation", debogage: "debugging", variable: "variable", fonction: "function", logique: "logic", calcul: "arithmetic", algorithme: "algorithm" },
+    notions: { sequence: "sequence", orientation: "turning", duree: "note lengths", boucle: "loop", motif: "repeating pattern", action: "acting", condition: "condition", imbrication: "nested conditions", parallele: "at the same time", etat: "instruments", creation: "free creation", debogage: "debugging", variable: "variable", fonction: "function", logique: "logic", calcul: "arithmetic", algorithme: "algorithm", evenement: "event" },
     credit: "BlockHeroes · Block editor: Blockly (Apache 2.0 license), unmodified. Original game artwork, levels and code.",
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
@@ -211,6 +211,21 @@ export default {
       },
       start: "%1 for each piece",
       startHelp: "The blocks below run once for each piece that reaches Jim.",
+    },
+    defense: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach Farah" },
+      avancer: "move",
+      avancerAide: "Farah moves.",
+      jusqua: "repeat until the end of the match",
+      conditions: [["player in my lane", "ennemi_ici"], ["player above", "ennemi_haut"], ["player below", "ennemi_bas"], ["out of balls", "balles_vides"]],
+      actions: {
+        monter: { label: "move up", tooltip: "Farah moves up one lane." },
+        descendre: { label: "move down", tooltip: "Farah moves down one lane." },
+        tirer: { label: "shoot", tooltip: "Shoots at the nearest player in Farah’s lane (once per turn)." },
+        recharger: { label: "reload", tooltip: "Refills Farah’s balls (it counts as the turn’s shot)." },
+      },
+      start: "%1 at every turn",
+      startHelp: "The blocks below run once at every turn of the match.",
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -575,6 +590,33 @@ export default {
         erreur: "Oops! A piece went into the wrong bin and the belt stopped.",
         oubli: "A piece went by without being sorted. Every piece must be kept or rejected.",
         targets: (left) => `${left} piece${left > 1 ? "s" : ""} left.`,
+      },
+    },
+    defense: {
+      titre: "Farah’s Defense",
+      accroche: "LaZYY’s players walk slowly but surely toward the goal: write the rule that makes Farah react at every turn.",
+      notions: ["events", "conditions", "priorities"],
+      page: {
+        eyebrow: "Farah’s Defense · Coding mission",
+        headline: "Program Farah",
+        intro: "Your program runs once at every turn: first LaZYY’s players move one column closer to the goal, then Farah reacts. She can move up or down a lane and take one shot per turn at the nearest player in her lane. If a player reaches the goal, you lose!",
+        canvasLabel: "The pitch: lanes, Farah, LaZYY’s players and the goal",
+      },
+      code: {
+        appels: { monter: "moveUp();", descendre: "moveDown();", tirer: "shoot();", recharger: "reload();" },
+        arrivee: "matchOver()",
+        conditions: { ennemi_ici: "playerInLane()", ennemi_haut: "playerAbove()", ennemi_bas: "playerBelow()", balles_vides: "outOfBalls()" },
+      },
+      messages: {
+        running: "The match is on…",
+        reset: "The pitch is back to the start.",
+        win: "Well done, nobody scored!",
+        crash: "Ouch! Farah ran into the edge of the pitch.",
+        actionfail: "Nothing to shoot at in this lane, or the ball isn’t ready: one shot per turn.",
+        short: "The match stopped too soon.",
+        but: "Goal! One of LaZYY’s players reached the goal.",
+        sansballe: "No balls left! Reload before you shoot.",
+        targets: (left) => `${left} left.`,
       },
     },
   },
@@ -1090,6 +1132,32 @@ export default {
       "06-le-tri-de-buggster": {
         titre: "Buggster’s sorting",
         consigne: "Buggster changed the rule: good pieces are being rejected! The rule should be “red OR big”. Find the bug. Press “Starting program” to get it back.",
+      },
+    },
+    defense: {
+      "01-un-seul-couloir": {
+        titre: "A single lane",
+        consigne: "The players arrive in Farah’s lane. Shooting at nothing is a mistake: shoot only when there is a player in your lane.",
+      },
+      "02-haut-et-bas": {
+        titre: "Up and down",
+        consigne: "Now players come along the other lanes. Move toward them (“player above”, “player below”), then shoot.",
+      },
+      "03-tout-le-terrain": {
+        titre: "The whole pitch",
+        consigne: "Players arrive on several lanes at once. Two “if” in a row make Farah go back and forth! Do one thing per turn: shoot, otherwise move.",
+      },
+      "04-les-balles": {
+        titre: "Balls",
+        consigne: "Farah has only 3 balls. When she is out, she must reload (it takes the whole turn). Check before you shoot.",
+      },
+      "05-le-plan-de-lazyy": {
+        titre: "LaZYY’s plan",
+        consigne: "LaZYY’s program works on easy days, but not today: Farah goes back and forth when players are on both sides. Fix it. Press “Starting program” to get it back.",
+      },
+      "06-le-grand-match": {
+        titre: "The big match",
+        consigne: "Fast players, sleepy players (z z z), three lanes and only 3 balls. Combine everything you have learned!",
       },
     },
   },

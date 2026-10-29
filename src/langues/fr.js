@@ -60,7 +60,7 @@ export default {
     winParcours: "Parcours terminé, bravo !",
     stepDone: "réussie",
     start: "Commencer",
-    notions: { sequence: "séquence", orientation: "s’orienter", duree: "durées", boucle: "boucle", motif: "motif qui se répète", action: "agir", condition: "condition", imbrication: "conditions imbriquées", parallele: "en même temps", etat: "instruments", creation: "création libre", debogage: "débogage", variable: "variable", fonction: "fonction", logique: "logique", calcul: "calcul", algorithme: "algorithme" },
+    notions: { sequence: "séquence", orientation: "s’orienter", duree: "durées", boucle: "boucle", motif: "motif qui se répète", action: "agir", condition: "condition", imbrication: "conditions imbriquées", parallele: "en même temps", etat: "instruments", creation: "création libre", debogage: "débogage", variable: "variable", fonction: "fonction", logique: "logique", calcul: "calcul", algorithme: "algorithme", evenement: "évènement" },
     credit: "BlockHeroes · Éditeur de blocs : Blockly (licence Apache 2.0), non modifié. Dessins, niveaux et code des jeux originaux.",
   },
   // libellés de tous les blocs : communs, puis vocabulaire de chaque jeu (blocs maison et blocs officiels de Blockly)
@@ -213,6 +213,21 @@ export default {
       },
       start: "%1 pour chaque pièce",
       startHelp: "Les blocs en dessous s’exécutent une fois pour chaque pièce qui arrive devant Jim.",
+    },
+    defense: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprends à Farah" },
+      avancer: "bouger",
+      avancerAide: "Farah bouge.",
+      jusqua: "répéter jusqu’à la fin du match",
+      conditions: [["joueur sur ma voie", "ennemi_ici"], ["joueur au-dessus", "ennemi_haut"], ["joueur en dessous", "ennemi_bas"], ["plus de balles", "balles_vides"]],
+      actions: {
+        monter: { label: "monter", tooltip: "Farah monte d’une voie." },
+        descendre: { label: "descendre", tooltip: "Farah descend d’une voie." },
+        tirer: { label: "tirer", tooltip: "Tire sur le joueur le plus proche de la voie de Farah (une fois par tour)." },
+        recharger: { label: "recharger", tooltip: "Remplit les balles de Farah (compte comme le tir du tour)." },
+      },
+      start: "%1 à chaque tour",
+      startHelp: "Les blocs en dessous s’exécutent une fois à chaque tour du match.",
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -577,6 +592,33 @@ export default {
         erreur: "Oups ! Une pièce est tombée dans le mauvais bac et le tapis s’est arrêté.",
         oubli: "Une pièce est passée sans être triée. Chaque pièce doit être gardée ou rejetée.",
         targets: (left) => `Il reste ${left} pièce${left > 1 ? "s" : ""}.`,
+      },
+    },
+    defense: {
+      titre: "La défense de Farah",
+      accroche: "Les joueurs de LaZYY avancent lentement mais sûrement vers le but : écris la règle qui fait réagir Farah à chaque tour.",
+      notions: ["évènements", "conditions", "priorités"],
+      page: {
+        eyebrow: "La défense de Farah · Mission de code",
+        headline: "Programme Farah",
+        intro: "Ton programme s’exécute une fois à chaque tour : d’abord les joueurs de LaZYY avancent d’une colonne vers le but, puis Farah réagit. Elle peut monter ou descendre d’une voie et tirer une fois par tour sur le joueur le plus proche de sa voie. Si un joueur atteint le but, c’est perdu !",
+        canvasLabel: "Le terrain : les voies, Farah, les joueurs de LaZYY et le but",
+      },
+      code: {
+        appels: { monter: "monter();", descendre: "descendre();", tirer: "tirer();", recharger: "recharger();" },
+        arrivee: "matchTermine()",
+        conditions: { ennemi_ici: "joueurSurMaVoie()", ennemi_haut: "joueurAuDessus()", ennemi_bas: "joueurEnDessous()", balles_vides: "plusDeBalles()" },
+      },
+      messages: {
+        running: "Le match est lancé…",
+        reset: "Le terrain est revenu au départ.",
+        win: "Bravo, personne n’a marqué !",
+        crash: "Aïe ! Farah a foncé dans le bord du terrain.",
+        actionfail: "Rien à tirer sur cette voie, ou le ballon n’est pas prêt : un seul tir par tour.",
+        short: "Le match s’est arrêté trop tôt.",
+        but: "But ! Un joueur de LaZYY a atteint le but.",
+        sansballe: "Plus de balles ! Recharge avant de tirer.",
+        targets: (left) => `Il en reste ${left}.`,
       },
     },
   },
@@ -1092,6 +1134,32 @@ export default {
       "06-le-tri-de-buggster": {
         titre: "Le tri de Buggster",
         consigne: "Buggster a changé la règle : des bonnes pièces sont rejetées ! La règle devrait être « rouge OU grande ». Trouve le bug. Appuie sur « Programme de départ » pour le retrouver.",
+      },
+    },
+    defense: {
+      "01-un-seul-couloir": {
+        titre: "Une seule voie",
+        consigne: "Les joueurs arrivent sur la voie de Farah. Tirer dans le vide est une erreur : tire seulement quand un joueur est sur ta voie.",
+      },
+      "02-haut-et-bas": {
+        titre: "Monter et descendre",
+        consigne: "Maintenant des joueurs arrivent par les autres voies. Va vers eux (« joueur au-dessus », « joueur en dessous »), puis tire.",
+      },
+      "03-tout-le-terrain": {
+        titre: "Tout le terrain",
+        consigne: "Des joueurs arrivent sur plusieurs voies à la fois. Deux « si » à la suite font faire des allers-retours à Farah ! Fais une seule chose par tour : tirer, sinon bouger.",
+      },
+      "04-les-balles": {
+        titre: "Les balles",
+        consigne: "Farah n’a que 3 balles. Quand elle n’en a plus, elle doit recharger (cela prend tout le tour). Vérifie avant de tirer.",
+      },
+      "05-le-plan-de-lazyy": {
+        titre: "Le plan de LaZYY",
+        consigne: "Le programme de LaZYY marche les jours faciles, mais pas aujourd’hui : Farah fait des allers-retours quand des joueurs sont des deux côtés. Répare-le. Appuie sur « Programme de départ » pour le retrouver.",
+      },
+      "06-le-grand-match": {
+        titre: "Le grand match",
+        consigne: "Des joueurs rapides, des joueurs endormis (z z z), trois voies et seulement 3 balles. Combine tout ce que tu as appris !",
       },
     },
   },

@@ -1,0 +1,31 @@
+{
+  "carte": [
+    "FB"
+  ],
+  "direction": "est",
+  "blocs": [
+    "si",
+    "tirer"
+  ],
+  "meilleur": 2,
+  "max": 3,
+  "parametres": {
+    "voies": 3,
+    "colonnes": 8,
+    "voieDepart": 1,
+    "vagues": [
+      {
+        "tour": 0,
+        "voie": 1
+      },
+      {
+        "tour": 3,
+        "voie": 1
+      },
+      {
+        "tour": 6,
+        "voie": 1
+      }
+    ]
+  }
+}
