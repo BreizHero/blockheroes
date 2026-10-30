@@ -3,7 +3,7 @@
 // Dex relance sans cesse la partie : le même programme doit réussir sur plusieurs labyrinthes (variantes).
 
 // graine → nombres pseudo-aléatoires reproductibles (mulberry32)
-function hasard(graine) {
+export function hasard(graine) {
   let h = 1779033703;
   for (const c of String(graine)) { h = Math.imul(h ^ c.charCodeAt(0), 3432918353); h = (h << 13) | (h >>> 19); }
   let a = h >>> 0;

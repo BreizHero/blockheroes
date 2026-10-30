@@ -1,10 +1,14 @@
 // Niveaux partagés : un labyrinthe dessiné par un élève tient dans un code court (dans l'adresse : #partage/<code>).
-// Format du code : base64url de « v1~<nombre de blocs de sa solution>~<ligne>|<ligne>|… » (# mur, . chemin, R départ, S sortie).
+// Format du code : base64url de « v2~<blocs de sa solution>~<direction e|s|o|n>~<blocs permis>~<limite de blocs, 0 : aucune>~<ligne>|<ligne>|… »
+// (# mur, . chemin, R départ, S sortie ; blocs permis : a avancer, g tourner à gauche, d tourner à droite, r répéter, j jusqu'à, s si, t si/sinon).
+// Les anciens codes « v1~<blocs>~<lignes> » restent valables (tous les blocs, départ vers l'est).
 // Un code venu de n'importe où est vérifié avant d'être joué : taille, caractères, un départ, une sortie, un chemin.
 import { parseLevel } from "./engine.js";
 
-export const TAILLE_MAX = { colonnes: 21, lignes: 15 };
-const BLOCS = ["avancer", "tourner_gauche", "tourner_droite", "repeter", "jusqua", "si", "si_sinon"];
+export const TAILLE_MAX = { colonnes: 25, lignes: 17 };
+/** Les blocs que l'auteur peut donner à celui qui joue, avec leur lettre dans le code. */
+export const BLOCS = { a: "avancer", g: "tourner_gauche", d: "tourner_droite", r: "repeter", j: "jusqua", s: "si", t: "si_sinon" };
+export const DIRECTIONS = { e: "est", s: "sud", o: "ouest", n: "nord" };
 
 const vers64 = (texte) => btoa(String.fromCharCode(...new TextEncoder().encode(texte))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const de64 = (code) => new TextDecoder().decode(Uint8Array.from(atob(code.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)));
@@ -37,23 +41,38 @@ export function verifierCarte(carte) {
   return sortieAtteignable(carte) ? null : "chemin";
 }
 
-export function encoder(carte, blocs) {
-  return vers64(`v1~${blocs}~${carte.join("|")}`);
+/** options : { direction: "est"…, outils: ["avancer", …], max: nombre | 0 } (par défaut : vers l'est, tous les blocs, sans limite). */
+export function encoder(carte, blocs, { direction = "est", outils = Object.values(BLOCS), max = 0 } = {}) {
+  const lettre = (table, valeur) => Object.entries(table).find(([, v]) => v === valeur)?.[0] ?? "";
+  const permis = Object.entries(BLOCS).filter(([, v]) => outils.includes(v)).map(([k]) => k).join("");
+  return vers64(`v2~${blocs}~${lettre(DIRECTIONS, direction)}~${permis}~${Math.max(0, Math.round(max))}~${carte.join("|")}`);
 }
 
-/** Décode un code de partage ; renvoie { carte, blocs } ou null si le code n'est pas valide. */
+/** Décode un code de partage ; renvoie { carte, blocs, direction, outils, max } ou null si le code n'est pas valide. */
 export function decoder(code) {
   try {
-    const [version, blocs, lignes] = de64(String(code)).split("~");
+    const morceaux = de64(String(code)).split("~");
+    const [version, blocs] = morceaux;
+    let direction = "est", outils = Object.values(BLOCS), max = 0, lignes;
+    if (version === "v1" && morceaux.length === 3) lignes = morceaux[2];
+    else if (version === "v2" && morceaux.length === 6) {
+      direction = DIRECTIONS[morceaux[2]];
+      outils = [...morceaux[3]].map((l) => BLOCS[l]);
+      max = Number(morceaux[4]);
+      lignes = morceaux[5];
+      if (!direction || !outils.length || outils.includes(undefined) || !outils.includes("avancer") || !(max >= 0 && max <= 99) || !Number.isInteger(max)) return null;
+    } else return null;
     const carte = lignes?.split("|");
-    if (version !== "v1" || !(Number(blocs) >= 1) || verifierCarte(carte)) return null;
-    return { carte, blocs: Math.round(Number(blocs)) };
+    if (!(Number(blocs) >= 1) || verifierCarte(carte)) return null;
+    return { carte, blocs: Math.round(Number(blocs)), direction, outils, max };
   } catch { return null; }
 }
 
 /** Niveau jouable (comme ceux du labyrinthe) fait d'une carte partagée. Ses textes sont ceux du niveau « partage ». */
-export function niveauPartage(game, { carte, blocs }, code = "") {
-  const niveau = parseLevel({ carte, direction: "est", blocs: BLOCS, meilleur: blocs, maxPas: 800 }, `partage-${code.slice(-12)}`, game.rules);
+export function niveauPartage(game, { carte, blocs, direction = "est", outils = Object.values(BLOCS), max = 0 }, code = "") {
+  const donnees = { carte, direction, blocs: outils, meilleur: blocs, maxPas: 800 };
+  if (max) donnees.max = max;
+  const niveau = parseLevel(donnees, `partage-${code.slice(-12)}`, game.rules);
   niveau.texteId = "partage";
   return niveau;
 }

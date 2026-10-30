@@ -10,7 +10,32 @@ const carte = ["#####", "#R..#", "###.#", "#S..#", "#####"];
 
 test("partage : un code se décode en la même carte et le même nombre de blocs", () => {
   const d = decoder(encoder(carte, 7));
-  assert.deepEqual(d, { carte, blocs: 7 });
+  assert.deepEqual(d, { carte, blocs: 7, direction: "est", outils: ["avancer", "tourner_gauche", "tourner_droite", "repeter", "jusqua", "si", "si_sinon"], max: 0 });
+});
+
+test("partage : la direction, les blocs permis et la limite de blocs voyagent dans le code", () => {
+  const d = decoder(encoder(carte, 4, { direction: "sud", outils: ["avancer", "tourner_droite", "repeter"], max: 6 }));
+  assert.equal(d.direction, "sud");
+  assert.deepEqual(d.outils, ["avancer", "tourner_droite", "repeter"]);
+  assert.equal(d.max, 6);
+  const niveau = niveauPartage({ rules }, d, "x");
+  assert.deepEqual(niveau.tools, ["avancer", "tourner_droite", "repeter"]);
+  assert.equal(niveau.max, 6);
+  assert.equal(niveau.dir, 1);
+});
+
+test("partage : les anciens codes (v1) restent valables", () => {
+  const v1 = btoa(`v1~5~${carte.join("|")}`);
+  const d = decoder(v1);
+  assert.equal(d.direction, "est");
+  assert.equal(d.max, 0);
+});
+
+test("partage : un code v2 sans le bloc « avancer » ou avec une lettre inconnue est refusé", () => {
+  const sans = btoa(`v2~5~e~gd~0~${carte.join("|")}`);
+  const inconnue = btoa(`v2~5~e~aZ~0~${carte.join("|")}`);
+  const direction = btoa(`v2~5~x~a~0~${carte.join("|")}`);
+  for (const c of [sans, inconnue, direction]) assert.equal(decoder(c), null);
 });
 
 test("partage : le code est du base64url (sans / + = # ni espace) : sûr dans une adresse", () => {
