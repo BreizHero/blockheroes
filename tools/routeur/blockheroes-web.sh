@@ -42,6 +42,9 @@ while true; do
       iptables -t nat -C $DNS 2>/dev/null || iptables -t nat -I $DNS
     fi
   done
+  # HTTPS vers l'adresse fictive : refus immédiat (le navigateur n'attend pas un délai et retombe sur le HTTP)
+  iptables -C FORWARD -i bridge0 -d 10.255.255.1 -p tcp --dport 443 -j REJECT --reject-with tcp-reset 2>/dev/null || iptables -I FORWARD -i bridge0 -d 10.255.255.1 -p tcp --dport 443 -j REJECT --reject-with tcp-reset
+  iptables -C FORWARD -i bridge0 -d 10.255.255.1 -p udp --dport 443 -j REJECT --reject-with icmp-port-unreachable 2>/dev/null || iptables -I FORWARD -i bridge0 -d 10.255.255.1 -p udp --dport 443 -j REJECT --reject-with icmp-port-unreachable
   sleep 20
 done
 EOS
@@ -51,6 +54,8 @@ stop)
   for p in bhfw bhdns bhportail bhweb; do start-stop-daemon -K -p /tmp/$p.pid 2>/dev/null; done
   iptables -t nat -D PREROUTING -i bridge0 -p tcp --dport 80 ! -d 192.168.0.1 -j REDIRECT --to-ports 8082 2>/dev/null
   for pr in udp tcp; do iptables -t nat -D PREROUTING -i bridge0 -p $pr --dport 53 -j REDIRECT --to-ports 5353 2>/dev/null; done
+  iptables -D FORWARD -i bridge0 -d 10.255.255.1 -p tcp --dport 443 -j REJECT --reject-with tcp-reset 2>/dev/null
+  iptables -D FORWARD -i bridge0 -d 10.255.255.1 -p udp --dport 443 -j REJECT --reject-with icmp-port-unreachable 2>/dev/null
   ;;
 *)
   echo "Usage : $0 start|stop" >&2; exit 1 ;;
