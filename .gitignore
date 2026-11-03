@@ -4,6 +4,7 @@ node_modules/
 # Builds générés (refaits avec npm run build / build:offline)
 dist/
 dist-offline/
+dist-multi/
 jouer-hors-ligne.html
 
 # Archives
