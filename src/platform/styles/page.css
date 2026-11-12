@@ -25,6 +25,7 @@ body {
 .lang button.son[aria-pressed="false"] { color: #ff9d9d; }
 .lang { align-items: center; }
 .lang button.retour { margin-inline-end: auto; }
+.lang .test { padding: 3px 12px; border-radius: 999px; background: #ff9f1c; color: #1a1200; font-weight: 700; font-size: 0.85rem; }
 .lang button.retour[hidden] { display: none; }
 .lang select {
   font: 700 .8rem/1.2 "Inter", "Noto Sans Devanagari", "Nirmala UI", "Noto Sans Arabic", system-ui, sans-serif; color: #e9f6ff;

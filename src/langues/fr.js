@@ -79,6 +79,7 @@ export default {
       invalide: "Ce lien n’est pas un labyrinthe valide.",
     },
     son: { actif: "Son activé", coupe: "Son coupé" },
+    versionTest: "Version de test",
     ecouter: "Écouter le modèle",
     sonCode: { note: "jouerNote", bruitage: "jouerBruitage" },
   },

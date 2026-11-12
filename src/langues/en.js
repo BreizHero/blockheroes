@@ -77,6 +77,7 @@ export default {
       invalide: "This link is not a valid maze.",
     },
     son: { actif: "Sound on", coupe: "Sound off" },
+    versionTest: "Test version",
     ecouter: "Listen to the model",
     sonCode: { note: "playNote", bruitage: "playSound" },
   },

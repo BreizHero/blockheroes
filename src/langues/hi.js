@@ -77,6 +77,7 @@ export default {
       invalide: "यह लिंक मान्य भूलभुलैया नहीं है।",
     },
     son: { actif: "आवाज़ चालू", coupe: "आवाज़ बंद" },
+    versionTest: "टेस्ट संस्करण",
     ecouter: "नमूना सुनो",
     sonCode: { note: "playNote", bruitage: "playSound" },
   },

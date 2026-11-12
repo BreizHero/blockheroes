@@ -82,6 +82,12 @@ function afficherLangues() {
   retour.hidden = !location.hash.slice(1);
   retour.addEventListener("click", () => { location.hash = ""; });
   choixLangue.append(retour);
+  // version de test (branche dev, voir .gitlab-ci.yml) : badge pour ne pas la confondre avec le site principal
+  if (import.meta.env.VITE_VERSION_TEST) {
+    const badge = document.createElement("span");
+    badge.className = "test"; badge.textContent = M.versionTest;
+    choixLangue.append(badge);
+  }
   // bouton muet : le son (retour des pas, blocs de son) est coupé ou remis pour tous les jeux
   const son = document.createElement("button");
   son.type = "button"; son.className = "son";

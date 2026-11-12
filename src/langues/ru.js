@@ -87,6 +87,7 @@ export default {
       invalide: "Эта ссылка не ведёт на допустимый лабиринт.",
     },
     son: { actif: "Звук включён", coupe: "Звук выключен" },
+    versionTest: "Тестовая версия",
     ecouter: "Послушать образец",
     sonCode: { note: "playNote", bruitage: "playSound" },
   },

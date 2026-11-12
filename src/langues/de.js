@@ -77,6 +77,7 @@ export default {
       invalide: "Dieser Link ist kein gültiges Labyrinth.",
     },
     son: { actif: "Ton an", coupe: "Ton aus" },
+    versionTest: "Testversion",
     ecouter: "Vorlage anhören",
     sonCode: { note: "playNote", bruitage: "playSound" },
   },

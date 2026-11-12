@@ -86,6 +86,7 @@ export default {
       invalide: "هذا الرابط ليس متاهة صالحة.",
     },
     son: { actif: "الصوت مفعّل", coupe: "الصوت مكتوم" },
+    versionTest: "نسخة تجريبية",
     ecouter: "استمع إلى النموذج",
     sonCode: { note: "playNote", bruitage: "playSound" },
   },

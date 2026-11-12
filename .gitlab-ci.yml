@@ -21,7 +21,7 @@ pages:
     - |
       for b in main dev; do
         git worktree add --detach /tmp/wt-$b origin/$b
-        (cd /tmp/wt-$b && npm ci && npm run build)
+        (cd /tmp/wt-$b && npm ci && VITE_VERSION_TEST=$([ $b = dev ] && echo 1) npm run build)
       done
     - cp -r /tmp/wt-main/dist/. /tmp/site/
     - mkdir /tmp/site/dev && cp -r /tmp/wt-dev/dist/. /tmp/site/dev/
