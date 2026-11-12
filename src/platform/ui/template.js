@@ -2,6 +2,8 @@
 // ce qui permet d'intégrer un jeu dans n'importe quelle page, même plusieurs fois.
 
 const ICON_RESET = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// même drapeau vert que le bloc « quand le drapeau est cliqué » (blocks.js), cerné de vert foncé pour rester lisible sur le bouton
+const ICON_FLAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18" stroke="#0b3d12" stroke-width="2.8" stroke-linecap="round"/><path d="M6 4c4-2 7 2 13 0v9c-6 2-9-2-13 0z" fill="#4cbf56" stroke="#0b3d12" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>';
 
 export const gameTemplate = (M) => `
@@ -33,7 +35,7 @@ export const gameTemplate = (M) => `
         <button class="bh-btn" data-ref="depart" hidden>${M.departBtn}</button>
         <button class="bh-btn" data-ref="ecouter" hidden>${M.ecouter}</button>
         <button class="bh-btn" data-ref="reset">${ICON_RESET}${M.reset}</button>
-        <button class="bh-btn go" data-ref="run">${ICON_PLAY}<span>${M.run}</span></button>
+        <button class="bh-btn go" data-ref="run">${ICON_FLAG}<span>${M.run}</span></button>
       </div>
     </section>
 
