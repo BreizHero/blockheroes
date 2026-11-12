@@ -54,17 +54,14 @@ export function createSynth() {
     return true;
   }
 
-  /** Joue un bruitage (animal, nature) pendant `dur` secondes au plus, plus aigu ou grave de `demi` demi-tons. */
-  function effet(nom, t, fin, demi = 0) {
+  /** Joue un bruitage (animal, nature) en entier, tel qu'enregistré. */
+  function effet(nom, t) {
     const tampon = tampons[`effet-${nom}`];
     if (!tampon) return;
     const src = ctx.createBufferSource();
-    src.buffer = tampon; src.playbackRate.value = 2 ** (demi / 12);
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.9, t);
-    g.gain.setValueAtTime(0.9, Math.max(t, fin - 0.05));
-    g.gain.linearRampToValueAtTime(0.0001, fin + 0.15); // coupé en douceur à la fin des temps demandés
-    g.connect(bus); src.connect(g); src.start(t); src.stop(fin + 0.2);
+    src.buffer = tampon;
+    const g = ctx.createGain(); g.gain.value = 0.9;
+    g.connect(bus); src.connect(g); src.start(t);
   }
 
   /** Joue un coup de batterie échantillonné ; faux si indisponible. */
@@ -221,7 +218,7 @@ export function createSynth() {
         // volume propre à l'événement (bloc « volume ») : un gain intermédiaire entre l'instrument et la sortie
         const sortie = bus;
         if (e.vol && e.vol !== 1) { bus = ctx.createGain(); bus.gain.value = e.vol; bus.connect(sortie); }
-        if (e.kind === "son" && e.instrument === "effets") effet(e.son, t, t + e.dur * beat, e.demi);
+        if (e.kind === "son" && e.instrument === "effets") effet(e.son, t);
         else if (e.kind === "son") BATTERIE[e.son]?.(t);
         else INSTRUMENTS[e.instrument]?.(e.midi, t, t + e.dur * beat * 0.92);
         bus = sortie;

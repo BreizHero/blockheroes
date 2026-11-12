@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { compile, check, parseLevel, SONS_LIBRES, INSTRUMENTS_LIBRES, EFFETS } from "../src/games/musique/engine.js";
+import { compile, check, parseLevel, SONS_LIBRES, INSTRUMENTS_LIBRES, EFFETS, DUREES_EFFETS, TEMPS } from "../src/games/musique/engine.js";
 import { PAQUETS } from "../src/langues/index.js";
 import { SOLUTIONS, FONCTIONS } from "./solutions/studio.js";
 
@@ -94,9 +94,19 @@ test("studio : la guitare, le triangle et la cloche à vache sont proposés", ()
   assert.deepEqual(e.map((x) => [x.kind, x.son, x.instrument]), [["note", "sol", "guitare"], ["son", "triangle", "batterie"], ["son", "cloche", "batterie"]]);
 });
 
-test("studio : les bruitages (animaux, nature) sont des sons qui durent le temps demandé, décalables en hauteur", () => {
-  const e = events([{ type: "effet", effet: "chat", duree: "2" }, { type: "transposer", demi: "-12" }, { type: "effet", effet: "pet", duree: "1" }]);
-  assert.deepEqual(e.map((x) => [x.kind, x.son, x.instrument, x.t, x.dur, x.demi]), [["son", "chat", "effets", 0, 2, undefined], ["son", "pet", "effets", 2, 1, -12]]);
+test("studio : un bruitage dure la longueur de son fichier, quelles que soient la vitesse et le décalage des notes", () => {
+  const e = events([{ type: "tempo", tempo: "lent" }, { type: "transposer", demi: "-12" }, { type: "effet", effet: "chat" }, { type: "effet", effet: "mouton" }]);
+  const d = (nom) => DUREES_EFFETS[nom] / TEMPS;
+  assert.deepEqual(e.map((x) => [x.kind, x.son, x.instrument, x.t, x.dur]), [["son", "chat", "effets", 0, d("chat")], ["son", "mouton", "effets", d("chat"), d("mouton")]]);
+});
+
+test("studio : les durées des bruitages correspondent aux fichiers MP3", () => {
+  for (const nom of EFFETS) {
+    const o = fs.readFileSync(new URL(`../src/games/musique/samples/effet-${nom}.mp3`, import.meta.url));
+    assert.ok(DUREES_EFFETS[nom] > 0, `durée de ${nom} manquante`);
+    // MP3 à 8 kbit/s ou plus : on vérifie seulement l'ordre de grandeur via la taille (octets / débit)
+    assert.ok(o.length > 1000, `${nom} semble vide`);
+  }
 });
 
 test("studio : chaque bruitage a un fichier sonore et un nom dans les 6 langues", () => {

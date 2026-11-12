@@ -12,6 +12,9 @@ export const DUREES = ["0.5", "1", "2", "4"];
 // studio libre : plus de durées, de vitesses, de volumes, et le décalage des notes en demi-tons (12 = une octave)
 export const SONS_LIBRES = [...SONS, "triangle", "cloche"]; // + triangle et cloche à vache
 // bruitages du studio libre (animaux et nature) : fichiers « effet-<nom>.mp3 » de src/games/musique/samples
+export const TEMPS = 60 / 110; // durée d'un temps en secondes (110 battements par minute)
+// durée réelle de chaque fichier, en secondes (un bruitage joue en entier : ce n'est pas une note)
+export const DUREES_EFFETS = { chat: 1.692, chien: 1.692, coq: 3.096, mouton: 0.648, cheval: 2.484, cochon: 0.864, oiseau: 1.296, grenouille: 3.056, loup: 3.6, pluie: 3.056, vent: 3.056, vagues: 3.552, orage: 3.552, feu: 3.056, ruisseau: 3.056, pet: 1.692 };
 export const EFFETS = ["chat", "chien", "coq", "mouton", "cheval", "cochon", "oiseau", "grenouille", "loup", "pluie", "vent", "vagues", "orage", "feu", "ruisseau", "pet"];
 export const INSTRUMENTS_LIBRES = [...INSTRUMENTS, "guitare"];
 export const DUREES_LIBRES = ["0.25", "0.5", "1", "2", "3", "4", "8"];
@@ -71,15 +74,16 @@ export function compile(pistes, libre = false, fonctions = {}) {
         const dur = Number(n.duree) * facteur;
         const place = (e) => {
           const debut = accord ? accord.t0 : t;
-          piste.events.push({ t: debut, dur, ...e, ...(volume !== 1 ? { vol: volume } : {}), id: n.id });
-          if (accord) accord.fin = Math.max(accord.fin, debut + dur); else t += dur;
+          const d = e.dur ?? dur; // un bruitage impose sa propre durée
+          piste.events.push({ t: debut, ...e, dur: d, ...(volume !== 1 ? { vol: volume } : {}), id: n.id });
+          if (accord) accord.fin = Math.max(accord.fin, debut + d); else t += d;
           total++;
         };
         switch (n.type) {
           case "note": place({ kind: "note", son: n.note, midi: NOTES[n.note] + decalage, instrument }); break;
           case "son": place({ kind: "son", son: n.son, instrument: "batterie" }); break;
-          // bruitage : joué plus aigu ou plus grave si les notes sont décalées (le chat devient une souris…)
-          case "effet": place({ kind: "son", son: n.effet, instrument: "effets", ...(decalage ? { demi: decalage } : {}) }); break;
+          // bruitage : fichier joué en entier, sa durée ne dépend ni de la vitesse ni du décalage des notes
+          case "effet": place({ kind: "son", son: n.effet, instrument: "effets", dur: (DUREES_EFFETS[n.effet] ?? 1) / TEMPS }); break;
           case "silence": if (!accord) t += dur; break;
           case "instrument": instrument = n.instrument; break;
           case "tempo": facteur = TEMPOS[n.tempo] ?? 1; break;

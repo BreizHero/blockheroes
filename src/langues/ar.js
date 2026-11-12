@@ -165,7 +165,7 @@ export default {
       sons: { boum: "بوم (الطبل الكبير)", tchak: "تشاك (طبل الإيقاع)", tss: "تسس (الصنج)", clap: "تصفيق", triangle: "مثلث", cloche: "جرس البقرة" },
       instruments: { piano: "بيانو", synthe: "مُركِّب صوتي", xylophone: "إكسيليفون", basse: "باص", guitare: "غيتار" },
       officiels: { PROCEDURES_DEFNORETURN_TITLE: "أنشئ النمط", UNNAMED_KEY: "لحني" },
-      effet: "اعزف الصوت %1 لمدة %2", effetAide: "يعزف صوت حيوان أو صوتًا من الطبيعة. إذا نقلت النوتات فإنه يصبح أحدّ أو أغلظ.", effets: { chat: "قطة (مواء)", chien: "كلب (نباح)", coq: "ديك (صياح)", mouton: "خروف (ثغاء)", cheval: "حصان (صهيل)", cochon: "خنزير (قرقرة)", oiseau: "عصفور (زقزقة)", grenouille: "ضفادع (نقيق)", loup: "ذئب (عواء)", pluie: "مطر", vent: "ريح", vagues: "بحر (أمواج)", orage: "عاصفة (رعد)", feu: "نار (طقطقة)", ruisseau: "جدول", pet: "صوت مضحك (بررر!)" },
+      effet: "اعزف الصوت %1", effetAide: "يعزف صوت حيوان أو صوتًا من الطبيعة. يُعزف كاملًا، بطول التسجيل نفسه.", effets: { chat: "قطة (مواء)", chien: "كلب (نباح)", coq: "ديك (صياح)", mouton: "خروف (ثغاء)", cheval: "حصان (صهيل)", cochon: "خنزير (قرقرة)", oiseau: "عصفور (زقزقة)", grenouille: "ضفادع (نقيق)", loup: "ذئب (عواء)", pluie: "مطر", vent: "ريح", vagues: "بحر (أمواج)", orage: "عاصفة (رعد)", feu: "نار (طقطقة)", ruisseau: "جدول", pet: "صوت مضحك (بررر!)" },
       tempo: "السرعة %1", tempoAide: "يغيّر سرعة النوتات التالية.", tempos: { lent: "بطيئة", normal: "عادية", rapide: "سريعة", tres_rapide: "سريعة جدًا" },
       transposer: "انقل النوتات بمقدار %1 نصف نغمة", transposerAide: "يرفع (+) أو يخفض (−) كل النوتات التالية: 12 نصف نغمة تساوي أوكتافًا.",
       volume: "الصوت %1", volumeAide: "يغيّر مستوى صوت النوتات التالية.", volumes: { doux: "خافت", normal: "عادي", fort: "عالٍ" },
