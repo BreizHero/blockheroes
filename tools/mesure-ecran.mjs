@@ -1,6 +1,6 @@
 // Contrôle de la mise en page : chaque jeu, à plusieurs tailles d'écran, doit tenir dans la fenêtre (pas de défilement,
 // bouton Exécuter visible). Lance Vite et Chromium (lourds : à lancer avec nice, sur peu de jeux et de tailles).
-// Usage : nice -n 19 node --experimental-websocket tools/mesure-ecran.mjs [jeu1,jeu2|tous] [LxH,...] [--capture=dossier] [--niveau=N]
+// Usage : nice -n 19 node --experimental-websocket tools/mesure-ecran.mjs [jeu1,jeu2|tous] [LxH,...] [--capture=dossier] [--niveau=N] [--js=code]
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -14,6 +14,7 @@ const pos = arg.filter((a) => !a.startsWith("--"));
 const TOUS = ["crabe","dragon","espace","football","musique","labo","atelier","convoi","mira","coffre","detecteur","cuisine","labyrinthe","usine","defense","metier","course","semaine","jumeaux","chanteur"];
 const jeux = !pos[0] || pos[0] === "tous" ? TOUS : pos[0].split(",");
 const tailles = (pos[1] ?? "1920x1080,1366x768,1280x720,1024x768,768x1024,390x844,844x390,360x640").split(",").map((s) => s.split("x").map(Number));
+const js = (arg.find((a) => a.startsWith("--js=")) ?? "").slice(5); // code exécuté après le chargement (ex. cliquer sur un bouton)
 const niveau = (arg.find((a) => a.startsWith("--niveau=")) ?? "").slice(9);
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 const profil = fs.mkdtempSync(path.join(os.tmpdir(), "bh-mesure-"));
@@ -34,7 +35,7 @@ const evaluer = async (expr) => { const r = await page("Runtime.evaluate", { exp
 if (capture) fs.mkdirSync(capture, { recursive: true });
 const MESURE = `(() => {
   const e = document.scrollingElement, r = (s) => { const x = document.querySelector(s); if (!x) return null; const b = x.getBoundingClientRect(); return { h: Math.round(b.height), w: Math.round(b.width), bas: Math.round(b.bottom), haut: Math.round(b.top), droite: Math.round(b.right) }; };
-  return { sh: e.scrollHeight, ih: innerHeight, sw: e.scrollWidth, iw: innerWidth, run: r("[data-ref=run]"), canvas: r("[data-ref=stage]"), blockly: r("[data-ref=blockly]"), feedback: r("[data-ref=feedback]"), mission: r(".bh-mission") };
+  return { sh: e.scrollHeight, ih: innerHeight, sw: e.scrollWidth, iw: innerWidth, run: r("[data-ref=run]") ?? r("[data-ref=tester]"), canvas: r("[data-ref=stage]") ?? r(".bh-creer-grille"), blockly: r("[data-ref=blockly]"), feedback: r("[data-ref=feedback]"), mission: r(".bh-mission") };
 })()`;
 let mal = 0, total = 0;
 for (const jeu of jeux) for (const [w, h] of tailles) {
@@ -42,6 +43,7 @@ for (const jeu of jeux) for (const [w, h] of tailles) {
   await page("Page.navigate", { url: `${base}index.html?lang=fr#${jeu}` });
   await pause(1800);
   if (niveau) { await evaluer(`window.blockheroes?.loadLevel(${Number(niveau)})`); await pause(500); }
+  if (js) { await evaluer(js); await pause(900); }
   const m = await evaluer(MESURE);
   total++;
   const defauts = [];

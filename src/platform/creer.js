@@ -43,12 +43,16 @@ export function mountCreer(root, game, { onHome } = {}) {
       <h1></h1>
       <p data-ref="intro"></p>
     </header>
-    <section data-ref="editeur" class="bh-creer">
-      <div class="bh-creer-outils" role="group" data-ref="outils"></div>
-      <div class="bh-creer-options" data-ref="options"></div>
-      <div class="bh-creer-grille" data-ref="grille" role="grid"></div>
-      <p class="bh-creer-message" data-ref="message" role="status"></p>
-      <div class="bh-controls"><button class="bh-btn go" data-ref="tester"></button></div>
+    <section data-ref="editeur" class="bh-creer-editeur">
+      <div class="bh-creer-gauche">
+        <div class="bh-creer-panneau">
+          <div class="bh-creer-outils" role="group" data-ref="outils"></div>
+          <div class="bh-creer-options" data-ref="options"></div>
+        </div>
+        <p class="bh-creer-message" data-ref="message" role="status"></p>
+        <div class="bh-controls"><button class="bh-btn go" data-ref="tester"></button></div>
+      </div>
+      <div class="bh-creer-zone"><div class="bh-creer-grille" data-ref="grille" role="grid"></div></div>
     </section>
     <section data-ref="test" class="bh-creer-test" hidden>
       <div class="bh-controls"><button class="bh-btn" data-ref="retour"></button></div>
@@ -141,7 +145,9 @@ export function mountCreer(root, game, { onHome } = {}) {
   function construireGrille() {
     $.grille.textContent = "";
     cases = [];
-    $.grille.style.gridTemplateColumns = `repeat(${colonnes}, auto)`;
+    // la taille d'une case se déduit de la place disponible (voir creer.css)
+    $.grille.style.setProperty("--cols", colonnes);
+    $.grille.style.setProperty("--rows", lignes);
     for (let y = 0; y < lignes; y++) for (let x = 0; x < colonnes; x++) {
       const b = document.createElement("button");
       b.type = "button"; b.className = "bh-creer-case"; b.setAttribute("role", "gridcell");
@@ -170,6 +176,7 @@ export function mountCreer(root, game, { onHome } = {}) {
     const erreur = verifierCarte(textes);
     if (erreur) { $.message.textContent = M.erreurs[erreur]; return; }
     $.editeur.hidden = true; $.test.hidden = false; $.partage.hidden = true;
+    root.classList.add("en-test"); root.classList.remove("partage-visible");
     if (!outils.has("avancer")) { $.message.textContent = M.erreurs.outils; return; }
     const reglages = { direction, outils: [...outils], max };
     const niveau = niveauPartage(game, { carte: textes, blocs: 99, ...reglages }, "creer");
@@ -183,11 +190,12 @@ export function mountCreer(root, game, { onHome } = {}) {
         $.partageTexte.textContent = M.partage.texte;
         $.lien.value = url.href;
         $.partage.hidden = false;
+        root.classList.add("partage-visible");
         $.copier.textContent = M.copier;
       },
     });
   });
-  $.retour.addEventListener("click", () => { partie?.destroy(); partie = null; $.test.hidden = true; $.editeur.hidden = false; });
+  $.retour.addEventListener("click", () => { partie?.destroy(); partie = null; $.test.hidden = true; $.editeur.hidden = false; root.classList.remove("en-test", "partage-visible"); });
   $.copier.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText($.lien.value); $.copier.textContent = M.partage.copie; } catch { $.lien.select(); }
   });
@@ -199,7 +207,7 @@ export function mountCreer(root, game, { onHome } = {}) {
       window.removeEventListener("pointerup", fin);
       partie?.destroy();
       root.innerHTML = "";
-      root.classList.remove("bh-home", "bh-creer");
+      root.classList.remove("bh-home", "bh-creer", "en-test", "partage-visible");
     },
   };
 }
