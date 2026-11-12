@@ -78,6 +78,7 @@ export default {
     },
     son: { actif: "Ton an", coupe: "Ton aus" },
     versionTest: "Testversion",
+    credits: { titre: "Quellen und Lizenzen", intro: "BlockHeroes verwendet Inhalte, die andere Personen gemacht haben. Hier steht, was es ist, wer es gemacht hat und unter welcher Lizenz es verwendet wird.", lien: "Quellen", par: "Von", licence: "Lizenz", fichiers: "Verwendete Dateien", usages: { editeur: "Blockeditor (Code unverändert).", police: "Schriftart der Oberfläche.", sons: "Klangproben für das Musikstudio: Klavier, Xylofon und Schlagzeug (gekürzt, normalisiert und in MP3 umgewandelt).", personnages: "Bilder der Helden und Schurken in den Spielen, mit Erlaubnis der techeroes gGmbH verwendet (alle Rechte vorbehalten)." } },
     profils: { joueur: "Spieler", invite: "Gast", nouveau: "+ Neuer Spieler…", prenom: "Name des Spielers?", effacer: "Diesen Spieler löschen", confirmeInvite: () => `Fortschritt des Gasts löschen?`, confirmeSupprimer: (nom) => `Spieler „${nom}“ und seinen Fortschritt löschen?` },
     ecouter: "Vorlage anhören",
     sonCode: { note: "playNote", bruitage: "playSound" },

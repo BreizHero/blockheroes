@@ -8,6 +8,7 @@ import { mountParcours, etapesDu } from "./platform/parcours.js";
 import { mountHome } from "./platform/home.js";
 import { mountGame } from "./platform/mount-game.js";
 import { mountCreer } from "./platform/creer.js";
+import { mountCredits } from "./platform/credits-page.js";
 import { decoder, niveauPartage } from "./platform/partage.js";
 import { LANGUES, getLang, setLang, appliquerALaPage, texteParcours, textesDu } from "./platform/i18n.js";
 import { messages } from "./platform/ui/messages.js";
@@ -41,6 +42,10 @@ function route({ garderNiveau = false } = {}) {
       },
     });
     document.title = `${texteParcours(parcours, "titre")} · BlockHeroes`;
+  } else if (id === "credits") {
+    // contenus tiers utilisés, avec auteur et licence (platform/credits.js)
+    current = mountCredits(root, { onHome: accueil });
+    document.title = `${messages().credits.titre} · BlockHeroes`;
   } else if (id === "creer") {
     // « Crée ton niveau » : un labyrinthe dessiné par l'élève (voir platform/creer.js)
     current = mountCreer(root, GAMES.find((g) => g.id === "labyrinthe"), { onHome: accueil });
@@ -160,7 +165,10 @@ function afficherLangues() {
     route({ garderNiveau: true }); // le jeu est remonté dans la nouvelle langue, au même niveau, avec le même programme
   });
   choixLangue.append(choix);
-  credit.textContent = M.credit;
+  credit.textContent = `${M.credit} · `;
+  const lienCredits = document.createElement("a");
+  lienCredits.href = "#credits"; lienCredits.textContent = M.credits.lien;
+  credit.append(lienCredits);
 }
 
 window.addEventListener("hashchange", () => { const r = choixLangue.querySelector(".retour"); if (r) r.hidden = !location.hash.slice(1); route(); });

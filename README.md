@@ -44,10 +44,20 @@ Deux réglages de niveau utiles : `"cibles": "sv*"` (les caractères de la carte
 
 Les liens vers des activités extérieures (cartes affichées après les jeux sur l'accueil) se règlent dans `LIENS` (`src/games/index.js`) ; il est vide pour l'instant.
 
+### Crédits et contenus tiers
+
+Tout contenu créé par d'autres (bibliothèque, police, son, image) est listé dans `src/platform/credits.js` avec son auteur
+et sa licence ; la page `#credits` (lien en bas de chaque page) l'affiche dans les 6 langues. Pour un son de la VCSL,
+`ECHANTILLONS` donne le fichier d'origine ; `tests/credits.test.js` vérifie que chaque échantillon est documenté.
+Les licences qui demandent de citer l'auteur sont acceptées (usage commercial permis) ; pas de licence NC ni floue.
+
 ### Le studio musique
 
-Tous les sons sont fabriqués par le navigateur (Web Audio, `src/games/musique/audio.js`) : aucun fichier son,
-donc il marche hors ligne et sans question de droits. Chaque bloc « quand le drapeau vert est cliqué » est une piste ;
+Le piano, le xylophone et la batterie sont de vrais échantillons (10 petits MP3 dans `src/games/musique/samples/`, 108 Ko
+en tout, extraits de la VCSL, licence CC0) ; le synthé et la basse sont fabriqués par le navigateur (Web Audio,
+`src/games/musique/audio.js`). Tant qu'un échantillon n'est pas chargé, l'instrument est joué par le synthé, donc le
+studio marche toujours, hors ligne comme en ligne. Les échantillons sont des fichiers `<instrument>-<note><octave>.mp3`
+(joués à la bonne hauteur par changement de vitesse de lecture) ou `<son>.mp3` (batterie). Chaque bloc « quand le drapeau vert est cliqué » est une piste ;
 toutes les pistes démarrent ensemble. Un niveau donne la musique attendue, piste par piste :
 
 ```json

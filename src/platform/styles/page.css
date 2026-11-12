@@ -9,6 +9,7 @@ body {
   background-attachment: fixed;
 }
 .page { max-width: 1160px; margin: 0 auto; padding-block: 18px 40px; padding-inline: 16px; }
+.credit a { color: #7af3f1; }
 .credit { margin: 16px 0 0; font: .78rem/1.5 "Inter", system-ui, sans-serif; color: #8aa0b6; text-align: center; }
 
 /* choix de la langue */
@@ -84,3 +85,13 @@ body.jeu .bh-blockly { height: 100%; min-height: 0; }
   body.jeu .bh-head h1 { font-size: 1rem; }
   body.jeu .bh-level-box strong { display: none; }
 }
+
+/* page « Crédits » */
+.bh-credits-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.bh-credit-carte { display: grid; gap: 4px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--bh-edge); background: var(--bh-panel); }
+.bh-credit-carte h2 { font-size: 1.15rem; font-weight: 900; color: var(--bh-gold-text); }
+.bh-credit-qui { color: var(--bh-muted); font-weight: 700; font-size: .88rem; }
+.bh-credit-carte a { color: var(--bh-teal-soft); overflow-wrap: anywhere; }
+.bh-credit-carte details { margin-top: 4px; font-size: .84rem; color: var(--bh-muted); }
+.bh-credit-carte summary { cursor: pointer; color: var(--bh-teal-soft); font-weight: 700; }
+.bh-credit-carte details ul { margin: 6px 0 0; padding-inline-start: 1.2rem; font: .78rem/1.6 var(--bh-mono); overflow-wrap: anywhere; direction: ltr; text-align: left; }
