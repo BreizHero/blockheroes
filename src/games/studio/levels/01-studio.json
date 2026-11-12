@@ -1,0 +1,6 @@
+{
+  "blocs": ["drapeau", "instrument", "note", "son", "silence", "repeter", "tempo", "transposer", "volume", "accord"],
+  "objectif": {
+    "bac": true
+  }
+}

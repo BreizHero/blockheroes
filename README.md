@@ -51,6 +51,17 @@ et sa licence ; la page `#credits` (lien en bas de chaque page) l'affiche dans l
 `ECHANTILLONS` donne le fichier d'origine ; `tests/credits.test.js` vérifie que chaque échantillon est documenté.
 Les licences qui demandent de citer l'auteur sont acceptées (usage commercial permis) ; pas de licence NC ni floue.
 
+### Le studio libre
+
+`src/games/studio/` : le Studio musique sans objectif. Le joueur compose ce qu'il veut avec tous les blocs utiles à la
+musique : notes, silences, batterie, instruments, répétitions, plusieurs pistes (plusieurs drapeaux verts) et quatre blocs
+propres au studio libre : **vitesse** (lente à très rapide), **décaler les notes** de n demi-tons (12 = une octave, donc
+dièses, bémols et octaves), **volume** (doux, normal, fort) et **jouer en même temps** (accords). Il y a plus de durées
+(¼ à 8 temps) et la limite de notes est plus large. Pas de victoire, d'étoiles ni de progression : après la lecture, un
+message invite à changer le morceau et à le rejouer. Le jeu réutilise le moteur, l'écran et les textes de blocs de
+`musique` (`heriteDe: "musique"`, voir `textesDu` dans `src/platform/i18n.js`) ; son niveau est
+`src/games/studio/levels/01-studio.json` (`"bac": true`).
+
 ### Le studio musique
 
 Le piano, le xylophone et la batterie sont de vrais échantillons (10 petits MP3 dans `src/games/musique/samples/`, 108 Ko

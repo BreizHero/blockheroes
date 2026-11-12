@@ -157,7 +157,11 @@ export default {
       notes: { sol_grave: "sol grave", la_grave: "la grave", si_grave: "si grave", do: "do", re: "ré", mi: "mi", fa: "fa", sol: "sol", la: "la", si: "si", do_aigu: "do aigu" },
       sons: { boum: "boum (grosse caisse)", tchak: "tchak (caisse claire)", tss: "tss (charleston)", clap: "clap" },
       instruments: { piano: "piano", synthe: "synthé", xylophone: "xylophone", basse: "basse" },
-      durees: { "0.5": "½ temps", 1: "1 temps", 2: "2 temps", 4: "4 temps" },
+      tempo: "vitesse %1", tempoAide: "Change la vitesse des notes qui suivent.", tempos: { lent: "lente", normal: "normale", rapide: "rapide", tres_rapide: "très rapide" },
+      transposer: "décaler les notes de %1 demi-tons", transposerAide: "Monte (+) ou descend (−) toutes les notes qui suivent : 12 demi-tons font une octave.",
+      volume: "volume %1", volumeAide: "Change le volume des notes qui suivent.", volumes: { doux: "doux", normal: "normal", fort: "fort" },
+      accord: "jouer en même temps", accordAide: "Les notes et les sons placés dedans démarrent ensemble : c’est un accord.",
+      durees: { "0.25": "¼ temps", "0.5": "½ temps", 1: "1 temps", 2: "2 temps", 3: "3 temps", 4: "4 temps", 8: "8 temps" },
     },
     atelier: {
       officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre à Jim" },
@@ -450,7 +454,7 @@ export default {
         intro: "Chaque bloc joue une note ou un son, l’un après l’autre. Plusieurs blocs « drapeau vert » jouent en même temps, comme les musiciens d’un groupe.",
         canvasLabel: "La partition : une ligne par piste, une couleur par note",
       },
-      code: { quand: "quandDrapeauClique", note: "jouerNote", son: "jouerSon", silence: "silence", instrument: "instrument" },
+      code: { quand: "quandDrapeauClique", note: "jouerNote", son: "jouerSon", silence: "silence", instrument: "instrument", tempo: "vitesse", transposer: "decaler", volume: "volume", accord: "ensemble" },
       messages: {
         model: "Écouter le modèle",
         modelPlaying: "Écoute bien le modèle…",
@@ -474,6 +478,18 @@ export default {
         piste: (i) => `${i}`,
         pasDeSon: "Le son n’est pas disponible sur cet appareil, mais la partition s’affiche.",
       },
+    },
+    studio: {
+      titre: "Studio libre",
+      accroche: "Compose ce que tu veux : toutes les notes, la batterie, les instruments, la vitesse, le volume et les accords sont là.",
+      notions: ["création libre", "séquences", "en parallèle"],
+      page: {
+        eyebrow: "Studio libre · Création",
+        headline: "Compose librement",
+        intro: "Pas de mission ici : assemble les blocs comme tu veux. Plusieurs blocs « drapeau vert » jouent en même temps, et « jouer en même temps » fait des accords.",
+        canvasLabel: "La partition : une ligne par piste, une couleur par note",
+      },
+      messages: { libreJoue: "C’est joué ! Change ton morceau et rejoue-le." },
     },
     atelier: {
       titre: "L’atelier de Jim",
@@ -1086,6 +1102,12 @@ export default {
       "11-le-grand-slalom": {
         titre: "Le grand slalom",
         consigne: "Le trajet a trois lignes droites de longueurs différentes. Écris une fonction avec un paramètre n qui vole de n cases, puis appelle-la avec 4, 2 et 3 (tourne à droite entre les appels).",
+      },
+    },
+    studio: {
+      "01-studio": {
+        titre: "Studio libre",
+        consigne: "À toi de jouer ! Tous les blocs de musique sont là. Essaie la vitesse, le volume, les accords ou décale les notes pour changer de hauteur.",
       },
     },
     musique: {

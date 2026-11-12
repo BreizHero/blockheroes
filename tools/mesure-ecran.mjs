@@ -24,7 +24,8 @@ const base = serveur.resolvedUrls.local[0];
 const proc = spawn("chromium", ["--headless", "--no-sandbox", "--disable-gpu", "--force-prefers-reduced-motion", "--remote-debugging-port=0", `--user-data-dir=${profil}`, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
 const wsUrl = await new Promise((res, rej) => { let s = ""; proc.stderr.on("data", (d) => { s += d; const m = s.match(/DevTools listening on (ws:\/\/\S+)/); if (m) res(m[1]); }); setTimeout(() => rej(new Error("timeout chromium")), 20000); });
 const sock = new WebSocket(wsUrl); await new Promise((r) => sock.addEventListener("open", r, { once: true }));
-let id = 0; const att = new Map(); const ecout = [];
+let id = 0; const att = new Map(); const ecout = []; const erreurs = [];
+ecout.push((m) => { if (m.method === "Runtime.exceptionThrown") erreurs.push(m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text); });
 sock.addEventListener("message", ({ data }) => { const m = JSON.parse(data); if (m.id && att.has(m.id)) { const { resolve, reject } = att.get(m.id); att.delete(m.id); m.error ? reject(new Error(m.error.message)) : resolve(m.result); } else ecout.forEach((f) => f(m)); });
 const env = (method, params = {}, sessionId) => new Promise((resolve, reject) => { att.set(++id, { resolve, reject }); sock.send(JSON.stringify({ id, method, params, sessionId })); });
 const { targetId } = await env("Target.createTarget", { url: "about:blank" });
@@ -57,4 +58,5 @@ for (const jeu of jeux) for (const [w, h] of tailles) {
   if (capture) { const { data } = await page("Page.captureScreenshot", { format: "png" }); fs.writeFileSync(path.join(capture, `${jeu}-${w}x${h}.png`), Buffer.from(data, "base64")); }
 }
 console.log(`\n${total - mal}/${total} tailles sans défaut`);
+if (erreurs.length) console.log(`${erreurs.length} exception(s) JavaScript :`, [...new Set(erreurs)].slice(0, 5));
 sock.close(); proc.kill(); await serveur.close(); process.exit(0);

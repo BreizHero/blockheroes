@@ -184,8 +184,12 @@ export function createSynth() {
       const t0 = ctx.currentTime + 0.08;
       for (const piste of partition.pistes) for (const e of piste.events) {
         const t = t0 + e.t * beat;
+        // volume propre à l'événement (bloc « volume ») : un gain intermédiaire entre l'instrument et la sortie
+        const sortie = bus;
+        if (e.vol && e.vol !== 1) { bus = ctx.createGain(); bus.gain.value = e.vol; bus.connect(sortie); }
         if (e.kind === "son") BATTERIE[e.son]?.(t);
         else INSTRUMENTS[e.instrument]?.(e.midi, t, t + e.dur * beat * 0.92);
+        bus = sortie;
       }
       return t0;
     },

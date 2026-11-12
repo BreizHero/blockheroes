@@ -35,6 +35,10 @@ const generateurs = {
   son: (b) => `${snake(T.code.son)}("${b.getFieldValue("SON")}", ${nombre(b.getFieldValue("DUREE"))})\n`,
   silence: (b) => `${snake(T.code.silence)}(${nombre(b.getFieldValue("DUREE"))})\n`,
   instrument: (b) => `${snake(T.code.instrument)}("${b.getFieldValue("INSTR")}")\n`,
+  tempo: (b) => `${snake(T.code.tempo)}("${b.getFieldValue("TEMPO")}")\n`,
+  transposer: (b) => `${snake(T.code.transposer)}(${nombre(b.getFieldValue("DEMI"))})\n`,
+  volume: (b) => `${snake(T.code.volume)}("${b.getFieldValue("VOL")}")\n`,
+  accord: (b) => `with ${snake(T.code.accord)}():\n${corps(b, "DO")}`,
 };
 
 /**

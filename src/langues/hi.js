@@ -155,7 +155,11 @@ export default {
       notes: { sol_grave: "नीचा G", la_grave: "नीचा A", si_grave: "नीचा B", do: "C", re: "D", mi: "E", fa: "F", sol: "G", la: "A", si: "B", do_aigu: "ऊँचा C" },
       sons: { boum: "बूम (बड़ा ड्रम)", tchak: "चाक (स्नेयर)", tss: "त्स्स (हाई-हैट)", clap: "ताली" },
       instruments: { piano: "पियानो", synthe: "सिंथ", xylophone: "ज़ाइलोफ़ोन", basse: "बेस" },
-      durees: { "0.5": "½ ताल", 1: "1 ताल", 2: "2 ताल", 4: "4 ताल" },
+      tempo: "गति %1", tempoAide: "आगे आने वाले स्वरों की गति बदलता है।", tempos: { lent: "धीमी", normal: "सामान्य", rapide: "तेज़", tres_rapide: "बहुत तेज़" },
+      transposer: "स्वरों को %1 सेमिटोन खिसकाओ", transposerAide: "आगे के सभी स्वरों को ऊपर (+) या नीचे (−) करता है: 12 सेमिटोन एक सप्तक के बराबर होते हैं।",
+      volume: "आवाज़ %1", volumeAide: "आगे आने वाले स्वरों की आवाज़ बदलता है।", volumes: { doux: "धीमी", normal: "सामान्य", fort: "तेज़" },
+      accord: "एक साथ बजाओ", accordAide: "इसके अंदर के स्वर और ध्वनियाँ एक साथ शुरू होती हैं: एक कॉर्ड।",
+      durees: { "0.25": "¼ ताल", "0.5": "½ ताल", 1: "1 ताल", 2: "2 ताल", 3: "3 ताल", 4: "4 ताल", 8: "8 ताल" },
     },
     atelier: {
       officiels: { PROCEDURES_DEFNORETURN_TITLE: "Jim को सिखाओ" },
@@ -448,7 +452,7 @@ export default {
         intro: "हर ब्लॉक एक स्वर या एक आवाज़ बजाता है, एक के बाद एक। कई “हरा झंडा” ब्लॉक एक साथ बजते हैं, जैसे किसी बैंड के संगीतकार।",
         canvasLabel: "धुन का नक्शा: हर ट्रैक की एक लाइन, हर स्वर का एक रंग",
       },
-      code: { quand: "whenFlagClicked", note: "playNote", son: "playSound", silence: "rest", instrument: "setInstrument" },
+      code: { quand: "whenFlagClicked", note: "playNote", son: "playSound", silence: "rest", instrument: "setInstrument", tempo: "gati", transposer: "khiskao", volume: "awaz", accord: "saath" },
       messages: {
         model: "नमूना सुनो",
         modelPlaying: "नमूने को ध्यान से सुनो…",
@@ -472,6 +476,18 @@ export default {
         piste: (i) => `${i}`,
         pasDeSon: "इस डिवाइस पर आवाज़ नहीं चल सकती, लेकिन धुन का नक्शा फिर भी दिखता है।",
       },
+    },
+    studio: {
+      titre: "खुला स्टूडियो",
+      accroche: "जो चाहो बनाओ: सभी स्वर, ड्रम, वाद्य, गति, आवाज़ और कॉर्ड यहाँ हैं।",
+      notions: ["खुली रचना", "क्रम", "एक साथ"],
+      page: {
+        eyebrow: "खुला स्टूडियो · रचना",
+        headline: "अपनी मर्ज़ी से रचो",
+        intro: "यहाँ कोई मिशन नहीं है: ब्लॉक जैसे चाहो जोड़ो। कई “हरा झंडा” ब्लॉक एक साथ बजते हैं, और “एक साथ बजाओ” कॉर्ड बनाता है।",
+        canvasLabel: "संगीत-पट: हर ट्रैक की एक पंक्ति, हर स्वर का एक रंग",
+      },
+      messages: { libreJoue: "बज गया! अपना संगीत बदलो और फिर बजाओ।" },
     },
     atelier: {
       titre: "Jim की वर्कशॉप",
@@ -1075,6 +1091,12 @@ export default {
       "11-le-grand-slalom": {
         titre: "बड़ा स्लैलम",
         consigne: "रास्ते में अलग-अलग लंबाई की तीन सीधी रेखाएँ हैं। पैरामीटर n वाला एक फ़ंक्शन लिखो जो n खाने उड़े, फिर उसे 4, 2 और 3 से बुलाओ (बुलावों के बीच दाएँ मुड़ो)।",
+      },
+    },
+    studio: {
+      "01-studio": {
+        titre: "खुला स्टूडियो",
+        consigne: "अब तुम्हारी बारी! संगीत के सारे ब्लॉक यहाँ हैं। गति, आवाज़, कॉर्ड आज़माओ, या स्वरों को खिसकाकर ऊँचाई बदलो।",
       },
     },
     musique: {

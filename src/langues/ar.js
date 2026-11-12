@@ -164,7 +164,11 @@ export default {
       notes: { sol_grave: "صول منخفضة", la_grave: "لا منخفضة", si_grave: "سي منخفضة", do: "دو", re: "ري", mi: "مي", fa: "فا", sol: "صول", la: "لا", si: "سي", do_aigu: "دو مرتفعة" },
       sons: { boum: "بوم (الطبل الكبير)", tchak: "تشاك (طبل الإيقاع)", tss: "تسس (الصنج)", clap: "تصفيق" },
       instruments: { piano: "بيانو", synthe: "مُركِّب صوتي", xylophone: "إكسيليفون", basse: "باص" },
-      durees: { "0.5": "½ نبضة", 1: "نبضة واحدة", 2: "نبضتان", 4: "4 نبضات" },
+      tempo: "السرعة %1", tempoAide: "يغيّر سرعة النوتات التالية.", tempos: { lent: "بطيئة", normal: "عادية", rapide: "سريعة", tres_rapide: "سريعة جدًا" },
+      transposer: "انقل النوتات بمقدار %1 نصف نغمة", transposerAide: "يرفع (+) أو يخفض (−) كل النوتات التالية: 12 نصف نغمة تساوي أوكتافًا.",
+      volume: "الصوت %1", volumeAide: "يغيّر مستوى صوت النوتات التالية.", volumes: { doux: "خافت", normal: "عادي", fort: "عالٍ" },
+      accord: "العزف في الوقت نفسه", accordAide: "النوتات والأصوات بداخله تبدأ معًا: وتر.",
+      durees: { "0.25": "¼ نبضة", "0.5": "½ نبضة", 1: "نبضة واحدة", 2: "نبضتان", 3: "3 نبضات", 4: "4 نبضات", 8: "8 نبضات" },
     },
     atelier: {
       officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم Jim" },
@@ -457,7 +461,7 @@ export default {
         intro: "كل لبنة تعزف نغمة أو صوتًا، واحدًا بعد الآخر. عدة لبنات «العلم الأخضر» تعزف في الوقت نفسه، مثل الموسيقيين في الفرقة.",
         canvasLabel: "النوتة الموسيقية: صف لكل مسار، ولون لكل نغمة",
       },
-      code: { quand: "whenFlagClicked", note: "playNote", son: "playSound", silence: "rest", instrument: "setInstrument" },
+      code: { quand: "whenFlagClicked", note: "playNote", son: "playSound", silence: "rest", instrument: "setInstrument", tempo: "sorea", transposer: "naql", volume: "sawt", accord: "maan" },
       messages: {
         model: "استمع إلى النموذج",
         modelPlaying: "استمع جيدًا إلى النموذج…",
@@ -481,6 +485,18 @@ export default {
         piste: (i) => `${i}`,
         pasDeSon: "الصوت غير متاح على هذا الجهاز، لكن النوتة الموسيقية ما زالت معروضة.",
       },
+    },
+    studio: {
+      titre: "الاستوديو الحرّ",
+      accroche: "ألّف ما تشاء: كل النوتات والطبول والآلات والسرعة والصوت والأوتار هنا.",
+      notions: ["إبداع حرّ", "تسلسلات", "بالتوازي"],
+      page: {
+        eyebrow: "الاستوديو الحرّ · إبداع",
+        headline: "ألّف بحرّية",
+        intro: "لا توجد مهمة هنا: ركّب الكتل كما تشاء. عدّة كتل «العلم الأخضر» تعزف معًا، و«العزف في الوقت نفسه» يصنع الأوتار.",
+        canvasLabel: "النوتة: سطر لكل مسار، ولون لكل نوتة",
+      },
+      messages: { libreJoue: "تم العزف! غيّر مقطوعتك واعزفها من جديد." },
     },
     atelier: {
       titre: "ورشة Jim",
@@ -1084,6 +1100,12 @@ export default {
       "11-le-grand-slalom": {
         titre: "التعرّج الكبير",
         consigne: "للمسار ثلاثة أجزاء مستقيمة بأطوال مختلفة. اكتب دالة بمعامل n تطير n مربعًا، ثم استدعها بالقيم 4 و2 و3 (انعطف يمينًا بين الاستدعاءات).",
+      },
+    },
+    studio: {
+      "01-studio": {
+        titre: "الاستوديو الحرّ",
+        consigne: "دورك الآن! كل كتل الموسيقى هنا. جرّب السرعة والصوت والأوتار، أو انقل النوتات لتغيير حدّتها.",
       },
     },
     musique: {
