@@ -78,6 +78,7 @@ export default {
     },
     son: { actif: "Ton an", coupe: "Ton aus" },
     versionTest: "Testversion",
+    profils: { joueur: "Spieler", invite: "Gast", nouveau: "+ Neuer Spieler…", prenom: "Name des Spielers?", effacer: "Diesen Spieler löschen", confirmeInvite: () => `Fortschritt des Gasts löschen?`, confirmeSupprimer: (nom) => `Spieler „${nom}“ und seinen Fortschritt löschen?` },
     ecouter: "Vorlage anhören",
     sonCode: { note: "playNote", bruitage: "playSound" },
   },

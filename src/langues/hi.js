@@ -78,6 +78,7 @@ export default {
     },
     son: { actif: "आवाज़ चालू", coupe: "आवाज़ बंद" },
     versionTest: "टेस्ट संस्करण",
+    profils: { joueur: "खिलाड़ी", invite: "मेहमान", nouveau: "+ नया खिलाड़ी…", prenom: "खिलाड़ी का नाम?", effacer: "इस खिलाड़ी को मिटाएँ", confirmeInvite: () => `मेहमान की प्रगति मिटाएँ?`, confirmeSupprimer: (nom) => `खिलाड़ी “${nom}” और उसकी प्रगति मिटाएँ?` },
     ecouter: "नमूना सुनो",
     sonCode: { note: "playNote", bruitage: "playSound" },
   },

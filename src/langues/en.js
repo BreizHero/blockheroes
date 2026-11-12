@@ -78,6 +78,7 @@ export default {
     },
     son: { actif: "Sound on", coupe: "Sound off" },
     versionTest: "Test version",
+    profils: { joueur: "Player", invite: "Guest", nouveau: "+ New player…", prenom: "Player’s name?", effacer: "Erase this player", confirmeInvite: () => `Erase the guest’s progress?`, confirmeSupprimer: (nom) => `Delete player “${nom}” and their progress?` },
     ecouter: "Listen to the model",
     sonCode: { note: "playNote", bruitage: "playSound" },
   },

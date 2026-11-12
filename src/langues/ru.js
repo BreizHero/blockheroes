@@ -88,6 +88,7 @@ export default {
     },
     son: { actif: "Звук включён", coupe: "Звук выключен" },
     versionTest: "Тестовая версия",
+    profils: { joueur: "Игрок", invite: "Гость", nouveau: "+ Новый игрок…", prenom: "Имя игрока?", effacer: "Удалить этого игрока", confirmeInvite: () => `Стереть прогресс гостя?`, confirmeSupprimer: (nom) => `Удалить игрока «${nom}» и его прогресс?` },
     ecouter: "Послушать образец",
     sonCode: { note: "playNote", bruitage: "playSound" },
   },

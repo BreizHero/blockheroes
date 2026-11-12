@@ -12,6 +12,7 @@ import { decoder, niveauPartage } from "./platform/partage.js";
 import { LANGUES, getLang, setLang, appliquerALaPage, texteParcours, textesDu } from "./platform/i18n.js";
 import { messages } from "./platform/ui/messages.js";
 import { audio } from "./platform/audio.js";
+import { joueurs } from "./platform/storage.js";
 
 const root = document.getElementById("app");
 const choixLangue = document.getElementById("langue");
@@ -74,6 +75,42 @@ function route({ garderNiveau = false } = {}) {
   window.scrollTo(0, 0);
 }
 
+/** Choix du joueur : plusieurs élèves partagent l'ordinateur, chacun garde sa progression (voir storage.js). */
+function afficherJoueurs(M) {
+  const P = M.profils;
+  const choix = document.createElement("select");
+  choix.className = "joueur";
+  choix.setAttribute("aria-label", P.joueur);
+  choix.title = P.joueur;
+  const option = (valeur, texte, choisie) => { const o = document.createElement("option"); o.value = valeur; o.textContent = texte; o.selected = choisie; choix.append(o); };
+  const actif = joueurs.actif();
+  option("", P.invite, actif === "");
+  for (const j of joueurs.liste()) option(j.id, j.nom, j.id === actif);
+  option("+", P.nouveau, false);
+  choix.addEventListener("change", () => {
+    if (choix.value === "+") {
+      const id = joueurs.creer(prompt(P.prenom) ?? "");
+      if (id) joueurs.choisir(id);
+    } else {
+      joueurs.choisir(choix.value);
+    }
+    afficherLangues();
+    route();
+  });
+  const effacer = document.createElement("button");
+  effacer.type = "button"; effacer.className = "icone";
+  effacer.title = effacer.ariaLabel = P.effacer;
+  effacer.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  effacer.addEventListener("click", () => {
+    const id = joueurs.actif();
+    if (!confirm(id ? P.confirmeSupprimer(joueurs.nomDe(id)) : P.confirmeInvite())) return;
+    if (id) joueurs.supprimer(id); else joueurs.effacer("");
+    afficherLangues();
+    route();
+  });
+  choixLangue.append(choix, effacer);
+}
+
 function afficherLangues() {
   const M = messages();
   appliquerALaPage();
@@ -102,6 +139,7 @@ function afficherLangues() {
   son.addEventListener("click", () => { audio.regler(!audio.muet); majSon(); });
   majSon();
   choixLangue.append(son);
+  afficherJoueurs(M);
   const choix = document.createElement("select");
   choix.setAttribute("aria-label", M.language);
   for (const [code, nom] of Object.entries(LANGUES)) {

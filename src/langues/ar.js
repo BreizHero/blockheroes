@@ -87,6 +87,7 @@ export default {
     },
     son: { actif: "الصوت مفعّل", coupe: "الصوت مكتوم" },
     versionTest: "نسخة تجريبية",
+    profils: { joueur: "اللاعب", invite: "ضيف", nouveau: "+ لاعب جديد…", prenom: "اسم اللاعب؟", effacer: "حذف هذا اللاعب", confirmeInvite: () => `مسح تقدّم الضيف؟`, confirmeSupprimer: (nom) => `حذف اللاعب «${nom}» وتقدّمه؟` },
     ecouter: "استمع إلى النموذج",
     sonCode: { note: "playNote", bruitage: "playSound" },
   },

@@ -21,7 +21,8 @@ body {
 .lang button:hover { color: #e9f6ff; border-color: rgba(18, 243, 255, .45); }
 .lang button[aria-pressed="true"] { color: #04111f; background: linear-gradient(90deg, #12f3ff, #ffd85a); border-color: transparent; }
 .lang button:focus-visible { outline: 3px solid #ffd85a; outline-offset: 2px; }
-.lang button.son { display: inline-flex; align-items: center; padding: 6px 9px; }
+.lang button.son, .lang button.icone { display: inline-flex; align-items: center; padding: 6px 9px; }
+.lang select.joueur { max-width: 11rem; }
 .lang button.son[aria-pressed="false"] { color: #ff9d9d; }
 .lang { align-items: center; }
 .lang button.retour { margin-inline-end: auto; }

@@ -80,6 +80,7 @@ export default {
     },
     son: { actif: "Son activé", coupe: "Son coupé" },
     versionTest: "Version de test",
+    profils: { joueur: "Joueur", invite: "Invité", nouveau: "+ Nouveau joueur…", prenom: "Prénom du joueur ?", effacer: "Effacer ce joueur", confirmeInvite: () => `Effacer la progression de l’invité ?`, confirmeSupprimer: (nom) => `Supprimer le joueur « ${nom} » et sa progression ?` },
     ecouter: "Écouter le modèle",
     sonCode: { note: "jouerNote", bruitage: "jouerBruitage" },
   },
