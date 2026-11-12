@@ -1534,6 +1534,5 @@ export default {
   },
   // liens extérieurs de l'accueil
   liens: {
-    "music-lab": { titre: "Music Lab (Code.org)", accroche: "Pour aller plus loin en musique : le studio de Code.org, avec des morceaux d’artistes. S’ouvre sur leur site, connexion internet nécessaire.", bouton: "Ouvrir" },
   },
 };

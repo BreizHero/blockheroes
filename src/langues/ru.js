@@ -1533,6 +1533,5 @@ export default {
   },
   // liens extérieurs de l'accueil
   liens: {
-    "music-lab": { titre: "Music Lab (Code.org)", accroche: "Чтобы продолжить с музыкой: студия Code.org с треками настоящих музыкантов. Открывается на их сайте, нужен интернет.", bouton: "Открыть" },
   },
 };

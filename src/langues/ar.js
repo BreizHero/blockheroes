@@ -1532,6 +1532,5 @@ export default {
   },
   // liens extérieurs de l'accueil
   liens: {
-    "music-lab": { titre: "Music Lab (Code.org)", accroche: "لتتعمّق أكثر في الموسيقى: استوديو Code.org، مع مقاطع لفنانين حقيقيين. يُفتح على موقعهم، ويحتاج إلى اتصال بالإنترنت.", bouton: "افتح" },
   },
 };

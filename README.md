@@ -42,10 +42,7 @@ Ils partagent le dessin `src/platform/grid-renderer.js` : chaque jeu ne fournit 
 Deux réglages de niveau utiles : `"cibles": "sv*"` (les caractères de la carte qui sont des objectifs dans ce niveau) et
 `"parametres": { "code": 7 }` (valeurs lues par les règles du jeu, par exemple le code d'un coffre).
 
-L'accueil propose aussi un lien vers [Music Lab](https://code.org/music) de Code.org (sur leur site, internet nécessaire).
-Music Lab ne peut pas être intégré dans BlockHeroes : ses sons (morceaux d'artistes) sont des contenus propriétaires
-de Code.org, que leur licence interdit d'utiliser ailleurs que sur leur site. Les liens extérieurs se règlent dans
-`LIENS` (`src/games/index.js`).
+Les liens vers des activités extérieures (cartes affichées après les jeux sur l'accueil) se règlent dans `LIENS` (`src/games/index.js`) ; il est vide pour l'instant.
 
 ### Le studio musique
 
@@ -254,7 +251,7 @@ tient dans un seul fichier**, `src/langues/<code>.js`, avec toujours la même st
 | `jeux.<jeu>` | titre, blocs, code affiché et messages d'un jeu |
 | `niveaux.<jeu>.<niveau>` | titre et consigne de chaque niveau |
 | `parcours.<parcours>` | titre et description de chaque parcours |
-| `liens` | cartes de liens de l'accueil (Music Lab) |
+| `liens` | cartes de liens de l'accueil (aucune pour l'instant) |
 
 Les menus de Blockly (clic droit…) viennent des traductions officielles de Blockly (`BLOCKLY_MSG` dans
 `src/platform/mount-game.js` et `src/games/musique/mount.js`).

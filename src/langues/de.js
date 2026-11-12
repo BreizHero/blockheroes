@@ -1523,6 +1523,5 @@ export default {
   },
   // liens extérieurs de l'accueil
   liens: {
-    "music-lab": { titre: "Music Lab (Code.org)", accroche: "Um mit Musik weiterzumachen: das Studio von Code.org, mit Stücken von echten Künstlern. Öffnet sich auf deren Website, Internetverbindung nötig.", bouton: "Öffnen" },
   },
 };

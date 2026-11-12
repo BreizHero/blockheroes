@@ -1523,6 +1523,5 @@ export default {
   },
   // liens extérieurs de l'accueil
   liens: {
-    "music-lab": { titre: "Music Lab (Code.org)", accroche: "संगीत में और आगे जाने के लिए: Code.org का स्टूडियो, असली कलाकारों के ट्रैक के साथ। उनकी वेबसाइट पर खुलता है, इंटरनेट कनेक्शन चाहिए।", bouton: "खोलो" },
   },
 };
