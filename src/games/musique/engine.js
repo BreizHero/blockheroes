@@ -11,6 +11,8 @@ export const INSTRUMENTS = ["piano", "synthe", "xylophone", "basse"];
 export const DUREES = ["0.5", "1", "2", "4"];
 // studio libre : plus de durées, de vitesses, de volumes, et le décalage des notes en demi-tons (12 = une octave)
 export const SONS_LIBRES = [...SONS, "triangle", "cloche"]; // + triangle et cloche à vache
+// bruitages du studio libre (animaux et nature) : fichiers « effet-<nom>.mp3 » de src/games/musique/samples
+export const EFFETS = ["chat", "chien", "coq", "mouton", "cheval", "cochon", "oiseau", "grenouille", "loup", "pluie", "vent", "vagues", "orage", "feu", "ruisseau", "pet"];
 export const INSTRUMENTS_LIBRES = [...INSTRUMENTS, "guitare"];
 export const DUREES_LIBRES = ["0.25", "0.5", "1", "2", "3", "4", "8"];
 export const TEMPOS = { lent: 1.5, normal: 1, rapide: 0.75, tres_rapide: 0.5 }; // facteur appliqué aux durées
@@ -76,6 +78,8 @@ export function compile(pistes, libre = false, fonctions = {}) {
         switch (n.type) {
           case "note": place({ kind: "note", son: n.note, midi: NOTES[n.note] + decalage, instrument }); break;
           case "son": place({ kind: "son", son: n.son, instrument: "batterie" }); break;
+          // bruitage : joué plus aigu ou plus grave si les notes sont décalées (le chat devient une souris…)
+          case "effet": place({ kind: "son", son: n.effet, instrument: "effets", ...(decalage ? { demi: decalage } : {}) }); break;
           case "silence": if (!accord) t += dur; break;
           case "instrument": instrument = n.instrument; break;
           case "tempo": facteur = TEMPOS[n.tempo] ?? 1; break;

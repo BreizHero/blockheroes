@@ -17,7 +17,7 @@ import { gameTemplate, collectRefs, STAR } from "../../platform/ui/template.js";
 import { messages } from "../../platform/ui/messages.js";
 import { brancherParcours } from "../../platform/parcours.js";
 import { getLang, direction, texteNiveau, textesDu } from "../../platform/i18n.js";
-import { SONS, SONS_LIBRES, INSTRUMENTS, INSTRUMENTS_LIBRES, DUREES, DUREES_LIBRES, TEMPOS, VOLUMES, DEMI_TONS, compile, check, modele } from "./engine.js";
+import { SONS, SONS_LIBRES, EFFETS, INSTRUMENTS, INSTRUMENTS_LIBRES, DUREES, DUREES_LIBRES, TEMPOS, VOLUMES, DEMI_TONS, compile, check, modele } from "./engine.js";
 import { programToPython } from "../../platform/python.js";
 import { createRenderer } from "./renderer.js";
 import { createSynth } from "./audio.js";
@@ -39,6 +39,7 @@ function definitions(v, libre = false) {
     { type: "silence", message0: v.silence, args0: [duree], ...stmt, style: "sound_blocks", tooltip: v.silenceAide },
     { type: "instrument", message0: v.instrument, args0: [{ type: "field_dropdown", name: "INSTR", options: liste(v.instruments, libre ? INSTRUMENTS_LIBRES : INSTRUMENTS) }], ...stmt, style: "motion_blocks", tooltip: v.instrumentAide },
     // studio libre
+    { type: "effet", message0: v.effet, args0: [{ type: "field_dropdown", name: "EFFET", options: liste(v.effets, EFFETS) }, duree], ...stmt, style: "list_blocks", tooltip: v.effetAide },
     { type: "tempo", message0: v.tempo, args0: [{ type: "field_dropdown", name: "TEMPO", options: liste(v.tempos, Object.keys(TEMPOS)).sort((a, b) => (a[1] === "normal" ? -1 : b[1] === "normal" ? 1 : 0)) }], ...stmt, style: "control_blocks", tooltip: v.tempoAide },
     { type: "transposer", message0: v.transposer, args0: [{ type: "field_dropdown", name: "DEMI", options: DEMI_TONS.map((d) => [Number(d) > 0 ? `+${d}` : d, d]).sort((a, b) => (a[1] === "0" ? -1 : b[1] === "0" ? 1 : 0)) }], ...stmt, style: "sound_blocks", tooltip: v.transposerAide },
     { type: "volume", message0: v.volume, args0: [{ type: "field_dropdown", name: "VOL", options: liste(v.volumes, Object.keys(VOLUMES)).sort((a, b) => (a[1] === "normal" ? -1 : b[1] === "normal" ? 1 : 0)) }], ...stmt, style: "looks_blocks", tooltip: v.volumeAide },
@@ -56,6 +57,7 @@ function toProgram(first) {
       case "silence": n.duree = b.getFieldValue("DUREE"); break;
       case "instrument": n.instrument = b.getFieldValue("INSTR"); break;
       case "repeter": n.n = Number(b.getFieldValue("N")); n.body = toProgram(b.getInputTargetBlock("DO")); break;
+      case "effet": n.effet = b.getFieldValue("EFFET"); n.duree = b.getFieldValue("DUREE"); break;
       case "tempo": n.tempo = b.getFieldValue("TEMPO"); break;
       case "transposer": n.demi = b.getFieldValue("DEMI"); break;
       case "volume": n.volume = b.getFieldValue("VOL"); break;
@@ -77,6 +79,7 @@ function toJs(pistes, T) {
       case "son": return `${pad}${c.son}("${n.son}", ${nb(n.duree)});\n`;
       case "silence": return `${pad}${c.silence}(${nb(n.duree)});\n`;
       case "instrument": return `${pad}${c.instrument}("${n.instrument}");\n`;
+      case "effet": return `${pad}${c.effet}("${n.effet}", ${nb(n.duree)});\n`;
       case "tempo": return `${pad}${c.tempo}("${n.tempo}");\n`;
       case "transposer": return `${pad}${c.transposer}(${Number(n.demi)});\n`;
       case "volume": return `${pad}${c.volume}("${n.volume}");\n`;

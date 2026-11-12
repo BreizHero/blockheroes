@@ -18,7 +18,7 @@ const js = (arg.find((a) => a.startsWith("--js=")) ?? "").slice(5); // code exé
 const niveau = (arg.find((a) => a.startsWith("--niveau=")) ?? "").slice(9);
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 const profil = fs.mkdtempSync(path.join(os.tmpdir(), "bh-mesure-"));
-const serveur = await createServer({ root: RACINE, logLevel: "error", server: { host: "127.0.0.1", port: 0 } });
+const serveur = await createServer({ root: RACINE, configFile: false, base: "./", logLevel: "error", server: { host: "127.0.0.1", port: 0, watch: null } }); // ni fichier de config ni surveillance de fichiers (inutiles ici ; la limite inotify du système peut être saturée)
 await serveur.listen();
 const base = serveur.resolvedUrls.local[0];
 const proc = spawn("chromium", ["--headless", "--no-sandbox", "--disable-gpu", "--force-prefers-reduced-motion", "--remote-debugging-port=0", `--user-data-dir=${profil}`, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });

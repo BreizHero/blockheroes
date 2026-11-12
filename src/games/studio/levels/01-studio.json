@@ -1,5 +1,5 @@
 {
-  "blocs": ["drapeau", "instrument", "note", "son", "silence", "repeter", "tempo", "transposer", "volume", "accord", "procedures_defnoreturn", "procedures_callnoreturn"],
+  "blocs": ["drapeau", "instrument", "note", "son", "silence", "effet", "repeter", "tempo", "transposer", "volume", "accord", "procedures_defnoreturn", "procedures_callnoreturn"],
   "objectif": {
     "bac": true
   }

@@ -17,9 +17,16 @@ test("chaque échantillon du studio musique est documenté, et chaque source doc
   // chaque échantillon est aussi rattaché à une des sources de la page « Crédits »
   const rattaches = CREDITS.flatMap((c) => Object.keys(c.fichiers ?? {})).sort();
   assert.deepEqual(rattaches, fichiers);
-  for (const source of Object.values(ECHANTILLONS)) assert.match(source, /\.wav$/);
+  for (const [fichier, source] of Object.entries(ECHANTILLONS)) {
+    if (fichier.startsWith("effet-")) {
+      // bruitages (Wikimedia Commons) : « titre — auteur — licence — page » ; la licence autorise l'usage commercial
+      assert.match(source, / — (CC0|Public domain|CC BY (2\.5|3\.0|4\.0)) — https:\/\/commons\.wikimedia\.org\/wiki\/File:/, fichier);
+    } else {
+      assert.match(source, /\.wav$/, fichier);
+    }
+  }
   const taille = fichiers.reduce((n, f) => n + fs.statSync(path.join(dossier, f)).size, 0);
-  assert.ok(taille < 400 * 1024, `échantillons trop lourds : ${taille} octets`);
+  assert.ok(taille < 600 * 1024, `échantillons trop lourds : ${taille} octets`);
 });
 
 test("chaque contenu tiers a un auteur, une licence, un lien https et un texte d'usage dans les 6 langues", () => {

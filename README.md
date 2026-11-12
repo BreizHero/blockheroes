@@ -57,15 +57,16 @@ Les licences qui demandent de citer l'auteur sont acceptées (usage commercial p
 musique : notes, silences, batterie, instruments, répétitions, plusieurs pistes (plusieurs drapeaux verts) et quatre blocs
 propres au studio libre : **vitesse** (lente à très rapide), **décaler les notes** de n demi-tons (12 = une octave, donc
 dièses, bémols et octaves), **volume** (doux, normal, fort) et **jouer en même temps** (accords). Il y a plus de durées
-(¼ à 8 temps), la guitare, le triangle et la cloche à vache, des **fonctions** (blocs officiels « créer le motif » et son appel : on définit un refrain une fois et on le rejoue) et une limite de notes plus large. Pas de victoire, d'étoiles ni de progression : après la lecture, un
+(¼ à 8 temps), la guitare, le triangle et la cloche à vache, des **bruitages** d'animaux et de la nature (16 sons : chat, chien, coq, mouton, cheval, cochon, oiseau, grenouilles, loup, pluie, vent, mer, orage, feu, ruisseau et un pet ; ils suivent le décalage des notes, donc un chat peut devenir une souris), des **fonctions** (blocs officiels « créer le motif » et son appel : on définit un refrain une fois et on le rejoue) et une limite de notes plus large. Pas de victoire, d'étoiles ni de progression : après la lecture, un
 message invite à changer le morceau et à le rejouer. Le jeu réutilise le moteur, l'écran et les textes de blocs de
 `musique` (`heriteDe: "musique"`, voir `textesDu` dans `src/platform/i18n.js`) ; son niveau est
 `src/games/studio/levels/01-studio.json` (`"bac": true`).
 
 ### Le studio musique
 
-Le piano, le xylophone et la batterie sont de vrais échantillons (15 petits MP3 dans `src/games/musique/samples/`, 176 Ko
-en tout, extraits de la VCSL et d'Emilyguitar de Karoryfer, licence CC0) ; le synthé et la basse sont fabriqués par le navigateur (Web Audio,
+Le piano, le xylophone et la batterie sont de vrais échantillons (31 petits MP3 dans `src/games/musique/samples/`, 360 Ko
+en tout : instruments extraits de la VCSL et d'Emilyguitar de Karoryfer, licence CC0 ; bruitages de Wikimedia Commons, CC0, domaine
+public ou CC BY, avec l'auteur cité sur la page Crédits) ; le synthé et la basse sont fabriqués par le navigateur (Web Audio,
 `src/games/musique/audio.js`). Tant qu'un échantillon n'est pas chargé, l'instrument est joué par le synthé, donc le
 studio marche toujours, hors ligne comme en ligne. Les échantillons sont des fichiers `<instrument>-<note><octave>.mp3`
 (joués à la bonne hauteur par changement de vitesse de lecture) ou `<son>.mp3` (batterie). Chaque bloc « quand le drapeau vert est cliqué » est une piste ;

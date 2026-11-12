@@ -5,7 +5,8 @@ const COULEURS = {
   do: "#ff6b6b", re: "#ff9f43", mi: "#ffd23f", fa: "#5fd97a", sol: "#2dd4bf", la: "#4cc9f0", si: "#a78bfa", do_aigu: "#ff8fd8",
   sol_grave: "#1fa391", la_grave: "#3a9cc0", si_grave: "#8467d6",
 };
-const BATTERIE = { boum: "#f472b6", tchak: "#fde68a", tss: "#7af3f1", clap: "#fb923c" };
+const BATTERIE = { boum: "#f472b6", tchak: "#fde68a", tss: "#7af3f1", clap: "#fb923c", triangle: "#e5e7eb", cloche: "#fbbf24" };
+const EFFET = "#86efac"; // bruitages (animaux, nature) du studio libre
 const MIN_MIDI = NOTES.sol_grave;
 const MAX_MIDI = NOTES.do_aigu;
 
@@ -66,7 +67,7 @@ export function createRenderer(canvas, { dpr = 2, compact = false } = {}) {
         const w = Math.max(4, e.dur * pas - 3);
         let h, yy, couleur;
         if (e.kind === "son") {
-          couleur = BATTERIE[e.son] ?? "#fff"; h = haut * 0.34; yy = y + haut - h - 6;
+          couleur = BATTERIE[e.son] ?? (e.instrument === "effets" ? EFFET : "#fff"); h = haut * 0.34; yy = y + haut - h - 6;
         } else {
           couleur = COULEURS[e.son] ?? "#fff"; h = Math.max(8, haut * 0.2);
           const k = (e.midi - MIN_MIDI) / (MAX_MIDI - MIN_MIDI);

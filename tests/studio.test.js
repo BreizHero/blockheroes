@@ -3,7 +3,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { compile, check, parseLevel, SONS_LIBRES, INSTRUMENTS_LIBRES } from "../src/games/musique/engine.js";
+import { compile, check, parseLevel, SONS_LIBRES, INSTRUMENTS_LIBRES, EFFETS } from "../src/games/musique/engine.js";
+import { PAQUETS } from "../src/langues/index.js";
 import { SOLUTIONS, FONCTIONS } from "./solutions/studio.js";
 
 const studio = { levels: [parseLevel(JSON.parse(fs.readFileSync(new URL("../src/games/studio/levels/01-studio.json", import.meta.url), "utf8")), "01-studio")] };
@@ -15,7 +16,7 @@ test("studio : un seul niveau libre, tous les blocs utiles à la musique", () =>
   assert.equal(studio.levels.length, 1);
   const lv = studio.levels[0];
   assert.ok(lv.bac && lv.libre);
-  for (const bloc of ["drapeau", "note", "son", "silence", "instrument", "repeter", "tempo", "transposer", "volume", "accord", "procedures_defnoreturn", "procedures_callnoreturn"]) {
+  for (const bloc of ["drapeau", "note", "son", "silence", "instrument", "repeter", "tempo", "transposer", "volume", "accord", "procedures_defnoreturn", "procedures_callnoreturn", "effet"]) {
     assert.ok(lv.tools.includes(bloc), `bloc ${bloc} absent`);
   }
 });
@@ -91,4 +92,19 @@ test("studio : la guitare, le triangle et la cloche à vache sont proposés", ()
   assert.ok(SONS_LIBRES.includes("triangle") && SONS_LIBRES.includes("cloche"));
   const e = events([{ type: "instrument", instrument: "guitare" }, N("sol"), S("triangle"), S("cloche")]);
   assert.deepEqual(e.map((x) => [x.kind, x.son, x.instrument]), [["note", "sol", "guitare"], ["son", "triangle", "batterie"], ["son", "cloche", "batterie"]]);
+});
+
+test("studio : les bruitages (animaux, nature) sont des sons qui durent le temps demandé, décalables en hauteur", () => {
+  const e = events([{ type: "effet", effet: "chat", duree: "2" }, { type: "transposer", demi: "-12" }, { type: "effet", effet: "pet", duree: "1" }]);
+  assert.deepEqual(e.map((x) => [x.kind, x.son, x.instrument, x.t, x.dur, x.demi]), [["son", "chat", "effets", 0, 2, undefined], ["son", "pet", "effets", 2, 1, -12]]);
+});
+
+test("studio : chaque bruitage a un fichier sonore et un nom dans les 6 langues", () => {
+  const dossier = new URL("../src/games/musique/samples/", import.meta.url);
+  for (const nom of EFFETS) {
+    assert.ok(fs.existsSync(new URL(`effet-${nom}.mp3`, dossier)), `fichier effet-${nom}.mp3 manquant`);
+    for (const [code, paquet] of Object.entries(PAQUETS)) assert.ok(paquet.blocs.musique.effets[nom], `${code} : nom de « ${nom} » manquant`);
+  }
+  const fichiers = fs.readdirSync(dossier).filter((f) => f.startsWith("effet-")).map((f) => f.slice(6, -4)).sort();
+  assert.deepEqual(fichiers, [...EFFETS].sort(), "un fichier effet-*.mp3 n'est pas dans EFFETS (ou l'inverse)");
 });
