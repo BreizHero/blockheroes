@@ -67,6 +67,8 @@ function route({ garderNiveau = false } = {}) {
       : mountHome(root, GAMES, undefined, { liens: LIENS, parcours: PARCOURS, creer: "#creer" });
     document.title = game ? `${textesDu(game).titre} · BlockHeroes` : "BlockHeroes";
   }
+  // page de jeu : toute l'interface tient dans la fenêtre, sans défilement (voir page.css)
+  document.body.classList.toggle("jeu", !!root.querySelector(".bh-mission"));
   // Accessible depuis la console du navigateur (ex. blockheroes.loadLevel(3)) pour tester ou démontrer.
   window.blockheroes = current;
   window.scrollTo(0, 0);
