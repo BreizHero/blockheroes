@@ -10,6 +10,8 @@ export const SONS = ["boum", "tchak", "tss", "clap"];
 export const INSTRUMENTS = ["piano", "synthe", "xylophone", "basse"];
 export const DUREES = ["0.5", "1", "2", "4"];
 // studio libre : plus de durées, de vitesses, de volumes, et le décalage des notes en demi-tons (12 = une octave)
+export const SONS_LIBRES = [...SONS, "triangle", "cloche"]; // + triangle et cloche à vache
+export const INSTRUMENTS_LIBRES = [...INSTRUMENTS, "guitare"];
 export const DUREES_LIBRES = ["0.25", "0.5", "1", "2", "3", "4", "8"];
 export const TEMPOS = { lent: 1.5, normal: 1, rapide: 0.75, tres_rapide: 0.5 }; // facteur appliqué aux durées
 export const VOLUMES = { doux: 0.5, normal: 1, fort: 1.5 };
@@ -46,9 +48,10 @@ function lireJeton(jeton) {
 /**
  * Programme -> partition.
  * pistes : une liste de programmes (un par bloc « quand le drapeau vert est cliqué »), joués en même temps.
+ * fonctions : { nom : programme } des blocs « créer le motif » (studio libre), appelées par « procedures_callnoreturn ».
  * Chaque événement : { t, dur, kind: "note" | "son", son, midi?, instrument, id }
  */
-export function compile(pistes, libre = false) {
+export function compile(pistes, libre = false, fonctions = {}) {
   const max = libre ? MAX_EVENEMENTS_LIBRE : MAX_EVENEMENTS;
   let total = 0;
   const out = pistes.map((programme) => {
@@ -58,6 +61,7 @@ export function compile(pistes, libre = false) {
     let facteur = 1; // vitesse : multiplie les durées
     let decalage = 0; // demi-tons ajoutés aux notes
     let volume = 1;
+    let profondeur = 0; // appels de fonctions imbriqués (une fonction peut s'appeler elle-même : on s'arrête)
     // `accord` : dans « jouer en même temps », les notes et sons démarrent tous à l'instant `t0`
     const run = (nodes, accord = null) => {
       for (const n of nodes) {
@@ -84,6 +88,9 @@ export function compile(pistes, libre = false) {
             break;
           }
           case "repeter": for (let i = 0; i < n.n; i++) run(n.body ?? [], accord); break;
+          case "procedures_callnoreturn":
+            if (profondeur < 12) { profondeur++; run(fonctions[n.name] ?? [], accord); profondeur--; }
+            break;
         }
       }
     };

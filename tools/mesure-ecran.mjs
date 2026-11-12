@@ -44,7 +44,7 @@ for (const jeu of jeux) for (const [w, h] of tailles) {
   await page("Page.navigate", { url: `${base}index.html?lang=fr#${jeu}` });
   await pause(1800);
   if (niveau) { await evaluer(`window.blockheroes?.loadLevel(${Number(niveau)})`); await pause(500); }
-  if (js) { await evaluer(js); await pause(900); }
+  if (js) { const r = await evaluer(js); if (r !== undefined) console.log("  →", String(r).slice(0, 400)); await pause(900); }
   const m = await evaluer(MESURE);
   total++;
   const defauts = [];

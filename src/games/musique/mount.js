@@ -1,6 +1,7 @@
 // Écran du studio musique. Même interface que les autres jeux (gabarit, thème, langues, sauvegarde),
 // mais la scène est une frise de pistes et l'exécution joue la musique au lieu de déplacer un héros.
 import * as Blockly from "blockly/core";
+import "blockly/blocks"; // blocs officiels : les fonctions (procédures) du studio libre
 import * as Fr from "blockly/msg/fr";
 import * as En from "blockly/msg/en";
 import * as De from "blockly/msg/de";
@@ -16,7 +17,7 @@ import { gameTemplate, collectRefs, STAR } from "../../platform/ui/template.js";
 import { messages } from "../../platform/ui/messages.js";
 import { brancherParcours } from "../../platform/parcours.js";
 import { getLang, direction, texteNiveau, textesDu } from "../../platform/i18n.js";
-import { SONS, INSTRUMENTS, DUREES, DUREES_LIBRES, TEMPOS, VOLUMES, DEMI_TONS, compile, check, modele } from "./engine.js";
+import { SONS, SONS_LIBRES, INSTRUMENTS, INSTRUMENTS_LIBRES, DUREES, DUREES_LIBRES, TEMPOS, VOLUMES, DEMI_TONS, compile, check, modele } from "./engine.js";
 import { programToPython } from "../../platform/python.js";
 import { createRenderer } from "./renderer.js";
 import { createSynth } from "./audio.js";
@@ -34,9 +35,9 @@ function definitions(v, libre = false) {
   duree.options.unshift(...duree.options.splice(duree.options.findIndex(([, k]) => k === "1"), 1)); // « 1 temps » en premier : valeur par défaut
   return [
     { type: "note", message0: v.note, args0: [{ type: "field_dropdown", name: "NOTE", options: liste(v.notes, ["do", "re", "mi", "fa", "sol", "la", "si", "do_aigu", "sol_grave", "la_grave", "si_grave"]) }, duree], ...stmt, style: "sound_blocks", tooltip: v.noteAide },
-    { type: "son", message0: v.son, args0: [{ type: "field_dropdown", name: "SON", options: liste(v.sons, SONS) }, duree], ...stmt, style: "looks_blocks", tooltip: v.sonAide },
+    { type: "son", message0: v.son, args0: [{ type: "field_dropdown", name: "SON", options: liste(v.sons, libre ? SONS_LIBRES : SONS) }, duree], ...stmt, style: "looks_blocks", tooltip: v.sonAide },
     { type: "silence", message0: v.silence, args0: [duree], ...stmt, style: "sound_blocks", tooltip: v.silenceAide },
-    { type: "instrument", message0: v.instrument, args0: [{ type: "field_dropdown", name: "INSTR", options: liste(v.instruments, INSTRUMENTS) }], ...stmt, style: "motion_blocks", tooltip: v.instrumentAide },
+    { type: "instrument", message0: v.instrument, args0: [{ type: "field_dropdown", name: "INSTR", options: liste(v.instruments, libre ? INSTRUMENTS_LIBRES : INSTRUMENTS) }], ...stmt, style: "motion_blocks", tooltip: v.instrumentAide },
     // studio libre
     { type: "tempo", message0: v.tempo, args0: [{ type: "field_dropdown", name: "TEMPO", options: liste(v.tempos, Object.keys(TEMPOS)).sort((a, b) => (a[1] === "normal" ? -1 : b[1] === "normal" ? 1 : 0)) }], ...stmt, style: "control_blocks", tooltip: v.tempoAide },
     { type: "transposer", message0: v.transposer, args0: [{ type: "field_dropdown", name: "DEMI", options: DEMI_TONS.map((d) => [Number(d) > 0 ? `+${d}` : d, d]).sort((a, b) => (a[1] === "0" ? -1 : b[1] === "0" ? 1 : 0)) }], ...stmt, style: "sound_blocks", tooltip: v.transposerAide },
@@ -59,6 +60,7 @@ function toProgram(first) {
       case "transposer": n.demi = b.getFieldValue("DEMI"); break;
       case "volume": n.volume = b.getFieldValue("VOL"); break;
       case "accord": n.body = toProgram(b.getInputTargetBlock("DO")); break;
+      case "procedures_callnoreturn": n.name = b.getFieldValue("NAME"); break;
     }
     out.push(n);
   }
@@ -93,6 +95,7 @@ export function mountMusique(root, game, options = {}) {
   const T = textesDu(game);
   const say = T.messages;
   Blockly.setLocale(BLOCKLY_MSG[getLang()] ?? En);
+  Object.assign(Blockly.Msg, T.blocks.officiels); // vocabulaire du studio sur les blocs officiels (après la langue)
 
   root.classList.add("blockheroes", "bh-musique");
   root.innerHTML = gameTemplate(MESSAGES);
@@ -144,7 +147,9 @@ export function mountMusique(root, game, options = {}) {
     .sort((a, b) => a.getRelativeToSurfaceXY().y - b.getRelativeToSurfaceXY().y);
   const pistes = () => departs().map((s) => toProgram(s.getNextBlock()));
   const countBlocks = () => ws.getAllBlocks(false).filter((b) => b.type !== START_BLOCK).length;
-  const partitionCourante = () => compile(pistes(), level.bac);
+  // fonctions du joueur (« créer le motif ») : { nom : programme }
+  const fonctions = () => Object.fromEntries(ws.getBlocksByType("procedures_defnoreturn", false).map((b) => [b.getFieldValue("NAME"), toProgram(b.getInputTargetBlock("STACK"))]));
+  const partitionCourante = () => compile(pistes(), level.bac, fonctions());
   const programJs = () => toJs(pistes(), T) || MESSAGES.emptyCode;
   const programPython = () => programToPython(ws, T, departs(), true) || MESSAGES.emptyPython;
   const minTemps = () => Math.max(8, level.pistes ? modele(level).duree : level.dureeMin);
@@ -163,8 +168,17 @@ export function mountMusique(root, game, options = {}) {
     if (!lecture) dessiner();
   }
 
+  // palette : un bloc d'appel par fonction définie, mise à jour quand les fonctions changent
+  let palette = "";
+  function majPalette() {
+    const toolbox = toolboxFor(level, ws, Blockly);
+    const json = JSON.stringify(toolbox);
+    if (json !== palette) { palette = json; ws.updateToolbox(toolbox); }
+  }
+
   ws.addChangeListener((e) => {
     if (e.isUiEvent) return;
+    majPalette();
     updateBudget();
     storage.setProgram(level.id, Blockly.serialization.workspaces.save(ws));
   });
@@ -280,7 +294,7 @@ export function mountMusique(root, game, options = {}) {
     $.levelText.textContent = texteNiveau(game, level, "consigne");
     $.reset.hidden = !level.pistes;
     root.querySelector(".bh-level-box").hidden = !!level.bac; // un seul « niveau » : pas de numéro ni de pastilles
-    ws.updateToolbox(toolboxFor(level));
+    palette = ""; majPalette();
 
     Blockly.Events.disable();
     ws.clear();

@@ -12,11 +12,11 @@ const SEMITONS = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const BANQUE = {}; // instrument -> [{ cle, midi }]
 for (const chemin of Object.keys(FICHIERS)) {
   const cle = chemin.match(/\/([^/]+)\.mp3$/)[1];
-  const m = cle.match(/^(.+)-([A-G])(\d)$/);
-  if (m) (BANQUE[m[1]] ??= []).push({ cle, midi: 12 * (Number(m[3]) + 1) + SEMITONS[m[2]] });
+  const m = cle.match(/^(.+)-([A-G])(s?)(\d)$/); // « s » = dièse : guitare-Fs4 = fa dièse 4
+  if (m) (BANQUE[m[1]] ??= []).push({ cle, midi: 12 * (Number(m[4]) + 1) + SEMITONS[m[2]] + (m[3] ? 1 : 0) });
 }
-const NIVEAU = { piano: 0.6, xylophone: 0.55, boum: 0.9, tchak: 0.8, tss: 0.7, clap: 0.8 }; // volume de chaque échantillon
-const RELACHEMENT = { piano: 0.18, xylophone: 0.3 }; // extinction après la fin de la note (secondes)
+const NIVEAU = { piano: 0.6, xylophone: 0.55, guitare: 0.6, boum: 0.9, tchak: 0.8, tss: 0.7, clap: 0.8, triangle: 0.7, cloche: 0.8 }; // volume de chaque échantillon
+const RELACHEMENT = { piano: 0.18, xylophone: 0.3, guitare: 0.15 }; // extinction après la fin de la note (secondes)
 
 export function createSynth() {
   let ctx = null;
@@ -125,6 +125,13 @@ export function createSynth() {
       const g2 = ctx.createGain(); g2.gain.value = 0.15; g2.connect(g);
       osc("sine", freq(midi) * 8, t, fin, g2);
     },
+    guitare(midi, t, fin) {
+      if (echantillon("guitare", midi, t, fin)) return;
+      const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 1800; f.connect(bus);
+      const g = ctx.createGain(); g.connect(f);
+      env(g, t, { pic: 0.3, attaque: 0.004, declin: 0.5, sustain: 0.02, fin });
+      osc("sawtooth", freq(midi), t, fin, g);
+    },
     basse(midi, t, fin) {
       const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 700; f.connect(bus);
       const g = ctx.createGain(); g.connect(f);
@@ -168,6 +175,20 @@ export function createSynth() {
       g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
       source(t, 0.2).connect(g);
     },
+  };
+
+  BATTERIE.triangle = (t) => {
+    if (coup("triangle", t)) return;
+    const g = ctx.createGain(); g.connect(bus);
+    g.gain.setValueAtTime(0.4, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+    osc("sine", 3520, t, t + 1.2, g); osc("sine", 5280, t, t + 1.2, g);
+  };
+  BATTERIE.cloche = (t) => {
+    if (coup("cloche", t)) return;
+    const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 800; f.Q.value = 1.5; f.connect(bus);
+    const g = ctx.createGain(); g.connect(f);
+    g.gain.setValueAtTime(0.6, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+    osc("square", 540, t, t + 0.35, g); osc("square", 800, t, t + 0.35, g);
   };
 
   return {

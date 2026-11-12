@@ -3,8 +3,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { compile, check, parseLevel } from "../src/games/musique/engine.js";
-import { SOLUTIONS } from "./solutions/studio.js";
+import { compile, check, parseLevel, SONS_LIBRES, INSTRUMENTS_LIBRES } from "../src/games/musique/engine.js";
+import { SOLUTIONS, FONCTIONS } from "./solutions/studio.js";
 
 const studio = { levels: [parseLevel(JSON.parse(fs.readFileSync(new URL("../src/games/studio/levels/01-studio.json", import.meta.url), "utf8")), "01-studio")] };
 const N = (note, duree = 1) => ({ type: "note", note, duree: String(duree) });
@@ -15,7 +15,7 @@ test("studio : un seul niveau libre, tous les blocs utiles à la musique", () =>
   assert.equal(studio.levels.length, 1);
   const lv = studio.levels[0];
   assert.ok(lv.bac && lv.libre);
-  for (const bloc of ["drapeau", "note", "son", "silence", "instrument", "repeter", "tempo", "transposer", "volume", "accord"]) {
+  for (const bloc of ["drapeau", "note", "son", "silence", "instrument", "repeter", "tempo", "transposer", "volume", "accord", "procedures_defnoreturn", "procedures_callnoreturn"]) {
     assert.ok(lv.tools.includes(bloc), `bloc ${bloc} absent`);
   }
 });
@@ -61,16 +61,34 @@ test("studio : la solution de référence gagne, utilise tous les blocs et joue 
   const lv = studio.levels[0];
   const sol = SOLUTIONS[lv.id];
   assert.ok(sol, "solution manquante dans tests/solutions/studio.js");
-  const partition = compile(sol, true);
+  const partition = compile(sol, true, FONCTIONS[lv.id]);
   assert.equal(check(lv, partition).outcome, "win");
-  assert.equal(partition.pistes.length, 3);
+  assert.equal(partition.pistes.length, 4);
   const types = new Set();
   const walk = (n) => { types.add(n.type); (n.body ?? []).forEach(walk); };
   sol.flat().forEach(walk);
-  for (const t of ["note", "son", "instrument", "repeter", "tempo", "transposer", "volume", "accord"]) assert.ok(types.has(t), `la solution n'utilise pas ${t}`);
+  for (const t of ["note", "son", "instrument", "repeter", "tempo", "transposer", "volume", "accord", "procedures_callnoreturn"]) assert.ok(types.has(t), `la solution n'utilise pas ${t}`);
 });
 
 test("studio : le fichier du niveau est lisible par parseLevel", () => {
   const data = JSON.parse(fs.readFileSync(new URL("../src/games/studio/levels/01-studio.json", import.meta.url), "utf8"));
   assert.equal(parseLevel(data, "x").bac, true);
+});
+
+test("studio : une fonction (« créer le motif ») se rejoue à chaque appel, avec ses propres instruments et sons", () => {
+  const fonctions = { refrain: [N("do"), N("re")] };
+  const p = compile([[{ type: "procedures_callnoreturn", name: "refrain" }, N("mi"), { type: "procedures_callnoreturn", name: "refrain" }]], true, fonctions);
+  assert.deepEqual(p.pistes[0].events.map((x) => [x.son, x.t]), [["do", 0], ["re", 1], ["mi", 2], ["do", 3], ["re", 4]]);
+  // une fonction inconnue ne joue rien, sans erreur
+  assert.equal(compile([[{ type: "procedures_callnoreturn", name: "absente" }]], true, fonctions).duree, 0);
+  // une fonction peut s'appeler elle-même : on s'arrête au bout de 12 niveaux au lieu de tourner sans fin
+  const boucle = compile([[{ type: "procedures_callnoreturn", name: "a" }]], true, { a: [N("do"), { type: "procedures_callnoreturn", name: "a" }] });
+  assert.equal(boucle.pistes[0].events.length, 12);
+});
+
+test("studio : la guitare, le triangle et la cloche à vache sont proposés", () => {
+  assert.ok(INSTRUMENTS_LIBRES.includes("guitare"));
+  assert.ok(SONS_LIBRES.includes("triangle") && SONS_LIBRES.includes("cloche"));
+  const e = events([{ type: "instrument", instrument: "guitare" }, N("sol"), S("triangle"), S("cloche")]);
+  assert.deepEqual(e.map((x) => [x.kind, x.son, x.instrument]), [["note", "sol", "guitare"], ["son", "triangle", "batterie"], ["son", "cloche", "batterie"]]);
 });

@@ -14,6 +14,9 @@ test("chaque échantillon du studio musique est documenté, et chaque source doc
   const dossier = path.join(racine, "src/games/musique/samples");
   const fichiers = fs.readdirSync(dossier).filter((f) => f.endsWith(".mp3")).sort();
   assert.deepEqual(fichiers, Object.keys(ECHANTILLONS).sort());
+  // chaque échantillon est aussi rattaché à une des sources de la page « Crédits »
+  const rattaches = CREDITS.flatMap((c) => Object.keys(c.fichiers ?? {})).sort();
+  assert.deepEqual(rattaches, fichiers);
   for (const source of Object.values(ECHANTILLONS)) assert.match(source, /\.wav$/);
   const taille = fichiers.reduce((n, f) => n + fs.statSync(path.join(dossier, f)).size, 0);
   assert.ok(taille < 400 * 1024, `échantillons trop lourds : ${taille} octets`);
