@@ -1,12 +1,33 @@
-# Met le site en ligne avec GitLab Pages : build de la version web (dist/), publiée à chaque push sur main.
-pages:
+# GitLab Pages : le site principal (branche main) et le site de test (branche dev, dans /dev/)
+# sont reconstruits ensemble à chaque push sur main ou dev, puis publiés dans un seul dossier public/.
+#   main -> https://<adresse Pages>/        dev -> https://<adresse Pages>/dev/
+stages: [test, deploy]
+
+test:
+  stage: test
   image: node:20
   script:
     - npm ci
-    - npm run build
-    - rm -rf public && mv dist public
+    - npm test
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "dev"
+
+pages:
+  stage: deploy
+  image: node:20
+  script:
+    - git fetch --depth 1 origin +main:refs/remotes/origin/main +dev:refs/remotes/origin/dev
+    - mkdir -p /tmp/site
+    - |
+      for b in main dev; do
+        git worktree add --detach /tmp/wt-$b origin/$b
+        (cd /tmp/wt-$b && npm ci && npm run build)
+      done
+    - cp -r /tmp/wt-main/dist/. /tmp/site/
+    - mkdir /tmp/site/dev && cp -r /tmp/wt-dev/dist/. /tmp/site/dev/
+    - rm -rf public && mv /tmp/site public
   artifacts:
     paths:
       - public
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "dev"
