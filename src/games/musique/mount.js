@@ -114,6 +114,11 @@ export function mountMusique(root, game, options = {}) {
   const synth = createSynth();
   const resize = () => { renderer.setWidth($.stage.parentElement.clientWidth - 34); Blockly.svgResize(ws); dessiner(); };
   window.addEventListener("resize", resize);
+  // la zone des blocs prend la place restante de la fenêtre (page.css) : Blockly suit ses changements de taille
+  const suiviTaille = typeof ResizeObserver === "function" ? new ResizeObserver(() => Blockly.svgResize(ws)) : null;
+  suiviTaille?.observe($.blockly);
+  // les échantillons sont préparés dès le premier contact (les navigateurs n'autorisent le son qu'après un geste)
+  root.addEventListener("pointerdown", () => synth.preparer(), { once: true });
 
   let progress = storage.getProgress();
   let index = 0;
@@ -311,6 +316,7 @@ export function mountMusique(root, game, options = {}) {
     destroy() {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
+      suiviTaille?.disconnect();
       synth.stop();
       ws.dispose();
       root.innerHTML = "";
