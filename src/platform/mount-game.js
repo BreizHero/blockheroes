@@ -85,6 +85,9 @@ export function mountGame(root, game, options = {}) {
   ws.addChangeListener(Blockly.Events.disableOrphans);
   const onResize = () => Blockly.svgResize(ws);
   window.addEventListener("resize", onResize);
+  // la zone des blocs prend la place qui reste dans la fenêtre : Blockly doit suivre ses changements de taille
+  const suiviTaille = typeof ResizeObserver === "function" ? new ResizeObserver(onResize) : null;
+  suiviTaille?.observe($.blockly);
 
   const renderer = game.createRenderer($.stage);
   const animator = createAnimator({
@@ -285,6 +288,7 @@ export function mountGame(root, game, options = {}) {
     destroy() {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", onResize);
+      suiviTaille?.disconnect();
       animator.stop();
       ws.dispose();
       root.innerHTML = "";

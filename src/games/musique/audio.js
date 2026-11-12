@@ -1,13 +1,78 @@
-// Synthétiseur du studio musique : tous les sons sont fabriqués par le navigateur (Web Audio),
-// aucun fichier son. Ça marche donc hors ligne et sans droits d'auteur sur des échantillons.
+// Sons du studio musique (Web Audio). Le piano, le xylophone et la batterie sont de vrais échantillons
+// (src/games/musique/samples/*.mp3, extraits de la VCSL, licence CC0 : voir src/platform/credits.js) ;
+// le synthé et la basse sont fabriqués par le navigateur. Tant qu'un échantillon n'est pas chargé (ou si le
+// chargement échoue), l'instrument est joué par le synthé : ça marche donc toujours, hors ligne comme en ligne.
 
 const freq = (midi) => 440 * 2 ** ((midi - 69) / 12);
+
+// Fichiers : « <instrument>-<note><octave>.mp3 » (notes tonales, joueuses à la bonne hauteur par changement de
+// vitesse de lecture) ou « <son>.mp3 » (batterie). Vite renvoie leurs adresses (en données dans la version hors ligne).
+const FICHIERS = import.meta.glob("./samples/*.mp3", { eager: true, query: "?url", import: "default" });
+const SEMITONS = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+const BANQUE = {}; // instrument -> [{ cle, midi }]
+for (const chemin of Object.keys(FICHIERS)) {
+  const cle = chemin.match(/\/([^/]+)\.mp3$/)[1];
+  const m = cle.match(/^(.+)-([A-G])(s?)(\d)$/); // « s » = dièse : guitare-Fs4 = fa dièse 4
+  if (m) (BANQUE[m[1]] ??= []).push({ cle, midi: 12 * (Number(m[4]) + 1) + SEMITONS[m[2]] + (m[3] ? 1 : 0) });
+}
+const NIVEAU = { piano: 0.6, xylophone: 0.55, guitare: 0.6, boum: 0.9, tchak: 0.8, tss: 0.7, clap: 0.8, triangle: 0.7, cloche: 0.8 }; // volume de chaque échantillon
+const RELACHEMENT = { piano: 0.18, xylophone: 0.3, guitare: 0.15 }; // extinction après la fin de la note (secondes)
 
 export function createSynth() {
   let ctx = null;
   let master = null;
   let bus = null;
   let bruit = null;
+  const tampons = {}; // cle -> AudioBuffer décodé
+  let chargement = false;
+
+  /** Décode les échantillons (une seule fois). En cas d'échec, les instruments restent joués par le synthé. */
+  function charger() {
+    if (chargement || !ctx) return;
+    chargement = true;
+    for (const [chemin, url] of Object.entries(FICHIERS)) {
+      const cle = chemin.match(/\/([^/]+)\.mp3$/)[1];
+      fetch(url).then((r) => r.arrayBuffer()).then((a) => ctx.decodeAudioData(a)).then((b) => { tampons[cle] = b; }).catch(() => {});
+    }
+  }
+
+  /** Joue l'échantillon le plus proche de la note, accordé par la vitesse de lecture ; faux si indisponible. */
+  function echantillon(instrument, midi, t, fin) {
+    const liste = BANQUE[instrument];
+    if (!liste) return false;
+    const proche = liste.reduce((a, b) => (Math.abs(b.midi - midi) < Math.abs(a.midi - midi) ? b : a));
+    const tampon = tampons[proche.cle];
+    if (!tampon) return false;
+    const src = ctx.createBufferSource();
+    src.buffer = tampon; src.playbackRate.value = 2 ** ((midi - proche.midi) / 12);
+    const g = ctx.createGain(); g.connect(bus);
+    const niveau = NIVEAU[instrument], rel = RELACHEMENT[instrument];
+    g.gain.setValueAtTime(niveau, t);
+    g.gain.setValueAtTime(niveau, Math.max(t, fin - 0.02));
+    g.gain.exponentialRampToValueAtTime(0.0001, fin + rel);
+    src.connect(g); src.start(t); src.stop(fin + rel + 0.05);
+    return true;
+  }
+
+  /** Joue un bruitage (animal, nature) en entier, tel qu'enregistré. */
+  function effet(nom, t) {
+    const tampon = tampons[`effet-${nom}`];
+    if (!tampon) return;
+    const src = ctx.createBufferSource();
+    src.buffer = tampon;
+    const g = ctx.createGain(); g.gain.value = 0.9;
+    g.connect(bus); src.connect(g); src.start(t);
+  }
+
+  /** Joue un coup de batterie échantillonné ; faux si indisponible. */
+  function coup(nom, t) {
+    const tampon = tampons[nom];
+    if (!tampon) return false;
+    const src = ctx.createBufferSource(); src.buffer = tampon;
+    const g = ctx.createGain(); g.gain.value = NIVEAU[nom] ?? 0.8; g.connect(bus);
+    src.connect(g); src.start(t);
+    return true;
+  }
 
   function ensure() {
     if (!ctx) {
@@ -48,6 +113,7 @@ export function createSynth() {
 
   const INSTRUMENTS = {
     piano(midi, t, fin) {
+      if (echantillon("piano", midi, t, fin)) return;
       const g = ctx.createGain(); g.connect(bus);
       env(g, t, { pic: 0.32, declin: 0.35, sustain: 0.06, fin });
       osc("triangle", freq(midi), t, fin, g);
@@ -62,11 +128,19 @@ export function createSynth() {
       osc("sawtooth", freq(midi), t, fin, g, 7);
     },
     xylophone(midi, t, fin) {
+      if (echantillon("xylophone", midi, t, fin)) return;
       const g = ctx.createGain(); g.connect(bus);
       env(g, t, { pic: 0.4, attaque: 0.003, declin: 0.3, sustain: 0.0001, fin: Math.min(fin, t + 0.35) });
       osc("sine", freq(midi) * 2, t, fin, g);
       const g2 = ctx.createGain(); g2.gain.value = 0.15; g2.connect(g);
       osc("sine", freq(midi) * 8, t, fin, g2);
+    },
+    guitare(midi, t, fin) {
+      if (echantillon("guitare", midi, t, fin)) return;
+      const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 1800; f.connect(bus);
+      const g = ctx.createGain(); g.connect(f);
+      env(g, t, { pic: 0.3, attaque: 0.004, declin: 0.5, sustain: 0.02, fin });
+      osc("sawtooth", freq(midi), t, fin, g);
     },
     basse(midi, t, fin) {
       const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 700; f.connect(bus);
@@ -79,12 +153,14 @@ export function createSynth() {
 
   const BATTERIE = {
     boum(t) {
+      if (coup("boum", t)) return;
       const g = ctx.createGain(); g.connect(bus);
       g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
       const o = osc("sine", 150, t, t + 0.4, g);
       o.frequency.exponentialRampToValueAtTime(42, t + 0.18);
     },
     tchak(t) {
+      if (coup("tchak", t)) return;
       const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1800; f.Q.value = 0.8; f.connect(bus);
       const g = ctx.createGain(); g.connect(f);
       g.gain.setValueAtTime(0.7, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
@@ -94,12 +170,14 @@ export function createSynth() {
       osc("triangle", 190, t, t + 0.1, g2);
     },
     tss(t) {
+      if (coup("tss", t)) return;
       const f = ctx.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 7000; f.connect(bus);
       const g = ctx.createGain(); g.connect(f);
       g.gain.setValueAtTime(0.35, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
       source(t, 0.08).connect(g);
     },
     clap(t) {
+      if (coup("clap", t)) return;
       const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1200; f.Q.value = 1.2; f.connect(bus);
       const g = ctx.createGain(); g.connect(f);
       g.gain.setValueAtTime(0.0001, t);
@@ -109,17 +187,41 @@ export function createSynth() {
     },
   };
 
+  BATTERIE.triangle = (t) => {
+    if (coup("triangle", t)) return;
+    const g = ctx.createGain(); g.connect(bus);
+    g.gain.setValueAtTime(0.4, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+    osc("sine", 3520, t, t + 1.2, g); osc("sine", 5280, t, t + 1.2, g);
+  };
+  BATTERIE.cloche = (t) => {
+    if (coup("cloche", t)) return;
+    const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 800; f.Q.value = 1.5; f.connect(bus);
+    const g = ctx.createGain(); g.connect(f);
+    g.gain.setValueAtTime(0.6, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+    osc("square", 540, t, t + 0.35, g); osc("square", 800, t, t + 0.35, g);
+  };
+
   return {
+    /** Prépare le son (contexte audio et décodage des échantillons) avant le premier clic sur Exécuter. */
+    preparer() { if (ensure()) charger(); },
+    /** Échantillons chargés et décodés (pour vérifier le chargement). */
+    echantillons: () => Object.keys(tampons).sort(),
     /** Joue une partition ; renvoie l'heure de départ (secondes, horloge audio) ou null sans son. */
     play(partition, beat) {
       if (!ensure()) return null;
+      charger();
       this.stop();
       bus = ctx.createGain(); bus.gain.value = 0.7; bus.connect(master);
       const t0 = ctx.currentTime + 0.08;
       for (const piste of partition.pistes) for (const e of piste.events) {
         const t = t0 + e.t * beat;
-        if (e.kind === "son") BATTERIE[e.son]?.(t);
+        // volume propre à l'événement (bloc « volume ») : un gain intermédiaire entre l'instrument et la sortie
+        const sortie = bus;
+        if (e.vol && e.vol !== 1) { bus = ctx.createGain(); bus.gain.value = e.vol; bus.connect(sortie); }
+        if (e.kind === "son" && e.instrument === "effets") effet(e.son, t);
+        else if (e.kind === "son") BATTERIE[e.son]?.(t);
         else INSTRUMENTS[e.instrument]?.(e.midi, t, t + e.dur * beat * 0.92);
+        bus = sortie;
       }
       return t0;
     },

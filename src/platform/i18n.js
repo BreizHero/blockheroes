@@ -44,11 +44,15 @@ const base = () => PAQUETS[LANGUE_PAR_DEFAUT];
  * « blocks » : les libellés des blocs du jeu, pris dans la section « blocs » de la langue.
  */
 export const textesDu = (obj) => {
-  const textes = {
-    ...(base().jeux[obj.id] ?? base().liens[obj.id]),
-    ...(paquet()?.jeux?.[obj.id] ?? paquet()?.liens?.[obj.id]),
-  };
-  const blocks = paquet()?.blocs?.[obj.id] ?? base().blocs[obj.id];
+  const lire = (id) => ({ ...(base().jeux[id] ?? base().liens[id]), ...(paquet()?.jeux?.[id] ?? paquet()?.liens?.[id]) });
+  let textes = lire(obj.id);
+  // « heriteDe » : un jeu qui en prolonge un autre (le studio libre) reprend ses messages, ses noms de code et ses blocs
+  if (obj.heriteDe) {
+    const parent = lire(obj.heriteDe);
+    textes = { ...parent, ...textes, messages: { ...parent.messages, ...textes.messages }, code: { ...parent.code, ...textes.code } };
+  }
+  const blocsDe = (id) => paquet()?.blocs?.[id] ?? base().blocs[id];
+  const blocks = blocsDe(obj.id) ?? (obj.heriteDe ? blocsDe(obj.heriteDe) : undefined);
   // noms de code des blocs de son (communs à tous les jeux) : ui.sonCode
   if (textes.code) textes.code = { ...textes.code, communs: { ...base().ui.sonCode, ...paquet()?.ui?.sonCode } };
   return blocks ? { ...textes, blocks } : textes;

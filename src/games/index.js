@@ -6,11 +6,5 @@ export const GAMES = Object.values(modules)
   .sort((a, b) => (a.ordre ?? 1000) - (b.ordre ?? 1000) || a.id.localeCompare(b.id));
 
 // Liens vers des activités extérieures, affichés après les jeux sur l'accueil (s'ouvrent dans un nouvel onglet,
-// demandent internet). Music Lab appartient à Code.org : on ne fait qu'y renvoyer.
-// Ses textes sont dans src/langues/<code>.js (partie « liens »).
-export const LIENS = [
-  {
-    id: "music-lab",
-    url: "https://code.org/music",
-  },
-];
+// demandent internet). Vide pour l'instant ; une entrée { id, url } a ses textes dans src/langues/<code>.js (partie « liens »).
+export const LIENS = [];

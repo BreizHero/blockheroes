@@ -9,7 +9,20 @@ export const NOTES = {
 export const SONS = ["boum", "tchak", "tss", "clap"];
 export const INSTRUMENTS = ["piano", "synthe", "xylophone", "basse"];
 export const DUREES = ["0.5", "1", "2", "4"];
+// studio libre : plus de durées, de vitesses, de volumes, et le décalage des notes en demi-tons (12 = une octave)
+export const SONS_LIBRES = [...SONS, "triangle", "cloche"]; // + triangle et cloche à vache
+// bruitages du studio libre (animaux et nature) : fichiers « effet-<nom>.mp3 » de src/games/musique/samples
+export const TEMPS = 60 / 110; // durée d'un temps en secondes (110 battements par minute)
+// durée réelle de chaque fichier, en secondes (un bruitage joue en entier : ce n'est pas une note)
+export const DUREES_EFFETS = { chat: 1.692, chien: 1.692, coq: 3.096, mouton: 0.648, cheval: 2.484, cochon: 0.864, oiseau: 1.296, grenouille: 3.056, loup: 3.6, pluie: 3.056, vent: 3.056, vagues: 3.552, orage: 3.552, feu: 3.056, ruisseau: 3.056, pet: 1.692 };
+export const EFFETS = ["chat", "chien", "coq", "mouton", "cheval", "cochon", "oiseau", "grenouille", "loup", "pluie", "vent", "vagues", "orage", "feu", "ruisseau", "pet"];
+export const INSTRUMENTS_LIBRES = [...INSTRUMENTS, "guitare"];
+export const DUREES_LIBRES = ["0.25", "0.5", "1", "2", "3", "4", "8"];
+export const TEMPOS = { lent: 1.5, normal: 1, rapide: 0.75, tres_rapide: 0.5 }; // facteur appliqué aux durées
+export const VOLUMES = { doux: 0.5, normal: 1, fort: 1.5 };
+export const DEMI_TONS = ["-12", "-7", "-5", "-2", "-1", "0", "1", "2", "5", "7", "12"];
 const MAX_EVENEMENTS = 600;
+const MAX_EVENEMENTS_LIBRE = 3000;
 
 /** JSON d'un niveau -> objet prêt à jouer. */
 export function parseLevel(data, id) {
@@ -23,7 +36,8 @@ export function parseLevel(data, id) {
     toolEntries: data.blocs,
     best: data.meilleur ?? null,
     max: data.max ?? null,
-    libre: !!data.objectif?.libre,
+    libre: !!(data.objectif?.libre || data.objectif?.bac),
+    bac: !!data.objectif?.bac, // studio libre : on joue ce qu'on veut, sans objectif ni victoire
     dureeMin: data.objectif?.dureeMin ?? 0,
     pistes,
   };
@@ -39,27 +53,52 @@ function lireJeton(jeton) {
 /**
  * Programme -> partition.
  * pistes : une liste de programmes (un par bloc « quand le drapeau vert est cliqué »), joués en même temps.
+ * fonctions : { nom : programme } des blocs « créer le motif » (studio libre), appelées par « procedures_callnoreturn ».
  * Chaque événement : { t, dur, kind: "note" | "son", son, midi?, instrument, id }
  */
-export function compile(pistes) {
+export function compile(pistes, libre = false, fonctions = {}) {
+  const max = libre ? MAX_EVENEMENTS_LIBRE : MAX_EVENEMENTS;
   let total = 0;
   const out = pistes.map((programme) => {
     const piste = { events: [], fin: 0 };
     let t = 0;
     let instrument = "piano";
-    const run = (nodes) => {
+    let facteur = 1; // vitesse : multiplie les durées
+    let decalage = 0; // demi-tons ajoutés aux notes
+    let volume = 1;
+    let profondeur = 0; // appels de fonctions imbriqués (une fonction peut s'appeler elle-même : on s'arrête)
+    // `accord` : dans « jouer en même temps », les notes et sons démarrent tous à l'instant `t0`
+    const run = (nodes, accord = null) => {
       for (const n of nodes) {
-        if (total > MAX_EVENEMENTS) return;
+        if (total > max) return;
+        const dur = Number(n.duree) * facteur;
+        const place = (e) => {
+          const debut = accord ? accord.t0 : t;
+          const d = e.dur ?? dur; // un bruitage impose sa propre durée
+          piste.events.push({ t: debut, ...e, dur: d, ...(volume !== 1 ? { vol: volume } : {}), id: n.id });
+          if (accord) accord.fin = Math.max(accord.fin, debut + d); else t += d;
+          total++;
+        };
         switch (n.type) {
-          case "note":
-            piste.events.push({ t, dur: Number(n.duree), kind: "note", son: n.note, midi: NOTES[n.note], instrument, id: n.id });
-            t += Number(n.duree); total++; break;
-          case "son":
-            piste.events.push({ t, dur: Number(n.duree), kind: "son", son: n.son, instrument: "batterie", id: n.id });
-            t += Number(n.duree); total++; break;
-          case "silence": t += Number(n.duree); break;
+          case "note": place({ kind: "note", son: n.note, midi: NOTES[n.note] + decalage, instrument }); break;
+          case "son": place({ kind: "son", son: n.son, instrument: "batterie" }); break;
+          // bruitage : fichier joué en entier, sa durée ne dépend ni de la vitesse ni du décalage des notes
+          case "effet": place({ kind: "son", son: n.effet, instrument: "effets", dur: (DUREES_EFFETS[n.effet] ?? 1) / TEMPS }); break;
+          case "silence": if (!accord) t += dur; break;
           case "instrument": instrument = n.instrument; break;
-          case "repeter": for (let i = 0; i < n.n; i++) run(n.body ?? []); break;
+          case "tempo": facteur = TEMPOS[n.tempo] ?? 1; break;
+          case "transposer": decalage = Number(n.demi) || 0; break;
+          case "volume": volume = VOLUMES[n.volume] ?? 1; break;
+          case "accord": {
+            const a = { t0: t, fin: t };
+            run(n.body ?? [], a);
+            t = a.fin;
+            break;
+          }
+          case "repeter": for (let i = 0; i < n.n; i++) run(n.body ?? [], accord); break;
+          case "procedures_callnoreturn":
+            if (profondeur < 12) { profondeur++; run(fonctions[n.name] ?? [], accord); profondeur--; }
+            break;
         }
       }
     };
@@ -67,7 +106,7 @@ export function compile(pistes) {
     piste.fin = t;
     return piste;
   });
-  return { pistes: out, duree: Math.max(0, ...out.map((p) => p.fin)), tropLong: total > MAX_EVENEMENTS };
+  return { pistes: out, duree: Math.max(0, ...out.map((p) => p.fin)), tropLong: total > max };
 }
 
 /** Une piste sous forme de jetons comparables : silences compris, silences de fin ignorés. */
@@ -114,6 +153,7 @@ function ecart(jouee, attendue) {
 export function check(level, partition) {
   const pleines = partition.pistes.filter((p) => p.events.length);
   if (!pleines.length) return { outcome: "vide" };
+  if (level.bac) return { outcome: "win" }; // studio libre : tout ce qui joue est réussi
   if (level.libre) {
     return partition.duree >= level.dureeMin ? { outcome: "win" } : { outcome: "court", manque: level.dureeMin - partition.duree };
   }

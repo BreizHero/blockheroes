@@ -70,12 +70,12 @@ export function mountHome(root, games, linkTo = (id) => `#${id}`, { liens = [], 
       <p></p>
       <div class="bh-tags">${T.notions.map((n) => `<span>${n}</span>`).join("")}</div>
       <div class="bh-game-foot">
-        <small>${M.progress(done, game.levels.length)}</small>
+        <small>${game.libre ? "" : M.progress(done, game.levels.length)}</small>
         <span class="bh-btn go">${ICON_PLAY}${done ? M.continue : M.play}</span>
       </div>`;
     card.querySelector("h2").textContent = T.titre;
     card.querySelector("p").textContent = T.accroche;
-    card.setAttribute("aria-label", M.cardLabel(T.titre, done, game.levels.length));
+    card.setAttribute("aria-label", game.libre ? T.titre : M.cardLabel(T.titre, done, game.levels.length));
     list.append(card);
 
     // aperçu : dessiné par le jeu s'il le propose (studio musique), sinon le dernier niveau, héros au départ

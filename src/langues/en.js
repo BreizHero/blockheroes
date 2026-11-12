@@ -77,6 +77,9 @@ export default {
       invalide: "This link is not a valid maze.",
     },
     son: { actif: "Sound on", coupe: "Sound off" },
+    versionTest: "Test version",
+    credits: { titre: "Credits and licences", intro: "BlockHeroes uses content made by other people. Here is what it is, who made it and the licence it is used under.", lien: "Credits", par: "By", licence: "Licence", fichiers: "Files used", usages: { editeur: "Block editor (code unmodified).", police: "Typeface used by the interface.", sons: "Sound samples for the Music Studio: piano, xylophone, drums, triangle and cowbell (trimmed, normalised and converted to MP3).", guitare: "Guitar samples for the Music Studio (trimmed, normalised and converted to MP3).", bruitages: "Animal and nature sounds for the Free Studio (trimmed, normalised and converted to MP3). The author and licence of each sound are given below.", personnages: "Pictures of the heroes and villains in the games, used with the permission of techeroes gGmbH (all rights reserved)." } },
+    profils: { joueur: "Player", invite: "Guest", nouveau: "+ New player…", prenom: "Player’s name?", effacer: "Erase this player", confirmeInvite: () => `Erase the guest’s progress?`, confirmeSupprimer: (nom) => `Delete player “${nom}” and their progress?` },
     ecouter: "Listen to the model",
     sonCode: { note: "playNote", bruitage: "playSound" },
   },
@@ -150,9 +153,15 @@ export default {
       silence: "rest for %1", silenceAide: "Plays nothing for this long.",
       instrument: "instrument %1", instrumentAide: "Chooses the instrument for the next notes of this track.",
       notes: { sol_grave: "low G", la_grave: "low A", si_grave: "low B", do: "C", re: "D", mi: "E", fa: "F", sol: "G", la: "A", si: "B", do_aigu: "high C" },
-      sons: { boum: "boom (bass drum)", tchak: "tchak (snare)", tss: "tss (hi-hat)", clap: "clap" },
-      instruments: { piano: "piano", synthe: "synth", xylophone: "xylophone", basse: "bass" },
-      durees: { "0.5": "½ beat", 1: "1 beat", 2: "2 beats", 4: "4 beats" },
+      sons: { boum: "boom (bass drum)", tchak: "tchak (snare)", tss: "tss (hi-hat)", clap: "clap", triangle: "triangle", cloche: "cowbell" },
+      instruments: { piano: "piano", synthe: "synth", xylophone: "xylophone", basse: "bass", guitare: "guitar" },
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "create the pattern", UNNAMED_KEY: "my tune" },
+      effet: "play the sound %1", effetAide: "Plays an animal or nature sound. It plays in full, for as long as the recording lasts.", effets: { chat: "cat (meow)", chien: "dog (woof)", coq: "rooster (cock-a-doodle-doo)", mouton: "sheep (baa)", cheval: "horse (neigh)", cochon: "pig (oink)", oiseau: "bird (tweet)", grenouille: "frogs (ribbit)", loup: "wolf (howl)", pluie: "rain", vent: "wind", vagues: "sea (waves)", orage: "storm (thunder)", feu: "fire (crackle)", ruisseau: "stream", pet: "fart (toot!)" },
+      tempo: "speed %1", tempoAide: "Changes the speed of the notes that follow.", tempos: { lent: "slow", normal: "normal", rapide: "fast", tres_rapide: "very fast" },
+      transposer: "shift the notes by %1 semitones", transposerAide: "Moves all the following notes up (+) or down (−): 12 semitones make one octave.",
+      volume: "volume %1", volumeAide: "Changes the volume of the notes that follow.", volumes: { doux: "soft", normal: "normal", fort: "loud" },
+      accord: "play at the same time", accordAide: "The notes and sounds inside start together: a chord.",
+      durees: { "0.25": "¼ beat", "0.5": "½ beat", 1: "1 beat", 2: "2 beats", 3: "3 beats", 4: "4 beats", 8: "8 beats" },
     },
     atelier: {
       officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach Jim" },
@@ -445,7 +454,7 @@ export default {
         intro: "Each block plays a note or a sound, one after the other. Several “green flag” blocks play at the same time, like the musicians in a band.",
         canvasLabel: "The score: one row per track, one colour per note",
       },
-      code: { quand: "whenFlagClicked", note: "playNote", son: "playSound", silence: "rest", instrument: "setInstrument" },
+      code: { quand: "whenFlagClicked", note: "playNote", son: "playSound", silence: "rest", instrument: "setInstrument", tempo: "speed", transposer: "shift", volume: "volume", accord: "together", effet: "sound" },
       messages: {
         model: "Hear the model",
         modelPlaying: "Listen carefully to the model…",
@@ -469,6 +478,18 @@ export default {
         piste: (i) => `${i}`,
         pasDeSon: "Sound isn’t available on this device, but the score is still shown.",
       },
+    },
+    studio: {
+      titre: "Free studio",
+      accroche: "Compose whatever you like: every note, drums, instruments, speed, volume and chords are here.",
+      notions: ["free creation", "sequences", "in parallel"],
+      page: {
+        eyebrow: "Free studio · Create",
+        headline: "Compose freely",
+        intro: "No mission here: put the blocks together however you like. Several green flag blocks play at the same time, and “play at the same time” makes chords.",
+        canvasLabel: "The score: one line per track, one colour per note",
+      },
+      messages: { libreJoue: "Played! Change your tune and play it again." },
     },
     atelier: {
       titre: "Jim’s Workshop",
@@ -1074,6 +1095,12 @@ export default {
         consigne: "The route has three straight legs of different lengths. Write a function with a parameter n that flies n squares, then call it with 4, 2 and 3 (turn right between the calls).",
       },
     },
+    studio: {
+      "01-studio": {
+        titre: "Free studio",
+        consigne: "Your turn! All the music blocks are here. Try speed, volume, chords, or shift the notes to change their pitch.",
+      },
+    },
     musique: {
       "01-premieres-notes": {
         titre: "First notes",
@@ -1522,6 +1549,5 @@ export default {
   },
   // liens extérieurs de l'accueil
   liens: {
-    "music-lab": { titre: "Music Lab (Code.org)", accroche: "To go further with music: Code.org’s studio, with tracks by real artists. Opens on their website, internet connection needed.", bouton: "Open" },
   },
 };

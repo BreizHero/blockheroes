@@ -77,6 +77,9 @@ export default {
       invalide: "Dieser Link ist kein gültiges Labyrinth.",
     },
     son: { actif: "Ton an", coupe: "Ton aus" },
+    versionTest: "Testversion",
+    credits: { titre: "Quellen und Lizenzen", intro: "BlockHeroes verwendet Inhalte, die andere Personen gemacht haben. Hier steht, was es ist, wer es gemacht hat und unter welcher Lizenz es verwendet wird.", lien: "Quellen", par: "Von", licence: "Lizenz", fichiers: "Verwendete Dateien", usages: { editeur: "Blockeditor (Code unverändert).", police: "Schriftart der Oberfläche.", sons: "Klangproben für das Musikstudio: Klavier, Xylofon, Schlagzeug, Triangel und Kuhglocke (gekürzt, normalisiert und in MP3 umgewandelt).", guitare: "Gitarrenproben für das Musikstudio (gekürzt, normalisiert und in MP3 umgewandelt).", bruitages: "Tier- und Naturgeräusche für das Freie Studio (gekürzt, normalisiert und in MP3 umgewandelt). Urheber und Lizenz jedes Geräuschs stehen unten.", personnages: "Bilder der Helden und Schurken in den Spielen, mit Erlaubnis der techeroes gGmbH verwendet (alle Rechte vorbehalten)." } },
+    profils: { joueur: "Spieler", invite: "Gast", nouveau: "+ Neuer Spieler…", prenom: "Name des Spielers?", effacer: "Diesen Spieler löschen", confirmeInvite: () => `Fortschritt des Gasts löschen?`, confirmeSupprimer: (nom) => `Spieler „${nom}“ und seinen Fortschritt löschen?` },
     ecouter: "Vorlage anhören",
     sonCode: { note: "playNote", bruitage: "playSound" },
   },
@@ -150,9 +153,15 @@ export default {
       silence: "Pause für %1", silenceAide: "Spielt so lange nichts.",
       instrument: "Instrument %1", instrumentAide: "Wählt das Instrument für die nächsten Noten dieser Spur.",
       notes: { sol_grave: "tiefes G", la_grave: "tiefes A", si_grave: "tiefes H", do: "C", re: "D", mi: "E", fa: "F", sol: "G", la: "A", si: "H", do_aigu: "hohes C" },
-      sons: { boum: "bumm (große Trommel)", tchak: "tschak (Snare)", tss: "tss (Hi-Hat)", clap: "klatsch" },
-      instruments: { piano: "Klavier", synthe: "Synthesizer", xylophone: "Xylofon", basse: "Bass" },
-      durees: { "0.5": "½ Schlag", 1: "1 Schlag", 2: "2 Schläge", 4: "4 Schläge" },
+      sons: { boum: "bumm (große Trommel)", tchak: "tschak (Snare)", tss: "tss (Hi-Hat)", clap: "klatsch", triangle: "Triangel", cloche: "Kuhglocke" },
+      instruments: { piano: "Klavier", synthe: "Synthesizer", xylophone: "Xylofon", basse: "Bass", guitare: "Gitarre" },
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Muster erstellen", UNNAMED_KEY: "meine Melodie" },
+      effet: "spiele das Geräusch %1", effetAide: "Spielt ein Tier- oder Naturgeräusch. Es wird ganz abgespielt, so lang wie die Aufnahme.", effets: { chat: "Katze (Miau)", chien: "Hund (Wau)", coq: "Hahn (Kikeriki)", mouton: "Schaf (Mäh)", cheval: "Pferd (Wiehern)", cochon: "Schwein (Grunzen)", oiseau: "Vogel (Piep)", grenouille: "Frösche (Quak)", loup: "Wolf (Heulen)", pluie: "Regen", vent: "Wind", vagues: "Meer (Wellen)", orage: "Gewitter (Donner)", feu: "Feuer (Knistern)", ruisseau: "Bach", pet: "Pups (Pups!)" },
+      tempo: "Tempo %1", tempoAide: "Ändert das Tempo der folgenden Noten.", tempos: { lent: "langsam", normal: "normal", rapide: "schnell", tres_rapide: "sehr schnell" },
+      transposer: "Noten um %1 Halbtöne verschieben", transposerAide: "Verschiebt alle folgenden Noten nach oben (+) oder unten (−): 12 Halbtöne sind eine Oktave.",
+      volume: "Lautstärke %1", volumeAide: "Ändert die Lautstärke der folgenden Noten.", volumes: { doux: "leise", normal: "normal", fort: "laut" },
+      accord: "gleichzeitig spielen", accordAide: "Die Noten und Klänge darin beginnen gleichzeitig: ein Akkord.",
+      durees: { "0.25": "¼ Schlag", "0.5": "½ Schlag", 1: "1 Schlag", 2: "2 Schläge", 3: "3 Schläge", 4: "4 Schläge", 8: "8 Schläge" },
     },
     atelier: {
       officiels: { PROCEDURES_DEFNORETURN_TITLE: "Jim etwas beibringen" },
@@ -445,7 +454,7 @@ export default {
         intro: "Jeder Block spielt eine Note oder einen Klang, einen nach dem anderen. Mehrere „grüne Flagge“-Blöcke spielen gleichzeitig, wie die Musiker in einer Band.",
         canvasLabel: "Die Partitur: eine Zeile pro Spur, eine Farbe pro Note",
       },
-      code: { quand: "whenFlagClicked", note: "playNote", son: "playSound", silence: "rest", instrument: "setInstrument" },
+      code: { quand: "whenFlagClicked", note: "playNote", son: "playSound", silence: "rest", instrument: "setInstrument", tempo: "tempo", transposer: "verschieben", volume: "lautstaerke", accord: "zusammen", effet: "geraeusch" },
       messages: {
         model: "Vorlage anhören",
         modelPlaying: "Hör dir die Vorlage gut an…",
@@ -469,6 +478,18 @@ export default {
         piste: (i) => `${i}`,
         pasDeSon: "Auf diesem Gerät gibt es keinen Ton, aber die Partitur wird trotzdem angezeigt.",
       },
+    },
+    studio: {
+      titre: "Freies Studio",
+      accroche: "Komponiere, was du willst: alle Noten, Schlagzeug, Instrumente, Tempo, Lautstärke und Akkorde sind da.",
+      notions: ["freies Gestalten", "Sequenzen", "parallel"],
+      page: {
+        eyebrow: "Freies Studio · Gestalten",
+        headline: "Komponiere frei",
+        intro: "Hier gibt es keine Mission: Setze die Blöcke zusammen, wie du willst. Mehrere „grüne Flagge“-Blöcke spielen gleichzeitig, und „gleichzeitig spielen“ macht Akkorde.",
+        canvasLabel: "Die Partitur: eine Zeile pro Spur, eine Farbe pro Note",
+      },
+      messages: { libreJoue: "Gespielt! Ändere dein Stück und spiel es noch einmal." },
     },
     atelier: {
       titre: "Jims Werkstatt",
@@ -1074,6 +1095,12 @@ export default {
         consigne: "Die Route hat drei gerade Strecken unterschiedlicher Länge. Schreibe eine Funktion mit einem Parameter n, die n Felder fliegt, und ruf sie mit 4, 2 und 3 auf (zwischen den Aufrufen nach rechts drehen).",
       },
     },
+    studio: {
+      "01-studio": {
+        titre: "Freies Studio",
+        consigne: "Du bist dran! Alle Musikblöcke sind da. Probiere Tempo, Lautstärke, Akkorde oder verschiebe die Noten, um die Tonhöhe zu ändern.",
+      },
+    },
     musique: {
       "01-premieres-notes": {
         titre: "Erste Noten",
@@ -1522,6 +1549,5 @@ export default {
   },
   // liens extérieurs de l'accueil
   liens: {
-    "music-lab": { titre: "Music Lab (Code.org)", accroche: "Um mit Musik weiterzumachen: das Studio von Code.org, mit Stücken von echten Künstlern. Öffnet sich auf deren Website, Internetverbindung nötig.", bouton: "Öffnen" },
   },
 };

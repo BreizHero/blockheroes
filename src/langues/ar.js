@@ -86,6 +86,9 @@ export default {
       invalide: "هذا الرابط ليس متاهة صالحة.",
     },
     son: { actif: "الصوت مفعّل", coupe: "الصوت مكتوم" },
+    versionTest: "نسخة تجريبية",
+    credits: { titre: "الشكر والتراخيص", intro: "يستخدم BlockHeroes محتوى صنعه آخرون. هنا ما هو، ومن صنعه، وبأي ترخيص يُستخدم.", lien: "الشكر", par: "من إعداد", licence: "الترخيص", fichiers: "الملفات المستخدمة", usages: { editeur: "محرّر الكتل (الشيفرة دون تعديل).", police: "خط الواجهة.", sons: "عيّنات صوتية لاستوديو الموسيقى: بيانو وإكسيليفون وطبول ومثلث وجرس البقرة (مقتطعة ومعايَرة ومحوّلة إلى MP3).", guitare: "عيّنات غيتار لاستوديو الموسيقى (مقتطعة ومعايَرة ومحوّلة إلى MP3).", bruitages: "أصوات الحيوانات والطبيعة للاستوديو الحرّ (مقتطعة ومعايَرة ومحوّلة إلى MP3). مؤلف كل صوت وترخيصه مذكوران أدناه.", personnages: "صور الأبطال والأشرار في الألعاب، مستخدمة بإذن من techeroes gGmbH (جميع الحقوق محفوظة)." } },
+    profils: { joueur: "اللاعب", invite: "ضيف", nouveau: "+ لاعب جديد…", prenom: "اسم اللاعب؟", effacer: "حذف هذا اللاعب", confirmeInvite: () => `مسح تقدّم الضيف؟`, confirmeSupprimer: (nom) => `حذف اللاعب «${nom}» وتقدّمه؟` },
     ecouter: "استمع إلى النموذج",
     sonCode: { note: "playNote", bruitage: "playSound" },
   },
@@ -159,9 +162,15 @@ export default {
       silence: "صمت لمدة %1", silenceAide: "لا يعزف شيئًا طوال هذه المدة.",
       instrument: "الآلة %1", instrumentAide: "يختار الآلة للنغمات التالية في هذا المسار.",
       notes: { sol_grave: "صول منخفضة", la_grave: "لا منخفضة", si_grave: "سي منخفضة", do: "دو", re: "ري", mi: "مي", fa: "فا", sol: "صول", la: "لا", si: "سي", do_aigu: "دو مرتفعة" },
-      sons: { boum: "بوم (الطبل الكبير)", tchak: "تشاك (طبل الإيقاع)", tss: "تسس (الصنج)", clap: "تصفيق" },
-      instruments: { piano: "بيانو", synthe: "مُركِّب صوتي", xylophone: "إكسيليفون", basse: "باص" },
-      durees: { "0.5": "½ نبضة", 1: "نبضة واحدة", 2: "نبضتان", 4: "4 نبضات" },
+      sons: { boum: "بوم (الطبل الكبير)", tchak: "تشاك (طبل الإيقاع)", tss: "تسس (الصنج)", clap: "تصفيق", triangle: "مثلث", cloche: "جرس البقرة" },
+      instruments: { piano: "بيانو", synthe: "مُركِّب صوتي", xylophone: "إكسيليفون", basse: "باص", guitare: "غيتار" },
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "أنشئ النمط", UNNAMED_KEY: "لحني" },
+      effet: "اعزف الصوت %1", effetAide: "يعزف صوت حيوان أو صوتًا من الطبيعة. يُعزف كاملًا، بطول التسجيل نفسه.", effets: { chat: "قطة (مواء)", chien: "كلب (نباح)", coq: "ديك (صياح)", mouton: "خروف (ثغاء)", cheval: "حصان (صهيل)", cochon: "خنزير (قرقرة)", oiseau: "عصفور (زقزقة)", grenouille: "ضفادع (نقيق)", loup: "ذئب (عواء)", pluie: "مطر", vent: "ريح", vagues: "بحر (أمواج)", orage: "عاصفة (رعد)", feu: "نار (طقطقة)", ruisseau: "جدول", pet: "صوت مضحك (بررر!)" },
+      tempo: "السرعة %1", tempoAide: "يغيّر سرعة النوتات التالية.", tempos: { lent: "بطيئة", normal: "عادية", rapide: "سريعة", tres_rapide: "سريعة جدًا" },
+      transposer: "انقل النوتات بمقدار %1 نصف نغمة", transposerAide: "يرفع (+) أو يخفض (−) كل النوتات التالية: 12 نصف نغمة تساوي أوكتافًا.",
+      volume: "الصوت %1", volumeAide: "يغيّر مستوى صوت النوتات التالية.", volumes: { doux: "خافت", normal: "عادي", fort: "عالٍ" },
+      accord: "العزف في الوقت نفسه", accordAide: "النوتات والأصوات بداخله تبدأ معًا: وتر.",
+      durees: { "0.25": "¼ نبضة", "0.5": "½ نبضة", 1: "نبضة واحدة", 2: "نبضتان", 3: "3 نبضات", 4: "4 نبضات", 8: "8 نبضات" },
     },
     atelier: {
       officiels: { PROCEDURES_DEFNORETURN_TITLE: "علّم Jim" },
@@ -454,7 +463,7 @@ export default {
         intro: "كل لبنة تعزف نغمة أو صوتًا، واحدًا بعد الآخر. عدة لبنات «العلم الأخضر» تعزف في الوقت نفسه، مثل الموسيقيين في الفرقة.",
         canvasLabel: "النوتة الموسيقية: صف لكل مسار، ولون لكل نغمة",
       },
-      code: { quand: "whenFlagClicked", note: "playNote", son: "playSound", silence: "rest", instrument: "setInstrument" },
+      code: { quand: "whenFlagClicked", note: "playNote", son: "playSound", silence: "rest", instrument: "setInstrument", tempo: "sorea", transposer: "naql", volume: "sawt", accord: "maan", effet: "sawt" },
       messages: {
         model: "استمع إلى النموذج",
         modelPlaying: "استمع جيدًا إلى النموذج…",
@@ -478,6 +487,18 @@ export default {
         piste: (i) => `${i}`,
         pasDeSon: "الصوت غير متاح على هذا الجهاز، لكن النوتة الموسيقية ما زالت معروضة.",
       },
+    },
+    studio: {
+      titre: "الاستوديو الحرّ",
+      accroche: "ألّف ما تشاء: كل النوتات والطبول والآلات والسرعة والصوت والأوتار هنا.",
+      notions: ["إبداع حرّ", "تسلسلات", "بالتوازي"],
+      page: {
+        eyebrow: "الاستوديو الحرّ · إبداع",
+        headline: "ألّف بحرّية",
+        intro: "لا توجد مهمة هنا: ركّب الكتل كما تشاء. عدّة كتل «العلم الأخضر» تعزف معًا، و«العزف في الوقت نفسه» يصنع الأوتار.",
+        canvasLabel: "النوتة: سطر لكل مسار، ولون لكل نوتة",
+      },
+      messages: { libreJoue: "تم العزف! غيّر مقطوعتك واعزفها من جديد." },
     },
     atelier: {
       titre: "ورشة Jim",
@@ -1083,6 +1104,12 @@ export default {
         consigne: "للمسار ثلاثة أجزاء مستقيمة بأطوال مختلفة. اكتب دالة بمعامل n تطير n مربعًا، ثم استدعها بالقيم 4 و2 و3 (انعطف يمينًا بين الاستدعاءات).",
       },
     },
+    studio: {
+      "01-studio": {
+        titre: "الاستوديو الحرّ",
+        consigne: "دورك الآن! كل كتل الموسيقى هنا. جرّب السرعة والصوت والأوتار، أو انقل النوتات لتغيير حدّتها.",
+      },
+    },
     musique: {
       "01-premieres-notes": {
         titre: "النغمات الأولى",
@@ -1531,6 +1558,5 @@ export default {
   },
   // liens extérieurs de l'accueil
   liens: {
-    "music-lab": { titre: "Music Lab (Code.org)", accroche: "لتتعمّق أكثر في الموسيقى: استوديو Code.org، مع مقاطع لفنانين حقيقيين. يُفتح على موقعهم، ويحتاج إلى اتصال بالإنترنت.", bouton: "افتح" },
   },
 };

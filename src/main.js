@@ -8,10 +8,12 @@ import { mountParcours, etapesDu } from "./platform/parcours.js";
 import { mountHome } from "./platform/home.js";
 import { mountGame } from "./platform/mount-game.js";
 import { mountCreer } from "./platform/creer.js";
+import { mountCredits } from "./platform/credits-page.js";
 import { decoder, niveauPartage } from "./platform/partage.js";
 import { LANGUES, getLang, setLang, appliquerALaPage, texteParcours, textesDu } from "./platform/i18n.js";
 import { messages } from "./platform/ui/messages.js";
 import { audio } from "./platform/audio.js";
+import { joueurs } from "./platform/storage.js";
 
 const root = document.getElementById("app");
 const choixLangue = document.getElementById("langue");
@@ -40,6 +42,10 @@ function route({ garderNiveau = false } = {}) {
       },
     });
     document.title = `${texteParcours(parcours, "titre")} · BlockHeroes`;
+  } else if (id === "credits") {
+    // contenus tiers utilisés, avec auteur et licence (platform/credits.js)
+    current = mountCredits(root, { onHome: accueil });
+    document.title = `${messages().credits.titre} · BlockHeroes`;
   } else if (id === "creer") {
     // « Crée ton niveau » : un labyrinthe dessiné par l'élève (voir platform/creer.js)
     current = mountCreer(root, GAMES.find((g) => g.id === "labyrinthe"), { onHome: accueil });
@@ -67,9 +73,47 @@ function route({ garderNiveau = false } = {}) {
       : mountHome(root, GAMES, undefined, { liens: LIENS, parcours: PARCOURS, creer: "#creer" });
     document.title = game ? `${textesDu(game).titre} · BlockHeroes` : "BlockHeroes";
   }
+  // page de jeu : toute l'interface tient dans la fenêtre, sans défilement (voir page.css)
+  document.body.classList.toggle("jeu", !!root.querySelector(".bh-mission") || id === "creer");
   // Accessible depuis la console du navigateur (ex. blockheroes.loadLevel(3)) pour tester ou démontrer.
   window.blockheroes = current;
   window.scrollTo(0, 0);
+}
+
+/** Choix du joueur : plusieurs élèves partagent l'ordinateur, chacun garde sa progression (voir storage.js). */
+function afficherJoueurs(M) {
+  const P = M.profils;
+  const choix = document.createElement("select");
+  choix.className = "joueur";
+  choix.setAttribute("aria-label", P.joueur);
+  choix.title = P.joueur;
+  const option = (valeur, texte, choisie) => { const o = document.createElement("option"); o.value = valeur; o.textContent = texte; o.selected = choisie; choix.append(o); };
+  const actif = joueurs.actif();
+  option("", P.invite, actif === "");
+  for (const j of joueurs.liste()) option(j.id, j.nom, j.id === actif);
+  option("+", P.nouveau, false);
+  choix.addEventListener("change", () => {
+    if (choix.value === "+") {
+      const id = joueurs.creer(prompt(P.prenom) ?? "");
+      if (id) joueurs.choisir(id);
+    } else {
+      joueurs.choisir(choix.value);
+    }
+    afficherLangues();
+    route();
+  });
+  const effacer = document.createElement("button");
+  effacer.type = "button"; effacer.className = "icone";
+  effacer.title = effacer.ariaLabel = P.effacer;
+  effacer.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  effacer.addEventListener("click", () => {
+    const id = joueurs.actif();
+    if (!confirm(id ? P.confirmeSupprimer(joueurs.nomDe(id)) : P.confirmeInvite())) return;
+    if (id) joueurs.supprimer(id); else joueurs.effacer("");
+    afficherLangues();
+    route();
+  });
+  choixLangue.append(choix, effacer);
 }
 
 function afficherLangues() {
@@ -82,6 +126,12 @@ function afficherLangues() {
   retour.hidden = !location.hash.slice(1);
   retour.addEventListener("click", () => { location.hash = ""; });
   choixLangue.append(retour);
+  // version de test (branche dev, voir .gitlab-ci.yml) : badge pour ne pas la confondre avec le site principal
+  if (import.meta.env.VITE_VERSION_TEST) {
+    const badge = document.createElement("span");
+    badge.className = "test"; badge.textContent = M.versionTest;
+    choixLangue.append(badge);
+  }
   // bouton muet : le son (retour des pas, blocs de son) est coupé ou remis pour tous les jeux
   const son = document.createElement("button");
   son.type = "button"; son.className = "son";
@@ -94,6 +144,7 @@ function afficherLangues() {
   son.addEventListener("click", () => { audio.regler(!audio.muet); majSon(); });
   majSon();
   choixLangue.append(son);
+  afficherJoueurs(M);
   const choix = document.createElement("select");
   choix.setAttribute("aria-label", M.language);
   for (const [code, nom] of Object.entries(LANGUES)) {
@@ -114,7 +165,10 @@ function afficherLangues() {
     route({ garderNiveau: true }); // le jeu est remonté dans la nouvelle langue, au même niveau, avec le même programme
   });
   choixLangue.append(choix);
-  credit.textContent = M.credit;
+  credit.textContent = `${M.credit} · `;
+  const lienCredits = document.createElement("a");
+  lienCredits.href = "#credits"; lienCredits.textContent = M.credits.lien;
+  credit.append(lienCredits);
 }
 
 window.addEventListener("hashchange", () => { const r = choixLangue.querySelector(".retour"); if (r) r.hidden = !location.hash.slice(1); route(); });

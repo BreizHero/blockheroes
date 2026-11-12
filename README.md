@@ -42,15 +42,34 @@ Ils partagent le dessin `src/platform/grid-renderer.js` : chaque jeu ne fournit 
 Deux réglages de niveau utiles : `"cibles": "sv*"` (les caractères de la carte qui sont des objectifs dans ce niveau) et
 `"parametres": { "code": 7 }` (valeurs lues par les règles du jeu, par exemple le code d'un coffre).
 
-L'accueil propose aussi un lien vers [Music Lab](https://code.org/music) de Code.org (sur leur site, internet nécessaire).
-Music Lab ne peut pas être intégré dans BlockHeroes : ses sons (morceaux d'artistes) sont des contenus propriétaires
-de Code.org, que leur licence interdit d'utiliser ailleurs que sur leur site. Les liens extérieurs se règlent dans
-`LIENS` (`src/games/index.js`).
+Les liens vers des activités extérieures (cartes affichées après les jeux sur l'accueil) se règlent dans `LIENS` (`src/games/index.js`) ; il est vide pour l'instant.
+
+### Crédits et contenus tiers
+
+Tout contenu créé par d'autres (bibliothèque, police, son, image) est listé dans `src/platform/credits.js` avec son auteur
+et sa licence ; la page `#credits` (lien en bas de chaque page) l'affiche dans les 6 langues. Pour un son de la VCSL,
+`ECHANTILLONS` donne le fichier d'origine ; `tests/credits.test.js` vérifie que chaque échantillon est documenté.
+Les licences qui demandent de citer l'auteur sont acceptées (usage commercial permis) ; pas de licence NC ni floue.
+
+### Le studio libre
+
+`src/games/studio/` : le Studio musique sans objectif. Le joueur compose ce qu'il veut avec tous les blocs utiles à la
+musique : notes, silences, batterie, instruments, répétitions, plusieurs pistes (plusieurs drapeaux verts) et quatre blocs
+propres au studio libre : **vitesse** (lente à très rapide), **décaler les notes** de n demi-tons (12 = une octave, donc
+dièses, bémols et octaves), **volume** (doux, normal, fort) et **jouer en même temps** (accords). Il y a plus de durées
+(¼ à 8 temps), la guitare, le triangle et la cloche à vache, des **bruitages** d'animaux et de la nature (16 sons : chat, chien, coq, mouton, cheval, cochon, oiseau, grenouilles, loup, pluie, vent, mer, orage, feu, ruisseau et un pet ; ils suivent le décalage des notes, donc un chat peut devenir une souris), des **fonctions** (blocs officiels « créer le motif » et son appel : on définit un refrain une fois et on le rejoue) et une limite de notes plus large. Pas de victoire, d'étoiles ni de progression : après la lecture, un
+message invite à changer le morceau et à le rejouer. Le jeu réutilise le moteur, l'écran et les textes de blocs de
+`musique` (`heriteDe: "musique"`, voir `textesDu` dans `src/platform/i18n.js`) ; son niveau est
+`src/games/studio/levels/01-studio.json` (`"bac": true`).
 
 ### Le studio musique
 
-Tous les sons sont fabriqués par le navigateur (Web Audio, `src/games/musique/audio.js`) : aucun fichier son,
-donc il marche hors ligne et sans question de droits. Chaque bloc « quand le drapeau vert est cliqué » est une piste ;
+Le piano, le xylophone et la batterie sont de vrais échantillons (31 petits MP3 dans `src/games/musique/samples/`, 360 Ko
+en tout : instruments extraits de la VCSL et d'Emilyguitar de Karoryfer, licence CC0 ; bruitages de Wikimedia Commons, CC0, domaine
+public ou CC BY, avec l'auteur cité sur la page Crédits) ; le synthé et la basse sont fabriqués par le navigateur (Web Audio,
+`src/games/musique/audio.js`). Tant qu'un échantillon n'est pas chargé, l'instrument est joué par le synthé, donc le
+studio marche toujours, hors ligne comme en ligne. Les échantillons sont des fichiers `<instrument>-<note><octave>.mp3`
+(joués à la bonne hauteur par changement de vitesse de lecture) ou `<son>.mp3` (batterie). Chaque bloc « quand le drapeau vert est cliqué » est une piste ;
 toutes les pistes démarrent ensemble. Un niveau donne la musique attendue, piste par piste :
 
 ```json
@@ -254,7 +273,7 @@ tient dans un seul fichier**, `src/langues/<code>.js`, avec toujours la même st
 | `jeux.<jeu>` | titre, blocs, code affiché et messages d'un jeu |
 | `niveaux.<jeu>.<niveau>` | titre et consigne de chaque niveau |
 | `parcours.<parcours>` | titre et description de chaque parcours |
-| `liens` | cartes de liens de l'accueil (Music Lab) |
+| `liens` | cartes de liens de l'accueil (aucune pour l'instant) |
 
 Les menus de Blockly (clic droit…) viennent des traductions officielles de Blockly (`BLOCKLY_MSG` dans
 `src/platform/mount-game.js` et `src/games/musique/mount.js`).
