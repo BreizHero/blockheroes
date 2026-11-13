@@ -64,7 +64,7 @@ body.jeu .bh-blockly { height: 100%; min-height: 0; }
 @media (min-height: 880px) { body.jeu .bh-head-text p[data-ref="intro"] { display: block; } }
 /* écran en hauteur (téléphone, tablette) : la scène au-dessus, les blocs en dessous */
 @media (max-aspect-ratio: 1/1) {
-  body.jeu .bh-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 46%) minmax(0, 1fr); }
+  body.jeu .bh-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 40%) minmax(0, 1fr); }
   body.jeu .bh-eyebrow { display: none; }
   body.jeu .bh-head { flex-wrap: wrap; gap: 4px; }
   body.jeu .bh-level-box { max-width: 100%; width: 100%; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
@@ -77,7 +77,7 @@ body.jeu .bh-blockly { height: 100%; min-height: 0; }
 }
 /* écran en largeur, même étroit (téléphone à l'horizontale) : la scène et les blocs côte à côte */
 @media (min-aspect-ratio: 1/1) {
-  body.jeu .bh-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-rows: minmax(0, 1fr); }
+  body.jeu .bh-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-rows: minmax(0, 1fr); }
 }
 /* écran très bas : on garde le titre du niveau et l'essentiel */
 @media (max-height: 560px) {
@@ -95,3 +95,19 @@ body.jeu .bh-blockly { height: 100%; min-height: 0; }
 .bh-credit-carte details { margin-top: 4px; font-size: .84rem; color: var(--bh-muted); }
 .bh-credit-carte summary { cursor: pointer; color: var(--bh-teal-soft); font-weight: 700; }
 .bh-credit-carte details ul { margin: 6px 0 0; padding-inline-start: 1.2rem; font: .78rem/1.6 var(--bh-mono); overflow-wrap: anywhere; direction: ltr; text-align: left; }
+
+/* gagner de la place pour les blocs : les deux volets de code (JavaScript, Python) tiennent sur une seule ligne */
+body.jeu .bh-program { grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(0, 1fr) auto; }
+body.jeu .bh-program > * { grid-column: 1 / -1; }
+body.jeu .bh-program > .bh-code { grid-column: auto; grid-row: 3; min-width: 0; }
+body.jeu .bh-program > .bh-code[hidden] { display: none; }
+body.jeu .bh-code summary { padding: 4px 10px; font-size: .8rem; }
+body.jeu .bh-code[open] { position: relative; }
+body.jeu .bh-code[open] > :not(summary) { max-height: 28vh; overflow: auto; }
+/* tablette en hauteur : titre et niveaux sur une ligne, consigne à côté de son titre, plus de place pour les blocs */
+@media (max-aspect-ratio: 1/1) and (min-width: 600px) {
+  body.jeu .bh-head { flex-wrap: nowrap; }
+  body.jeu .bh-level-box { width: auto; max-width: 58%; }
+  body.jeu .bh-topbar { flex-direction: row; align-items: center; gap: 4px 16px; }
+  body.jeu .bh-layout { grid-template-rows: minmax(0, 36%) minmax(0, 1fr); }
+}
