@@ -129,7 +129,7 @@ function afficherLangues() {
   // version de test (branche dev, voir .gitlab-ci.yml) : badge pour ne pas la confondre avec le site principal
   if (import.meta.env.VITE_VERSION_TEST) {
     const badge = document.createElement("span");
-    badge.className = "test"; badge.textContent = M.versionTest;
+    badge.className = "test"; badge.textContent = `${M.versionTest} · dev · ${import.meta.env.VITE_COMMIT || "?"}`; // numéro du commit construit (voir .gitlab-ci.yml)
     choixLangue.append(badge);
   }
   // bouton muet : le son (retour des pas, blocs de son) est coupé ou remis pour tous les jeux
