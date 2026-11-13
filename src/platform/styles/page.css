@@ -107,25 +107,35 @@ body.jeu .bh-code[open] > :not(summary) { max-height: 28vh; overflow: auto; }
 /* tablette en hauteur : titre et niveaux sur une ligne, consigne à côté de son titre, plus de place pour les blocs */
 
 
-/* paysage ET tablette en hauteur : colonne de gauche pour la scène, à droite titre, consigne et blocs sur toute la hauteur restante (comme Code.org) ; seul le téléphone en hauteur empile */
+/* paysage ET tablette en hauteur : colonne de gauche étroite (titre, niveaux, consigne, scène, Exécuter), et « Ton programme » prend TOUTE la hauteur de l'écran à droite ; seul le téléphone en hauteur empile */
 @media (min-aspect-ratio: 1/1), (min-width: 600px) {
-  /* comme Code.org : colonne de gauche (scène, Exécuter, résultat), à droite titre, consigne et blocs sur toute la hauteur restante */
-  body.jeu .bh-mission { grid-template-columns: clamp(250px, 28%, 460px) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); column-gap: clamp(8px, 1.4vw, 16px); }
+  body.jeu .bh-mission { grid-template-columns: clamp(250px, 30%, 430px) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); column-gap: clamp(8px, 1.4vw, 16px); }
   body.jeu .bh-layout { display: contents; }
-  body.jeu .bh-head, body.jeu .bh-topbar { grid-column: 2; }
-  body.jeu .bh-stage { grid-column: 1; grid-row: 1 / span 3; }
-  body.jeu .bh-program { grid-column: 2; grid-row: 3; height: auto; }
-  body.jeu .bh-head { flex-wrap: nowrap; }
-  body.jeu .bh-level-box { width: auto; max-width: 58%; flex-wrap: wrap; justify-content: flex-end; overflow: visible; }
-  body.jeu .bh-eyebrow { display: block; }
-  body.jeu .bh-topbar { flex-direction: row; align-items: center; gap: 4px 16px; }
-}
-/* tablette en hauteur : colonne de droite étroite, en-tête sur deux lignes sans le texte d'intro */
-@media (max-aspect-ratio: 1/1) and (min-width: 600px) {
-  body.jeu .bh-mission { grid-template-columns: clamp(220px, 30%, 360px) minmax(0, 1fr); }
-  body.jeu .bh-head { flex-wrap: wrap; }
+  body.jeu .bh-head, body.jeu .bh-topbar, body.jeu .bh-stage { grid-column: 1; }
+  body.jeu .bh-head { grid-row: 1; flex-wrap: wrap; }
+  body.jeu .bh-topbar { grid-row: 2; flex-direction: column; align-items: flex-start; gap: 2px; }
+  body.jeu .bh-stage { grid-row: 3; }
+  body.jeu .bh-program { grid-column: 2; grid-row: 1 / span 3; height: auto; }
   body.jeu .bh-head-text { flex: 1 1 100%; }
   body.jeu .bh-head-text p[data-ref="intro"], body.jeu .bh-eyebrow { display: none; }
-  body.jeu .bh-level-box { width: 100%; max-width: 100%; justify-content: flex-start; }
-  body.jeu .bh-topbar { flex-direction: column; align-items: flex-start; }
+  body.jeu .bh-head h1 { font-size: clamp(1.05rem, 3vh, 1.6rem); }
+  body.jeu .bh-level-box { width: 100%; max-width: 100%; justify-content: flex-start; flex-wrap: wrap; overflow: visible; }
+  body.jeu .bh-topbar p { max-height: 7em; }
+  body.jeu .bh-levels { flex-wrap: wrap; }
+}
+/* écran très bas (téléphone à l'horizontale) : la colonne de gauche ne garde que la scène, le titre et la consigne passent au-dessus des blocs */
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  body.jeu .bh-head, body.jeu .bh-topbar { grid-column: 2; }
+  body.jeu .bh-stage { grid-row: 1 / span 3; }
+  body.jeu .bh-program { grid-row: 3; }
+  body.jeu .bh-head { flex-wrap: nowrap; }
+  body.jeu .bh-head-text { flex: 1 1 0; }
+  body.jeu .bh-level-box { width: auto; max-width: 58%; flex-wrap: nowrap; overflow-x: auto; }
+  body.jeu .bh-topbar { flex-direction: row; align-items: center; }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  body.jeu .bh-levels { flex-wrap: nowrap; }
+  body.jeu .bh-level-box { flex-wrap: nowrap; padding: 2px 8px; }
+  body.jeu .bh-level-box > :not(.bh-levels) { display: none; }
+  body.jeu .bh-topbar h2 { display: none; }
 }
