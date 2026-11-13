@@ -139,3 +139,18 @@ body.jeu .bh-code[open] > :not(summary) { max-height: 28vh; overflow: auto; }
   body.jeu .bh-level-box > :not(.bh-levels) { display: none; }
   body.jeu .bh-topbar h2 { display: none; }
 }
+
+/* écran assez haut, paysage ou tablette : « Ton programme » prend vraiment toute la hauteur de la fenêtre (de haut en bas),
+   la barre du haut (retour, son, joueur, langue), le titre, la consigne et la scène sont empilés dans la colonne de gauche */
+@media (min-height: 561px) and (min-aspect-ratio: 1/1), (min-height: 561px) and (min-width: 600px) {
+  body.jeu:has(.bh-mission) .page { display: grid; grid-template-columns: clamp(250px, 30%, 430px) minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr) auto; column-gap: clamp(8px, 1.4vw, 16px); row-gap: 6px; }
+  body.jeu:has(.bh-mission) #app, body.jeu:has(.bh-mission) .bh-mission { display: contents; }
+  body.jeu:has(.bh-mission) .lang { grid-column: 1; grid-row: 1; flex-wrap: wrap; gap: 4px; justify-content: flex-start; }
+  body.jeu:has(.bh-mission) .lang button.retour { margin-inline-end: 0; }
+  body.jeu:has(.bh-mission) .bh-head { grid-column: 1; grid-row: 2; }
+  body.jeu:has(.bh-mission) .bh-topbar { grid-column: 1; grid-row: 3; }
+  body.jeu:has(.bh-mission) .bh-stage { grid-column: 1; grid-row: 4; }
+  body.jeu:has(.bh-mission) .credit { grid-column: 1; grid-row: 5; }
+  body.jeu:has(.bh-mission) .bh-program { grid-column: 2; grid-row: 1 / -1; }
+  body.jeu:has(.bh-mission) .bh-head, body.jeu:has(.bh-mission) .bh-topbar { background: rgba(2, 10, 24, .5); }
+}
