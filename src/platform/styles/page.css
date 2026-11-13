@@ -77,7 +77,12 @@ body.jeu .bh-blockly { height: 100%; min-height: 0; }
 }
 /* écran en largeur, même étroit (téléphone à l'horizontale) : la scène et les blocs côte à côte */
 @media (min-aspect-ratio: 1/1) {
-  body.jeu .bh-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-rows: minmax(0, 1fr); }
+  /* comme Code.org : colonne de gauche (scène, Exécuter, résultat), à droite titre, consigne et blocs sur toute la hauteur restante */
+  body.jeu .bh-mission { grid-template-columns: clamp(250px, 28%, 460px) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); column-gap: clamp(8px, 1.4vw, 16px); }
+  body.jeu .bh-layout { display: contents; }
+  body.jeu .bh-head, body.jeu .bh-topbar { grid-column: 2; }
+  body.jeu .bh-stage { grid-column: 1; grid-row: 1 / span 3; }
+  body.jeu .bh-program { grid-column: 2; grid-row: 3; height: auto; }
 }
 /* écran très bas : on garde le titre du niveau et l'essentiel */
 @media (max-height: 560px) {
