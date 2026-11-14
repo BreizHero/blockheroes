@@ -185,3 +185,9 @@
 [dir="rtl"] .bh-step:hover, [dir="rtl"] .bh-step:focus-visible { transform: translateX(-3px); }
 /* L'espacement entre lettres casse les lettres liées de l'arabe et du devanagari. */
 :lang(ar) .blockheroes *, :lang(hi) .blockheroes * { letter-spacing: normal !important; }
+
+/* logo TecHeroes en filigrane derrière les blocs (zone « Ton programme ») */
+.bh-blockly { position: relative; }
+.bh-blockly::before { content: ""; position: absolute; inset: 0; background: url("../assets/techeroes-logo.svg") center / min(78%, 560px) no-repeat; opacity: .13; pointer-events: none; }
+.bh-blockly .blocklySvg, .bh-blockly .injectionDiv { background: transparent !important; } /* le thème pose la couleur en style en ligne */
+.bh-blockly { background: #040d1f; }
