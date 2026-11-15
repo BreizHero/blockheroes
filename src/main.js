@@ -165,7 +165,6 @@ function afficherLangues() {
     route({ garderNiveau: true }); // le jeu est remonté dans la nouvelle langue, au même niveau, avec le même programme
   });
   choixLangue.append(choix);
-  credit.textContent = `${M.credit} · `;
   const lienCredits = document.createElement("a");
   lienCredits.href = "#credits"; lienCredits.textContent = M.credits.lien;
   credit.append(lienCredits);

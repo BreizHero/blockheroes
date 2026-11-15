@@ -61,7 +61,6 @@ export default {
     stepDone: "réussie",
     start: "Commencer",
     notions: { sequence: "séquence", orientation: "s’orienter", duree: "durées", boucle: "boucle", motif: "motif qui se répète", action: "agir", condition: "condition", imbrication: "conditions imbriquées", parallele: "en même temps", etat: "instruments", creation: "création libre", debogage: "débogage", variable: "variable", fonction: "fonction", logique: "logique", calcul: "calcul", algorithme: "algorithme", evenement: "évènement", son: "son" },
-    credit: "BlockHeroes · Éditeur de blocs : Blockly (licence Apache 2.0), non modifié. Dessins, niveaux et code des jeux originaux.",
     creer: {
       carte: { titre: "Crée un labyrinthe", accroche: "Dessine ton propre labyrinthe, résous-le avec des blocs et partage-le avec un ami.", bouton: "Créer" },
       titre: "Crée un labyrinthe",

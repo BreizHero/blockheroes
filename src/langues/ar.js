@@ -68,7 +68,6 @@ export default {
     stepDone: "مكتملة",
     start: "ابدأ",
     notions: { sequence: "التسلسل", orientation: "الاستدارة", duree: "مدة النغمات", boucle: "الحلقة", motif: "النمط المتكرر", action: "الفعل", condition: "الشرط", imbrication: "الشروط المتداخلة", parallele: "في الوقت نفسه", etat: "الآلات الموسيقية", creation: "الإبداع الحر", debogage: "تصحيح الأخطاء", variable: "متغيّر", fonction: "دالة", logique: "المنطق", calcul: "الحساب", algorithme: "خوارزمية", evenement: "حدث", son: "صوت" },
-    credit: "BlockHeroes · محرر اللبنات: Blockly (رخصة Apache 2.0)، دون تعديل. رسوم اللعبة ومستوياتها وشيفرتها أصلية.",
     creer: {
       carte: { titre: "ابنِ متاهة", accroche: "ارسم متاهتك بنفسك، وحلّها بالكتل، وشاركها مع صديق.", bouton: "أنشئ" },
       titre: "ابنِ متاهة",

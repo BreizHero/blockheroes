@@ -59,7 +59,6 @@ export default {
     stepDone: "completed",
     start: "Start",
     notions: { sequence: "sequence", orientation: "turning", duree: "note lengths", boucle: "loop", motif: "repeating pattern", action: "acting", condition: "condition", imbrication: "nested conditions", parallele: "at the same time", etat: "instruments", creation: "free creation", debogage: "debugging", variable: "variable", fonction: "function", logique: "logic", calcul: "arithmetic", algorithme: "algorithm", evenement: "event", son: "sound" },
-    credit: "BlockHeroes · Block editor: Blockly (Apache 2.0 license), unmodified. Original game artwork, levels and code.",
     creer: {
       carte: { titre: "Build a maze", accroche: "Draw your own maze, solve it with blocks, and share it with a friend.", bouton: "Create" },
       titre: "Build a maze",

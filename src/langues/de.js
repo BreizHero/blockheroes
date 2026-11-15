@@ -59,7 +59,6 @@ export default {
     stepDone: "geschafft",
     start: "Los geht’s",
     notions: { sequence: "Reihenfolge", orientation: "Drehen", duree: "Notenlängen", boucle: "Schleife", motif: "Wiederholtes Muster", action: "Handeln", condition: "Bedingung", imbrication: "Verschachtelte Bedingungen", parallele: "Gleichzeitig", etat: "Instrumente", creation: "Freies Gestalten", debogage: "Fehlersuche", variable: "Variable", fonction: "Funktion", logique: "Logik", calcul: "Rechnen", algorithme: "Algorithmus", evenement: "Ereignis", son: "Klang" },
-    credit: "BlockHeroes · Block-Editor: Blockly (Apache-2.0-Lizenz), unverändert. Eigene Grafiken, Level und eigener Code.",
     creer: {
       carte: { titre: "Baue ein Labyrinth", accroche: "Zeichne dein eigenes Labyrinth, löse es mit Blöcken und teile es mit einem Freund.", bouton: "Erstellen" },
       titre: "Baue ein Labyrinth",

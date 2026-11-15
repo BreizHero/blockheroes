@@ -59,7 +59,6 @@ export default {
     stepDone: "पूरा हुआ",
     start: "शुरू करो",
     notions: { sequence: "क्रम", orientation: "मुड़ना", duree: "स्वर की लंबाई", boucle: "लूप", motif: "दोहराने वाला पैटर्न", action: "काम करना", condition: "शर्त", imbrication: "शर्त के अंदर शर्त", parallele: "एक साथ", etat: "वाद्य यंत्र", creation: "अपनी रचना", debogage: "डीबगिंग", variable: "चर", fonction: "फ़ंक्शन", logique: "तर्क", calcul: "अंकगणित", algorithme: "एल्गोरिदम", evenement: "घटना", son: "ध्वनि" },
-    credit: "BlockHeroes · ब्लॉक एडिटर: Blockly (Apache 2.0 लाइसेंस), बिना बदलाव के। खेल की तस्वीरें, लेवल और कोड मौलिक हैं।",
     creer: {
       carte: { titre: "भूलभुलैया बनाओ", accroche: "अपनी भूलभुलैया बनाओ, ब्लॉक से हल करो और किसी दोस्त को भेजो।", bouton: "बनाओ" },
       titre: "भूलभुलैया बनाओ",

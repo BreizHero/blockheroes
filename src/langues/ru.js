@@ -69,7 +69,6 @@ export default {
     stepDone: "пройдено",
     start: "Начать",
     notions: { sequence: "последовательность", orientation: "повороты", duree: "длительность нот", boucle: "цикл", motif: "повторяющийся узор", action: "действия", condition: "условие", imbrication: "вложенные условия", parallele: "одновременно", etat: "инструменты", creation: "свободное творчество", debogage: "отладка", variable: "переменная", fonction: "функция", logique: "логика", calcul: "арифметика", algorithme: "алгоритм", evenement: "событие", son: "звук" },
-    credit: "BlockHeroes · Редактор блоков: Blockly (лицензия Apache 2.0), без изменений. Рисунки, уровни и код игры — оригинальные.",
     creer: {
       carte: { titre: "Построй лабиринт", accroche: "Нарисуй свой лабиринт, реши его блоками и поделись с другом.", bouton: "Создать" },
       titre: "Построй лабиринт",
