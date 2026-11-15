@@ -34,7 +34,6 @@ Neuf autres jeux changent de mécanique (le héros ne fait plus seulement un tra
 | La course contre Atalanta (5) | le temps passe à chaque pas, attendre, détecter le danger devant | timing, conditions |
 | La semaine de Goki (5) | la journée type s'exécute chaque jour, les variables sont la mémoire d'un jour à l'autre | variables, conditions |
 | Circuit (5) | électronique : le programme est la boucle loop() d'une carte (LED, buzzer, bouton, capteur de lumière), exécutée à chaque cycle ; la LED garde son état | conditions, boucle, état |
-| Électro (7) | les blocs sont des composants (pile, interrupteur, résistance, LED, ampoule, buzzer, « en parallèle ») : le courant passe-t-il, qu'est-ce qui s'allume ? court-circuit, LED grillée | circuits, série et parallèle |
 | Labo des circuits (7) | simulateur façon EveryCircuit : on place des composants (pile, résistance, LED, ampoule, interrupteur, buzzer, condensateur), on tire des fils, la simulation tourne en direct (loi d'Ohm, tension en couleur, courant en points, pannes) | électronique, loi d'Ohm |
 | Les jumeaux (4) | deux héros, le même programme à tour de rôle, plaques et portes | coopération, conditions |
 | Le robot chanteur (6) | blocs de son : jouer une mélodie en traversant la scène | son, boucles, conditions |

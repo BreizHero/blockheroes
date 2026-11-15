@@ -50,11 +50,7 @@ function definitions(v) {
     { type: "si_sinon", message0: c.ifElse, args0: [{ type: "field_dropdown", name: "COND", options: conditions }, { type: "input_dummy" }, { type: "input_statement", name: "DO" }, { type: "input_dummy" }, { type: "input_statement", name: "ELSE" }], ...stmt, style: "control_blocks", tooltip: c.ifElseHelp },
   ];
   for (const [type, a] of Object.entries(v.actions ?? {})) {
-    if (a.options) { // bloc à liste déroulante (champ « ETAT », lu par program.js : nœud.etat) : « interrupteur [fermé] »
-      defs.push({ type, message0: a.label, args0: [{ type: "field_dropdown", name: "ETAT", options: a.options }], ...stmt, style: "looks_blocks", tooltip: a.tooltip });
-    } else if (a.labelElse) { // bloc à deux branches (« DO » et « ELSE », nœud.body et nœud.else) : « en parallèle … ou bien … »
-      defs.push({ type, message0: `${a.label} %1 %2 ${a.labelElse} %3 %4`, args0: [{ type: "input_dummy" }, { type: "input_statement", name: "DO" }, { type: "input_dummy" }, { type: "input_statement", name: "ELSE" }], ...stmt, style: "control_blocks", tooltip: a.tooltip });
-    } else defs.push({ type, message0: a.label, ...stmt, style: "looks_blocks", tooltip: a.tooltip });
+    defs.push({ type, message0: a.label, ...stmt, style: "looks_blocks", tooltip: a.tooltip });
   }
   return defs;
 }

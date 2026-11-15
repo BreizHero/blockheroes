@@ -40,11 +40,7 @@ const generateurs = {
   transposer: (b) => `${snake(T.code.transposer)}(${nombre(b.getFieldValue("DEMI"))})\n`,
   volume: (b) => `${snake(T.code.volume)}("${b.getFieldValue("VOL")}")\n`,
   accord: (b) => `with ${snake(T.code.accord)}():\n${corps(b, "DO")}`,
-  // électro : composants à état et blocs à deux branches
-  interrupteur: (b) => `${snake(T.code.appels.interrupteur)}("${b.getFieldValue("ETAT")}")\n`,
-  parallele: (b) => `with ${snake(T.code.appels.parallele)}():\n${gen.prefixLines(`with ${snake(T.code.branche)}():\n${corps(b, "DO")}with ${snake(T.code.branche)}():\n${corps(b, "ELSE")}`, gen.INDENT)}`,
 };
-const FIXES = new Set(Object.keys(generateurs)); // générateurs écrits à la main : les appels simples du jeu ne les remplacent pas
 
 /**
  * Programme Python des blocs posés sous le(s) drapeau(x) vert(s) de l'espace de travail.
@@ -55,7 +51,7 @@ const FIXES = new Set(Object.keys(generateurs)); // générateurs écrits à la 
  */
 export function programToPython(ws, textes, departs, pistes = false) {
   T = textes;
-  for (const type of Object.keys(T.code.appels ?? {})) if (!FIXES.has(type)) generateurs[type] = () => `${snake(T.code.appels[type])}\n`;
+  for (const type of Object.keys(T.code.appels ?? {})) generateurs[type] = () => `${snake(T.code.appels[type])}\n`;
   for (const [type, f] of Object.entries(generateurs)) gen.forBlock[type] = (b) => f(b);
   const procedures = ws.getTopBlocks(true).filter((b) => b.type === "procedures_defnoreturn");
   gen.INDENT = "    "; // 4 espaces, comme le veut la convention Python (avant init : PASS en dépend)

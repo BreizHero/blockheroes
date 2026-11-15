@@ -55,12 +55,7 @@ export function programToJs(program, code, depth = 0) {
       case "procedures_callnoreturn": out += `${pad}${identifiant(n.name)}(${n.args.map((a) => valeur(a, code)).join(", ")});\n`; break;
       case "jouer_note": out += `${pad}${code.communs.note}("${n.note}");\n`; break;
       case "bruitage": out += `${pad}${code.communs.bruitage}("${n.bruit}");\n`; break;
-      default: { // bloc de jeu : avec un état (« interrupteur("ouvert") »), avec des branches (« enParallele(() => { … }, () => { … }) »)
-        const appel = code.appels[n.type];
-        if (n.body) out += `${pad}${appel.replace(/\(\);?$/, "")}(() => {\n${inner(n.body)}${pad}}${n.else ? `, () => {\n${inner(n.else)}${pad}}` : ""});\n`;
-        else if (n.etat !== undefined) out += `${pad}${appel.replace(/\(\)/, `("${n.etat}")`)}\n`;
-        else out += `${pad}${appel}\n`;
-      }
+      default: out += `${pad}${code.appels[n.type]}\n`;
     }
   }
   return out;
