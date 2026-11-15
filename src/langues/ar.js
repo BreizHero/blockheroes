@@ -886,6 +886,8 @@ export default {
         tension: "الجهد",
         courant: "التيار",
         puissance: "القدرة",
+        vueReelle: "عرض واقعي",
+        vueSchema: "عرض تخطيطي",
       },
     },
     jumeaux: {

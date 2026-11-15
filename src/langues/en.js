@@ -877,6 +877,8 @@ export default {
         tension: "Voltage",
         courant: "Current",
         puissance: "Power",
+        vueReelle: "Realistic view",
+        vueSchema: "Diagram view",
       },
     },
     jumeaux: {

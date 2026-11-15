@@ -179,7 +179,7 @@ export function creerEditeur(canvas, o) {
     get circuit() { return circuit; },
     /** Remplace le circuit (changement de niveau). */
     charger(nouveau) { circuit = nouveau; selection = null; geste = null; apercu = null; o.quandSelection?.(null); },
-    dessiner(t) { dessinerCircuit(ctx, circuit, o.etat?.(), { largeur, hauteur, t, selection, noms: o.noms, apercu }); },
+    dessiner(t) { dessinerCircuit(ctx, circuit, o.etat?.(), { largeur, hauteur, t, selection, noms: o.noms, apercu, reel: o.reel?.() }); },
     detruire() { suivi?.disconnect(); },
   };
 }

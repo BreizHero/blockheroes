@@ -887,6 +887,8 @@ export default {
         tension: "Напряжение",
         courant: "Ток",
         puissance: "Мощность",
+        vueReelle: "Реалистичный вид",
+        vueSchema: "Схематичный вид",
       },
     },
     jumeaux: {

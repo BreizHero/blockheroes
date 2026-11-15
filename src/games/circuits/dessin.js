@@ -124,6 +124,100 @@ export function symbole(ctx, c, cell, r, t = 0, couleurFil = "#8aa0b6") {
   ctx.restore();
 }
 
+// couleurs du code des résistances : noir, marron, rouge, orange, jaune, vert, bleu, violet, gris, blanc
+const BANDES = ["#111", "#7b3f00", "#e02424", "#f97316", "#facc15", "#22a447", "#2f5bea", "#9333ea", "#8b8b8b", "#f5f5f5"];
+const bandesDe = (ohms) => { const e = Math.max(0, Math.floor(Math.log10(ohms)) - 1); const m = Math.round(ohms / 10 ** e); return [Math.floor(m / 10), m % 10, e]; };
+
+/** Le même composant, mais dessiné comme un vrai (résistance à bagues de couleur, LED à dôme, ampoule à filament, pile…). */
+export function symboleReel(ctx, c, cell, r, t = 0, couleurFil = "#8aa0b6") {
+  const L = LONGUEUR * cell, demi = L / 2;
+  ctx.save();
+  ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = Math.max(2, cell * 0.11);
+  const fil = (x1, x2) => { ctx.strokeStyle = couleurFil; ctx.beginPath(); ctx.moveTo(x1, 0); ctx.lineTo(x2, 0); ctx.stroke(); };
+  const rect = (x, y, w, h, rayon) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, rayon); else ctx.rect(x, y, w, h); };
+  const lum = r?.lum ?? 0;
+  switch (c.type) {
+    case "resistance": {
+      const w = cell * 1.5, h = cell * 0.62;
+      fil(-demi, -w / 2); fil(w / 2, demi);
+      rect(-w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = "#d8b98a"; ctx.fill(); ctx.strokeStyle = "#a88a5c"; ctx.lineWidth = 1.5; ctx.stroke();
+      const [a, b, m] = bandesDe(valeur(c));
+      [[-0.45, a], [-0.2, b], [0.05, m]].forEach(([x, k]) => { ctx.fillStyle = BANDES[k]; ctx.fillRect(w * x - w * 0.045, -h / 2 + 1, w * 0.09, h - 2); });
+      ctx.fillStyle = "#d4a017"; ctx.fillRect(w * 0.3 - w * 0.045, -h / 2 + 1, w * 0.09, h - 2);
+      break;
+    }
+    case "pile": {
+      const w = cell * 1.8, h = cell * 0.95;
+      fil(-demi, -w / 2 - cell * 0.12); fil(w / 2, demi);
+      rect(-w / 2 - cell * 0.14, -cell * 0.2, cell * 0.16, cell * 0.4, 3); ctx.fillStyle = "#d4d8de"; ctx.fill(); // plot + (côté borne A)
+      rect(-w / 2, -h / 2, w, h, 6); ctx.fillStyle = "#1f2a44"; ctx.fill(); ctx.strokeStyle = "#4a5f8a"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = "#ffcb2e"; ctx.fillRect(-w / 2, -h / 2 + 3, w * 0.3, h - 6);
+      ctx.fillStyle = "#1f2a44"; ctx.font = `800 ${Math.round(cell * 0.46)}px Inter, sans-serif`; ctx.textAlign = "center"; ctx.fillText("+", -w / 2 + w * 0.15, cell * 0.16);
+      ctx.fillStyle = "#e6edf7"; ctx.font = `800 ${Math.round(cell * 0.4)}px Inter, sans-serif`; ctx.fillText(`${valeur(c)} V`, w * 0.15, cell * 0.14);
+      break;
+    }
+    case "led": {
+      const couleur = COULEURS_LED[valeur(c)] ?? "#ff4d4d", rr = cell * 0.46;
+      fil(-demi, -cell * 0.1); fil(cell * 0.1, demi);
+      if (lum > 0.02) { ctx.shadowColor = couleur; ctx.shadowBlur = cell * (0.7 + 2 * lum); }
+      // dôme : demi-disque au-dessus de l'axe, collerette plate en dessous (le côté plat est la cathode, vers B)
+      ctx.beginPath(); ctx.arc(0, 0, rr, Math.PI, 0); ctx.lineTo(rr, cell * 0.2); ctx.lineTo(-rr, cell * 0.2); ctx.closePath();
+      ctx.globalAlpha = r?.grille ? 1 : 0.4 + 0.6 * Math.max(lum, lum > 0.02 ? 0 : 0.2);
+      ctx.fillStyle = r?.grille ? "#2a2020" : lum > 0.02 ? couleur : `${couleur}`; ctx.fill(); ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0; ctx.strokeStyle = r?.grille ? "#ff4d4d" : "rgba(255,255,255,.55)"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = cell * 0.06; ctx.beginPath(); ctx.arc(-rr * 0.35, -rr * 0.2, rr * 0.5, Math.PI * 1.1, Math.PI * 1.55); ctx.stroke(); // reflet
+      ctx.fillStyle = "#cfd6df"; ctx.fillRect(rr * 0.7, -rr * 0.2, rr * 0.3, cell * 0.4); // méplat côté cathode
+      if (r?.grille) { ctx.strokeStyle = "#ff4d4d"; ctx.lineWidth = cell * 0.1; ctx.beginPath(); ctx.moveTo(-rr, -rr); ctx.lineTo(rr, cell * 0.2); ctx.moveTo(rr, -rr); ctx.lineTo(-rr, cell * 0.2); ctx.stroke(); }
+      break;
+    }
+    case "ampoule": {
+      fil(-demi, -cell * 0.55); fil(cell * 0.55, demi);
+      if (lum > 0.02) { ctx.shadowColor = "#ffcb2e"; ctx.shadowBlur = cell * (0.9 + 2.2 * lum); }
+      ctx.beginPath(); ctx.arc(0, -cell * 0.05, cell * 0.5, 0, Math.PI * 2);
+      ctx.fillStyle = lum > 0.02 ? `rgba(255,226,122,${0.3 + 0.7 * lum})` : "rgba(200,220,255,.12)"; ctx.fill();
+      ctx.shadowBlur = 0; ctx.strokeStyle = r?.grille ? "#ff4d4d" : "rgba(220,235,255,.8)"; ctx.lineWidth = 1.6; ctx.stroke();
+      rect(-cell * 0.22, cell * 0.38, cell * 0.44, cell * 0.28, 2); ctx.fillStyle = "#9aa4b2"; ctx.fill(); // culot
+      ctx.strokeStyle = lum > 0.02 ? "#fff2b0" : "#8b95a5"; ctx.lineWidth = Math.max(1.5, cell * 0.07);
+      ctx.beginPath(); ctx.moveTo(-cell * 0.2, cell * 0.4);
+      if (r?.grille) { ctx.lineTo(-cell * 0.12, -cell * 0.1); ctx.moveTo(cell * 0.12, -cell * 0.2); ctx.lineTo(cell * 0.2, cell * 0.4); }
+      else { ctx.lineTo(-cell * 0.18, -cell * 0.1); ctx.lineTo(-cell * 0.09, cell * 0.0); ctx.lineTo(0, -cell * 0.15); ctx.lineTo(cell * 0.09, 0); ctx.lineTo(cell * 0.18, -cell * 0.1); ctx.lineTo(cell * 0.2, cell * 0.4); }
+      ctx.stroke();
+      break;
+    }
+    case "interrupteur": {
+      const w = cell * 1.3, h = cell * 0.8;
+      fil(-demi, -w / 2); fil(w / 2, demi);
+      rect(-w / 2, -h / 2, w, h, 6); ctx.fillStyle = "#2b3240"; ctx.fill(); ctx.strokeStyle = "#5c6b82"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = "#cfd6df";
+      for (const x of [-w / 2 + cell * 0.18, w / 2 - cell * 0.18]) { ctx.beginPath(); ctx.arc(x, cell * 0.12, cell * 0.08, 0, Math.PI * 2); ctx.fill(); }
+      ctx.strokeStyle = c.ouvert ? "#ff8a8a" : "#7dff9a"; ctx.lineWidth = cell * 0.12;
+      ctx.beginPath(); ctx.moveTo(-w / 2 + cell * 0.18, cell * 0.12); ctx.lineTo(c.ouvert ? w / 2 - cell * 0.3 : w / 2 - cell * 0.18, c.ouvert ? -cell * 0.28 : cell * 0.12); ctx.stroke();
+      break;
+    }
+    case "buzzer": {
+      fil(-demi, -cell * 0.55); fil(cell * 0.55, demi);
+      ctx.beginPath(); ctx.arc(0, 0, cell * 0.55, 0, Math.PI * 2); ctx.fillStyle = "#15181f"; ctx.fill();
+      ctx.strokeStyle = r?.sonne ? "#14cbca" : "#4a5568"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, cell * 0.12, 0, Math.PI * 2); ctx.fillStyle = "#050608"; ctx.fill();
+      ctx.fillStyle = "#cfd6df"; ctx.font = `800 ${Math.round(cell * 0.3)}px Inter, sans-serif`; ctx.textAlign = "center"; ctx.fillText("+", -cell * 0.33, -cell * 0.2);
+      if (r?.sonne) for (let i = 0; i < 2; i++) { ctx.globalAlpha = 0.85 - i * 0.3 - 0.2 * Math.sin(t * 14); ctx.strokeStyle = "#14cbca"; ctx.beginPath(); ctx.arc(0, 0, cell * (0.8 + i * 0.28), -0.8, 0.8); ctx.stroke(); }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "condensateur": {
+      const w = cell * 0.95, h = cell * 0.9;
+      fil(-demi, -w / 2); fil(w / 2, demi);
+      rect(-w / 2, -h / 2, w, h, 5); ctx.fillStyle = "#1d3f8f"; ctx.fill(); ctx.strokeStyle = "#7da2ee"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = "#e6edf7"; ctx.fillRect(w / 2 - w * 0.28, -h / 2 + 2, w * 0.2, h - 4); // bande de la borne −
+      ctx.fillStyle = "#1d3f8f"; ctx.font = `800 ${Math.round(cell * 0.4)}px Inter, sans-serif`; ctx.textAlign = "center"; ctx.fillText("−", w / 2 - w * 0.18, cell * 0.14);
+      if (r) { const pleine = Math.min(1, Math.abs(r.v) / 6); ctx.fillStyle = `rgba(56,232,255,${0.5 * pleine})`; ctx.fillRect(-w / 2 + 2, -h / 2 + 2, w * 0.55, h - 4); }
+      break;
+    }
+    default:
+  }
+  ctx.restore();
+}
+
 /**
  * Dessine tout le circuit.
  * @param {CanvasRenderingContext2D} ctx   (transformation = pixels CSS)
@@ -173,7 +267,7 @@ export function dessinerCircuit(ctx, circuit, etat, o) {
     }
     ctx.save(); ctx.translate(mx, my); ctx.rotate(ang);
     const rv = etat?.comps?.get(c.id);
-    symbole(ctx, c, cell, rv, o.t ?? 0, tensions.size ? couleurTension((tensions.get(cle(a)) + tensions.get(cle(b))) / 2 || 0, vmax) : "#6f8fbd");
+    (o.reel ? symboleReel : symbole)(ctx, c, cell, rv, o.t ?? 0, tensions.size ? couleurTension((tensions.get(cle(a)) + tensions.get(cle(b))) / 2 || 0, vmax) : "#6f8fbd");
     ctx.restore();
     // bornes
     for (const p of [a, b]) { const [qx, qy] = ecran(p[0], p[1]); ctx.fillStyle = coul(p); ctx.beginPath(); ctx.arc(qx, qy, cell * 0.11, 0, Math.PI * 2); ctx.fill(); }

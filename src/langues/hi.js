@@ -877,6 +877,8 @@ export default {
         tension: "वोल्टेज",
         courant: "करंट",
         puissance: "शक्ति",
+        vueReelle: "असली रूप",
+        vueSchema: "चित्र रूप",
       },
     },
     jumeaux: {

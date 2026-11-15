@@ -877,6 +877,8 @@ export default {
         tension: "Spannung",
         courant: "Strom",
         puissance: "Leistung",
+        vueReelle: "Realistische Ansicht",
+        vueSchema: "Schaltplan-Ansicht",
       },
     },
     jumeaux: {

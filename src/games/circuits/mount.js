@@ -9,13 +9,15 @@ import { brancherParcours } from "../../platform/parcours.js";
 import { texteNiveau, textesDu } from "../../platform/i18n.js";
 import { audio } from "../../platform/audio.js";
 import { creerSimulation, verifier, valeur, VALEURS } from "./engine.js";
-import { symbole, etiquette } from "./dessin.js";
+import { symbole, symboleReel, etiquette } from "./dessin.js";
 import { creerEditeur } from "./editeur.js";
 import { createRenderer } from "./renderer.js";
 
 const DUREE_REUSSITE = 1.2; // secondes pendant lesquelles l'objectif doit tenir
 
 const copie = (x) => JSON.parse(JSON.stringify(x));
+const CLE_VUE = "blockheroes-circuits-vue";
+const lireVue = () => { try { return localStorage.getItem(CLE_VUE) === "reel"; } catch { return false; } };
 
 export function mountCircuits(root, game, options = {}) {
   const levels = game.levels;
@@ -43,7 +45,7 @@ export function mountCircuits(root, game, options = {}) {
   // zone d'édition à la place de l'espace de blocs : palette des composants, réglages du composant choisi, canvas
   $.blockly.classList.add("bh-circ-zone");
   $.blockly.innerHTML = `
-    <div class="bh-circ-palette" data-ref="palette"></div>
+    <div class="bh-circ-barre"><div class="bh-circ-palette" data-ref="palette"></div><button type="button" class="bh-btn bh-circ-vue" data-ref="vue"></button></div>
     <div class="bh-circ-reglages" data-ref="reglages" hidden>
       <strong data-ref="nomChoisi"></strong>
       <span data-ref="groupeValeur" class="bh-circ-valeur"><button type="button" class="bh-btn" data-ref="moins" aria-label="${say.moins}">−</button><output data-ref="valeur"></output><button type="button" class="bh-btn" data-ref="plus" aria-label="${say.plus}">+</button></span>
@@ -57,6 +59,7 @@ export function mountCircuits(root, game, options = {}) {
   $.supprimer.textContent = say.supprimer;
   const renderer = createRenderer($.stage);
 
+  let reel = lireVue(); // vue réaliste (vrais composants) ou schéma (symboles)
   let progress = storage.getProgress();
   let index = 0;
   let level = levels[0];
@@ -97,6 +100,7 @@ export function mountCircuits(root, game, options = {}) {
   editeur = creerEditeur($.zone, {
     circuit: { composants: [], fils: [] },
     etat: () => sim?.etat,
+    reel: () => reel,
     noms,
     quandChange() { sauver(); majBudget(); majReglages(editeur.selection); },
     quandSelection(sel) { historique = []; majReglages(sel); },
@@ -138,7 +142,7 @@ export function mountCircuits(root, game, options = {}) {
       mini.width = 120; mini.height = 56; mini.setAttribute("aria-hidden", "true");
       const ctx = mini.getContext("2d");
       ctx.translate(60, 28);
-      symbole(ctx, { type, v: undefined, ouvert: type === "interrupteur" }, 17, null, 0, "#8aa0b6");
+      (reel ? symboleReel : symbole)(ctx, { type, v: undefined, ouvert: type === "interrupteur" }, 17, null, 0, "#8aa0b6");
       const nom = document.createElement("span");
       nom.textContent = say.composants[type];
       b.append(mini, nom);
@@ -147,6 +151,17 @@ export function mountCircuits(root, game, options = {}) {
       $.palette.append(b);
     }
   }
+
+  function majVue() {
+    $.vue.textContent = reel ? say.vueSchema : say.vueReelle;
+    $.vue.setAttribute("aria-pressed", String(reel));
+  }
+  $.vue.addEventListener("click", () => {
+    reel = !reel;
+    try { localStorage.setItem(CLE_VUE, reel ? "reel" : "schema"); } catch { /* stockage indisponible */ }
+    majVue(); majPalette();
+  });
+  majVue();
 
   function majBudget() {
     const n = ajoutes();

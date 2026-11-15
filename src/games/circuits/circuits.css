@@ -1,7 +1,9 @@
 /* Labo des circuits : palette, réglages et canvas de l'éditeur (dans la zone « Ton circuit », à la place de l'espace de blocs) */
 .bh-circ-zone { display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow: hidden; }
 .bh-circ-zone::before { z-index: 0; }
-.bh-circ-palette { display: flex; flex-wrap: wrap; gap: 6px; position: relative; z-index: 1; }
+.bh-circ-barre { display: flex; align-items: flex-start; gap: 8px; position: relative; z-index: 1; }
+.bh-circ-palette { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 0; }
+.bh-circ-vue { flex: none; padding: 5px 12px; font-size: .8rem; }
 .bh-circ-compo { display: inline-flex; flex-direction: column; align-items: center; gap: 0; padding: 3px 8px 5px; font-size: .74rem; line-height: 1.1; }
 .bh-circ-compo canvas { width: 60px; height: 28px; }
 .bh-circ-reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; position: relative; z-index: 1; padding: 4px 8px; border-radius: 12px; background: rgba(2, 10, 24, .6); border: 1px solid rgba(126, 250, 255, .16); }
