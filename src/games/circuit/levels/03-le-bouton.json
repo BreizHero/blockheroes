@@ -1,0 +1,18 @@
+{
+  "carte": [
+    "."
+  ],
+  "direction": "est",
+  "blocs": [
+    "allumer_led",
+    "eteindre_led",
+    "si_sinon"
+  ],
+  "meilleur": 3,
+  "max": 4,
+  "parametres": {
+    "duree": 8,
+    "bouton": "01100110",
+    "led": "01100110"
+  }
+}

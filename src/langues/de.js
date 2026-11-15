@@ -295,6 +295,18 @@ export default {
       start: "%1 jeden Tag",
       startHelp: "Die Blöcke darunter laufen einmal pro Tag.",
     },
+    circuit: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "die Platine programmieren" },
+      avancer: "weiter",
+      avancerAide: "Der Zyklus geht weiter.",
+      jusqua: "wiederhole bis die Zyklen zu Ende sind",
+      conditions: [["Taster gedrückt", "bouton_appuye"], ["es ist dunkel", "il_fait_nuit"], ["LED an", "led_allumee"]],
+      actions: {
+        allumer_led: { label: "LED einschalten", tooltip: "Schaltet die LED ein: Sie bleibt an, bis du sie ausschaltest." },
+        eteindre_led: { label: "LED ausschalten", tooltip: "Unterbricht den Strom zur LED." },
+        sonner: { label: "Summer ertönen lassen", tooltip: "Der Summer ertönt nur in diesem Zyklus." },
+      },
+    },
     jumeaux: {
       officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe den Zwillingen bei" },
       avancer: "renne",
@@ -795,6 +807,31 @@ export default {
         epuise: "Goki ist erschöpft: Er hat einen Tag ohne Energie begonnen oder wollte mit weniger als 4 Energie Sport treiben.",
         courbature: "Muskelkater! Zwei Tage hintereinander Sport ist zu viel.",
         targets: (left) => `Es bleiben noch ${left}.`,
+      },
+    },
+    circuit: {
+      titre: "Schaltkreis",
+      accroche: "Programmiere eine kleine Elektronikplatine: eine LED, einen Summer, einen Taster und einen Lichtsensor, wie bei einem Arduino.",
+      notions: ["Elektronik", "Bedingungen", "loop()-Zyklus"],
+      page: {
+        eyebrow: "Schaltkreis · Code-Mission",
+        headline: "Programmiere die Platine",
+        intro: "Dein Programm ist die Funktion loop() der Platine: Sie läuft in jedem Zyklus, immer wieder. Die LED behält ihren Zustand von einem Zyklus zum nächsten (an, bis du sie ausschaltest); der Summer ertönt nur in dem Zyklus, in dem du ihn befiehlst. In jedem Zyklus kann der Taster gedrückt sein, und der Sensor sagt, ob es dunkel ist. Unter der Schaltung zeigt der Streifen als Umriss, was die Platine tun soll, und ausgefüllt, was sie tut.",
+        canvasLabel: "Eine Elektronikplatine mit LED, Summer, Taster, Lichtsensor und dem Streifen der Zyklen",
+      },
+      code: {
+        appels: {"allumer_led": "ledAn();", "eteindre_led": "ledAus();", "sonner": "summen();"},
+        arrivee: "zyklenFertig()",
+        conditions: {"bouton_appuye": "tasterGedrueckt()", "il_fait_nuit": "esIstDunkel()", "led_allumee": "ledIstAn()"},
+      },
+      messages: {
+        running: "Die Platine startet…",
+        reset: "Die Platine ist wieder am Anfang.",
+        win: "Bravo, deine Schaltung tut genau das Richtige!",
+        crash: "Hoppla! Etwas ist schiefgelaufen.",
+        short: "Die Zyklen sind noch nicht zu Ende.",
+        faux: "Dieser Zyklus passt nicht zur Aufgabe: Sieh dir das rote Feld im Streifen an.",
+        targets: (left) => `Noch offen: ${left}.`,
       },
     },
     jumeaux: {
@@ -1468,6 +1505,28 @@ export default {
       "05-le-planning-oublie": {
         titre: "Der vergessene Plan",
         consigne: "Gokis Plan treibt einmal Sport und vergisst dann, sein Gedächtnis zurückzusetzen. Finde den Fehler. Drücke „Startprogramm“, um es zurückzubekommen.",
+      },
+    },
+    circuit: {
+      "01-la-premiere-led": {
+        titre: "Die erste LED",
+        consigne: "Eine LED hängt an der Platine. Schalte sie ein, und sie muss in allen 4 Zyklen an bleiben. Das Programm wiederholt sich in jedem Zyklus.",
+      },
+      "02-le-clignotant": {
+        titre: "Das Blinklicht",
+        consigne: "Die LED soll blinken: an, aus, an… Sie behält ihren Zustand von Zyklus zu Zyklus. Mit „LED an“ erfährst du, wo sie steht.",
+      },
+      "03-le-bouton": {
+        titre: "Der Taster",
+        consigne: "Die LED soll nur leuchten, solange der Taster gedrückt ist. Beim Loslassen musst du sie ausschalten: Das passiert nicht von allein!",
+      },
+      "04-la-veilleuse-et-l-alarme": {
+        titre: "Nachtlicht und Alarm",
+        consigne: "Die LED leuchtet, wenn es dunkel ist, und der Summer ertönt, wenn der Taster gedrückt wird. Zwei Ausgänge, zwei Bedingungen.",
+      },
+      "05-la-lampe-de-lecture": {
+        titre: "Die Leselampe",
+        consigne: "Die Lampe leuchtet nur, wenn es dunkel ist UND der Taster gedrückt wird. Verbinde zwei Bedingungen mit „und“.",
       },
     },
     jumeaux: {

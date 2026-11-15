@@ -33,6 +33,7 @@ Neuf autres jeux changent de mécanique (le héros ne fait plus seulement un tra
 | Le métier à tisser de Maya (6) | automate cellulaire : la règle est exécutée pour chaque fil, reproduire un modèle (règles 90 et 30) | motifs, logique |
 | La course contre Atalanta (5) | le temps passe à chaque pas, attendre, détecter le danger devant | timing, conditions |
 | La semaine de Goki (5) | la journée type s'exécute chaque jour, les variables sont la mémoire d'un jour à l'autre | variables, conditions |
+| Circuit (5) | électronique : le programme est la boucle loop() d'une carte (LED, buzzer, bouton, capteur de lumière), exécutée à chaque cycle ; la LED garde son état | conditions, boucle, état |
 | Les jumeaux (4) | deux héros, le même programme à tour de rôle, plaques et portes | coopération, conditions |
 | Le robot chanteur (6) | blocs de son : jouer une mélodie en traversant la scène | son, boucles, conditions |
 | Crée ton niveau (page `#creer`) | dessiner un labyrinthe, le résoudre, partager un lien `#partage/<code>` | création, tests |

@@ -1,0 +1,21 @@
+{
+  "carte": [
+    "."
+  ],
+  "direction": "est",
+  "blocs": [
+    "allumer_led",
+    "eteindre_led",
+    "controls_if",
+    "logic_operation",
+    "condition_jeu"
+  ],
+  "meilleur": 6,
+  "max": 7,
+  "parametres": {
+    "duree": 8,
+    "bouton": "01110111",
+    "nuit": "00111110",
+    "led": "00110110"
+  }
+}

@@ -295,6 +295,18 @@ export default {
       start: "%1 every day",
       startHelp: "The blocks below run once a day.",
     },
+    circuit: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "program the board" },
+      avancer: "go on",
+      avancerAide: "The cycle goes on.",
+      jusqua: "repeat until the cycles end",
+      conditions: [["button pressed", "bouton_appuye"], ["it is dark", "il_fait_nuit"], ["LED is on", "led_allumee"]],
+      actions: {
+        allumer_led: { label: "turn the LED on", tooltip: "Powers the LED: it stays on until you turn it off." },
+        eteindre_led: { label: "turn the LED off", tooltip: "Cuts the power to the LED." },
+        sonner: { label: "sound the buzzer", tooltip: "The buzzer sounds during this cycle only." },
+      },
+    },
     jumeaux: {
       officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach the twins" },
       avancer: "run",
@@ -795,6 +807,31 @@ export default {
         epuise: "Goki is exhausted: he started a day with no energy, or tried to exercise with less than 4.",
         courbature: "Sore muscles! Exercising two days in a row is too much.",
         targets: (left) => `${left} left.`,
+      },
+    },
+    circuit: {
+      titre: "Circuit",
+      accroche: "Program a small electronic board: an LED, a buzzer, a button and a light sensor, just like with an Arduino.",
+      notions: ["electronics", "conditions", "loop() cycle"],
+      page: {
+        eyebrow: "Circuit · Code mission",
+        headline: "Program the board",
+        intro: "Your program is the board’s loop() function: it runs on every cycle, forever. The LED keeps its state from one cycle to the next (on until you turn it off); the buzzer only sounds during the cycle where you command it. At each cycle the button may be pressed and the sensor tells whether it is dark. Under the circuit, the strip shows in outline what the board must do and in solid what it does.",
+        canvasLabel: "An electronic board with an LED, a buzzer, a button, a light sensor and the strip of cycles",
+      },
+      code: {
+        appels: {"allumer_led": "ledOn();", "eteindre_led": "ledOff();", "sonner": "buzz();"},
+        arrivee: "cyclesDone()",
+        conditions: {"bouton_appuye": "buttonPressed()", "il_fait_nuit": "isDark()", "led_allumee": "ledIsOn()"},
+      },
+      messages: {
+        running: "The board starts…",
+        reset: "The board is back to the start.",
+        win: "Well done, your circuit does exactly what it should!",
+        crash: "Oops! Something went wrong.",
+        short: "The cycles are not finished.",
+        faux: "This cycle does not match what is asked: look at the red square in the strip.",
+        targets: (left) => `Left: ${left}.`,
       },
     },
     jumeaux: {
@@ -1468,6 +1505,28 @@ export default {
       "05-le-planning-oublie": {
         titre: "The forgotten planning",
         consigne: "Goki’s planning exercises once, then forgets to reset its memory. Find the bug. Press “Starting program” to get it back.",
+      },
+    },
+    circuit: {
+      "01-la-premiere-led": {
+        titre: "The first LED",
+        consigne: "An LED is wired to the board. Turn it on, and it must stay on for the 4 cycles. The program repeats on every cycle.",
+      },
+      "02-le-clignotant": {
+        titre: "The blinker",
+        consigne: "The LED must blink: on, off, on… It keeps its state from one cycle to the next. Use “LED is on” to know where it stands.",
+      },
+      "03-le-bouton": {
+        titre: "The button",
+        consigne: "The LED must be on only while the button is pressed. When it is released, you must turn it off: it won’t do it by itself!",
+      },
+      "04-la-veilleuse-et-l-alarme": {
+        titre: "The night light and the alarm",
+        consigne: "The LED lights up when it is dark, and the buzzer sounds when the button is pressed. Two outputs, two conditions.",
+      },
+      "05-la-lampe-de-lecture": {
+        titre: "The reading lamp",
+        consigne: "The lamp lights up only if it is dark AND the button is pressed. Combine two conditions with “and”.",
       },
     },
     jumeaux: {

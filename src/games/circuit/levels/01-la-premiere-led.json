@@ -1,0 +1,15 @@
+{
+  "carte": [
+    "."
+  ],
+  "direction": "est",
+  "blocs": [
+    "allumer_led"
+  ],
+  "meilleur": 1,
+  "max": 2,
+  "parametres": {
+    "duree": 4,
+    "led": "1111"
+  }
+}

@@ -297,6 +297,18 @@ export default {
       start: "%1 chaque jour",
       startHelp: "Les blocs en dessous s’exécutent une fois par jour.",
     },
+    circuit: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "programmer la carte" },
+      avancer: "continuer",
+      avancerAide: "Le cycle continue.",
+      jusqua: "répéter jusqu’à la fin des cycles",
+      conditions: [["bouton appuyé", "bouton_appuye"], ["il fait nuit", "il_fait_nuit"], ["LED allumée", "led_allumee"]],
+      actions: {
+        allumer_led: { label: "allumer la LED", tooltip: "Met la LED sous tension : elle reste allumée jusqu’à ce qu’on l’éteigne." },
+        eteindre_led: { label: "éteindre la LED", tooltip: "Coupe le courant de la LED." },
+        sonner: { label: "faire sonner le buzzer", tooltip: "Le buzzer sonne pendant ce cycle seulement." },
+      },
+    },
     jumeaux: {
       officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprends aux jumeaux" },
       avancer: "courir",
@@ -796,6 +808,31 @@ export default {
         short: "La semaine est finie mais l’objectif n’est pas atteint : Goki manque de forme, ou il n’a plus d’énergie.",
         epuise: "Goki est épuisé : il a commencé un jour sans énergie, ou voulu faire du sport avec moins de 4.",
         courbature: "Courbatures ! Faire du sport deux jours de suite, c’est trop.",
+        targets: (left) => `Il en reste ${left}.`,
+      },
+    },
+    circuit: {
+      titre: "Circuit",
+      accroche: "Programme une petite carte électronique : une LED, un buzzer, un bouton et un capteur de lumière, comme avec un Arduino.",
+      notions: ["électronique", "conditions", "boucle loop()"],
+      page: {
+        eyebrow: "Circuit · Mission de code",
+        headline: "Programme la carte",
+        intro: "Ton programme est la fonction loop() de la carte : elle s’exécute à chaque cycle, tout le temps. La LED garde son état d’un cycle à l’autre (allumée jusqu’à ce qu’on l’éteigne), le buzzer ne sonne que pendant le cycle où on le commande. À chaque cycle, le bouton peut être appuyé et le capteur peut dire s’il fait nuit. Sous le montage, la frise montre en contour ce que la carte doit faire et en plein ce qu’elle fait.",
+        canvasLabel: "Une carte électronique avec une LED, un buzzer, un bouton, un capteur de lumière et la frise des cycles",
+      },
+      code: {
+        appels: {"allumer_led": "allumerLed();", "eteindre_led": "eteindreLed();", "sonner": "sonner();"},
+        arrivee: "cyclesFinis()",
+        conditions: {"bouton_appuye": "boutonAppuye()", "il_fait_nuit": "ilFaitNuit()", "led_allumee": "ledAllumee()"},
+      },
+      messages: {
+        running: "La carte démarre…",
+        reset: "La carte est revenue au départ.",
+        win: "Bravo, ton montage fait exactement ce qu’il faut !",
+        crash: "Aïe ! Quelque chose a mal tourné.",
+        short: "Les cycles ne sont pas finis.",
+        faux: "Ce cycle ne correspond pas à ce qui est demandé : regarde la case rouge de la frise.",
         targets: (left) => `Il en reste ${left}.`,
       },
     },
@@ -1479,6 +1516,28 @@ export default {
       "05-le-planning-oublie": {
         titre: "Le planning oublié",
         consigne: "Le planning de Goki fait du sport une fois, puis oublie de remettre sa mémoire à zéro. Trouve le bug. Appuie sur « Programme de départ » pour le retrouver.",
+      },
+    },
+    circuit: {
+      "01-la-premiere-led": {
+        titre: "La première LED",
+        consigne: "Une LED est branchée sur la carte. Allume-la, et elle doit rester allumée pendant les 4 cycles. Le programme est répété à chaque cycle.",
+      },
+      "02-le-clignotant": {
+        titre: "Le clignotant",
+        consigne: "La LED doit clignoter : allumée, éteinte, allumée… Elle garde son état d’un cycle à l’autre. Utilise « LED allumée » pour savoir où elle en est.",
+      },
+      "03-le-bouton": {
+        titre: "Le bouton",
+        consigne: "La LED ne doit être allumée que tant qu’on appuie sur le bouton. Quand on relâche, il faut l’éteindre : elle ne le fait pas toute seule !",
+      },
+      "04-la-veilleuse-et-l-alarme": {
+        titre: "La veilleuse et l’alarme",
+        consigne: "La LED s’allume quand il fait nuit, et le buzzer sonne quand on appuie sur le bouton. Deux sorties, deux conditions.",
+      },
+      "05-la-lampe-de-lecture": {
+        titre: "La lampe de lecture",
+        consigne: "La lampe ne s’allume que s’il fait nuit ET qu’on appuie sur le bouton. Combine deux conditions avec « et ».",
       },
     },
     jumeaux: {
