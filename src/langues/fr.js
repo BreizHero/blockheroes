@@ -881,6 +881,51 @@ export default {
         faible: "Les ampoules brillent trop faiblement : mets-les sur deux branches différentes.",
       },
     },
+    circuits: {
+      titre: "Labo des circuits",
+      accroche: "Un vrai simulateur : place des composants, tire des fils et regarde le courant circuler. Attention aux LED qui grillent !",
+      notions: ["électronique", "loi d’Ohm", "simulation"],
+      page: {
+        eyebrow: "Labo des circuits · Mission",
+        headline: "Monte le circuit",
+        intro: "Ajoute des composants avec les boutons, déplace-les, pivote-les, puis tire des fils entre leurs bornes en glissant du doigt ou de la souris d’un point à l’autre. La simulation tourne en direct : la couleur d’un fil montre sa tension (bleu : 0 V, orange : la tension de la pile) et les points blancs montrent le courant. Touche un composant pour le mesurer, changer sa valeur ou ouvrir un interrupteur. Une LED sans résistance grille !",
+        canvasLabel: "Écran de mesure : tension et courant du composant choisi",
+      },
+      messages: {
+        zone: "Ton circuit",
+        moins: "Valeur plus petite",
+        plus: "Valeur plus grande",
+        zoneLabel: "Zone de montage du circuit",
+        pivoter: "Pivoter",
+        supprimer: "Supprimer",
+        fil: "Fil",
+        ouvrir: "Ouvrir",
+        fermer: "Fermer",
+        composants: { pile: "Pile", resistance: "Résistance", led: "LED", ampoule: "Ampoule", interrupteur: "Interrupteur", buzzer: "Buzzer", condensateur: "Condensateur" },
+        ajouter: (n) => `Ajouter : ${n}`,
+        composantsNb: "Composants",
+        win: "Bravo, ton circuit fait exactement ce qu’il faut !",
+        winTexte: (n, best, parfait) => parfait ? `Réussi avec ${n} composants, le minimum !` : `Réussi avec ${n} composants. On peut le faire avec ${best} : sauras-tu trouver comment ?`,
+        libre: "Atelier libre : essaie tout ce que tu veux !",
+        pret: "Ajoute des composants puis relie-les avec des fils.",
+        reset: "Le circuit est revenu au départ.",
+        tientBon: "Ça marche ! Garde-le encore un instant…",
+        causes: {
+        surcharge: "Court-circuit ! La pile est en surcharge : le courant ne rencontre aucun composant.",
+        grille: "Un composant a grillé : trop de courant. Ajoute une résistance ou change sa valeur, puis recommence.",
+        exige: "Il manque un composant demandé dans la consigne.",
+        allume: "Ce n’est pas encore ça : regarde ce qui est allumé ou éteint.",
+        fond: "Les ampoules brillent trop faiblement : elles se partagent le courant.",
+        courant: "Le courant n’est pas dans la bonne zone : change la valeur de la résistance.",
+        sonne: "Le buzzer ne sonne pas : il lui faut du courant.",
+        },
+        leds: ["rouge", "jaune", "verte", "bleue"],
+        mesure: "Touche un composant pour mesurer sa tension et son courant.",
+        tension: "Tension",
+        courant: "Courant",
+        puissance: "Puissance",
+      },
+    },
     jumeaux: {
       titre: "Les jumeaux",
       accroche: "Ronney et Farah exécutent le même programme, l’un après l’autre : fais-les coopérer pour ouvrir les portes.",
@@ -1613,6 +1658,36 @@ export default {
       "07-le-circuit-en-panne": {
         titre: "Le circuit en panne",
         consigne: "Ce circuit ne marche pas, et une fois réparé il aura un autre problème. Trouve les deux bugs. Appuie sur « Programme de départ » pour le retrouver.",
+      },
+    },
+    circuits: {
+      "01-allume-l-ampoule": {
+        titre: "Allume l’ampoule",
+        consigne: "Une pile de 3 V est déjà là. Place une ampoule et relie-la à la pile avec des fils : un fil du + vers l’ampoule, un autre de l’ampoule vers le −.",
+      },
+      "02-l-interrupteur": {
+        titre: "L’interrupteur",
+        consigne: "Ajoute un interrupteur dans le circuit pour allumer et éteindre l’ampoule. Touche-le pour l’ouvrir ou le fermer.",
+      },
+      "03-proteger-la-led": {
+        titre: "Protège la LED",
+        consigne: "Une LED s’allume avec peu de courant (environ 15 mA). Sur une pile de 9 V, elle grille toute seule ! Ajoute une résistance pour limiter le courant, et choisis sa valeur.",
+      },
+      "04-deux-led": {
+        titre: "Deux LED",
+        consigne: "Allume deux LED avec la pile de 9 V et une seule résistance. En série ou en parallèle, à toi de voir !",
+      },
+      "05-en-parallele": {
+        titre: "En parallèle",
+        consigne: "Allume deux ampoules à pleine puissance. Les mettre l’une derrière l’autre les rend faibles : donne à chacune son propre chemin.",
+      },
+      "06-l-alarme": {
+        titre: "L’alarme",
+        consigne: "Fais sonner le buzzer, mais seulement quand tu le décides : ajoute un interrupteur.",
+      },
+      "07-atelier-libre": {
+        titre: "Atelier libre",
+        consigne: "Tout est permis : pile, résistances, LED, ampoules, interrupteurs, buzzer et condensateurs. Regarde un condensateur se charger à travers une résistance !",
       },
     },
     jumeaux: {

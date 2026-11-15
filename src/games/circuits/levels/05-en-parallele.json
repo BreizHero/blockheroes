@@ -1,0 +1,24 @@
+{
+  "composants": [
+    {
+      "type": "pile",
+      "x": 3,
+      "y": 5,
+      "rot": 1,
+      "v": 1
+    }
+  ],
+  "disponibles": [
+    "ampoule"
+  ],
+  "objectif": {
+    "allume": {
+      "ampoule": 2
+    },
+    "fond": true,
+    "exige": {
+      "ampoule": 2
+    }
+  },
+  "meilleur": 2
+}

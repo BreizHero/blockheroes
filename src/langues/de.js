@@ -879,6 +879,51 @@ export default {
         faible: "Die Glühbirnen leuchten zu schwach: Setze sie auf zwei verschiedene Zweige.",
       },
     },
+    circuits: {
+      titre: "Schaltkreis-Labor",
+      accroche: "Ein echter Simulator: Setze Bauteile, ziehe Drähte und sieh den Strom fließen. Vorsicht, LEDs können durchbrennen!",
+      notions: ["Elektronik", "Ohmsches Gesetz", "Simulation"],
+      page: {
+        eyebrow: "Schaltkreis-Labor · Mission",
+        headline: "Baue den Schaltkreis",
+        intro: "Füge Bauteile mit den Knöpfen hinzu, verschiebe und drehe sie und ziehe dann Drähte zwischen ihren Anschlüssen, indem du mit dem Finger oder der Maus von einem Punkt zum anderen gleitest. Die Simulation läuft live: Die Farbe eines Drahts zeigt seine Spannung (blau: 0 V, orange: die Batteriespannung), die weißen Punkte zeigen den Strom. Tippe ein Bauteil an, um es zu messen, seinen Wert zu ändern oder einen Schalter zu öffnen. Eine LED ohne Widerstand brennt durch!",
+        canvasLabel: "Messbildschirm: Spannung und Strom des gewählten Bauteils",
+      },
+      messages: {
+        zone: "Dein Schaltkreis",
+        moins: "Kleinerer Wert",
+        plus: "Größerer Wert",
+        zoneLabel: "Bereich zum Bauen des Schaltkreises",
+        pivoter: "Drehen",
+        supprimer: "Löschen",
+        fil: "Draht",
+        ouvrir: "Öffnen",
+        fermer: "Schließen",
+        composants: { pile: "Batterie", resistance: "Widerstand", led: "LED", ampoule: "Glühbirne", interrupteur: "Schalter", buzzer: "Summer", condensateur: "Kondensator" },
+        ajouter: (n) => `Hinzufügen: ${n}`,
+        composantsNb: "Bauteile",
+        win: "Bravo, dein Schaltkreis tut genau das Richtige!",
+        winTexte: (n, best, parfait) => parfait ? `Geschafft mit ${n} Bauteilen, dem Minimum!` : `Geschafft mit ${n} Bauteilen. Es geht mit ${best}: Findest du heraus, wie?`,
+        libre: "Freie Werkstatt: Probiere alles aus!",
+        pret: "Füge Bauteile hinzu und verbinde sie mit Drähten.",
+        reset: "Der Schaltkreis ist wieder am Anfang.",
+        tientBon: "Es funktioniert! Halte es noch einen Moment…",
+        causes: {
+        surcharge: "Kurzschluss! Die Batterie ist überlastet: Der Strom trifft auf kein Bauteil.",
+        grille: "Ein Bauteil ist durchgebrannt: zu viel Strom. Füge einen Widerstand hinzu oder ändere seinen Wert und beginne neu.",
+        exige: "Ein in der Aufgabe verlangtes Bauteil fehlt.",
+        allume: "Noch nicht ganz: Sieh nach, was an oder aus ist.",
+        fond: "Die Glühbirnen leuchten zu schwach: Sie teilen sich den Strom.",
+        courant: "Der Strom liegt nicht im richtigen Bereich: Ändere den Wert des Widerstands.",
+        sonne: "Der Summer ertönt nicht: Er braucht Strom.",
+        },
+        leds: ["rot", "gelb", "grün", "blau"],
+        mesure: "Tippe ein Bauteil an, um Spannung und Strom zu messen.",
+        tension: "Spannung",
+        courant: "Strom",
+        puissance: "Leistung",
+      },
+    },
     jumeaux: {
       titre: "Die Zwillinge",
       accroche: "Ronney und Farah führen dasselbe Programm nacheinander aus: Bringe sie dazu, zusammenzuarbeiten, um die Türen zu öffnen.",
@@ -1602,6 +1647,36 @@ export default {
       "07-le-circuit-en-panne": {
         titre: "Der defekte Stromkreis",
         consigne: "Dieser Stromkreis funktioniert nicht, und repariert hat er noch ein anderes Problem. Finde beide Fehler. Drücke „Startprogramm“, um ihn zu holen.",
+      },
+    },
+    circuits: {
+      "01-allume-l-ampoule": {
+        titre: "Die Glühbirne an",
+        consigne: "Eine 3-V-Batterie ist schon da. Setze eine Glühbirne und verbinde sie mit Drähten mit der Batterie: ein Draht vom + zur Glühbirne, ein anderer von der Glühbirne zum −.",
+      },
+      "02-l-interrupteur": {
+        titre: "Der Schalter",
+        consigne: "Füge einen Schalter in den Schaltkreis ein, um die Glühbirne ein- und auszuschalten. Tippe ihn an, um ihn zu öffnen oder zu schließen.",
+      },
+      "03-proteger-la-led": {
+        titre: "Schütze die LED",
+        consigne: "Eine LED leuchtet mit wenig Strom (etwa 15 mA). An einer 9-V-Batterie brennt sie von allein durch! Füge einen Widerstand hinzu, um den Strom zu begrenzen, und wähle seinen Wert.",
+      },
+      "04-deux-led": {
+        titre: "Zwei LEDs",
+        consigne: "Bringe zwei LEDs mit der 9-V-Batterie und nur einem Widerstand zum Leuchten. In Reihe oder parallel, du entscheidest!",
+      },
+      "05-en-parallele": {
+        titre: "Parallel",
+        consigne: "Bringe zwei Glühbirnen mit voller Leistung zum Leuchten. Hintereinander leuchten sie schwach: Gib jeder ihren eigenen Weg.",
+      },
+      "06-l-alarme": {
+        titre: "Der Alarm",
+        consigne: "Lass den Summer ertönen, aber nur, wenn du es willst: Füge einen Schalter hinzu.",
+      },
+      "07-atelier-libre": {
+        titre: "Freie Werkstatt",
+        consigne: "Alles ist erlaubt: Batterie, Widerstände, LEDs, Glühbirnen, Schalter, Summer und Kondensatoren. Sieh zu, wie sich ein Kondensator über einen Widerstand auflädt!",
       },
     },
     jumeaux: {

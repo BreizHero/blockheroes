@@ -1,0 +1,22 @@
+/* Labo des circuits : palette, réglages et canvas de l'éditeur (dans la zone « Ton circuit », à la place de l'espace de blocs) */
+.bh-circ-zone { display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow: hidden; }
+.bh-circ-zone::before { z-index: 0; }
+.bh-circ-palette { display: flex; flex-wrap: wrap; gap: 6px; position: relative; z-index: 1; }
+.bh-circ-compo { display: inline-flex; flex-direction: column; align-items: center; gap: 0; padding: 3px 8px 5px; font-size: .74rem; line-height: 1.1; }
+.bh-circ-compo canvas { width: 60px; height: 28px; }
+.bh-circ-reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; position: relative; z-index: 1; padding: 4px 8px; border-radius: 12px; background: rgba(2, 10, 24, .6); border: 1px solid rgba(126, 250, 255, .16); }
+.bh-circ-reglages[hidden] { display: none; }
+.bh-circ-reglages strong { color: var(--bh-gold-text); }
+.bh-circ-valeur { display: inline-flex; align-items: center; gap: 4px; }
+.bh-circ-valeur output { min-width: 4.5em; text-align: center; font: 800 .95rem "JetBrains Mono", monospace; color: #fff; }
+.bh-circ-reglages .bh-btn, .bh-circ-valeur .bh-btn { padding: 3px 10px; font-size: .82rem; }
+.bh-circ-canvas { flex: 1 1 0; min-height: 0; width: 100%; position: relative; z-index: 1; cursor: crosshair; border-radius: 12px; outline: none; }
+.bh-circ-canvas:focus-visible { box-shadow: 0 0 0 2px #ffd85a; }
+body.jeu .bh-circuits .bh-blockly { min-height: 0; }
+
+/* téléphone en hauteur : pas de place pour l'écran de mesure, tout l'écran va au montage du circuit */
+@media (max-aspect-ratio: 1/1) and (max-width: 599px) {
+  body.jeu .bh-circuits .bh-layout { grid-template-rows: auto minmax(0, 1fr); }
+  body.jeu .bh-circuits .bh-grid-card { display: none; }
+  body.jeu .bh-circuits .bh-stage { grid-template-rows: auto auto; }
+}

@@ -1,0 +1,24 @@
+{
+  "composants": [
+    {
+      "type": "pile",
+      "x": 3,
+      "y": 5,
+      "rot": 1,
+      "v": 1
+    }
+  ],
+  "disponibles": [
+    "ampoule",
+    "interrupteur"
+  ],
+  "objectif": {
+    "allume": {
+      "ampoule": 1
+    },
+    "exige": {
+      "interrupteur": 1
+    }
+  },
+  "meilleur": 2
+}

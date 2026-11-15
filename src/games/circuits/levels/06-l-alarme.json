@@ -1,0 +1,22 @@
+{
+  "composants": [
+    {
+      "type": "pile",
+      "x": 3,
+      "y": 5,
+      "rot": 1,
+      "v": 4
+    }
+  ],
+  "disponibles": [
+    "interrupteur",
+    "buzzer"
+  ],
+  "objectif": {
+    "sonne": true,
+    "exige": {
+      "interrupteur": 1
+    }
+  },
+  "meilleur": 2
+}

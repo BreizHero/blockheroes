@@ -47,6 +47,7 @@
             try {
               partie.loadLevel(i);
               const titre = ref(root, "levelTitle").textContent.trim();
+              if (!ws) { note(`${nom} : titre`, titre, `titre « ${titre} »`); continue; } // jeu sans blocs (labo des circuits) : pas de palette à contrôler
               const types = ws.getFlyout().getWorkspace().getTopBlocks().map((b) => b.type);
               const manquants = lv.tools.filter((t) => !types.includes(t) && !["variables_get", "procedures_callnoreturn", "drapeau"].includes(t));
               const grises = ws.getFlyout().getWorkspace().getTopBlocks().filter((b) => !b.isEnabled()).map((b) => b.type);

@@ -1,0 +1,30 @@
+{
+  "composants": [
+    {
+      "type": "pile",
+      "x": 3,
+      "y": 5,
+      "rot": 1,
+      "v": 4
+    }
+  ],
+  "disponibles": [
+    "led",
+    "resistance"
+  ],
+  "objectif": {
+    "allume": {
+      "led": 1
+    },
+    "exige": {
+      "resistance": 1
+    },
+    "courant": {
+      "led": [
+        0.005,
+        0.025
+      ]
+    }
+  },
+  "meilleur": 2
+}

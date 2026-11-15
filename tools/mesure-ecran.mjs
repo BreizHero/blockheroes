@@ -11,7 +11,7 @@ const { createServer } = await import(`${RACINE}/node_modules/vite/dist/node/ind
 const arg = process.argv.slice(2);
 const capture = (arg.find((a) => a.startsWith("--capture=")) ?? "").slice(10);
 const pos = arg.filter((a) => !a.startsWith("--"));
-const TOUS = ["crabe","dragon","espace","football","musique","labo","atelier","convoi","mira","coffre","detecteur","cuisine","labyrinthe","usine","defense","metier","course","semaine","jumeaux","chanteur","circuit","electro"];
+const TOUS = ["crabe","dragon","espace","football","musique","labo","atelier","convoi","mira","coffre","detecteur","cuisine","labyrinthe","usine","defense","metier","course","semaine","jumeaux","chanteur","circuit","electro","circuits"];
 const jeux = !pos[0] || pos[0] === "tous" ? TOUS : pos[0].split(",");
 const tailles = (pos[1] ?? "1920x1080,1366x768,1280x720,1024x768,768x1024,390x844,844x390,360x640").split(",").map((s) => s.split("x").map(Number));
 const js = (arg.find((a) => a.startsWith("--js=")) ?? "").slice(5); // code exécuté après le chargement (ex. cliquer sur un bouton)

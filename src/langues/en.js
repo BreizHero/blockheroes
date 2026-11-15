@@ -879,6 +879,51 @@ export default {
         faible: "The bulbs shine too weakly: put them on two different branches.",
       },
     },
+    circuits: {
+      titre: "Circuit Lab",
+      accroche: "A real simulator: place parts, draw wires and watch the current flow. Beware of LEDs burning out!",
+      notions: ["electronics", "Ohm’s law", "simulation"],
+      page: {
+        eyebrow: "Circuit Lab · Mission",
+        headline: "Build the circuit",
+        intro: "Add parts with the buttons, move them, rotate them, then draw wires between their terminals by dragging a finger or the mouse from one point to another. The simulation runs live: the colour of a wire shows its voltage (blue: 0 V, orange: the battery voltage) and the white dots show the current. Touch a part to measure it, change its value or open a switch. An LED without a resistor burns out!",
+        canvasLabel: "Measuring screen: voltage and current of the chosen part",
+      },
+      messages: {
+        zone: "Your circuit",
+        moins: "Smaller value",
+        plus: "Bigger value",
+        zoneLabel: "Circuit building area",
+        pivoter: "Rotate",
+        supprimer: "Delete",
+        fil: "Wire",
+        ouvrir: "Open",
+        fermer: "Close",
+        composants: { pile: "Battery", resistance: "Resistor", led: "LED", ampoule: "Bulb", interrupteur: "Switch", buzzer: "Buzzer", condensateur: "Capacitor" },
+        ajouter: (n) => `Add: ${n}`,
+        composantsNb: "Parts",
+        win: "Well done, your circuit does exactly what it should!",
+        winTexte: (n, best, parfait) => parfait ? `Done with ${n} parts, the minimum!` : `Done with ${n} parts. It can be done with ${best}: can you find how?`,
+        libre: "Free workshop: try anything you like!",
+        pret: "Add parts, then connect them with wires.",
+        reset: "The circuit is back to the start.",
+        tientBon: "It works! Keep it like this for a moment…",
+        causes: {
+        surcharge: "Short circuit! The battery is overloaded: the current meets no part.",
+        grille: "A part burned out: too much current. Add a resistor or change its value, then start again.",
+        exige: "A part asked for in the instructions is missing.",
+        allume: "Not quite: look at what is on or off.",
+        fond: "The bulbs shine too weakly: they share the current.",
+        courant: "The current is not in the right range: change the resistor value.",
+        sonne: "The buzzer is not sounding: it needs current.",
+        },
+        leds: ["red", "yellow", "green", "blue"],
+        mesure: "Touch a part to measure its voltage and current.",
+        tension: "Voltage",
+        courant: "Current",
+        puissance: "Power",
+      },
+    },
     jumeaux: {
       titre: "The Twins",
       accroche: "Ronney and Farah run the same program, one after the other: make them cooperate to open the doors.",
@@ -1602,6 +1647,36 @@ export default {
       "07-le-circuit-en-panne": {
         titre: "The broken circuit",
         consigne: "This circuit does not work, and once repaired it will have another problem. Find both bugs. Press “Starting program” to get it back.",
+      },
+    },
+    circuits: {
+      "01-allume-l-ampoule": {
+        titre: "Light the bulb",
+        consigne: "A 3 V battery is already there. Place a bulb and connect it to the battery with wires: one wire from + to the bulb, another from the bulb to −.",
+      },
+      "02-l-interrupteur": {
+        titre: "The switch",
+        consigne: "Add a switch to the circuit to turn the bulb on and off. Touch it to open or close it.",
+      },
+      "03-proteger-la-led": {
+        titre: "Protect the LED",
+        consigne: "An LED lights up with little current (about 15 mA). On a 9 V battery it burns out by itself! Add a resistor to limit the current, and choose its value.",
+      },
+      "04-deux-led": {
+        titre: "Two LEDs",
+        consigne: "Light two LEDs with the 9 V battery and a single resistor. In series or in parallel, your choice!",
+      },
+      "05-en-parallele": {
+        titre: "In parallel",
+        consigne: "Light two bulbs at full power. Putting them one after the other makes them dim: give each its own path.",
+      },
+      "06-l-alarme": {
+        titre: "The alarm",
+        consigne: "Make the buzzer sound, but only when you decide: add a switch.",
+      },
+      "07-atelier-libre": {
+        titre: "Free workshop",
+        consigne: "Anything goes: battery, resistors, LEDs, bulbs, switches, buzzer and capacitors. Watch a capacitor charge through a resistor!",
       },
     },
     jumeaux: {

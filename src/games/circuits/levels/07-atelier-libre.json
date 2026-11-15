@@ -1,0 +1,13 @@
+{
+  "composants": [],
+  "disponibles": [
+    "pile",
+    "resistance",
+    "led",
+    "ampoule",
+    "interrupteur",
+    "buzzer",
+    "condensateur"
+  ],
+  "bac": true
+}
