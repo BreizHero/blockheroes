@@ -307,6 +307,23 @@ export default {
         sonner: { label: "Summer ertönen lassen", tooltip: "Der Summer ertönt nur in diesem Zyklus." },
       },
     },
+    electro: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "einen Stromkreis bauen" },
+      start: "Batterie (Klick auf %1)",
+      startHelp: "Die Batterie versorgt die darunter gesetzten Bauteile, eins hinter dem anderen.",
+      avancer: "weiter",
+      avancerAide: "Der Stromkreis geht weiter.",
+      jusqua: "wiederhole bis zum Ende des Stromkreises",
+      conditions: [],
+      actions: {
+        interrupteur: { label: "Schalter %1", tooltip: "Lässt Strom durch, wenn er geschlossen ist, und unterbricht ihn, wenn er offen ist.", options: [["geschlossen", "ferme"], ["offen", "ouvert"]] },
+        resistance: { label: "Widerstand", tooltip: "Bremst den Strom. Er schützt eine LED." },
+        led: { label: "LED", tooltip: "Leuchtet, wenn Strom fließt, brennt aber ohne Widerstand in ihrem Stromkreis durch." },
+        ampoule: { label: "Glühbirne", tooltip: "Leuchtet, wenn Strom fließt. Zwei Glühbirnen hintereinander leuchten schwächer." },
+        buzzer: { label: "Summer", tooltip: "Ertönt, wenn Strom fließt." },
+        parallele: { label: "parallel:", labelElse: "oder:", tooltip: "Der Strom teilt sich auf zwei Zweige auf. Jeder Zweig hat seine eigenen Bauteile." },
+      },
+    },
     jumeaux: {
       officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe den Zwillingen bei" },
       avancer: "renne",
@@ -832,6 +849,34 @@ export default {
         short: "Die Zyklen sind noch nicht zu Ende.",
         faux: "Dieser Zyklus passt nicht zur Aufgabe: Sieh dir das rote Feld im Streifen an.",
         targets: (left) => `Noch offen: ${left}.`,
+      },
+    },
+    electro: {
+      titre: "Elektro",
+      accroche: "Setze elektronische Bauteile zusammen: Batterie, Schalter, Widerstand, LED, Glühbirne und Summer. Fließt der Strom?",
+      notions: ["Elektronik", "Stromkreise", "Reihe und parallel"],
+      page: {
+        eyebrow: "Elektro · Code-Mission",
+        headline: "Baue den Stromkreis",
+        intro: "Die Blöcke sind elektronische Bauteile. Setze sie unter die Batterie: Sie folgen im Stromkreis aufeinander, und der Strom kehrt immer zur Batterie zurück. Ein offener Schalter unterbricht den Strom. Eine LED braucht einen Widerstand, sonst brennt sie durch. Zwei Glühbirnen hintereinander leuchten schwächer; auf zwei „parallelen“ Zweigen leuchtet jede voll. Ein Draht ohne Verbraucher ist ein Kurzschluss!",
+        canvasLabel: "Ein Stromkreis: die Batterie, die Bauteile und der fließende Strom",
+      },
+      code: {
+        appels: { interrupteur: "interrupteur();", resistance: "resistance();", led: "led();", ampoule: "ampoule();", buzzer: "buzzer();", parallele: "enParallele();" },
+        branche: "zweig()",
+        arrivee: "circuitFerme()",
+        conditions: {},
+      },
+      messages: {
+        running: "Der Strom fließt los…",
+        reset: "Der Stromkreis ist wieder am Anfang.",
+        win: "Bravo, dein Stromkreis tut genau das Richtige!",
+        crash: "Hoppla! Etwas ist schiefgelaufen.",
+        short: "Der Stromkreis tut nicht, was verlangt ist: Sieh nach, was leuchtet.",
+        manque: "Ein in der Aufgabe verlangtes Bauteil fehlt.",
+        court_circuit: "Kurzschluss! Der Strom fließt durch einen Draht ohne Verbraucher: Die Batterie wird heiß.",
+        led_grillee: "Die LED ist durchgebrannt: Sie braucht einen Widerstand in ihrem Stromkreis.",
+        faible: "Die Glühbirnen leuchten zu schwach: Setze sie auf zwei verschiedene Zweige.",
       },
     },
     jumeaux: {
@@ -1527,6 +1572,36 @@ export default {
       "05-la-lampe-de-lecture": {
         titre: "Die Leselampe",
         consigne: "Die Lampe leuchtet nur, wenn es dunkel ist UND der Taster gedrückt wird. Verbinde zwei Bedingungen mit „und“.",
+      },
+    },
+    electro: {
+      "01-allume-l-ampoule": {
+        titre: "Die Glühbirne an",
+        consigne: "Eine Batterie, eine Glühbirne: der kleinste Stromkreis. Setze die Glühbirne unter die Batterie, damit sie leuchtet.",
+      },
+      "02-l-interrupteur": {
+        titre: "Der Schalter",
+        consigne: "Vorerst soll die Glühbirne aus bleiben. Schließe sie mit einem Schalter an und lass ihn offen: Er unterbricht den Strom.",
+      },
+      "03-proteger-la-led": {
+        titre: "Schütze die LED",
+        consigne: "Eine LED leuchtet, brennt aber durch, wenn sie nicht geschützt ist. Füge in ihren Stromkreis hinzu, was sie braucht.",
+      },
+      "04-deux-ampoules": {
+        titre: "Zwei Glühbirnen",
+        consigne: "Bringe zwei Glühbirnen zum Leuchten. Hintereinander teilen sie sich den Strom: Sie leuchten schwächer.",
+      },
+      "05-en-parallele": {
+        titre: "Parallel",
+        consigne: "Bringe zwei Glühbirnen voll zum Leuchten! Jede braucht ihren eigenen Zweig: Benutze „parallel“.",
+      },
+      "06-chacun-son-interrupteur": {
+        titre: "Jeder seinen Schalter",
+        consigne: "Die Glühbirne soll leuchten und der Summer still sein. Setze beide auf zwei Zweige, jeden mit eigenem Schalter.",
+      },
+      "07-le-circuit-en-panne": {
+        titre: "Der defekte Stromkreis",
+        consigne: "Dieser Stromkreis funktioniert nicht, und repariert hat er noch ein anderes Problem. Finde beide Fehler. Drücke „Startprogramm“, um ihn zu holen.",
       },
     },
     jumeaux: {

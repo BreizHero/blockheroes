@@ -1,0 +1,27 @@
+{
+  "carte": [
+    "."
+  ],
+  "direction": "est",
+  "blocs": [
+    "led",
+    "resistance",
+    "interrupteur"
+  ],
+  "meilleur": 3,
+  "max": 4,
+  "parametres": {
+    "allume": {
+      "led": 1
+    }
+  },
+  "depart": [
+    {
+      "type": "interrupteur",
+      "etat": "ouvert"
+    },
+    {
+      "type": "led"
+    }
+  ]
+}

@@ -307,6 +307,23 @@ export default {
         sonner: { label: "sound the buzzer", tooltip: "The buzzer sounds during this cycle only." },
       },
     },
+    electro: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "build a circuit" },
+      start: "battery (click on %1)",
+      startHelp: "The battery powers the parts placed below, one after the other.",
+      avancer: "go on",
+      avancerAide: "The circuit goes on.",
+      jusqua: "repeat until the end of the circuit",
+      conditions: [],
+      actions: {
+        interrupteur: { label: "switch %1", tooltip: "Lets current through when closed, stops it when open.", options: [["closed", "ferme"], ["open", "ouvert"]] },
+        resistance: { label: "resistor", tooltip: "Slows the current down. It protects an LED." },
+        led: { label: "LED", tooltip: "Lights up when current flows, but burns out without a resistor in its circuit." },
+        ampoule: { label: "bulb", tooltip: "Lights up when current flows. Two bulbs one after the other shine less." },
+        buzzer: { label: "buzzer", tooltip: "Sounds when current flows." },
+        parallele: { label: "in parallel:", labelElse: "or else:", tooltip: "The current splits between two branches. Each branch has its own parts." },
+      },
+    },
     jumeaux: {
       officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach the twins" },
       avancer: "run",
@@ -832,6 +849,34 @@ export default {
         short: "The cycles are not finished.",
         faux: "This cycle does not match what is asked: look at the red square in the strip.",
         targets: (left) => `Left: ${left}.`,
+      },
+    },
+    electro: {
+      titre: "Electro",
+      accroche: "Assemble electronic parts: battery, switch, resistor, LED, bulb and buzzer. Does the current flow?",
+      notions: ["electronics", "circuits", "series and parallel"],
+      page: {
+        eyebrow: "Electro · Code mission",
+        headline: "Build the circuit",
+        intro: "The blocks are electronic parts. Put them under the battery: they follow one another in the circuit, and the current always returns to the battery. An open switch stops the current. An LED needs a resistor, or it burns out. Two bulbs one after the other shine less; on two “in parallel” branches, each shines fully. A wire with nothing that uses power is a short circuit!",
+        canvasLabel: "An electric circuit: the battery, the parts and the current flowing",
+      },
+      code: {
+        appels: { interrupteur: "interrupteur();", resistance: "resistance();", led: "led();", ampoule: "ampoule();", buzzer: "buzzer();", parallele: "enParallele();" },
+        branche: "branch()",
+        arrivee: "circuitFerme()",
+        conditions: {},
+      },
+      messages: {
+        running: "The current starts flowing…",
+        reset: "The circuit is back to the start.",
+        win: "Well done, your circuit does exactly what it should!",
+        crash: "Oops! Something went wrong.",
+        short: "The circuit does not do what is asked: look at what lights up.",
+        manque: "A part asked for in the instructions is missing.",
+        court_circuit: "Short circuit! The current goes through a wire with nothing that uses power: the battery heats up.",
+        led_grillee: "The LED burned out: it needs a resistor in its circuit.",
+        faible: "The bulbs shine too weakly: put them on two different branches.",
       },
     },
     jumeaux: {
@@ -1527,6 +1572,36 @@ export default {
       "05-la-lampe-de-lecture": {
         titre: "The reading lamp",
         consigne: "The lamp lights up only if it is dark AND the button is pressed. Combine two conditions with “and”.",
+      },
+    },
+    electro: {
+      "01-allume-l-ampoule": {
+        titre: "Light the bulb",
+        consigne: "A battery and a bulb: the smallest circuit. Put the bulb under the battery so that it lights up.",
+      },
+      "02-l-interrupteur": {
+        titre: "The switch",
+        consigne: "For now the bulb must stay off. Connect it with a switch, and leave it open: it stops the current.",
+      },
+      "03-proteger-la-led": {
+        titre: "Protect the LED",
+        consigne: "An LED lights up, but burns out if it is not protected. Add what it needs in its circuit.",
+      },
+      "04-deux-ampoules": {
+        titre: "Two bulbs",
+        consigne: "Light two bulbs. One after the other, they share the current: they shine less.",
+      },
+      "05-en-parallele": {
+        titre: "In parallel",
+        consigne: "Light two bulbs, at full brightness! Each needs its own branch: use “in parallel”.",
+      },
+      "06-chacun-son-interrupteur": {
+        titre: "Each its own switch",
+        consigne: "The bulb must be on and the buzzer silent. Put them on two branches, each with its own switch.",
+      },
+      "07-le-circuit-en-panne": {
+        titre: "The broken circuit",
+        consigne: "This circuit does not work, and once repaired it will have another problem. Find both bugs. Press “Starting program” to get it back.",
       },
     },
     jumeaux: {

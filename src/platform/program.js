@@ -51,6 +51,10 @@ export function blocksToProgram(first) {
       case "variables_set": node.name = b.getField("VAR").getText(); node.value = valeur(b, "VALUE"); break;
       case "math_change": node.name = b.getField("VAR").getText(); node.delta = valeur(b, "DELTA"); break;
       case "procedures_callnoreturn": node.name = b.getFieldValue("NAME"); node.args = b.getVars().map((_, i) => valeur(b, `ARG${i}`)); break;
+      default: // blocs propres à un jeu : liste déroulante « ETAT » et branches « DO » / « ELSE » éventuelles
+        if (b.getField("ETAT")) node.etat = b.getFieldValue("ETAT");
+        if (b.getInput("DO")) node.body = inner("DO");
+        if (b.getInput("ELSE")) node.else = inner("ELSE");
     }
     program.push(node);
   }

@@ -1,0 +1,21 @@
+{
+  "carte": [
+    "."
+  ],
+  "direction": "est",
+  "blocs": [
+    "ampoule",
+    "interrupteur"
+  ],
+  "meilleur": 2,
+  "max": 3,
+  "parametres": {
+    "allume": {
+      "ampoule": 0
+    },
+    "exige": {
+      "ampoule": 1,
+      "interrupteur": 1
+    }
+  }
+}

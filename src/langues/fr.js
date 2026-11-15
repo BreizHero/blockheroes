@@ -309,6 +309,23 @@ export default {
         sonner: { label: "faire sonner le buzzer", tooltip: "Le buzzer sonne pendant ce cycle seulement." },
       },
     },
+    electro: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "monter un circuit" },
+      start: "pile (clic sur %1)",
+      startHelp: "La pile alimente les composants posés en dessous, les uns derrière les autres.",
+      avancer: "continuer",
+      avancerAide: "Le circuit continue.",
+      jusqua: "répéter jusqu’à la fin du circuit",
+      conditions: [],
+      actions: {
+        interrupteur: { label: "interrupteur %1", tooltip: "Laisse passer le courant quand il est fermé, le coupe quand il est ouvert.", options: [["fermé", "ferme"], ["ouvert", "ouvert"]] },
+        resistance: { label: "résistance", tooltip: "Freine le courant. Elle protège une LED." },
+        led: { label: "LED", tooltip: "S’allume quand le courant passe, mais grille sans résistance dans son circuit." },
+        ampoule: { label: "ampoule", tooltip: "S’allume quand le courant passe. Deux ampoules l’une derrière l’autre brillent moins." },
+        buzzer: { label: "buzzer", tooltip: "Sonne quand le courant passe." },
+        parallele: { label: "en parallèle :", labelElse: "ou bien :", tooltip: "Le courant se partage entre deux branches. Chaque branche a ses propres composants." },
+      },
+    },
     jumeaux: {
       officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprends aux jumeaux" },
       avancer: "courir",
@@ -834,6 +851,34 @@ export default {
         short: "Les cycles ne sont pas finis.",
         faux: "Ce cycle ne correspond pas à ce qui est demandé : regarde la case rouge de la frise.",
         targets: (left) => `Il en reste ${left}.`,
+      },
+    },
+    electro: {
+      titre: "Électro",
+      accroche: "Assemble des composants électroniques : pile, interrupteur, résistance, LED, ampoule et buzzer. Le courant passe-t-il ?",
+      notions: ["électronique", "circuits", "série et parallèle"],
+      page: {
+        eyebrow: "Électro · Mission de code",
+        headline: "Monte le circuit",
+        intro: "Les blocs sont des composants électroniques. Pose-les sous la pile : ils se suivent dans le circuit, et le courant revient toujours à la pile. Un interrupteur ouvert coupe le courant. Une LED a besoin d’une résistance, sinon elle grille. Deux ampoules l’une derrière l’autre brillent moins ; sur deux branches « en parallèle », chacune brille à fond. Un fil sans rien qui consomme, c’est un court-circuit !",
+        canvasLabel: "Un circuit électrique : la pile, les composants et le courant qui circule",
+      },
+      code: {
+        appels: { interrupteur: "interrupteur();", resistance: "resistance();", led: "led();", ampoule: "ampoule();", buzzer: "buzzer();", parallele: "enParallele();" },
+        branche: "branche()",
+        arrivee: "circuitFerme()",
+        conditions: {},
+      },
+      messages: {
+        running: "Le courant se met en route…",
+        reset: "Le circuit est revenu au départ.",
+        win: "Bravo, ton circuit fait exactement ce qu’il faut !",
+        crash: "Aïe ! Quelque chose a mal tourné.",
+        short: "Le circuit ne fait pas ce qui est demandé : regarde ce qui s’allume.",
+        manque: "Il manque un composant demandé dans la consigne.",
+        court_circuit: "Court-circuit ! Le courant passe par un fil sans rien qui consomme : la pile chauffe.",
+        led_grillee: "La LED a grillé : il lui faut une résistance dans son circuit.",
+        faible: "Les ampoules brillent trop faiblement : mets-les sur deux branches différentes.",
       },
     },
     jumeaux: {
@@ -1538,6 +1583,36 @@ export default {
       "05-la-lampe-de-lecture": {
         titre: "La lampe de lecture",
         consigne: "La lampe ne s’allume que s’il fait nuit ET qu’on appuie sur le bouton. Combine deux conditions avec « et ».",
+      },
+    },
+    electro: {
+      "01-allume-l-ampoule": {
+        titre: "Allume l’ampoule",
+        consigne: "Une pile, une ampoule : c’est le plus petit circuit. Pose l’ampoule sous la pile pour qu’elle s’allume.",
+      },
+      "02-l-interrupteur": {
+        titre: "L’interrupteur",
+        consigne: "Pour l’instant, l’ampoule doit rester éteinte. Branche-la avec un interrupteur, et laisse-le ouvert : il coupe le courant.",
+      },
+      "03-proteger-la-led": {
+        titre: "Protège la LED",
+        consigne: "Une LED s’allume, mais elle grille si on ne la protège pas. Ajoute ce qu’il faut dans son circuit.",
+      },
+      "04-deux-ampoules": {
+        titre: "Deux ampoules",
+        consigne: "Allume deux ampoules. Mises l’une derrière l’autre, elles se partagent le courant : elles brillent moins.",
+      },
+      "05-en-parallele": {
+        titre: "En parallèle",
+        consigne: "Allume deux ampoules, mais à fond ! Chacune doit avoir sa propre branche : utilise « en parallèle ».",
+      },
+      "06-chacun-son-interrupteur": {
+        titre: "Chacun son interrupteur",
+        consigne: "L’ampoule doit être allumée et le buzzer silencieux. Mets-les sur deux branches, chacune avec son propre interrupteur.",
+      },
+      "07-le-circuit-en-panne": {
+        titre: "Le circuit en panne",
+        consigne: "Ce circuit ne marche pas, et une fois réparé il aura un autre problème. Trouve les deux bugs. Appuie sur « Programme de départ » pour le retrouver.",
       },
     },
     jumeaux: {

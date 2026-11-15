@@ -1,0 +1,17 @@
+{
+  "carte": [
+    "."
+  ],
+  "direction": "est",
+  "blocs": [
+    "led",
+    "resistance"
+  ],
+  "meilleur": 2,
+  "max": 3,
+  "parametres": {
+    "allume": {
+      "led": 1
+    }
+  }
+}

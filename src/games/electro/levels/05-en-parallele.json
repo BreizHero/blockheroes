@@ -1,0 +1,18 @@
+{
+  "carte": [
+    "."
+  ],
+  "direction": "est",
+  "blocs": [
+    "ampoule",
+    "parallele"
+  ],
+  "meilleur": 3,
+  "max": 4,
+  "parametres": {
+    "allume": {
+      "ampoule": 2
+    },
+    "eclat": "fort"
+  }
+}
