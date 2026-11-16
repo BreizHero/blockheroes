@@ -79,6 +79,8 @@ export default {
     },
     son: { actif: "Son activé", coupe: "Son coupé" },
     versionTest: "Version de test",
+    lire: "Lire à voix haute",
+    mode: { titre: "Mode d’affichage", images: "Images", mixte: "Images et mots", mots: "Mots" },
     credits: { titre: "Crédits et licences", intro: "BlockHeroes utilise des contenus créés par d’autres personnes. Voici ce qu’ils sont, qui les a faits et sous quelle licence ils sont utilisés.", lien: "Crédits", par: "Par", licence: "Licence", fichiers: "Fichiers utilisés", usages: { editeur: "Éditeur de blocs (code non modifié).", police: "Police de caractères de l’interface.", sons: "Échantillons sonores du Studio musique : piano, xylophone, batterie, triangle et cloche à vache (extraits, normalisés et convertis en MP3).", guitare: "Échantillons de guitare du Studio musique (extraits, normalisés et convertis en MP3).", bruitages: "Bruitages d’animaux et de la nature du Studio libre (découpés, normalisés et convertis en MP3). L’auteur et la licence de chaque son sont indiqués ci-dessous.", personnages: "Images des héros et des méchants des jeux, utilisées avec l’autorisation de techeroes gGmbH (tous droits réservés)." } },
     profils: { joueur: "Joueur", invite: "Invité", nouveau: "+ Nouveau joueur…", prenom: "Prénom du joueur ?", effacer: "Effacer ce joueur", confirmeInvite: () => `Effacer la progression de l’invité ?`, confirmeSupprimer: (nom) => `Supprimer le joueur « ${nom} » et sa progression ?` },
     ecouter: "Écouter le modèle",

@@ -5,6 +5,8 @@
 import { paquet, LANGUE_PAR_DEFAUT } from "./i18n.js";
 import { PAQUETS } from "../langues/index.js";
 import { NOMS_NOTES, NOMS_BRUITS } from "./audio.js";
+import { mode } from "./mode.js";
+import { icone, aIcone } from "./icones.js";
 
 const FLAG = "data:image/svg+xml," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 3v18" stroke="#45993d" stroke-width="2.6" stroke-linecap="round"/><path d="M6 4c4-2 7 2 13 0v9c-6 2-9-2-13 0z" fill="#4cbf56" stroke="#45993d" stroke-width="1.2"/></svg>'
@@ -14,6 +16,38 @@ export const START_BLOCK = "drapeau";
 
 const stmt = { previousStatement: null, nextStatement: null };
 const textes = () => ({ ...PAQUETS[LANGUE_PAR_DEFAUT].blocs.communs, ...paquet()?.blocs?.communs });
+
+/* ----- modes « images » et « images et mots » : un pictogramme à la place du texte (ou devant) ----- */
+const ICONE_DU_BLOC = { repeter: "repeter", avancer: "avancer", tourner_gauche: "gauche", tourner_droite: "droite", jusqua: "jusqua", si: "si", si_sinon: "si" };
+const image = (nom, alt, taille = 34) => ({ type: "field_image", src: icone(nom), width: taille, height: taille, alt });
+const decaler = (message, n) => message.replace(/%(\d+)/g, (_, k) => `%${Number(k) + n}`);
+
+/** Les options d'une liste déroulante en pictogrammes (si un dessin existe pour chacune), sinon le texte. */
+function optionsImages(options) {
+  if (!options?.length || !options.every(([, id]) => aIcone(`cond_${id}`))) return options;
+  return options.map(([texte, id]) => [{ src: icone(`cond_${id}`), width: 38, height: 38, alt: texte }, id]);
+}
+
+function pictogramme(d, images) {
+  const nom = ICONE_DU_BLOC[d.type] ?? (aIcone(d.type) ? d.type : null);
+  const liste = (d.args0 ?? []).map((a) => (images && a.type === "field_dropdown" && a.name === "COND" ? { ...a, options: optionsImages(a.options) } : a));
+  if (d.type === START_BLOCK) return images ? { ...d, message0: "%1", args0: [{ ...d.args0[0], width: 38, height: 38 }] } : d;
+  if (d.type === "condition_jeu") return images ? { ...d, args0: liste } : d;
+  if (!nom) return d;
+  const img = image(nom, d.tooltip ?? nom);
+  if (!images) return { ...d, message0: `%1 ${decaler(d.message0 ?? "", 1)}`.trim(), args0: [img, ...liste] }; // mixte : pictogramme, puis le texte
+  if (d.type === "repeter") return { ...d, message0: "%1 %2 %3 %4", args0: [img, ...liste] };
+  if (d.type === "jusqua") return { ...d, message0: "%1 %2 %3", args0: [img, ...liste] };
+  if (d.type === "si") return { ...d, message0: "%1 %2 %3 %4", args0: [img, ...liste] };
+  if (d.type === "si_sinon") return { ...d, message0: "%1 %2 %3 %4 %5 %6 %7", args0: [img, liste[0], liste[1], liste[2], image("sinon", d.tooltip ?? "sinon"), liste[3], liste[4]] };
+  return { ...d, message0: "%1", args0: [img] };
+}
+
+/** Selon le mode du joueur, remplace le texte des blocs qui ont un pictogramme (les autres restent en texte). */
+export function pictogrammes(defs) {
+  const m = mode();
+  return m === "mots" ? defs : defs.map((d) => pictogramme(d, m === "images"));
+}
 
 /** Blocs communs à tous les jeux, même ceux qui ne sont pas sur une grille (ex. studio musique). */
 function communs(c = textes(), v = {}) {
@@ -30,7 +64,7 @@ export function defineBlocks(Blockly, defs) {
 }
 
 /** Déclare seulement « quand le drapeau vert est cliqué » et « répéter », dans la langue courante. */
-export function registerCommonBlocks(Blockly) { defineBlocks(Blockly, communs()); }
+export function registerCommonBlocks(Blockly) { defineBlocks(Blockly, pictogrammes(communs())); }
 
 function definitions(v) {
   const c = textes();
@@ -57,7 +91,7 @@ function definitions(v) {
 
 /** (Re)déclare les blocs avec le vocabulaire du jeu affiché (textesDu(game).blocks), dans la langue courante. */
 export function registerBlocks(Blockly, vocabulaire) {
-  defineBlocks(Blockly, definitions(vocabulaire));
+  defineBlocks(Blockly, pictogrammes(definitions(vocabulaire)));
 }
 
 const ombre = (n) => ({ shadow: { type: "math_number", fields: { NUM: n } } });

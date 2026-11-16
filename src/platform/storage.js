@@ -98,5 +98,8 @@ export function createStorage(prefix = "blockheroes") {
     setProgress: (p) => write("progression", p),
     getProgram: (levelId) => read(`programme-${levelId}`, null),
     setProgram: (levelId, json) => write(`programme-${levelId}`, json),
+    /** Une valeur libre (réglage), propre au joueur actif. */
+    get: read,
+    set: write,
   };
 }

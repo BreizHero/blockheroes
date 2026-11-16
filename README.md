@@ -322,3 +322,6 @@ Les styles sont limités aux classes `.blockheroes` et `.bh-home`, pour ne pas t
 - Blockly © Google, licence Apache 2.0, non modifié.
 - Polices Inter et JetBrains Mono (licence SIL Open Font).
 - Dessins, niveaux et code des jeux : originaux, créés pour ce projet.
+
+## Modes d'affichage (pour les plus petits)
+Trois modes, au choix dans la barre du haut (par joueur) : **images** (pictogrammes seuls, consigne et résultats lus à voix haute quand le système a une voix), **images et mots** (pictogramme et mot) et **mots** (le jeu d'origine). Étape 1 : les jeux de déplacement (crabe, dragon, football, espace, labyrinthe). Les pictogrammes sont dans `src/platform/icones.js`.

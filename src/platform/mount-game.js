@@ -27,10 +27,14 @@ import { gameTemplate, collectRefs, STAR } from "./ui/template.js";
 import { messages } from "./ui/messages.js";
 import { brancherParcours } from "./parcours.js";
 import { getLang, direction, texteNiveau, textesDu } from "./i18n.js";
+import { mode } from "./mode.js";
+import { parler, taire, voixDisponible } from "./voix.js";
 
 // Traductions officielles de Blockly (menus, clic droit…), une par langue de i18n.js.
 const BLOCKLY_MSG = { fr: Fr, en: En, de: De, hi: Hi, ru: Ru, ar: Ar };
 let theme = null;
+// échelle des blocs au départ [téléphone, grand écran] : plus gros pour les petits (pictogrammes)
+const ECHELLE = { mots: [0.62, 0.78], mixte: [0.8, 1], images: [0.9, 1.15] };
 
 /**
  * @param {HTMLElement} root   élément qui accueille le jeu
@@ -53,9 +57,17 @@ export function mountGame(root, game, options = {}) {
   Blockly.setLocale(BLOCKLY_MSG[getLang()] ?? En);
   Object.assign(Blockly.Msg, T.blocks.officiels); // vocabulaire du jeu sur les blocs officiels (après la langue, qui réécrit les valeurs d'origine)
 
+  const modeJeu = mode(); // « images », « mixte » ou « mots » (voir mode.js)
   root.classList.add("blockheroes");
   root.innerHTML = gameTemplate(MESSAGES);
   const $ = collectRefs(root);
+  if (modeJeu !== "mots") { // les boutons ne gardent que leur icône en mode images : le texte reste pour les lecteurs d'écran
+    root.querySelectorAll(".bh-controls .bh-btn").forEach((b) => { b.setAttribute("aria-label", b.textContent.trim()); });
+    if (voixDisponible()) {
+      $.lire.hidden = false;
+      $.lire.addEventListener("click", () => parler(`${$.levelTitle.textContent}. ${$.levelText.textContent}`, getLang()));
+    }
+  }
   $.eyebrow.textContent = T.page.eyebrow;
   $.headline.textContent = T.page.headline;
   $.intro.textContent = T.page.intro;
@@ -78,7 +90,7 @@ export function mountGame(root, game, options = {}) {
     sounds: false,
     trashcan: false,
     grid: { spacing: 34, length: 34, colour: "#0c2236", snap: false },
-    zoom: { controls: false, wheel: false, startScale: root.clientWidth < 600 ? 0.62 : 0.78 },
+    zoom: { controls: false, wheel: false, startScale: ECHELLE[modeJeu][root.clientWidth < 600 ? 0 : 1] },
     move: { scrollbars: true, drag: true, wheel: true },
     maxBlocks: Infinity,
   });
@@ -137,6 +149,7 @@ export function mountGame(root, game, options = {}) {
 
   /* ----- exécution ----- */
   function setFeedback(msg, kind = "") {
+    if (modeJeu === "images" && kind) parler(msg, getLang()); // réussite ou échec : dit à voix haute
     $.feedback.textContent = msg;
     $.feedback.className = `bh-feedback ${kind}`.trim();
   }
@@ -290,6 +303,7 @@ export function mountGame(root, game, options = {}) {
       window.removeEventListener("resize", onResize);
       suiviTaille?.disconnect();
       animator.stop();
+      taire();
       ws.dispose();
       root.innerHTML = "";
       root.classList.remove("blockheroes");

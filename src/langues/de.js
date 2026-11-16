@@ -77,6 +77,8 @@ export default {
     },
     son: { actif: "Ton an", coupe: "Ton aus" },
     versionTest: "Testversion",
+    lire: "Vorlesen",
+    mode: { titre: "Anzeigemodus", images: "Bilder", mixte: "Bilder und Wörter", mots: "Wörter" },
     credits: { titre: "Quellen und Lizenzen", intro: "BlockHeroes verwendet Inhalte, die andere Personen gemacht haben. Hier steht, was es ist, wer es gemacht hat und unter welcher Lizenz es verwendet wird.", lien: "Quellen", par: "Von", licence: "Lizenz", fichiers: "Verwendete Dateien", usages: { editeur: "Blockeditor (Code unverändert).", police: "Schriftart der Oberfläche.", sons: "Klangproben für das Musikstudio: Klavier, Xylofon, Schlagzeug, Triangel und Kuhglocke (gekürzt, normalisiert und in MP3 umgewandelt).", guitare: "Gitarrenproben für das Musikstudio (gekürzt, normalisiert und in MP3 umgewandelt).", bruitages: "Tier- und Naturgeräusche für das Freie Studio (gekürzt, normalisiert und in MP3 umgewandelt). Urheber und Lizenz jedes Geräuschs stehen unten.", personnages: "Bilder der Helden und Schurken in den Spielen, mit Erlaubnis der techeroes gGmbH verwendet (alle Rechte vorbehalten)." } },
     profils: { joueur: "Spieler", invite: "Gast", nouveau: "+ Neuer Spieler…", prenom: "Name des Spielers?", effacer: "Diesen Spieler löschen", confirmeInvite: () => `Fortschritt des Gasts löschen?`, confirmeSupprimer: (nom) => `Spieler „${nom}“ und seinen Fortschritt löschen?` },
     ecouter: "Vorlage anhören",

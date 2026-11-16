@@ -14,6 +14,7 @@ import { LANGUES, getLang, setLang, appliquerALaPage, texteParcours, textesDu } 
 import { messages } from "./platform/ui/messages.js";
 import { audio } from "./platform/audio.js";
 import { joueurs } from "./platform/storage.js";
+import { MODES, mode, reglerMode, appliquerAuCorps } from "./platform/mode.js";
 
 const root = document.getElementById("app");
 const choixLangue = document.getElementById("langue");
@@ -21,6 +22,7 @@ const credit = document.getElementById("credit");
 let current = null;
 
 function route({ garderNiveau = false } = {}) {
+  appliquerAuCorps();
   const niveau = garderNiveau ? current?.levelIndex : undefined;
   current?.destroy();
   const [id, pid, etape] = location.hash.slice(1).split("/");
@@ -116,6 +118,26 @@ function afficherJoueurs(M) {
   choixLangue.append(choix, effacer);
 }
 
+/** Mode d'affichage : images seules, images et mots, ou mots (voir platform/mode.js). Change le mode et remonte le jeu en cours. */
+function afficherMode(M) {
+  const ICONES = {
+    images: '<rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10.5" r="1.8" fill="currentColor"/><path d="M4 17l5-4.5 3.5 3L16 11l4 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    mixte: '<rect x="2" y="4" width="11" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="8" r="1.3" fill="currentColor"/><path d="M3.5 12.2l3-2.6 2 1.6 2.2-2.4 2 3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="12" y="21" font-size="10" font-weight="800" fill="currentColor" font-family="Inter, sans-serif">Aa</text>',
+    mots: '<text x="3" y="17" font-size="14" font-weight="800" fill="currentColor" font-family="Inter, sans-serif">Aa</text>',
+  };
+  const groupe = document.createElement("span");
+  groupe.className = "mode"; groupe.setAttribute("role", "group"); groupe.setAttribute("aria-label", M.mode.titre);
+  for (const m of MODES) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "icone";
+    b.title = M.mode[m]; b.setAttribute("aria-label", M.mode[m]); b.setAttribute("aria-pressed", String(mode() === m));
+    b.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${ICONES[m]}</svg>`;
+    b.addEventListener("click", () => { if (mode() === m) return; reglerMode(m); afficherLangues(); route({ garderNiveau: true }); });
+    groupe.append(b);
+  }
+  choixLangue.append(groupe);
+}
+
 function afficherLangues() {
   const M = messages();
   appliquerALaPage();
@@ -144,6 +166,7 @@ function afficherLangues() {
   son.addEventListener("click", () => { audio.regler(!audio.muet); majSon(); });
   majSon();
   choixLangue.append(son);
+  afficherMode(M);
   afficherJoueurs(M);
   const choix = document.createElement("select");
   choix.setAttribute("aria-label", M.language);
@@ -165,6 +188,7 @@ function afficherLangues() {
     route({ garderNiveau: true }); // le jeu est remonté dans la nouvelle langue, au même niveau, avec le même programme
   });
   choixLangue.append(choix);
+  credit.textContent = ""; // afficherLangues est rappelée à chaque changement de langue, de joueur ou de mode
   const lienCredits = document.createElement("a");
   lienCredits.href = "#credits"; lienCredits.textContent = M.credits.lien;
   credit.append(lienCredits);
