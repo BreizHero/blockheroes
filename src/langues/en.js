@@ -11,7 +11,7 @@ export default {
   // interface commune (accueil, boutons, messages)
   ui: {
     ready: "Put your blocks together, then click Run.",
-    empty: "Attach blocks under “when the green flag is clicked”.",
+    empty: "Attach blocks under “when green flag clicked”.",
     stopped: "Program stopped. Change your blocks and try again.",
     run: "Run",
     stop: "Stop",
@@ -28,7 +28,7 @@ export default {
     winDialog: "Level complete",
     stay: "Stay here",
     next: "Next level",
-    starsLabel: (n) => `${n} stars out of 3`,
+    starsLabel: (n) => `${n} star${n > 1 ? "s" : ""} out of 3`,
     levelLabel: (i, title, done) => `Level ${i}: ${title}${done ? ", completed" : ""}`,
     boucle: "The program goes round in circles: it never reaches the end.",
     levelNum: (i, n) => `Level ${i} of ${n}`,
@@ -79,7 +79,7 @@ export default {
     versionTest: "Test version",
     lire: "Read aloud",
     mode: { titre: "Display mode", images: "Pictures", mixte: "Pictures and words", mots: "Words" },
-    credits: { titre: "Credits and licences", intro: "BlockHeroes uses content made by other people. Here is what it is, who made it and the licence it is used under.", lien: "Credits", par: "By", licence: "Licence", fichiers: "Files used", usages: { editeur: "Block editor (code unmodified).", police: "Typeface used by the interface.", sons: "Sound samples for the Music Studio: piano, xylophone, drums, triangle and cowbell (trimmed, normalised and converted to MP3).", guitare: "Guitar samples for the Music Studio (trimmed, normalised and converted to MP3).", bruitages: "Animal and nature sounds for the Free Studio (trimmed, normalised and converted to MP3). The author and licence of each sound are given below.", personnages: "Pictures of the heroes and villains in the games, used with the permission of techeroes gGmbH (all rights reserved)." } },
+    credits: { titre: "Credits and licenses", intro: "BlockHeroes uses content made by other people. Here is what it is, who made it and the license it is used under.", lien: "Credits", par: "By", licence: "License", fichiers: "Files used", usages: { voix: "Voices for reading aloud (images mode), generated with Piper: French voice from the SIWIS database (University of Edinburgh), German voice by Thorsten Müller, English voice from Keith Ito’s LJ Speech.", editeur: "Block editor (code unmodified).", police: "Typeface used by the interface.", sons: "Sound samples for the Music Studio: piano, xylophone, drums, triangle and cowbell (trimmed, normalized and converted to MP3).", guitare: "Guitar samples for the Music Studio (trimmed, normalized and converted to MP3).", bruitages: "Animal and nature sounds for the Free Studio (trimmed, normalized and converted to MP3). The author and license of each sound are given below.", personnages: "Pictures of the heroes and villains in the games, used with the permission of techeroes gGmbH (all rights reserved)." } },
     profils: { joueur: "Player", invite: "Guest", nouveau: "+ New player…", prenom: "Player’s name?", effacer: "Erase this player", confirmeInvite: () => `Erase the guest’s progress?`, confirmeSupprimer: (nom) => `Delete player “${nom}” and their progress?` },
     ecouter: "Listen to the model",
     sonCode: { note: "playNote", bruitage: "playSound" },
@@ -329,6 +329,55 @@ export default {
       conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["golden square here", "doree"], ["obstacle ahead", "obstacle"]],
       actions: {  },
     },
+    monnaie: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach Lina" },
+      avancer: "walk",
+      avancerAide: "Lina walks one square forward.",
+      jusqua: "repeat until the counter",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["coin here", "piece"], ["the coin does not go over the price", "rentre"], ["small coin here", "centimes"], ["the amount is right", "paye"]],
+      actions: { prendre: { label: "take the coin", tooltip: "Adds the coin or note on this square to what Lina pays." } },
+    },
+    aimants: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach Ferro" },
+      avancer: "move forward",
+      avancerAide: "Ferro moves forward one square.",
+      jusqua: "repeat until the station",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["iron or steel here", "metal"], ["magnet ahead", "aimant"], ["opposite pole ahead", "oppose"]],
+      actions: {
+        attirer: { label: "attract the object", tooltip: "The magnet attracts the object on Ferro’s square, if it is made of iron or steel." },
+        retourner: { label: "flip the magnet", tooltip: "Changes the pole facing forward: north becomes south, south becomes north." },
+      },
+    },
+    squelettes: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "assemble" },
+      avancer: "go on",
+      avancerAide: "Moves on to the next bone.",
+      jusqua: "repeat until the skeleton is done",
+      conditions: [],
+      actions: {
+        crane: { label: "add the skull", tooltip: "The skull protects the brain." },
+        vertebre: { label: "add a vertebra", tooltip: "Vertebrae, one after the other, make the backbone, and the tail of many animals." },
+        cote: { label: "add the ribs", tooltip: "The ribs protect the heart and lungs. In a fish, they are thin fish bones." },
+        bras: { label: "add an arm (front leg)", tooltip: "Front limb: an arm for humans and monkeys, a front leg for the turtle." },
+        jambe: { label: "add a leg (back leg)", tooltip: "Back limb: a leg for humans and monkeys, a back leg for the turtle." },
+        nageoire: { label: "add a fin", tooltip: "A fish swims with fins, not with legs." },
+        carapace: { label: "add the shell", tooltip: "Turtle: a shell joined to the ribs and backbone. Crab: a hard shell that is its skeleton, on the outside." },
+        pince: { label: "add a claw", tooltip: "The crab’s two claws are part of its outer skeleton." },
+        patte: { label: "add a jointed leg", tooltip: "A crab has eight jointed legs, covered by a hard shell." },
+      },
+    },
+    prehistoire: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach Oka" },
+      avancer: "walk",
+      avancerAide: "Oka walks one square forward.",
+      jusqua: "repeat until the cave",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["flint here", "silex"], ["wood here", "bois"], ["berries here", "baies"], ["hearth here", "foyer"], ["wall to paint here", "paroi"]],
+      actions: {
+        ramasser: { label: "pick up", tooltip: "Picks up what is on Oka’s square: flint, wood or berries." },
+        allumer: { label: "light the fire", tooltip: "On a hearth: Oka strikes the flint against a stone, and the sparks light the wood (one piece burns)." },
+        peindre: { label: "paint the wall", tooltip: "Paints an animal on the cave wall, with colored earth." },
+      },
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -465,11 +514,11 @@ export default {
         eyebrow: "Music Studio · Coding mission",
         headline: "Compose your music",
         intro: "Each block plays a note or a sound, one after the other. Several “green flag” blocks play at the same time, like the musicians in a band.",
-        canvasLabel: "The score: one row per track, one colour per note",
+        canvasLabel: "The score: one row per track, one color per note",
       },
       code: { quand: "whenFlagClicked", note: "playNote", son: "playSound", silence: "rest", instrument: "setInstrument", tempo: "speed", transposer: "shift", volume: "volume", accord: "together", effet: "sound" },
       messages: {
-        model: "Hear the model",
+        model: "Listen to the model",
         modelPlaying: "Listen carefully to the model…",
         running: "Your music is playing…",
         reset: "Music stopped.",
@@ -493,14 +542,14 @@ export default {
       },
     },
     studio: {
-      titre: "Free studio",
+      titre: "Free Studio",
       accroche: "Compose whatever you like: every note, drums, instruments, speed, volume and chords are here.",
       notions: ["free creation", "sequences", "in parallel"],
       page: {
-        eyebrow: "Free studio · Create",
+        eyebrow: "Free Studio · Create",
         headline: "Compose freely",
-        intro: "No mission here: put the blocks together however you like. Several green flag blocks play at the same time, and “play at the same time” makes chords.",
-        canvasLabel: "The score: one line per track, one colour per note",
+        intro: "No mission here: put the blocks together however you like. Several “green flag” blocks play at the same time, and “play at the same time” makes chords.",
+        canvasLabel: "The score: one line per track, one color per note",
       },
       messages: { libreJoue: "Played! Change your tune and play it again." },
     },
@@ -651,7 +700,7 @@ export default {
         crash: "Ouch! Goki bumped into a wall.",
         actionfail: "That is not healthy food: Goki shouldn’t take it!",
         short: "Goki stopped before reaching the table. Some blocks are missing, or they are in the wrong order.",
-        targets: (left) => `The table is set, but ${left} healthy item${left > 1 ? "s" : ""} still missing from the tray.`,
+        targets: (left) => `The table is set, but ${left} healthy item${left > 1 ? "s are" : " is"} still missing from the tray.`,
       },
     },
     labyrinthe: {
@@ -816,7 +865,7 @@ export default {
       accroche: "Program a small electronic board: an LED, a buzzer, a button and a light sensor, just like with an Arduino.",
       notions: ["electronics", "conditions", "loop() cycle"],
       page: {
-        eyebrow: "Circuit · Code mission",
+        eyebrow: "Circuit · Coding mission",
         headline: "Program the board",
         intro: "Your program is the board’s loop() function: it runs on every cycle, forever. The LED keeps its state from one cycle to the next (on until you turn it off); the buzzer only sounds during the cycle where you command it. At each cycle the button may be pressed and the sensor tells whether it is dark. Under the circuit, the strip shows in outline what the board must do and in solid what it does.",
         canvasLabel: "An electronic board with an LED, a buzzer, a button, a light sensor and the strip of cycles",
@@ -843,7 +892,7 @@ export default {
       page: {
         eyebrow: "Circuit Lab · Mission",
         headline: "Build the circuit",
-        intro: "Add parts with the buttons, move them, rotate them, then draw wires between their terminals by dragging a finger or the mouse from one point to another. The simulation runs live: the colour of a wire shows its voltage (blue: 0 V, orange: the battery voltage) and the white dots show the current. Touch a part to measure it, change its value or open a switch. An LED without a resistor burns out!",
+        intro: "Add parts with the buttons, move them, rotate them, then draw wires between their terminals by dragging a finger or the mouse from one point to another. The simulation runs live: the color of a wire shows its voltage (blue: 0 V, orange: the battery voltage) and the white dots show the current. Touch a part to measure it, change its value or open a switch. An LED without a resistor burns out!",
         canvasLabel: "Measuring screen: voltage and current of the chosen part",
       },
       messages: {
@@ -860,7 +909,7 @@ export default {
         ajouter: (n) => `Add: ${n}`,
         composantsNb: "Parts",
         win: "Well done, your circuit does exactly what it should!",
-        winTexte: (n, best, parfait) => parfait ? `Done with ${n} parts, the minimum!` : `Done with ${n} parts. It can be done with ${best}: can you find how?`,
+        winTexte: (n, best, parfait) => parfait ? `Done with ${n} part${n > 1 ? "s" : ""}, the minimum!` : `Done with ${n} parts. It can be done with ${best}: can you find how?`,
         libre: "Free workshop: try anything you like!",
         pret: "Add parts, then connect them with wires.",
         reset: "The circuit is back to the start.",
@@ -933,6 +982,162 @@ export default {
         short: "John-Bot stopped before the stage. Some blocks are missing, or they are in the wrong order.",
         faussenote: "Wrong melody! John-Bot reached the stage, but Divi heard a wrong or missing sound.",
         targets: (left) => `${left} left.`,
+      },
+    },
+    monnaie: {
+      titre: "Lina’s Shop",
+      accroche: "Pay the exact price with coins and notes, in euros or another currency, and discover cents.",
+      notions: ["money", "arithmetic", "conditions"],
+      page: {
+        eyebrow: "Lina’s Shop · Coding mission",
+        headline: "Program Lina",
+        intro: "Put blocks under the green flag: Lina picks up coins along the market street and must reach the counter with exactly the price. Every currency is split into smaller coins: 1 euro = 100 cents, 1 dollar = 100 cents, 1 rupee = 100 paise, and 1 bitcoin = 100 million satoshis. Choose your currency at the top of the picture.",
+        canvasLabel: "The market street: Lina, the coins and notes, and the counter with what is paid and the price",
+      },
+      messages: {
+        running: "Lina is following your program…",
+        reset: "Lina is back at the start.",
+        win: "Well done, the amount is exactly right!",
+        crash: "Ouch! Lina bumped into a wall.",
+        actionfail: "There is no coin to take on this square.",
+        short: "Lina stopped before the counter. Some blocks are missing, or they are in the wrong order.",
+        targets: (left) => `${left} thing${left > 1 ? "s" : ""} left to do.`,
+        trop: "Too much money! The shopkeeper wants the exact price: Lina took one coin too many.",
+        pasassez: "Not enough money: some coins are missing to pay the price.",
+        unite: "Here you only pay with small coins, worth less than one unit (less than €1, $1…).",
+      },
+      etiquettes: { prix: "Price:", monnaie: "Currency" },
+      devises: {
+        EUR: { nom: "euro (€)", court: "c" },
+        USD: { nom: "dollar ($)", court: "¢" },
+        GBP: { nom: "pound sterling (£)", court: "p" },
+        INR: { nom: "rupee (₹)", court: "paise" },
+        RUB: { nom: "ruble (₽)", court: "kop." },
+        AED: { nom: "dirham (AED)", court: "fils" },
+        BTC: { nom: "bitcoin (₿)", court: "sat" },
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", prendre: "takeCoin();" },
+        arrivee: "atCounter()",
+        conditions: {
+          devant: "pathAhead()",
+          gauche: "pathLeft()",
+          droite: "pathRight()",
+          piece: "coinHere()",
+          rentre: "coinFits()",
+          centimes: "smallCoinHere()",
+          paye: "exactAmount()",
+        },
+      },
+    },
+    aimants: {
+      titre: "The Magnet Robot",
+      accroche: "Ferro attracts iron and steel, but not aluminum or wood. And mind the poles: north and south attract, two matching poles push each other away.",
+      notions: ["magnets", "conditions", "logic"],
+      page: {
+        eyebrow: "The Magnet Robot · Coding mission",
+        headline: "Program Ferro",
+        intro: "Put blocks under the green flag: with its magnet, Ferro picks up objects made of iron or steel (nails, paper clips), then reaches its station. A magnet does not attract aluminum, wood or plastic. Every magnet has two poles, north (red) and south (blue): two matching poles push each other away, two opposite poles attract and stick together.",
+        canvasLabel: "Ferro’s path: the objects, the magnets lying there with their pole, and the charging station",
+      },
+      messages: {
+        running: "Ferro is following your program…",
+        reset: "Ferro is back at the start.",
+        win: "Well done, Ferro sorted everything and reached its station!",
+        crash: "Ouch! Ferro bumped into a wall.",
+        actionfail: "The magnet attracts nothing here: it only attracts iron and steel, not aluminum, wood or plastic.",
+        short: "Ferro stopped before its station. Some blocks are missing, or they are in the wrong order.",
+        targets: (left) => `Ferro is at its station, but ${left} iron object${left > 1 ? "s are" : " is"} still waiting to be attracted.`,
+        colle: "Clack! The two magnets stuck together: opposite poles attract. Flip your magnet before moving forward.",
+      },
+      poles: { N: "N", S: "S" },
+      code: {
+        appels: { avancer: "moveForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", attirer: "attract();", retourner: "flipMagnet();" },
+        arrivee: "atStation()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", metal: "ironHere()", aimant: "magnetAhead()", oppose: "oppositePoleAhead()" },
+      },
+    },
+    squelettes: {
+      titre: "The Skeleton Museum",
+      accroche: "Rebuild the skeleton of a human, a fish, a monkey, a turtle and a crab: each one has its own features.",
+      notions: ["the body", "sequences", "loops"],
+      page: {
+        eyebrow: "The Skeleton Museum · Coding mission",
+        headline: "Assemble the skeleton",
+        intro: "Add the bones in order, from the head to the tail: the empty places are dotted. Vertebrae make the backbone. The fish has fins and fish bones, the monkey’s tail is made of vertebrae, the turtle’s ribs are joined to its shell… and the crab has no bones at all: its skeleton is on the outside!",
+        canvasLabel: "The museum display case: the skeleton to rebuild, bone by bone",
+      },
+      messages: {
+        running: "The bones are falling into place…",
+        reset: "The display case is empty again.",
+        win: "Well done, the skeleton is complete!",
+        crash: "—",
+        actionfail: "—",
+        short: "The skeleton is not finished: some bones are missing.",
+        targets: (left) => `${left} bone${left > 1 ? "s are" : " is"} still missing.`,
+        mauvais: "That is not the right bone for this place. Look at the dotted place and the bone in red.",
+        entrop: "One bone too many: this animal has no other bone here.",
+        exo: "The crab has no bones inside! Its skeleton is on the outside: its hard shell (an exoskeleton).",
+      },
+      animaux: { humain: "The human", poisson: "The fish", singe: "The monkey", chimpanze: "The chimpanzee", tortue: "The turtle", crabe: "The crab" },
+      code: {
+        appels: {
+          crane: "addSkull();",
+          vertebre: "addVertebra();",
+          cote: "addRibs();",
+          bras: "addFrontLimb();",
+          jambe: "addHindLimb();",
+          nageoire: "addFin();",
+          carapace: "addShell();",
+          pince: "addClaw();",
+          patte: "addLeg();",
+        },
+        arrivee: "skeletonDone()",
+        conditions: {},
+      },
+    },
+    prehistoire: {
+      titre: "Oka’s Tribe",
+      accroche: "Live in the Stone Age with Oka: gather flint, light the fire, paint the cave and get ready for winter.",
+      notions: ["prehistory", "sequences", "variables"],
+      page: {
+        eyebrow: "Oka’s Tribe · Coding mission",
+        headline: "Program Oka",
+        intro: "A very long time ago, in the Stone Age, there was no metal and there were no shops. Put blocks under the green flag: Oka gathers flint and wood, lights the fire by striking flint against a stone (the sparks set the wood alight), paints animals on the cave walls, picks berries without touching the poisonous mushrooms, then goes back to the cave.",
+        canvasLabel: "Oka’s land: flint, wood, berries, mushrooms, hearths, walls and the cave",
+      },
+      messages: {
+        running: "Oka is following your program…",
+        reset: "Oka is back at the start.",
+        win: "Well done, the tribe is proud of Oka!",
+        crash: "Ouch! Oka bumped into a rock.",
+        actionfail: "Nothing to do here. To light the fire, Oka must be on a hearth with flint and wood.",
+        short: "Oka stopped before the cave. Some blocks are missing, or they are in the wrong order.",
+        targets: (left) => `Oka is at the cave, but ${left} thing${left > 1 ? "s are" : " is"} still left to do on the way.`,
+        poison: "Stop! This mushroom is poisonous: you don’t pick it. Only pick the berries.",
+        lourd: "Too heavy! Oka can only carry 3 pieces of wood: count them.",
+        froid: "Not enough wood for the winter: Oka must bring 3 pieces back to the cave.",
+      },
+      code: {
+        appels: {
+          avancer: "walk();",
+          tourner_gauche: "turnLeft();",
+          tourner_droite: "turnRight();",
+          ramasser: "pickUp();",
+          allumer: "lightFire();",
+          peindre: "paintWall();",
+        },
+        arrivee: "atCave()",
+        conditions: {
+          devant: "pathAhead()",
+          gauche: "pathLeft()",
+          droite: "pathRight()",
+          silex: "flintHere()",
+          bois: "woodHere()",
+          baies: "berriesHere()",
+          foyer: "hearthHere()",
+          paroi: "wallHere()",
+        },
       },
     },
   },
@@ -1061,7 +1266,7 @@ export default {
       },
       "02-premiere-lanterne": {
         titre: "First lantern",
-        consigne: "A lantern is waiting to be lit. The dragon breathes fire straight ahead: turn it towards the lantern before breathing.",
+        consigne: "A lantern is waiting to be lit. The dragon breathes fire straight ahead: turn it toward the lantern before breathing.",
       },
       "03-l-allee-des-lanternes": {
         titre: "Lantern lane",
@@ -1091,7 +1296,7 @@ export default {
     football: {
       "01-coup-d-envoi": {
         titre: "Kick-off",
-        consigne: "The player can’t walk into the goal: they must shoot when the goal is straight ahead. Dribble to the corner, turn towards the goal, then shoot!",
+        consigne: "The player can’t walk into the goal: they must shoot when the goal is straight ahead. Dribble to the corner, turn toward the goal, then shoot!",
       },
       "02-le-contournement": {
         titre: "Turn and turn again",
@@ -1161,7 +1366,7 @@ export default {
       },
       "07-le-tourbillon-spatial": {
         titre: "Space whirlwind",
-        consigne: "No need to count the squares: repeat “if the path is ahead, fly, otherwise turn right” until the ship docks.",
+        consigne: "No need to count the squares: repeat “if path ahead, fly, else turn right” until the ship docks.",
       },
       "08-champ-de-mines": {
         titre: "Minefield",
@@ -1193,7 +1398,7 @@ export default {
       },
       "02-au-clair-de-la-lune": {
         titre: "Au clair de la lune",
-        consigne: "A famous French song! Some notes last longer: change their length in the block. Click “Hear the model” to listen to it.",
+        consigne: "A famous French song! Some notes last longer: change their length in the block. Click “Listen to the model” to hear it.",
       },
       "03-le-rythme": {
         titre: "The beat",
@@ -1652,6 +1857,107 @@ export default {
         consigne: "Divi swapped the notes in John-Bot’s program: golden squares and plain squares are the wrong way round. Find the bug. Press “Starting program” to get it back.",
       },
     },
+    monnaie: {
+      "01-cent-centimes": {
+        titre: "A hundred cents",
+        consigne: "Two 50-cent coins make 1 euro (and two 50-cent coins make 1 dollar). Take both coins with “take the coin”, then go to the counter.",
+      },
+      "02-cinq-pieces": { titre: "Five coins", consigne: "Five 20-cent coins: how much is that? Take them all with a “repeat”, then go to the counter." },
+      "03-pas-trop": {
+        titre: "Not one coin too many",
+        consigne: "All the coins together are more than the price. Only take a coin if it does not go over the price: use “if the coin does not go over the price”.",
+      },
+      "04-le-compte-est-bon": {
+        titre: "The amount is right",
+        consigne: "Pick up coins until the amount is right (“repeat until” with “the amount is right”), then walk to the counter.",
+      },
+      "05-que-des-centimes": {
+        titre: "Only small coins",
+        consigne: "This shopkeeper only takes small coins, worth less than one unit: the cents. Take a coin only if it is a small coin AND it does not go over the price.",
+      },
+      "06-trop-de-pieces": {
+        titre: "Too many coins",
+        consigne: "Lina’s program takes every coin, and the shopkeeper says no: it’s too much! Find the bug to pay just the price. Press “Starting program” to get it back.",
+      },
+      "07-la-grande-rue": {
+        titre: "The high street",
+        consigne: "The street turns. Repeat until the counter: take the coin if it does not go over the price, move forward if the path is clear, otherwise turn right.",
+      },
+    },
+    aimants: {
+      "01-le-premier-clou": { titre: "The first nail", consigne: "An iron nail is lying on the path. Move up to it, use “attract the object”, then reach the station." },
+      "02-les-trombones": { titre: "Paper clips", consigne: "Four steel paper clips, one after the other. Steel is attracted just like iron. Use “repeat”." },
+      "03-pas-tout-est-en-fer": {
+        titre: "Not everything is iron",
+        consigne: "The can is aluminum, the plank is wood, the cap is plastic: the magnet does not attract them! Only attract iron and steel, with “if iron or steel here”.",
+      },
+      "04-repousser": {
+        titre: "Push away",
+        consigne: "A magnet lies on the path, with its south pole facing Ferro. Ferro’s magnet shows its north pole: north and south attract, they will stick together! Flip your magnet first, because two matching poles push each other away.",
+      },
+      "05-nord-ou-sud": {
+        titre: "North or south?",
+        consigne: "North and south magnets follow one another. Before each step, look: if the pole ahead is opposite to yours, flip your magnet. Every magnet will be pushed away.",
+      },
+      "06-le-grand-tri": {
+        titre: "The big sort",
+        consigne: "Objects and magnets, all mixed up! Repeat until the station: attract the iron, flip the magnet if an opposite pole is ahead, then move forward.",
+      },
+      "07-l-aimant-a-l-envers": {
+        titre: "The magnet the wrong way round",
+        consigne: "Ferro sticks to the very first magnet: its program checks the pole too late. Find the bug. Press “Starting program” to get it back.",
+      },
+    },
+    squelettes: {
+      "01-l-humain": {
+        titre: "The human",
+        consigne: "Add the bones from head to feet: the skull, three vertebrae for the backbone, the ribs, then the two arms and the two legs.",
+      },
+      "02-le-poisson": {
+        titre: "The fish",
+        consigne: "A fish has no arms or legs: it has fins. After the skull and a fin, its backbone repeats a vertebra and fish bones six times. A fin ends the tail. Use “repeat”.",
+      },
+      "03-le-singe": {
+        titre: "The monkey",
+        consigne: "A monkey looks like a human, with longer arms. And its tail? It is made of vertebrae: six more at the end of the backbone!",
+      },
+      "04-la-tortue": {
+        titre: "The turtle",
+        consigne: "A turtle has no separate ribs: they are joined to its shell, together with the backbone. Add the skull, two neck vertebrae, the shell, the four legs, then three vertebrae for the tail.",
+      },
+      "05-le-crabe": {
+        titre: "The crab",
+        consigne: "A crab has no bones inside: its skeleton is on the outside, it is its hard shell. Add the shell, the two claws, then its eight jointed legs.",
+      },
+      "06-le-chimpanze": {
+        titre: "The chimpanzee",
+        consigne: "This program builds a monkey… but the chimpanzee is an ape: it has no tail! Find the bug. Press “Starting program” to get it back.",
+      },
+    },
+    prehistoire: {
+      "01-le-premier-silex": {
+        titre: "The first flint",
+        consigne: "Flint is a very hard stone: by chipping it, the tribe makes sharp tools. Walk to the flint, pick it up, then go back to the cave.",
+      },
+      "02-le-fagot": { titre: "The bundle of wood", consigne: "Four pieces of wood for the fire, one after the other. Use “repeat”." },
+      "03-le-feu": { titre: "The fire", consigne: "To light the fire, you need flint and wood. Pick them up, then use “light the fire” on the hearth." },
+      "04-la-grotte-peinte": {
+        titre: "The painted cave",
+        consigne: "Prehistoric people painted animals on cave walls, with colored earth. Paint the three walls: the move repeats.",
+      },
+      "05-la-cueillette": {
+        titre: "Berry picking",
+        consigne: "Berries and mushrooms on the path. Careful, these mushrooms are poisonous! Only pick the berries, with “if berries here”.",
+      },
+      "06-l-hiver": {
+        titre: "Winter",
+        consigne: "Winter is coming: bring 3 pieces of wood back to the cave. Oka cannot carry more, and the wood is never in the same place. Count it with a variable: only pick up if there is wood here AND you carry fewer than 3.",
+      },
+      "07-le-feu-qui-ne-prend-pas": {
+        titre: "The fire won’t light",
+        consigne: "The fire does not light: something is missing. Run the program, look at what Oka carries, then fix it. Press “Starting program” to get it back.",
+      },
+    },
   },
   // parcours
   parcours: {
@@ -1682,6 +1988,10 @@ export default {
     "nouvelles-facons-de-coder": {
       titre: "New ways to code",
       description: "Not just walking: sort on a belt, react at every turn, remember from day to day, weave patterns, share a program between two heroes and play music. Nine worlds, nine ways to think.",
+    },
+    "les-sciences": {
+      titre: "Science in blocks",
+      description: "Coins and cents, magnets, animal skeletons and life in the Stone Age: discover the world while you code.",
     },
   },
   // liens extérieurs de l'accueil

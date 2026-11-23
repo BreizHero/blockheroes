@@ -10,7 +10,7 @@
     "build:offline": "vite build --mode offline",
     "build:fichiers": "vite build --outDir dist-multi",
     "serve": "node server/serve.js",
-    "test": "node --test tests/engine.test.js tests/musique.test.js tests/parcours.test.js tests/langues.test.js tests/python.test.js tests/depart.test.js tests/blocs-officiels.test.js tests/storage.test.js tests/credits.test.js tests/studio.test.js tests/labyrinthe.test.js tests/defense.test.js tests/metier.test.js tests/course.test.js tests/semaine.test.js tests/circuit.test.js tests/circuits.test.js tests/modes.test.js tests/jumeaux.test.js tests/partage.test.js tests/chanteur.test.js",
+    "test": "node --test tests/engine.test.js tests/musique.test.js tests/parcours.test.js tests/langues.test.js tests/python.test.js tests/depart.test.js tests/blocs-officiels.test.js tests/storage.test.js tests/credits.test.js tests/studio.test.js tests/labyrinthe.test.js tests/defense.test.js tests/metier.test.js tests/course.test.js tests/semaine.test.js tests/circuit.test.js tests/circuits.test.js tests/modes.test.js tests/voix.test.js tests/jumeaux.test.js tests/partage.test.js tests/chanteur.test.js",
     "test:navigateur": "node --experimental-websocket --test --test-concurrency=1 tests/navigateur.test.js"
   },
   "dependencies": {

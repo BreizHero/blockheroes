@@ -39,6 +39,15 @@ Neuf autres jeux changent de mécanique (le héros ne fait plus seulement un tra
 | Le robot chanteur (6) | blocs de son : jouer une mélodie en traversant la scène | son, boucles, conditions |
 | Crée ton niveau (page `#creer`) | dessiner un labyrinthe, le résoudre, partager un lien `#partage/<code>` | création, tests |
 
+Quatre univers « sciences » font découvrir le monde en programmant (personnages et dessins originaux, `hero.svg` de chaque jeu) ; ils sont réunis dans le parcours « Les sciences en blocs » :
+
+| Jeu | Idée | Notions |
+|---|---|---|
+| La boutique de Lina (7) | payer le prix exact avec des pièces ; montants en centièmes, monnaie au choix sur la page (euro par défaut, dollar, livre, roupie, rouble, dirham, bitcoin en satoshis) : seul l'affichage change (`src/games/monnaie/devise.js`) | monnaie et subdivisions, calcul, conditions |
+| Le robot aimanté (7) | Ferro attire le fer et l'acier (pas l'aluminium, le bois, le plastique) ; pôles nord et sud : même pôle repousse, pôles opposés collent | aimants, conditions, logique |
+| Le muséum des squelettes (6) | jeu sans grille : poser les os dans l'ordre (humain, poisson, singe, tortue, crabe à exosquelette, chimpanzé sans queue) | le corps, séquences, boucles |
+| La tribu d'Oka (7) | âge de pierre : silex, bois, feu, peintures de grotte, cueillette (champignons toxiques), bois à compter pour l'hiver | préhistoire, séquences, variables |
+
 Le son est fabriqué par le navigateur (`src/platform/audio.js`, aucun fichier son) : retour sonore automatique (pas, action, échec, victoire), blocs « jouer la note » et « bruitage » communs à tous les jeux, bouton muet en haut de page.
 Ils partagent le dessin `src/platform/grid-renderer.js` : chaque jeu ne fournit que son « thème » (images, couleur, cases spéciales).
 Deux réglages de niveau utiles : `"cibles": "sv*"` (les caractères de la carte qui sont des objectifs dans ce niveau) et

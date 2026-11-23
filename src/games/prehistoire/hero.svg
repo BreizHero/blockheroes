@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 160">
+  <!-- Oka, enfant d'une tribu de l'âge de pierre : dessin original de BlockHeroes -->
+  <path d="M38 126 l-4 26 h10 l3 -26z" fill="#b97a56" stroke="#0b1f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M56 126 l3 26 h10 l-4 -26z" fill="#b97a56" stroke="#0b1f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M30 80 q20 -10 40 0 l6 48 l-8 -5 l-6 6 l-6 -6 l-6 6 l-6 -6 l-6 6 l-8 -5z" fill="#a8743f" stroke="#0b1f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M36 92 l4 4 M50 100 l4 -4 M44 112 l4 4 M60 110 l3 4" stroke="#6b4423" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M32 84 q-12 10 -12 26" fill="none" stroke="#0b1f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M32 84 q-12 10 -12 26" fill="none" stroke="#b97a56" stroke-width="5" stroke-linecap="round"/>
+  <path d="M68 84 q12 6 16 18" fill="none" stroke="#0b1f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M68 84 q12 6 16 18" fill="none" stroke="#b97a56" stroke-width="5" stroke-linecap="round"/>
+  <path d="M86 104 l6 -22" stroke="#0b1f4a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M86 104 l6 -22" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M88 84 l4 -14 l5 13z" fill="#6b7280" stroke="#0b1f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="50" cy="54" r="24" fill="#b97a56" stroke="#0b1f4a" stroke-width="3"/>
+  <path d="M25 52 q-2 -30 26 -30 q26 0 25 30 q-6 -8 -12 -10 l-4 6 l-6 -8 l-6 7 l-6 -7 l-5 8 q-6 -2 -12 4z" fill="#2a1a10" stroke="#0b1f4a" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="42" cy="56" r="3.2" fill="#0b1f4a"/>
+  <circle cx="58" cy="56" r="3.2" fill="#0b1f4a"/>
+  <path d="M43 66 q7 5 14 0" fill="none" stroke="#0b1f4a" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M36 62 l5 2 M64 62 l-5 2" stroke="#e05a3a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

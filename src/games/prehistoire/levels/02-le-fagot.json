@@ -1,0 +1,7 @@
+{
+  "carte": ["########", "#ObbbbG#", "########"],
+  "direction": "est",
+  "blocs": ["avancer", "ramasser", "repeter"],
+  "meilleur": 4,
+  "max": 5
+}

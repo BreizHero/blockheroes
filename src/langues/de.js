@@ -11,7 +11,7 @@ export default {
   // interface commune (accueil, boutons, messages)
   ui: {
     ready: "Setz deine Blöcke zusammen und klicke dann auf Start.",
-    empty: "Häng Blöcke unter „Wenn die grüne Flagge angeklickt wird“.",
+    empty: "Häng Blöcke unter „Wenn grüne Flagge angeklickt“.",
     stopped: "Programm angehalten. Ändere deine Blöcke und versuch es noch mal.",
     run: "Start",
     stop: "Stopp",
@@ -67,19 +67,19 @@ export default {
       outils: { mur: "Wand", chemin: "Weg", depart: "Start", sortie: "Ausgang" },
       vider: "Alles löschen",
       taille: "Größe", directionTitre: "Startrichtung", max: "Blockgrenze (0 = keine)", blocsTitre: "Verfügbare Blöcke",
-      blocsNoms: { avancer: "Rollen", gauche: "Links abbiegen", droite: "Rechts abbiegen", repeter: "Wiederholen", jusqua: "Wiederholen bis zum Ausgang", si: "Wenn", sinon: "Wenn / sonst" },
+      blocsNoms: { avancer: "Rollen", gauche: "Nach links drehen", droite: "Nach rechts drehen", repeter: "Wiederholen", jusqua: "Wiederholen bis zum Ausgang", si: "Falls", sinon: "Falls / sonst" },
       aleatoire: "Zufälliges Labyrinth", murs: "Alles Wände",
       tester: "Mein Labyrinth testen",
       retour: "← Zurück zum Editor",
-      erreurs: { taille: "Dieses Labyrinth ist nicht gültig.", departSortie: "Setze genau einen Start und einen Ausgang.", chemin: "Der Ausgang ist vom Start aus nicht erreichbar: Öffne einen Weg!", outils: "Behalte mindestens den Block „rolle“." },
-      partage: { titre: (n) => `Dein Labyrinth funktioniert mit ${n} Block${n > 1 ? "en" : ""}!`, texte: "Teile diesen Link: Dein Freund versucht, deine Blockzahl zu unterbieten.", lien: "Link zu deinem Labyrinth", copier: "Link kopieren", copie: "Kopiert!" },
+      erreurs: { taille: "Dieses Labyrinth ist nicht gültig.", departSortie: "Setze genau einen Start und einen Ausgang.", chemin: "Der Ausgang ist vom Start aus nicht erreichbar: Öffne einen Weg!", outils: "Behalte mindestens den Block „rollen“." },
+      partage: { titre: (n) => `Dein Labyrinth funktioniert mit ${n} ${n > 1 ? "Blöcken" : "Block"}!`, texte: "Teile diesen Link: Dein Freund versucht, deine Blockzahl zu unterbieten.", lien: "Link zu deinem Labyrinth", copier: "Link kopieren", copie: "Kopiert!" },
       invalide: "Dieser Link ist kein gültiges Labyrinth.",
     },
     son: { actif: "Ton an", coupe: "Ton aus" },
     versionTest: "Testversion",
     lire: "Vorlesen",
     mode: { titre: "Anzeigemodus", images: "Bilder", mixte: "Bilder und Wörter", mots: "Wörter" },
-    credits: { titre: "Quellen und Lizenzen", intro: "BlockHeroes verwendet Inhalte, die andere Personen gemacht haben. Hier steht, was es ist, wer es gemacht hat und unter welcher Lizenz es verwendet wird.", lien: "Quellen", par: "Von", licence: "Lizenz", fichiers: "Verwendete Dateien", usages: { editeur: "Blockeditor (Code unverändert).", police: "Schriftart der Oberfläche.", sons: "Klangproben für das Musikstudio: Klavier, Xylofon, Schlagzeug, Triangel und Kuhglocke (gekürzt, normalisiert und in MP3 umgewandelt).", guitare: "Gitarrenproben für das Musikstudio (gekürzt, normalisiert und in MP3 umgewandelt).", bruitages: "Tier- und Naturgeräusche für das Freie Studio (gekürzt, normalisiert und in MP3 umgewandelt). Urheber und Lizenz jedes Geräuschs stehen unten.", personnages: "Bilder der Helden und Schurken in den Spielen, mit Erlaubnis der techeroes gGmbH verwendet (alle Rechte vorbehalten)." } },
+    credits: { titre: "Quellen und Lizenzen", intro: "BlockHeroes verwendet Inhalte, die andere Personen gemacht haben. Hier steht, was es ist, wer es gemacht hat und unter welcher Lizenz es verwendet wird.", lien: "Quellen", par: "Von", licence: "Lizenz", fichiers: "Verwendete Dateien", usages: { voix: "Stimmen für das Vorlesen (Bildermodus), mit Piper erzeugt: französische Stimme nach der SIWIS-Datenbank (Universität Edinburgh), deutsche Stimme von Thorsten Müller, englische Stimme nach Keith Itos LJ Speech.", editeur: "Blockeditor (Code unverändert).", police: "Schriftart der Oberfläche.", sons: "Klangproben für das Musikstudio: Klavier, Xylofon, Schlagzeug, Triangel und Kuhglocke (gekürzt, normalisiert und in MP3 umgewandelt).", guitare: "Gitarrenproben für das Musikstudio (gekürzt, normalisiert und in MP3 umgewandelt).", bruitages: "Tier- und Naturgeräusche für das Freie Studio (gekürzt, normalisiert und in MP3 umgewandelt). Urheber und Lizenz jedes Geräuschs stehen unten.", personnages: "Bilder der Helden und Schurken in den Spielen, mit Erlaubnis der techeroes gGmbH verwendet (alle Rechte vorbehalten)." } },
     profils: { joueur: "Spieler", invite: "Gast", nouveau: "+ Neuer Spieler…", prenom: "Name des Spielers?", effacer: "Diesen Spieler löschen", confirmeInvite: () => `Fortschritt des Gasts löschen?`, confirmeSupprimer: (nom) => `Spieler „${nom}“ und seinen Fortschritt löschen?` },
     ecouter: "Vorlage anhören",
     sonCode: { note: "playNote", bruitage: "playSound" },
@@ -94,7 +94,7 @@ export default {
       untilHelp: "Führt die Blöcke darin aus, bis der Held zu Hause ist.",
       if: "falls %1 dann %2 %3", ifHelp: "Führt die Blöcke darin nur aus, wenn die Bedingung stimmt.",
       ifElse: "falls %1 dann %2 %3 sonst %4 %5", ifElseHelp: "Wählt je nach Bedingung zwischen zwei Gruppen von Blöcken.",
-      atGoal: "am Ziel", conditionHelp: "Ein Wahr-oder-falsch-Test über Held und Karte, zum Einstecken in ein „wenn“ oder eine Schleife.",
+      atGoal: "am Ziel", conditionHelp: "Ein Wahr-oder-falsch-Test über Held und Karte, zum Einstecken in ein „falls“ oder eine Schleife.",
       jouerNote: "spiele Note %1", jouerNoteAide: "Spielt eine Note der Tonleiter.",
       notes: { do: "C", re: "D", mi: "E", fa: "F", sol: "G", la: "A", si: "H", do2: "hohes C" },
       bruitage: "spiele Geräusch %1", bruitageAide: "Spielt ein kurzes Geräusch.",
@@ -106,7 +106,7 @@ export default {
       avancer: "vorwärts gehen",
       avancerAide: "Die Krabbe geht ein Feld vorwärts.",
       jusqua: "wiederhole bis zu Hause",
-      conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Muschel hier", "coquillage"]],
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Muschel hier", "coquillage"]],
       actions: { ramasser: { label: "Muschel aufheben", tooltip: "Hebt die Muschel auf dem Feld der Krabbe auf." } },
     },
     labo: {
@@ -115,7 +115,7 @@ export default {
       avancer: "vorwärts gehen",
       avancerAide: "Die Krabbe geht ein Feld vorwärts.",
       jusqua: "wiederhole bis zu Hause",
-      conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Muschel hier", "coquillage"]],
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Muschel hier", "coquillage"]],
       actions: { ramasser: { label: "Muschel aufheben", tooltip: "Hebt die Muschel auf dem Feld der Krabbe auf." } },
     },
     dragon: {
@@ -124,7 +124,7 @@ export default {
       avancer: "fliegen",
       avancerAide: "Der Drache fliegt ein Feld geradeaus.",
       jusqua: "wiederhole bis zum Nest",
-      conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Laterne vorne", "lanterne"]],
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Laterne voraus", "lanterne"]],
       actions: { souffler: { label: "Feuer speien", tooltip: "Zündet die Laterne direkt vor dem Drachen an." } },
     },
     football: {
@@ -133,7 +133,7 @@ export default {
       avancer: "dribbeln",
       avancerAide: "Der Spieler geht mit dem Ball ein Feld vorwärts.",
       jusqua: "wiederhole bis zum Tor",
-      conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Tor in Sicht", "but"], ["Mitspieler in Sicht", "coequipier"]],
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Tor in Sicht", "but"], ["Mitspieler in Sicht", "coequipier"]],
       actions: {
         passer: { label: "Ball passen", tooltip: "Passt den Ball zum Mitspieler direkt geradeaus, der ihn zurückspielt." },
         tirer: { label: "aufs Tor schießen", tooltip: "Schießt geradeaus: Das klappt, wenn das Tor in gerader Linie liegt und nichts im Weg ist." },
@@ -145,7 +145,7 @@ export default {
       avancer: "fliegen",
       avancerAide: "Das Raumschiff fliegt ein Feld vorwärts.",
       jusqua: "wiederhole bis zum Andocken",
-      conditions: [["Weg vorne", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Kristall hier", "cristal"], ["Mine voraus", "mine"]],
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Kristall hier", "cristal"], ["Mine voraus", "mine"]],
       actions: { ramasser: { label: "Kristall einsammeln", tooltip: "Sammelt den Kristall auf dem Feld des Raumschiffs ein." } },
     },
     musique: {
@@ -225,15 +225,15 @@ export default {
       },
     },
     labyrinthe: {
-      officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe John-Bot bei" },
-      avancer: "rolle",
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "John-Bot beibringen" },
+      avancer: "rollen",
       avancerAide: "John-Bot rollt ein Feld vorwärts.",
       jusqua: "wiederhole bis zum Ausgang",
       conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"]],
       actions: {  },
     },
     usine: {
-      officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe Jim bei" },
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Jim beibringen" },
       avancer: "weiter",
       avancerAide: "Das Band läuft weiter.",
       jusqua: "wiederhole bis zum Bandende",
@@ -246,7 +246,7 @@ export default {
       startHelp: "Die Blöcke darunter laufen einmal für jedes Teil, das bei Jim ankommt.",
     },
     defense: {
-      officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe Farah bei" },
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Farah beibringen" },
       avancer: "bewegen",
       avancerAide: "Farah bewegt sich.",
       jusqua: "wiederhole bis zum Spielende",
@@ -261,7 +261,7 @@ export default {
       startHelp: "Die Blöcke darunter laufen in jeder Runde des Spiels einmal.",
     },
     metier: {
-      officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe Maya bei" },
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Maya beibringen" },
       avancer: "weben",
       avancerAide: "Maya webt.",
       jusqua: "wiederhole bis der Wandteppich fertig ist",
@@ -274,17 +274,17 @@ export default {
       startHelp: "Die Blöcke darunter laufen für jeden Faden der Reihe, in jeder Generation.",
     },
     course: {
-      officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe Ronney bei" },
-      avancer: "renne",
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Ronney beibringen" },
+      avancer: "rennen",
       avancerAide: "Ronney rennt ein Feld vorwärts.",
       jusqua: "wiederhole bis zum Ziel",
       conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Gefahr voraus", "danger_devant"]],
       actions: {
-        attendre: { label: "warte", tooltip: "Ronney bleibt einen Schritt lang stehen (Atalanta geht weiter)." },
+        attendre: { label: "warten", tooltip: "Ronney bleibt einen Schritt lang stehen (Atalanta geht weiter)." },
       },
     },
     semaine: {
-      officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe Goki einen Tag bei" },
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Goki einen Tag beibringen" },
       avancer: "weiter",
       avancerAide: "Der Tag geht weiter.",
       jusqua: "wiederhole bis zum Ende der Woche",
@@ -310,24 +310,79 @@ export default {
       },
     },
     jumeaux: {
-      officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe den Zwillingen bei" },
-      avancer: "renne",
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "den Zwillingen beibringen" },
+      avancer: "rennen",
       avancerAide: "Der Held rennt ein Feld vorwärts.",
       jusqua: "wiederhole, bis beide am Ziel sind",
       conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["ich bin Ronney", "moi_ronney"], ["ich bin Farah", "moi_farah"], ["ich stehe auf einer Platte", "plaque_ici"], ["mein Freund ist am Ziel", "ami_au_but"], ["mein Freund steht auf einer Platte", "ami_sur_plaque"]],
       actions: {
-        attendre: { label: "warte", tooltip: "Der Held bleibt in dieser Runde stehen." },
+        attendre: { label: "warten", tooltip: "Der Held bleibt in dieser Runde stehen." },
       },
       start: "%1 in jeder Runde",
       startHelp: "Die Blöcke darunter laufen in jeder Runde, zuerst für Ronney, dann für Farah.",
     },
     chanteur: {
-      officiels: { PROCEDURES_DEFNORETURN_TITLE: "bringe John-Bot ein Lied bei" },
-      avancer: "rolle",
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "John-Bot ein Lied beibringen" },
+      avancer: "rollen",
       avancerAide: "John-Bot rollt ein Feld vorwärts.",
       jusqua: "wiederhole bis zur Bühne",
       conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["goldenes Feld hier", "doree"], ["Hindernis voraus", "obstacle"]],
       actions: {  },
+    },
+    monnaie: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Lina beibringen" },
+      avancer: "gehen",
+      avancerAide: "Lina geht ein Feld vorwärts.",
+      jusqua: "wiederhole bis zur Theke",
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Münze hier", "piece"], ["Münze passt in den Preis", "rentre"], ["kleine Münze hier", "centimes"], ["Betrag stimmt", "paye"]],
+      actions: { prendre: { label: "Münze nehmen", tooltip: "Legt die Münze oder den Schein auf diesem Feld zu dem, was Lina bezahlt." } },
+    },
+    aimants: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Ferro beibringen" },
+      avancer: "vorwärts fahren",
+      avancerAide: "Ferro fährt ein Feld vorwärts.",
+      jusqua: "wiederhole bis zur Ladestation",
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Eisen oder Stahl hier", "metal"], ["Magnet voraus", "aimant"], ["Gegenpol voraus", "oppose"]],
+      actions: {
+        attirer: { label: "Gegenstand anziehen", tooltip: "Der Magnet zieht den Gegenstand auf Ferros Feld an, wenn er aus Eisen oder Stahl ist." },
+        retourner: { label: "Magnet umdrehen", tooltip: "Wechselt den Pol, der nach vorne zeigt: Aus Nord wird Süd, aus Süd wird Nord." },
+      },
+    },
+    squelettes: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "zusammensetzen" },
+      avancer: "weiter",
+      avancerAide: "Weiter zum nächsten Knochen.",
+      jusqua: "wiederhole bis das Skelett fertig ist",
+      conditions: [],
+      actions: {
+        crane: { label: "Schädel einsetzen", tooltip: "Der Schädel schützt das Gehirn." },
+        vertebre: { label: "Wirbel einsetzen", tooltip: "Wirbel bilden, einer hinter dem anderen, die Wirbelsäule – und bei vielen Tieren den Schwanz." },
+        cote: { label: "Rippen einsetzen", tooltip: "Die Rippen schützen Herz und Lunge. Beim Fisch sind es feine Gräten." },
+        bras: { label: "Arm (Vorderbein) einsetzen", tooltip: "Vordere Gliedmaße: Arm bei Mensch und Affe, Vorderbein bei der Schildkröte." },
+        jambe: { label: "Bein (Hinterbein) einsetzen", tooltip: "Hintere Gliedmaße: Bein bei Mensch und Affe, Hinterbein bei der Schildkröte." },
+        nageoire: { label: "Flosse einsetzen", tooltip: "Ein Fisch schwimmt mit Flossen, nicht mit Beinen." },
+        carapace: {
+          label: "Panzer einsetzen",
+          tooltip: "Schildkröte: Panzer, mit Rippen und Wirbelsäule verwachsen. Krabbe: harter Panzer, der ihr Skelett ist – außen.",
+        },
+        pince: { label: "Schere einsetzen", tooltip: "Die zwei Scheren der Krabbe gehören zu ihrem Außenskelett." },
+        patte: { label: "Gliederbein einsetzen", tooltip: "Eine Krabbe hat acht Gliederbeine mit harter Hülle." },
+      },
+    },
+    prehistoire: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Oka beibringen" },
+      avancer: "gehen",
+      avancerAide: "Oka geht ein Feld vorwärts.",
+      jusqua: "wiederhole bis zur Höhle",
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Feuerstein hier", "silex"], ["Holz hier", "bois"], ["Beeren hier", "baies"], ["Feuerstelle hier", "foyer"], ["Wand zum Bemalen hier", "paroi"]],
+      actions: {
+        ramasser: { label: "aufheben", tooltip: "Hebt auf, was auf Okas Feld liegt: Feuerstein, Holz oder Beeren." },
+        allumer: {
+          label: "Feuer machen",
+          tooltip: "An einer Feuerstelle: Oka schlägt den Feuerstein gegen einen Stein, die Funken entzünden das Holz (ein Stück verbrennt).",
+        },
+        peindre: { label: "Wand bemalen", tooltip: "Malt ein Tier an die Höhlenwand, mit farbiger Erde." },
+      },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -337,7 +392,7 @@ export default {
       accroche: "Führe die Krabbe über das Riff zu ihrer Seeanemone und sammle unterwegs die Muscheln ein.",
       notions: ["Reihenfolgen", "Schleifen", "Bedingungen"],
       page: {
-        eyebrow: "Code-Krabbe · Programmier-Mission",
+        eyebrow: "Code-Krabbe · Programmiermission",
         headline: "Programmiere die Krabbe",
         intro: "Setz Blöcke unter die grüne Flagge und starte dann dein Programm: Die Krabbe führt deine Befehle einen nach dem anderen aus.",
         canvasLabel: "Das Riff: die Krabbe, ihr Weg und ihre Seeanemone",
@@ -387,7 +442,7 @@ export default {
       accroche: "Lass den kleinen Drachen zurück zu seinem Nest fliegen und zünde mit seinem Feueratem alle Laternen an.",
       notions: ["Reihenfolgen", "Schleifen", "Bedingungen", "nach vorne handeln"],
       page: {
-        eyebrow: "Der kleine Drache · Programmier-Mission",
+        eyebrow: "Der kleine Drache · Programmiermission",
         headline: "Programmiere den Drachen",
         intro: "Setz Blöcke unter die grüne Flagge: Der Drache fliegt, dreht sich und speit Feuer, um die Laternen anzuzünden, bevor er zurück in sein Nest fliegt.",
         canvasLabel: "Der Himmel des Drachen: die Berge, die Laternen und sein Nest",
@@ -412,7 +467,7 @@ export default {
       accroche: "Dribble an den Verteidigern vorbei, spiel deinen Mitspielern Pässe zu und schieß ein Tor.",
       notions: ["Reihenfolgen", "verschachtelte Schleifen", "Bedingungen", "weit sehen"],
       page: {
-        eyebrow: "Fußball · Programmier-Mission",
+        eyebrow: "Fußball · Programmiermission",
         headline: "Programmiere den Spieler",
         intro: "Setz Blöcke unter die grüne Flagge: Der Spieler dribbelt, dreht sich, passt und schießt, wenn er das Tor sieht.",
         canvasLabel: "Das Spielfeld: der Spieler, die Verteidiger, die Mitspieler und das Tor",
@@ -437,7 +492,7 @@ export default {
       accroche: "Steuere das kleine Raumschiff zwischen den Asteroiden hindurch zum Roboter, sammle Kristalle ein und weiche den Minen aus.",
       notions: ["Reihenfolgen", "Schleifen", "Bedingungen", "Fehlersuche"],
       page: {
-        eyebrow: "Kosmos-Mission · Programmier-Mission",
+        eyebrow: "Kosmos-Mission · Programmiermission",
         headline: "Programmiere das Raumschiff",
         intro: "Setze Blöcke unter die grüne Flagge: Das kleine Raumschiff fliegt, dreht sich und sammelt Kristalle ein, um den wartenden Roboter zu erreichen – ohne einen Asteroiden oder eine Mine zu berühren.",
         canvasLabel: "Der Weltraum: das Raumschiff, die Asteroiden, die Minen, die Kristalle und der Roboter",
@@ -462,7 +517,7 @@ export default {
       accroche: "Komponiere Musik mit Blöcken: Noten, Schlagzeug, Instrumente und mehrere Spuren, die zusammen spielen.",
       notions: ["Reihenfolgen", "Schleifen", "gleichzeitige Spuren"],
       page: {
-        eyebrow: "Musikstudio · Programmier-Mission",
+        eyebrow: "Musikstudio · Programmiermission",
         headline: "Komponiere deine Musik",
         intro: "Jeder Block spielt eine Note oder einen Klang, einen nach dem anderen. Mehrere „grüne Flagge“-Blöcke spielen gleichzeitig, wie die Musiker in einer Band.",
         canvasLabel: "Die Partitur: eine Zeile pro Spur, eine Farbe pro Note",
@@ -478,7 +533,7 @@ export default {
         vide: "Deine Musik ist leer: Füge Blöcke unter der grünen Flagge hinzu.",
         tropDeBlocs: (max) => `Du darfst höchstens ${max} Blöcke benutzen. Such nach dem, was sich wiederholt!`,
         tropLong: "Deine Musik ist zu lang: Benutze weniger Wiederholungen.",
-        court: (manque) => `Deine Musik muss mindestens 8 Schläge lang sein: Es fehlen noch ${manque}.`,
+        court: (manque) => `Deine Musik muss mindestens 8 Schläge lang sein: Es ${manque > 1 ? "fehlen" : "fehlt"} noch ${manque}.`,
         pistes: (attendues, jouees) => `Es müssen ${attendues} Spuren gleichzeitig spielen, deine Musik hat ${jouees}. Füge einen „Wenn grüne Flagge angeklickt“-Block hinzu.`,
         note: (i, attendu, joue) => `Die ${ordinalDe(i)} Note sollte ${attendu} sein, deine Musik spielt ${joue}.`,
         manque: (i, attendu) => `Da fehlt etwas: Die ${ordinalDe(i)} Note sollte ${attendu} sein.`,
@@ -495,7 +550,7 @@ export default {
     studio: {
       titre: "Freies Studio",
       accroche: "Komponiere, was du willst: alle Noten, Schlagzeug, Instrumente, Tempo, Lautstärke und Akkorde sind da.",
-      notions: ["freies Gestalten", "Sequenzen", "parallel"],
+      notions: ["freies Gestalten", "Reihenfolgen", "gleichzeitige Spuren"],
       page: {
         eyebrow: "Freies Studio · Gestalten",
         headline: "Komponiere frei",
@@ -507,7 +562,7 @@ export default {
     atelier: {
       titre: "Jims Werkstatt",
       accroche: "Hilf Jim, die Maschine zu reparieren: Zieh jede lockere Schraube fest und nimm dich vor Buggsters Fehlern in Acht.",
-      notions: ["Abfolgen", "Fehlersuche", "Funktionen"],
+      notions: ["Reihenfolgen", "Fehlersuche", "Funktionen"],
       page: {
         eyebrow: "Jims Werkstatt · Programmiermission",
         headline: "Programmiere Jim",
@@ -520,7 +575,7 @@ export default {
         conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", vis: "looseScrewHere()", court_circuit: "shortCircuitAhead()" },
       },
       messages: {
-        running: "Jim folgt deinem Programm …",
+        running: "Jim folgt deinem Programm…",
         reset: "Jim ist wieder am Start.",
         win: "Super, die Maschine ist repariert!",
         crash: "Autsch! Jim ist gegen eine Wand oder einen Kurzschluss von Buggster gestoßen.",
@@ -545,7 +600,7 @@ export default {
         conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", ami: "friendHere()", barricade: "barricadeAhead()" },
       },
       messages: {
-        running: "T-Fox folgt deinem Programm …",
+        running: "T-Fox folgt deinem Programm…",
         reset: "T-Fox ist wieder am Start.",
         win: "Super, niemand ist zurückgeblieben!",
         crash: "Autsch! T-Fox ist gegen eine Wand oder eine Barrikade von Lord Me First gestoßen.",
@@ -570,7 +625,7 @@ export default {
         conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", modele: "modelHere()", obstacle: "obstacleAhead()" },
       },
       messages: {
-        running: "Mira folgt deinem Programm …",
+        running: "Mira folgt deinem Programm…",
         reset: "Mira ist wieder am Start.",
         win: "Super, die Zeichnung ist fertig!",
         crash: "Autsch! Mira ist gegen eine Wand oder ein Hindernis gestoßen.",
@@ -595,13 +650,13 @@ export default {
         conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", chiffre: "digitHere()", pair: "isEven()", impair: "isOdd()", grand: "isFiveOrMore()", assez: "totalReached()" },
       },
       messages: {
-        running: "Matheo folgt deinem Programm …",
+        running: "Matheo folgt deinem Programm…",
         reset: "Matheo ist wieder am Start.",
         win: "Super, der Tresor ist offen!",
         crash: "Autsch! Matheo ist gegen eine Wand oder eine Firewall gestoßen.",
         actionfail: "Hier gibt es nichts zu notieren: keine Ziffer, oder du hast sie schon notiert.",
         short: "Der Tresor bleibt zu. Matheo muss ihn mit einer Summe erreichen, die genau dem Code entspricht.",
-        targets: (left) => `Der Tresor bleibt zu: Es fehlen noch ${left}.`,
+        targets: (left) => `Der Tresor bleibt zu: Es ${left > 1 ? "fehlen" : "fehlt"} noch ${left}.`,
       },
     },
     detecteur: {
@@ -620,7 +675,7 @@ export default {
         conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", sans_source: "noSource()", tres_partage: "widelyShared()" },
       },
       messages: {
-        running: "Anna folgt deinem Programm …",
+        running: "Anna folgt deinem Programm…",
         reset: "Anna ist wieder am Start.",
         win: "Super, alle falschen Nachrichten sind gemeldet!",
         crash: "Autsch! Anna ist gegen eine Wand oder einen Bildschirm von Mr. Brain Thief gestoßen.",
@@ -645,7 +700,7 @@ export default {
         conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", sain: "healthyHere()", malbouffe: "junkHere()" },
       },
       messages: {
-        running: "Goki folgt deinem Programm …",
+        running: "Goki folgt deinem Programm…",
         reset: "Goki ist wieder am Start.",
         win: "Super, das Tablett ist ausgewogen!",
         crash: "Autsch! Goki ist gegen eine Wand gestoßen.",
@@ -670,13 +725,13 @@ export default {
         conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()" },
       },
       messages: {
-        running: "John-Bot folgt deinem Programm …",
+        running: "John-Bot folgt deinem Programm…",
         reset: "John-Bot ist wieder am Start.",
         win: "Super, John-Bot findet aus jedem Labyrinth heraus!",
         crash: "Autsch! John-Bot ist gegen eine Wand gestoßen.",
         actionfail: "—",
         short: "John-Bot ist vor dem Ausgang stehen geblieben. Es fehlen Blöcke oder sie sind in der falschen Reihenfolge. Vielleicht hat Dex auch das Labyrinth geändert!",
-        targets: (left) => `John-Bot hat den Ausgang erreicht, aber es bleibt noch ${left}.`,
+        targets: (left) => `John-Bot hat den Ausgang erreicht, aber ${left} ${left > 1 ? "Dinge sind" : "Ding ist"} noch übrig.`,
       },
     },
     usine: {
@@ -695,7 +750,7 @@ export default {
         conditions: { rouge: "isRed()", grande: "isBig()", casse: "isBroken()" },
       },
       messages: {
-        running: "Das Band läuft …",
+        running: "Das Band läuft…",
         reset: "Das Band ist wieder am Anfang.",
         win: "Super, jedes Teil liegt im richtigen Behälter!",
         crash: "Autsch! Auf dem Band ist etwas schiefgegangen.",
@@ -722,7 +777,7 @@ export default {
         conditions: { ennemi_ici: "playerInLane()", ennemi_haut: "playerAbove()", ennemi_bas: "playerBelow()", balles_vides: "outOfBalls()" },
       },
       messages: {
-        running: "Das Spiel läuft …",
+        running: "Das Spiel läuft…",
         reset: "Das Spielfeld ist wieder am Anfang.",
         win: "Super, niemand hat ein Tor erzielt!",
         crash: "Autsch! Farah ist gegen den Spielfeldrand gelaufen.",
@@ -730,7 +785,7 @@ export default {
         short: "Das Spiel wurde zu früh beendet.",
         but: "Tor! Ein Spieler von LaZYY hat das Tor erreicht.",
         sansballe: "Keine Bälle mehr! Lade nach, bevor du schießt.",
-        targets: (left) => `Es bleiben noch ${left}.`,
+        targets: (left) => `Noch übrig: ${left}.`,
       },
     },
     metier: {
@@ -749,13 +804,13 @@ export default {
         conditions: { colore: "isColored()", colore_gauche: "leftIsColored()", colore_droite: "rightIsColored()" },
       },
       messages: {
-        running: "Maya webt …",
+        running: "Maya webt…",
         reset: "Der Webstuhl ist wieder am Anfang.",
         win: "Super, der Wandteppich entspricht der Vorlage!",
         crash: "—",
         actionfail: "—",
         short: "Der Wandteppich entspricht nicht der Vorlage: falsche Fäden sind rot, fehlende rot umrandet.",
-        targets: (left) => `Es bleiben noch ${left}.`,
+        targets: (left) => `Noch übrig: ${left}.`,
       },
     },
     course: {
@@ -774,14 +829,14 @@ export default {
         conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", danger_devant: "dangerAhead()" },
       },
       messages: {
-        running: "Ronney ist unterwegs …",
+        running: "Ronney ist unterwegs…",
         reset: "Ronney ist wieder am Start.",
         win: "Super, Ronney hat das Ziel erreicht!",
         crash: "Autsch! Ronney ist gegen eine Wand gerannt.",
         actionfail: "—",
         short: "Ronney ist vor dem Ziel stehen geblieben. Es fehlen Blöcke oder sie sind in der falschen Reihenfolge.",
         pris: "Erwischt! Atalanta hat Ronney gefangen: Sie standen auf demselben Feld oder haben die Felder getauscht.",
-        targets: (left) => `Es bleiben noch ${left}.`,
+        targets: (left) => `Noch übrig: ${left}.`,
       },
     },
     semaine: {
@@ -800,7 +855,7 @@ export default {
         conditions: { energie_basse: "lowEnergy()", energie_haute: "highEnergy()", dernier_jour: "lastDay()" },
       },
       messages: {
-        running: "Die Woche beginnt …",
+        running: "Die Woche beginnt…",
         reset: "Die Woche ist wieder am Anfang.",
         win: "Super, Goki hatte eine tolle Woche!",
         crash: "Autsch! Etwas ist schiefgegangen.",
@@ -808,7 +863,7 @@ export default {
         short: "Die Woche ist vorbei, aber das Ziel ist nicht erreicht: Goki braucht mehr Fitness oder hat keine Energie mehr.",
         epuise: "Goki ist erschöpft: Er hat einen Tag ohne Energie begonnen oder wollte mit weniger als 4 Energie Sport treiben.",
         courbature: "Muskelkater! Zwei Tage hintereinander Sport ist zu viel.",
-        targets: (left) => `Es bleiben noch ${left}.`,
+        targets: (left) => `Noch übrig: ${left}.`,
       },
     },
     circuit: {
@@ -816,7 +871,7 @@ export default {
       accroche: "Programmiere eine kleine Elektronikplatine: eine LED, einen Summer, einen Taster und einen Lichtsensor, wie bei einem Arduino.",
       notions: ["Elektronik", "Bedingungen", "loop()-Zyklus"],
       page: {
-        eyebrow: "Schaltkreis · Code-Mission",
+        eyebrow: "Schaltkreis · Programmiermission",
         headline: "Programmiere die Platine",
         intro: "Dein Programm ist die Funktion loop() der Platine: Sie läuft in jedem Zyklus, immer wieder. Die LED behält ihren Zustand von einem Zyklus zum nächsten (an, bis du sie ausschaltest); der Summer ertönt nur in dem Zyklus, in dem du ihn befiehlst. In jedem Zyklus kann der Taster gedrückt sein, und der Sensor sagt, ob es dunkel ist. Unter der Schaltung zeigt der Streifen als Umriss, was die Platine tun soll, und ausgefüllt, was sie tut.",
         canvasLabel: "Eine Elektronikplatine mit LED, Summer, Taster, Lichtsensor und dem Streifen der Zyklen",
@@ -860,7 +915,7 @@ export default {
         ajouter: (n) => `Hinzufügen: ${n}`,
         composantsNb: "Bauteile",
         win: "Bravo, dein Schaltkreis tut genau das Richtige!",
-        winTexte: (n, best, parfait) => parfait ? `Geschafft mit ${n} Bauteilen, dem Minimum!` : `Geschafft mit ${n} Bauteilen. Es geht mit ${best}: Findest du heraus, wie?`,
+        winTexte: (n, best, parfait) => parfait ? `Geschafft mit ${n} Bauteil${n > 1 ? "en" : ""}, dem Minimum!` : `Geschafft mit ${n} Bauteilen. Es geht mit ${best}: Findest du heraus, wie?`,
         libre: "Freie Werkstatt: Probiere alles aus!",
         pret: "Füge Bauteile hinzu und verbinde sie mit Drähten.",
         reset: "Der Schaltkreis ist wieder am Anfang.",
@@ -899,14 +954,14 @@ export default {
         conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", moi_ronney: "iAmRonney()", moi_farah: "iAmFarah()", plaque_ici: "onPlate()", ami_au_but: "friendAtGoal()", ami_sur_plaque: "friendOnPlate()" },
       },
       messages: {
-        running: "Die Zwillinge sind unterwegs …",
+        running: "Die Zwillinge sind unterwegs…",
         reset: "Die Zwillinge sind wieder am Start.",
         win: "Super, beide haben ihr Ziel erreicht!",
         crash: "Autsch! Ein Held ist gegen eine Wand oder eine geschlossene Tür gerannt.",
         actionfail: "—",
         short: "Die Zwillinge sind vor ihren Zielen stehen geblieben. Es fehlen Blöcke oder sie sind in der falschen Reihenfolge.",
         bloque: "Festgefahren! Eine ganze Runde lang hat sich niemand bewegt: Jemand wartet ewig auf den anderen.",
-        targets: (left) => `Es bleiben noch ${left}.`,
+        targets: (left) => `Noch übrig: ${left}.`,
       },
     },
     chanteur: {
@@ -925,14 +980,170 @@ export default {
         conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", doree: "goldenSquare()", obstacle: "obstacleAhead()" },
       },
       messages: {
-        running: "John-Bot steht auf der Bühne …",
+        running: "John-Bot steht auf der Bühne…",
         reset: "John-Bot ist wieder am Start.",
         win: "Super, die Melodie ist perfekt!",
         crash: "Autsch! John-Bot ist gegen eine Wand gestoßen.",
         actionfail: "—",
         short: "John-Bot ist vor der Bühne stehen geblieben. Es fehlen Blöcke oder sie sind in der falschen Reihenfolge.",
         faussenote: "Falsche Melodie! John-Bot ist auf der Bühne, aber Divi hat einen falschen oder fehlenden Klang gehört.",
-        targets: (left) => `Es bleiben noch ${left}.`,
+        targets: (left) => `Noch übrig: ${left}.`,
+      },
+    },
+    monnaie: {
+      titre: "Linas Laden",
+      accroche: "Bezahle den genauen Preis mit Münzen und Scheinen, in Euro oder einer anderen Währung, und entdecke die Cents.",
+      notions: ["Geld", "Rechnen", "Bedingungen"],
+      page: {
+        eyebrow: "Linas Laden · Programmiermission",
+        headline: "Programmiere Lina",
+        intro: "Setze Blöcke unter die grüne Flagge: Lina sammelt in der Marktstraße Münzen und muss mit genau dem Preis an der Theke ankommen. Jede Währung ist in kleinere Münzen geteilt: 1 Euro = 100 Cent, 1 Dollar = 100 Cent, 1 Rupie = 100 Paise und 1 Bitcoin = 100 Millionen Satoshi. Wähle deine Währung oben im Bild.",
+        canvasLabel: "Die Marktstraße: Lina, die Münzen und Scheine und die Theke mit dem Bezahlten und dem Preis",
+      },
+      messages: {
+        running: "Lina folgt deinem Programm…",
+        reset: "Lina ist wieder am Start.",
+        win: "Super, der Betrag stimmt genau!",
+        crash: "Autsch! Lina ist gegen eine Wand gestoßen.",
+        actionfail: "Auf diesem Feld gibt es keine Münze zum Nehmen.",
+        short: "Lina ist vor der Theke stehen geblieben. Es fehlen Blöcke oder sie sind in der falschen Reihenfolge.",
+        targets: (left) => `Noch übrig: ${left}.`,
+        trop: "Zu viel Geld! Der Händler will den genauen Preis: Lina hat eine Münze zu viel genommen.",
+        pasassez: "Nicht genug Geld: Es fehlen Münzen, um den Preis zu bezahlen.",
+        unite: "Hier zahlt man nur mit kleinen Münzen, die weniger als eine Einheit wert sind (weniger als 1 €, 1 $ …).",
+      },
+      etiquettes: { prix: "Preis:", monnaie: "Währung" },
+      devises: {
+        EUR: { nom: "Euro (€)", court: "ct" },
+        USD: { nom: "Dollar ($)", court: "¢" },
+        GBP: { nom: "Pfund Sterling (£)", court: "p" },
+        INR: { nom: "Rupie (₹)", court: "Paise" },
+        RUB: { nom: "Rubel (₽)", court: "Kop." },
+        AED: { nom: "Dirham (AED)", court: "Fils" },
+        BTC: { nom: "Bitcoin (₿)", court: "sat" },
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", prendre: "takeCoin();" },
+        arrivee: "atCounter()",
+        conditions: {
+          devant: "pathAhead()",
+          gauche: "pathLeft()",
+          droite: "pathRight()",
+          piece: "coinHere()",
+          rentre: "coinFits()",
+          centimes: "smallCoinHere()",
+          paye: "exactAmount()",
+        },
+      },
+    },
+    aimants: {
+      titre: "Der Magnetroboter",
+      accroche: "Ferro zieht Eisen und Stahl an, aber kein Aluminium und kein Holz. Und Vorsicht bei den Polen: Nord und Süd ziehen sich an, gleiche Pole stoßen sich ab.",
+      notions: ["Magnete", "Bedingungen", "Logik"],
+      page: {
+        eyebrow: "Der Magnetroboter · Programmiermission",
+        headline: "Programmiere Ferro",
+        intro: "Setze Blöcke unter die grüne Flagge: Mit seinem Magneten sammelt Ferro Gegenstände aus Eisen oder Stahl (Nägel, Büroklammern) und fährt dann zu seiner Ladestation. Ein Magnet zieht kein Aluminium, kein Holz und kein Plastik an. Jeder Magnet hat zwei Pole, Nord (rot) und Süd (blau): Gleiche Pole stoßen sich ab, entgegengesetzte Pole ziehen sich an und kleben zusammen.",
+        canvasLabel: "Ferros Weg: die Gegenstände, die liegenden Magnete mit ihrem Pol und die Ladestation",
+      },
+      messages: {
+        running: "Ferro folgt deinem Programm…",
+        reset: "Ferro ist wieder am Start.",
+        win: "Super, Ferro hat alles sortiert und ist an seiner Ladestation!",
+        crash: "Autsch! Ferro ist gegen eine Wand gefahren.",
+        actionfail: "Der Magnet zieht hier nichts an: Er zieht nur Eisen und Stahl an, kein Aluminium, Holz oder Plastik.",
+        short: "Ferro ist vor seiner Ladestation stehen geblieben. Es fehlen Blöcke oder sie sind in der falschen Reihenfolge.",
+        targets: (left) => `Ferro ist an seiner Ladestation, aber ${left} ${left > 1 ? "Gegenstände aus Eisen liegen" : "Gegenstand aus Eisen liegt"} noch da.`,
+        colle: "Klack! Die zwei Magnete kleben zusammen: Entgegengesetzte Pole ziehen sich an. Dreh deinen Magneten um, bevor du weiterfährst.",
+      },
+      poles: { N: "N", S: "S" },
+      code: {
+        appels: { avancer: "moveForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", attirer: "attract();", retourner: "flipMagnet();" },
+        arrivee: "atStation()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", metal: "ironHere()", aimant: "magnetAhead()", oppose: "oppositePoleAhead()" },
+      },
+    },
+    squelettes: {
+      titre: "Das Skelettmuseum",
+      accroche: "Baue das Skelett eines Menschen, eines Fisches, eines Affen, einer Schildkröte und einer Krabbe nach: Jedes hat seine Besonderheiten.",
+      notions: ["der Körper", "Reihenfolgen", "Schleifen"],
+      page: {
+        eyebrow: "Das Skelettmuseum · Programmiermission",
+        headline: "Setze das Skelett zusammen",
+        intro: "Setze die Knochen der Reihe nach ein, vom Kopf bis zum Schwanz: Die leeren Plätze sind gestrichelt. Wirbel bilden die Wirbelsäule. Der Fisch hat Flossen und Gräten, der Schwanz des Affen besteht aus Wirbeln, die Rippen der Schildkröte sind mit ihrem Panzer verwachsen … und die Krabbe hat gar keine Knochen: Ihr Skelett ist außen!",
+        canvasLabel: "Die Museumsvitrine: das Skelett, das Knochen für Knochen nachgebaut wird",
+      },
+      messages: {
+        running: "Die Knochen kommen an ihren Platz…",
+        reset: "Die Vitrine ist wieder leer.",
+        win: "Super, das Skelett ist vollständig!",
+        crash: "—",
+        actionfail: "—",
+        short: "Das Skelett ist nicht fertig: Es fehlen noch Knochen.",
+        targets: (left) => `Es ${left > 1 ? "fehlen" : "fehlt"} noch ${left} Knochen.`,
+        mauvais: "Das ist nicht der richtige Knochen an dieser Stelle. Sieh dir den gestrichelten Platz und den roten Knochen an.",
+        entrop: "Ein Knochen zu viel: Dieses Tier hat hier keinen weiteren.",
+        exo: "Die Krabbe hat innen keine Knochen! Ihr Skelett ist außen: ihr harter Panzer (ein Außenskelett).",
+      },
+      animaux: { humain: "Der Mensch", poisson: "Der Fisch", singe: "Der Affe", chimpanze: "Der Schimpanse", tortue: "Die Schildkröte", crabe: "Die Krabbe" },
+      code: {
+        appels: {
+          crane: "addSkull();",
+          vertebre: "addVertebra();",
+          cote: "addRibs();",
+          bras: "addFrontLimb();",
+          jambe: "addHindLimb();",
+          nageoire: "addFin();",
+          carapace: "addShell();",
+          pince: "addClaw();",
+          patte: "addLeg();",
+        },
+        arrivee: "skeletonDone()",
+        conditions: {},
+      },
+    },
+    prehistoire: {
+      titre: "Okas Stamm",
+      accroche: "Lebe mit Oka in der Steinzeit: Sammle Feuersteine, mach Feuer, bemale die Höhle und bereite dich auf den Winter vor.",
+      notions: ["Urgeschichte", "Reihenfolgen", "Variablen"],
+      page: {
+        eyebrow: "Okas Stamm · Programmiermission",
+        headline: "Programmiere Oka",
+        intro: "Vor sehr langer Zeit, in der Steinzeit, gab es weder Metall noch Läden. Setze Blöcke unter die grüne Flagge: Oka sammelt Feuersteine und Holz, macht Feuer, indem er einen Feuerstein gegen einen Stein schlägt (die Funken entzünden das Holz), malt Tiere an die Höhlenwände, pflückt Beeren, ohne die giftigen Pilze anzufassen, und geht dann zurück in die Höhle.",
+        canvasLabel: "Okas Land: Feuersteine, Holz, Beeren, Pilze, Feuerstellen, Wände und die Höhle",
+      },
+      messages: {
+        running: "Oka folgt deinem Programm…",
+        reset: "Oka ist wieder am Start.",
+        win: "Super, der Stamm ist stolz auf Oka!",
+        crash: "Autsch! Oka ist gegen einen Felsen gestoßen.",
+        actionfail: "Hier gibt es nichts zu tun. Für das Feuer muss Oka an einer Feuerstelle sein und Feuerstein und Holz haben.",
+        short: "Oka ist vor der Höhle stehen geblieben. Es fehlen Blöcke oder sie sind in der falschen Reihenfolge.",
+        targets: (left) => `Oka ist an der Höhle, aber unterwegs ist noch etwas zu tun: ${left}.`,
+        poison: "Halt! Dieser Pilz ist giftig: Man hebt ihn nicht auf. Pflücke nur die Beeren.",
+        lourd: "Zu schwer! Oka kann nur 3 Stück Holz tragen: Zähle sie.",
+        froid: "Nicht genug Holz für den Winter: Oka muss 3 Stück zur Höhle bringen.",
+      },
+      code: {
+        appels: {
+          avancer: "walk();",
+          tourner_gauche: "turnLeft();",
+          tourner_droite: "turnRight();",
+          ramasser: "pickUp();",
+          allumer: "lightFire();",
+          peindre: "paintWall();",
+        },
+        arrivee: "atCave()",
+        conditions: {
+          devant: "pathAhead()",
+          gauche: "pathLeft()",
+          droite: "pathRight()",
+          silex: "flintHere()",
+          bois: "woodHere()",
+          baies: "berriesHere()",
+          foyer: "hearthHere()",
+          paroi: "wallHere()",
+        },
       },
     },
   },
@@ -995,19 +1206,19 @@ export default {
     labo: {
       "01-tant-que": {
         titre: "Wiederhole bis",
-        consigne: "Zieh den Block „wiederhole bis“, steck den Test „am Ziel“ hinein und leg „vorwärts“ dazwischen. Die Krabbe läuft, bis sie zu Hause ist.",
+        consigne: "Zieh den Block „wiederhole bis“, steck den Test „am Ziel“ hinein und leg „vorwärts gehen“ dazwischen. Die Krabbe läuft, bis sie zu Hause ist.",
       },
       "02-si-sinon": {
-        titre: "Wenn, sonst",
-        consigne: "Der Weg windet sich. Benutze in einer Schleife „wiederhole bis am Ziel“: „wenn Weg voraus, vorwärts, sonst nach rechts drehen“.",
+        titre: "Falls, sonst",
+        consigne: "Der Weg windet sich. Benutze in einer Schleife „wiederhole bis am Ziel“: „falls Weg voraus, vorwärts gehen, sonst nach rechts drehen“.",
       },
       "03-repeter-n": {
         titre: "n-mal wiederholen",
         consigne: "Nimm den offiziellen Block „wiederhole mal“: Zähl die Felder bis zur Seeanemone und tipp die Zahl ein.",
       },
       "04-sinon-si": {
-        titre: "Sonst wenn",
-        consigne: "Der Weg gabelt sich an jeder Kurve. Benutze „wenn … sonst wenn … sonst“: vorwärts, wenn frei, sonst links, wenn möglich, sonst rechts.",
+        titre: "Sonst falls",
+        consigne: "Der Weg gabelt sich an jeder Kurve. Benutze „falls … sonst falls … sonst“: vorwärts, wenn frei, sonst links, wenn möglich, sonst rechts.",
       },
       "05-non": {
         titre: "Nicht",
@@ -1027,11 +1238,11 @@ export default {
       },
       "09-variable": {
         titre: "Eine Variable",
-        consigne: "Erstelle eine Variable n, setze sie auf 6 und wiederhole „vorwärts“ n-mal: Nimm den Block „n“, um ihren Wert zu benutzen.",
+        consigne: "Erstelle eine Variable n, setze sie auf 6 und wiederhole „vorwärts gehen“ n-mal: Nimm den Block „n“, um ihren Wert zu benutzen.",
       },
       "10-changer": {
         titre: "Eine Variable ändern",
-        consigne: "Eine neue Variable beginnt bei 0. Bring sie mit „ändere n um“ auf 6 und wiederhole „vorwärts“ n-mal.",
+        consigne: "Eine neue Variable beginnt bei 0. Bring sie mit „erhöhe n um“ auf 6 und wiederhole „vorwärts gehen“ n-mal.",
       },
       "11-comparer": {
         titre: "Vergleichen",
@@ -1051,7 +1262,7 @@ export default {
       },
       "15-longueur": {
         titre: "Länge einer Liste",
-        consigne: "Leg eine Liste mit 3 Elementen in eine Variable und wiederhole „vorwärts“ so oft, wie die Liste lang ist.",
+        consigne: "Leg eine Liste mit 3 Elementen in eine Variable und wiederhole „vorwärts gehen“ so oft, wie die Liste lang ist.",
       },
     },
     dragon: {
@@ -1161,7 +1372,7 @@ export default {
       },
       "07-le-tourbillon-spatial": {
         titre: "Weltraumwirbel",
-        consigne: "Du musst die Felder nicht zählen: Wiederhole „wenn der Weg vorne frei ist, fliegen, sonst nach rechts drehen“, bis das Raumschiff andockt.",
+        consigne: "Du musst die Felder nicht zählen: Wiederhole „falls Weg voraus, fliegen, sonst nach rechts drehen“, bis das Raumschiff andockt.",
       },
       "08-champ-de-mines": {
         titre: "Minenfeld",
@@ -1247,12 +1458,12 @@ export default {
       },
       "08-le-grand-atelier": {
         titre: "Die große Werkstatt",
-        consigne: "Überall Schrauben, ein Gang mit Kurven und ein Kurzschluss von Buggster. Nutze „wiederhole bis zur Werkbank“, „wenn lockere Schraube hier“ und eine Wahl der Richtung.",
+        consigne: "Überall Schrauben, ein Gang mit Kurven und ein Kurzschluss von Buggster. Nutze „wiederhole bis zur Werkbank“, „falls lockere Schraube hier“ und eine Wahl der Richtung.",
       },
     },
     convoi: {
       "01-un-ami-en-retard": {
-        titre: "Ein Freund hinten",
+        titre: "Ein Freund bleibt zurück",
         consigne: "Ein Freund steckt auf dem Weg fest. Geh zu ihm, ziehe „dem Freund helfen“ hinein und führe dann alle zum Unterschlupf.",
       },
       "02-deux-amis": {
@@ -1269,15 +1480,15 @@ export default {
       },
       "05-un-oeil-sur-les-amis": {
         titre: "Ein Auge auf die Freunde",
-        consigne: "Du weißt nicht im Voraus, wo die Freunde sind. Wiederhole „wenn Freund hier, ihm helfen“ und geh weiter bis zum Unterschlupf.",
+        consigne: "Du weißt nicht im Voraus, wo die Freunde sind. Wiederhole „falls Freund hier, dem Freund helfen“ und geh weiter bis zum Unterschlupf.",
       },
       "06-le-labyrinthe-de-lord": {
         titre: "Lord Me Firsts Labyrinth",
-        consigne: "Der Konvoi kommt von rechts und muss dem gewundenen Gang folgen. Kombiniere „wiederhole bis zum Unterschlupf“, „wenn Freund hier“ und eine Wahl der Richtung.",
+        consigne: "Der Konvoi kommt von rechts und muss dem gewundenen Gang folgen. Kombiniere „wiederhole bis zum Unterschlupf“, „falls Freund hier“ und eine Wahl der Richtung.",
       },
       "07-le-compte-est-bon": {
         titre: "Die Gruppe zählen",
-        consigne: "Halte eine Variable „group“, die die geholfenen Freunde zählt: Beginne bei 0, addiere jedes Mal 1 und hör auf, wenn die Gruppe 3 hat.",
+        consigne: "Führe eine Variable „group“, die zählt, wie vielen Freunden du geholfen hast: Beginne bei 0, addiere jedes Mal 1 und hör auf, wenn die Gruppe 3 hat.",
       },
       "08-la-fonction-du-convoi": {
         titre: "Die Konvoi-Funktion",
@@ -1325,7 +1536,7 @@ export default {
       },
       "03-sauter-les-pairs": {
         titre: "Gerade Ziffern überspringen",
-        consigne: "Nur die ungeraden Ziffern zählen: 1 + 3 + 5 + 7 = 16. Nutze „wenn ungerade Ziffer“.",
+        consigne: "Nur die ungeraden Ziffern zählen: 1 + 3 + 5 + 7 = 16. Nutze „falls ungerade Ziffer“.",
       },
       "04-le-bon-total": {
         titre: "Die richtige Summe",
@@ -1385,7 +1596,7 @@ export default {
       },
       "03-pas-de-malbouffe": {
         titre: "Kein Junkfood",
-        consigne: "Gesundes Essen und Junkfood sind gemischt. Nimm nur das gesunde Essen: „wenn gesundes Essen hier, nimm es“.",
+        consigne: "Gesundes Essen und Junkfood sind gemischt. Nimm nur das gesunde Essen: „falls gesundes Essen hier, Essen nehmen“.",
       },
       "04-les-portions": {
         titre: "Die Portionen",
@@ -1471,7 +1682,7 @@ export default {
       },
       "03-tout-le-terrain": {
         titre: "Das ganze Spielfeld",
-        consigne: "Spieler kommen auf mehreren Bahnen gleichzeitig. Zwei „wenn“ hintereinander lassen Farah hin- und herlaufen! Tu pro Runde nur eine Sache: schießen, sonst bewegen.",
+        consigne: "Spieler kommen auf mehreren Bahnen gleichzeitig. Zwei „falls“ hintereinander lassen Farah hin- und herlaufen! Tu pro Runde nur eine Sache: schießen, sonst bewegen.",
       },
       "04-les-balles": {
         titre: "Die Bälle",
@@ -1501,7 +1712,7 @@ export default {
       },
       "04-le-triangle-de-divi": {
         titre: "Divis Dreieck",
-        consigne: "Ein berühmtes Muster: Ein Faden ist gefärbt, wenn genau einer seiner zwei Nachbarn gefärbt ist. Zwei ineinander verschachtelte „wenn / sonst“-Blöcke genügen.",
+        consigne: "Ein berühmtes Muster: Ein Faden ist gefärbt, wenn genau einer seiner zwei Nachbarn gefärbt ist. Zwei ineinander verschachtelte „falls / sonst“-Blöcke genügen.",
       },
       "05-la-copie-ratee": {
         titre: "Die misslungene Kopie",
@@ -1509,7 +1720,7 @@ export default {
       },
       "06-le-tissage-chaotique": {
         titre: "Das chaotische Gewebe",
-        consigne: "Das schwierigste Muster. Ein Faden wird gefärbt, wenn genau eines davon zutrifft: sein linker Nachbar ist gefärbt; der Faden selbst oder sein rechter Nachbar ist gefärbt. Nutze die offiziellen Blöcke „wenn“, „oder“ und Bedingung.",
+        consigne: "Das schwierigste Muster. Ein Faden wird gefärbt, wenn genau eines davon zutrifft: sein linker Nachbar ist gefärbt; der Faden selbst oder sein rechter Nachbar ist gefärbt. Nutze die offiziellen Blöcke „falls“, „oder“ und Bedingung.",
       },
     },
     course: {
@@ -1545,7 +1756,7 @@ export default {
       },
       "03-garder-de-l-energie": {
         titre: "Energie sparen",
-        consigne: "Eine ganze Woche Sport! Aber jeden Tag würde Goki erschöpfen. Treibe nur an Tagen Sport, an denen seine Energie hoch ist.",
+        consigne: "Eine ganze Woche Sport! Aber Sport an jedem Tag würde Goki erschöpfen. Treibe nur an Tagen Sport, an denen seine Energie hoch ist.",
       },
       "04-un-jour-sur-deux": {
         titre: "Jeden zweiten Tag",
@@ -1652,6 +1863,107 @@ export default {
         consigne: "Divi hat die Noten in John-Bots Programm vertauscht: Goldene und normale Felder sind verkehrt herum. Finde den Fehler. Drücke „Startprogramm“, um es zurückzubekommen.",
       },
     },
+    monnaie: {
+      "01-cent-centimes": {
+        titre: "Hundert Cent",
+        consigne: "Zwei 50-Cent-Münzen ergeben 1 Euro (und zwei 50-Cent-Münzen ergeben 1 Dollar). Nimm beide Münzen mit „Münze nehmen“ und geh dann zur Theke.",
+      },
+      "02-cinq-pieces": { titre: "Fünf Münzen", consigne: "Fünf 20-Cent-Münzen – wie viel ist das? Nimm sie alle mit einem „wiederhole“ und geh dann zur Theke." },
+      "03-pas-trop": {
+        titre: "Keine Münze zu viel",
+        consigne: "Alle Münzen zusammen sind mehr als der Preis. Nimm eine Münze nur, wenn sie in den Preis passt: Nutze „falls Münze passt in den Preis“.",
+      },
+      "04-le-compte-est-bon": { titre: "Der Betrag stimmt", consigne: "Sammle Münzen, bis der Betrag stimmt („wiederhole bis“ mit „Betrag stimmt“), und geh dann zur Theke." },
+      "05-que-des-centimes": {
+        titre: "Nur kleine Münzen",
+        consigne: "Dieser Händler nimmt nur kleine Münzen, die weniger als eine Einheit wert sind: die Cents. Nimm eine Münze nur, wenn sie klein ist UND in den Preis passt.",
+      },
+      "06-trop-de-pieces": {
+        titre: "Zu viele Münzen",
+        consigne: "Linas Programm nimmt jede Münze, und der Händler lehnt ab: Das ist zu viel! Finde den Fehler, damit sie genau den Preis bezahlt. Drücke „Startprogramm“, um es zurückzubekommen.",
+      },
+      "07-la-grande-rue": {
+        titre: "Die Hauptstraße",
+        consigne: "Die Straße biegt ab. Wiederhole bis zur Theke: Nimm die Münze, falls sie in den Preis passt, geh vorwärts, falls der Weg frei ist, sonst dreh dich nach rechts.",
+      },
+    },
+    aimants: {
+      "01-le-premier-clou": { titre: "Der erste Nagel", consigne: "Ein Eisennagel liegt auf dem Weg. Fahr zu ihm, nutze „Gegenstand anziehen“ und fahr dann zur Ladestation." },
+      "02-les-trombones": {
+        titre: "Büroklammern",
+        consigne: "Vier Büroklammern aus Stahl, eine nach der anderen. Stahl wird genauso angezogen wie Eisen. Nutze „wiederhole“.",
+      },
+      "03-pas-tout-est-en-fer": {
+        titre: "Nicht alles ist aus Eisen",
+        consigne: "Die Dose ist aus Aluminium, das Brett aus Holz, der Deckel aus Plastik: Der Magnet zieht sie nicht an! Zieh nur Eisen und Stahl an, mit „falls Eisen oder Stahl hier“.",
+      },
+      "04-repousser": {
+        titre: "Abstoßen",
+        consigne: "Ein Magnet liegt auf dem Weg, mit dem Südpol zu Ferro. Ferros Magnet zeigt seinen Nordpol: Nord und Süd ziehen sich an, sie werden zusammenkleben! Dreh zuerst deinen Magneten um, denn gleiche Pole stoßen sich ab.",
+      },
+      "05-nord-ou-sud": {
+        titre: "Nord oder Süd?",
+        consigne: "Nord- und Südmagnete folgen aufeinander. Schau vor jedem Schritt: Falls der Pol voraus deinem entgegengesetzt ist, dreh deinen Magneten um. So wird jeder Magnet abgestoßen.",
+      },
+      "06-le-grand-tri": {
+        titre: "Das große Sortieren",
+        consigne: "Gegenstände und Magnete, alles durcheinander! Wiederhole bis zur Ladestation: Zieh das Eisen an, dreh den Magneten um, falls ein Gegenpol voraus ist, und fahr dann vorwärts.",
+      },
+      "07-l-aimant-a-l-envers": {
+        titre: "Der verkehrte Magnet",
+        consigne: "Ferro klebt sofort am ersten Magneten: Sein Programm prüft den Pol zu spät. Finde den Fehler. Drücke „Startprogramm“, um es zurückzubekommen.",
+      },
+    },
+    squelettes: {
+      "01-l-humain": {
+        titre: "Der Mensch",
+        consigne: "Setze die Knochen vom Kopf bis zu den Füßen ein: den Schädel, drei Wirbel für die Wirbelsäule, die Rippen, dann die zwei Arme und die zwei Beine.",
+      },
+      "02-le-poisson": {
+        titre: "Der Fisch",
+        consigne: "Ein Fisch hat weder Arme noch Beine: Er hat Flossen. Nach dem Schädel und einer Flosse wechseln sich sechsmal ein Wirbel und Gräten ab. Eine Flosse beendet den Schwanz. Nutze „wiederhole“.",
+      },
+      "03-le-singe": {
+        titre: "Der Affe",
+        consigne: "Der Affe sieht aus wie ein Mensch, mit längeren Armen. Und sein Schwanz? Er besteht aus Wirbeln: sechs mehr am Ende der Wirbelsäule!",
+      },
+      "04-la-tortue": {
+        titre: "Die Schildkröte",
+        consigne: "Die Schildkröte hat keine einzelnen Rippen: Sie sind mit ihrem Panzer verwachsen, zusammen mit der Wirbelsäule. Setze den Schädel ein, zwei Halswirbel, den Panzer, die vier Beine und dann drei Wirbel für den Schwanz.",
+      },
+      "05-le-crabe": {
+        titre: "Die Krabbe",
+        consigne: "Die Krabbe hat innen keine Knochen: Ihr Skelett ist außen, es ist ihr harter Panzer. Setze den Panzer ein, die zwei Scheren und dann die acht Gliederbeine.",
+      },
+      "06-le-chimpanze": {
+        titre: "Der Schimpanse",
+        consigne: "Dieses Programm baut einen Affen … aber der Schimpanse ist ein Menschenaffe: Er hat keinen Schwanz! Finde den Fehler. Drücke „Startprogramm“, um es zurückzubekommen.",
+      },
+    },
+    prehistoire: {
+      "01-le-premier-silex": {
+        titre: "Der erste Feuerstein",
+        consigne: "Feuerstein ist ein sehr harter Stein: Durch Abschlagen macht der Stamm daraus scharfe Werkzeuge. Geh zum Feuerstein, heb ihn auf und geh dann zurück in die Höhle.",
+      },
+      "02-le-fagot": { titre: "Das Holzbündel", consigne: "Vier Stück Holz für das Feuer, eins nach dem anderen. Nutze „wiederhole“." },
+      "03-le-feu": { titre: "Das Feuer", consigne: "Für das Feuer brauchst du Feuerstein und Holz. Heb beides auf und nutze dann „Feuer machen“ an der Feuerstelle." },
+      "04-la-grotte-peinte": {
+        titre: "Die bemalte Höhle",
+        consigne: "Die Menschen der Urzeit malten Tiere an die Höhlenwände, mit farbiger Erde. Bemale die drei Wände: Die Bewegung wiederholt sich.",
+      },
+      "05-la-cueillette": {
+        titre: "Beeren sammeln",
+        consigne: "Beeren und Pilze auf dem Weg. Vorsicht, diese Pilze sind giftig! Heb nur die Beeren auf, mit „falls Beeren hier“.",
+      },
+      "06-l-hiver": {
+        titre: "Der Winter",
+        consigne: "Der Winter kommt: Bring 3 Stück Holz zur Höhle. Oka kann nicht mehr tragen, und das Holz liegt nie an derselben Stelle. Zähle mit einer Variablen: Heb nur auf, falls hier Holz liegt UND du weniger als 3 trägst.",
+      },
+      "07-le-feu-qui-ne-prend-pas": {
+        titre: "Das Feuer will nicht brennen",
+        consigne: "Das Feuer geht nicht an: Etwas fehlt. Starte das Programm, sieh dir an, was Oka trägt, und korrigiere es. Drücke „Startprogramm“, um es zurückzubekommen.",
+      },
+    },
   },
   // parcours
   parcours: {
@@ -1682,6 +1994,10 @@ export default {
     "nouvelles-facons-de-coder": {
       titre: "Neue Arten zu programmieren",
       description: "Nicht nur laufen: auf einem Band sortieren, in jeder Runde reagieren, sich von Tag zu Tag erinnern, Muster weben, ein Programm für zwei Helden teilen und Musik spielen. Neun Welten, neun Denkweisen.",
+    },
+    "les-sciences": {
+      titre: "Wissenschaft in Blöcken",
+      description: "Münzen und Cents, Magnete, Tierskelette und das Leben in der Steinzeit: Entdecke die Welt, während du programmierst.",
     },
   },
   // liens extérieurs de l'accueil

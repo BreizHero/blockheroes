@@ -63,7 +63,7 @@ export function mountGame(root, game, options = {}) {
   const $ = collectRefs(root);
   if (modeJeu !== "mots") { // les boutons ne gardent que leur icône en mode images : le texte reste pour les lecteurs d'écran
     root.querySelectorAll(".bh-controls .bh-btn").forEach((b) => { b.setAttribute("aria-label", b.textContent.trim()); });
-    if (voixDisponible()) {
+    if (voixDisponible(getLang())) {
       $.lire.hidden = false;
       $.lire.addEventListener("click", () => parler(`${$.levelTitle.textContent}. ${$.levelText.textContent}`, getLang()));
     }

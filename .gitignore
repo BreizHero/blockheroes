@@ -25,3 +25,5 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Cache Python (scripts de tools/)
+__pycache__/

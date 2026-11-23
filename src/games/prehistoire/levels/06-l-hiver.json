@@ -1,0 +1,13 @@
+{
+  "carte": ["###############", "#O.b.bb..b.b.G#", "###############"],
+  "direction": "est",
+  "cibles": "",
+  "blocs": ["avancer", "ramasser", "jusqua", "controls_if", "logic_operation", "condition_jeu", "logic_compare", "variables_get", "math_change"],
+  "meilleur": 9,
+  "max": 11,
+  "parametres": { "porter": 3, "hiver": 3 },
+  "variantes": [
+    { "carte": ["###############", "#Obb.b..b..b.G#", "###############"] },
+    { "carte": ["###############", "#O...b.b.bbb.G#", "###############"] }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "blocs": [
+    "crane",
+    "vertebre",
+    "cote",
+    "bras",
+    "jambe",
+    "repeter"
+  ],
+  "meilleur": 8,
+  "max": 12,
+  "parametres": {
+    "animal": "chimpanze",
+    "os": [
+      "crane",
+      "vertebre",
+      "vertebre",
+      "vertebre",
+      "cote",
+      "bras",
+      "bras",
+      "jambe",
+      "jambe"
+    ]
+  },
+  "depart": [
+    {
+      "type": "crane"
+    },
+    {
+      "type": "repeter",
+      "n": 3,
+      "body": [
+        {
+          "type": "vertebre"
+        }
+      ]
+    },
+    {
+      "type": "cote"
+    },
+    {
+      "type": "repeter",
+      "n": 2,
+      "body": [
+        {
+          "type": "bras"
+        }
+      ]
+    },
+    {
+      "type": "repeter",
+      "n": 2,
+      "body": [
+        {
+          "type": "jambe"
+        }
+      ]
+    },
+    {
+      "type": "repeter",
+      "n": 6,
+      "body": [
+        {
+          "type": "vertebre"
+        }
+      ]
+    }
+  ]
+}

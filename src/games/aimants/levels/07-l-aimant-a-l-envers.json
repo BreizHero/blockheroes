@@ -1,0 +1,10 @@
+{
+  "carte": ["###########", "#Rs.n.s.nE#", "###########"],
+  "direction": "est",
+  "blocs": ["avancer", "retourner", "repeter", "si"],
+  "meilleur": 4,
+  "max": 5,
+  "depart": [
+    { "type": "repeter", "n": 8, "body": [{ "type": "avancer" }, { "type": "si", "cond": "oppose", "body": [{ "type": "retourner" }] }] }
+  ]
+}

@@ -28,7 +28,7 @@ export default {
     winDialog: "Niveau réussi",
     stay: "Rester ici",
     next: "Niveau suivant",
-    starsLabel: (n) => `${n} étoiles sur 3`,
+    starsLabel: (n) => `${n} étoile${n > 1 ? "s" : ""} sur 3`,
     levelLabel: (i, title, done) => `Niveau ${i} : ${title}${done ? ", réussi" : ""}`,
     boucle: "Le programme tourne en rond : il n’arrive jamais au bout.",
     levelNum: (i, n) => `Niveau ${i} sur ${n}`,
@@ -81,7 +81,7 @@ export default {
     versionTest: "Version de test",
     lire: "Lire à voix haute",
     mode: { titre: "Mode d’affichage", images: "Images", mixte: "Images et mots", mots: "Mots" },
-    credits: { titre: "Crédits et licences", intro: "BlockHeroes utilise des contenus créés par d’autres personnes. Voici ce qu’ils sont, qui les a faits et sous quelle licence ils sont utilisés.", lien: "Crédits", par: "Par", licence: "Licence", fichiers: "Fichiers utilisés", usages: { editeur: "Éditeur de blocs (code non modifié).", police: "Police de caractères de l’interface.", sons: "Échantillons sonores du Studio musique : piano, xylophone, batterie, triangle et cloche à vache (extraits, normalisés et convertis en MP3).", guitare: "Échantillons de guitare du Studio musique (extraits, normalisés et convertis en MP3).", bruitages: "Bruitages d’animaux et de la nature du Studio libre (découpés, normalisés et convertis en MP3). L’auteur et la licence de chaque son sont indiqués ci-dessous.", personnages: "Images des héros et des méchants des jeux, utilisées avec l’autorisation de techeroes gGmbH (tous droits réservés)." } },
+    credits: { titre: "Crédits et licences", intro: "BlockHeroes utilise des contenus créés par d’autres personnes. Voici ce qu’ils sont, qui les a faits et sous quelle licence ils sont utilisés.", lien: "Crédits", par: "Par", licence: "Licence", fichiers: "Fichiers utilisés", usages: { voix: "Voix de la lecture à voix haute (mode images), générées avec Piper : voix française d’après la base SIWIS (université d’Édimbourg), voix allemande de Thorsten Müller, voix anglaise d’après LJ Speech de Keith Ito.", editeur: "Éditeur de blocs (code non modifié).", police: "Police de caractères de l’interface.", sons: "Échantillons sonores du Studio musique : piano, xylophone, batterie, triangle et cloche à vache (extraits, normalisés et convertis en MP3).", guitare: "Échantillons de guitare du Studio musique (extraits, normalisés et convertis en MP3).", bruitages: "Bruitages d’animaux et de la nature du Studio libre (découpés, normalisés et convertis en MP3). L’auteur et la licence de chaque son sont indiqués ci-dessous.", personnages: "Images des héros et des méchants des jeux, utilisées avec l’autorisation de techeroes gGmbH (tous droits réservés)." } },
     profils: { joueur: "Joueur", invite: "Invité", nouveau: "+ Nouveau joueur…", prenom: "Prénom du joueur ?", effacer: "Effacer ce joueur", confirmeInvite: () => `Effacer la progression de l’invité ?`, confirmeSupprimer: (nom) => `Supprimer le joueur « ${nom} » et sa progression ?` },
     ecouter: "Écouter le modèle",
     sonCode: { note: "jouerNote", bruitage: "jouerBruitage" },
@@ -159,7 +159,7 @@ export default {
       sons: { boum: "boum (grosse caisse)", tchak: "tchak (caisse claire)", tss: "tss (charleston)", clap: "clap", triangle: "triangle", cloche: "cloche à vache" },
       instruments: { piano: "piano", synthe: "synthé", xylophone: "xylophone", basse: "basse", guitare: "guitare" },
       officiels: { PROCEDURES_DEFNORETURN_TITLE: "créer le motif", UNNAMED_KEY: "ma mélodie" },
-      effet: "jouer le bruit %1", effetAide: "Joue un bruit d’animal ou de la nature. Il se joue en entier, sa durée est celle du fichier.", effets: { chat: "chat (miaou)", chien: "chien (ouaf)", coq: "coq (cocorico)", mouton: "mouton (bêê)", cheval: "cheval (hennissement)", cochon: "cochon (grouin)", oiseau: "oiseau (cui-cui)", grenouille: "grenouilles (coâ)", loup: "loup (hurlement)", pluie: "pluie", vent: "vent", vagues: "mer (vagues)", orage: "orage (tonnerre)", feu: "feu (crépitement)", ruisseau: "ruisseau", pet: "pet (prout !)" },
+      effet: "jouer le bruit %1", effetAide: "Joue un bruit d’animal ou de la nature. Il se joue en entier, sa durée est celle du fichier.", effets: { chat: "chat (miaou)", chien: "chien (ouaf)", coq: "coq (cocorico)", mouton: "mouton (bêê)", cheval: "cheval (hennissement)", cochon: "cochon (groin-groin)", oiseau: "oiseau (cui-cui)", grenouille: "grenouilles (coâ)", loup: "loup (hurlement)", pluie: "pluie", vent: "vent", vagues: "mer (vagues)", orage: "orage (tonnerre)", feu: "feu (crépitement)", ruisseau: "ruisseau", pet: "pet (prout !)" },
       tempo: "vitesse %1", tempoAide: "Change la vitesse des notes qui suivent.", tempos: { lent: "lente", normal: "normale", rapide: "rapide", tres_rapide: "très rapide" },
       transposer: "décaler les notes de %1 demi-tons", transposerAide: "Monte (+) ou descend (−) toutes les notes qui suivent : 12 demi-tons font une octave.",
       volume: "volume %1", volumeAide: "Change le volume des notes qui suivent.", volumes: { doux: "doux", normal: "normal", fort: "fort" },
@@ -227,7 +227,7 @@ export default {
       },
     },
     labyrinthe: {
-      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprends à John-Bot" },
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre à John-Bot" },
       avancer: "rouler",
       avancerAide: "John-Bot roule d’une case vers l’avant.",
       jusqua: "répéter jusqu’à la sortie",
@@ -235,8 +235,8 @@ export default {
       actions: {  },
     },
     usine: {
-      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprends à Jim" },
-      avancer: "avance",
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre à Jim" },
+      avancer: "avancer",
       avancerAide: "Le tapis avance.",
       jusqua: "répéter jusqu’à la fin du tapis",
       conditions: [["pièce rouge", "rouge"], ["pièce grande", "grande"], ["pièce cassée", "casse"]],
@@ -248,11 +248,11 @@ export default {
       startHelp: "Les blocs en dessous s’exécutent une fois pour chaque pièce qui arrive devant Jim.",
     },
     defense: {
-      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprends à Farah" },
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre à Farah" },
       avancer: "bouger",
       avancerAide: "Farah bouge.",
       jusqua: "répéter jusqu’à la fin du match",
-      conditions: [["joueur sur ma voie", "ennemi_ici"], ["joueur au-dessus", "ennemi_haut"], ["joueur en dessous", "ennemi_bas"], ["plus de balles", "balles_vides"]],
+      conditions: [["joueur sur ma voie", "ennemi_ici"], ["joueur au-dessus", "ennemi_haut"], ["joueur en dessous", "ennemi_bas"], ["plus aucune balle", "balles_vides"]],
       actions: {
         monter: { label: "monter", tooltip: "Farah monte d’une voie." },
         descendre: { label: "descendre", tooltip: "Farah descend d’une voie." },
@@ -263,7 +263,7 @@ export default {
       startHelp: "Les blocs en dessous s’exécutent une fois à chaque tour du match.",
     },
     metier: {
-      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprends à Maya" },
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre à Maya" },
       avancer: "tisser",
       avancerAide: "Maya tisse.",
       jusqua: "répéter jusqu’à la fin de la tapisserie",
@@ -276,7 +276,7 @@ export default {
       startHelp: "Les blocs en dessous s’exécutent pour chaque fil de la rangée, à chaque génération.",
     },
     course: {
-      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprends à Ronney" },
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre à Ronney" },
       avancer: "courir",
       avancerAide: "Ronney court d’une case vers l’avant.",
       jusqua: "répéter jusqu’au but",
@@ -286,7 +286,7 @@ export default {
       },
     },
     semaine: {
-      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprends une journée à Goki" },
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre une journée à Goki" },
       avancer: "continuer",
       avancerAide: "La journée continue.",
       jusqua: "répéter jusqu’à la fin de la semaine",
@@ -312,7 +312,7 @@ export default {
       },
     },
     jumeaux: {
-      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprends aux jumeaux" },
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre aux jumeaux" },
       avancer: "courir",
       avancerAide: "Le héros court d’une case vers l’avant.",
       jusqua: "répéter jusqu’à ce que les deux soient au but",
@@ -324,12 +324,64 @@ export default {
       startHelp: "Les blocs en dessous s’exécutent à chaque tour, d’abord pour Ronney, puis pour Farah.",
     },
     chanteur: {
-      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprends une chanson à John-Bot" },
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre une chanson à John-Bot" },
       avancer: "rouler",
       avancerAide: "John-Bot roule d’une case vers l’avant.",
       jusqua: "répéter jusqu’à la scène",
       conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["case dorée ici", "doree"], ["obstacle devant", "obstacle"]],
       actions: {  },
+    },
+    monnaie: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre à Lina" },
+      avancer: "avancer",
+      avancerAide: "Lina avance d’une case.",
+      jusqua: "répéter jusqu’au comptoir",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["pièce ici", "piece"], ["la pièce ne dépasse pas le prix", "rentre"], ["pièce de centimes ici", "centimes"], ["le compte est bon", "paye"]],
+      actions: { prendre: { label: "prendre la pièce", tooltip: "Ajoute la pièce ou le billet de cette case à ce que Lina paie." } },
+    },
+    aimants: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre à Ferro" },
+      avancer: "avancer",
+      avancerAide: "Ferro avance d’une case.",
+      jusqua: "répéter jusqu’à la borne",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["fer ou acier ici", "metal"], ["aimant devant", "aimant"], ["pôle opposé devant", "oppose"]],
+      actions: {
+        attirer: { label: "attirer l’objet", tooltip: "L’aimant attire l’objet de la case de Ferro, s’il est en fer ou en acier." },
+        retourner: { label: "retourner l’aimant", tooltip: "Change le pôle tourné vers l’avant : le nord devient le sud, le sud devient le nord." },
+      },
+    },
+    squelettes: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "assembler" },
+      avancer: "continuer",
+      avancerAide: "Passe à l’os suivant.",
+      jusqua: "répéter jusqu’à la fin du squelette",
+      conditions: [],
+      actions: {
+        crane: { label: "poser le crâne", tooltip: "Le crâne protège le cerveau." },
+        vertebre: { label: "poser une vertèbre", tooltip: "Les vertèbres, l’une derrière l’autre, forment la colonne vertébrale, et la queue de beaucoup d’animaux." },
+        cote: { label: "poser les côtes", tooltip: "Les côtes protègent le cœur et les poumons. Chez le poisson, ce sont de fines arêtes." },
+        bras: { label: "poser un bras (patte avant)", tooltip: "Membre avant : bras chez l’humain et le singe, patte avant chez la tortue." },
+        jambe: { label: "poser une jambe (patte arrière)", tooltip: "Membre arrière : jambe chez l’humain et le singe, patte arrière chez la tortue." },
+        nageoire: { label: "poser une nageoire", tooltip: "Le poisson nage avec des nageoires, pas avec des pattes." },
+        carapace: {
+          label: "poser la carapace",
+          tooltip: "Tortue : carapace soudée aux côtes et à la colonne. Crabe : carapace dure qui est son squelette, à l’extérieur.",
+        },
+        pince: { label: "poser une pince", tooltip: "Les deux pinces du crabe font partie de son squelette extérieur." },
+        patte: { label: "poser une patte articulée", tooltip: "Le crabe a huit pattes articulées, couvertes d’une coque dure." },
+      },
+    },
+    prehistoire: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre à Oka" },
+      avancer: "marcher",
+      avancerAide: "Oka avance d’une case.",
+      jusqua: "répéter jusqu’à la grotte",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["silex ici", "silex"], ["bois ici", "bois"], ["baies ici", "baies"], ["foyer ici", "foyer"], ["paroi à peindre ici", "paroi"]],
+      actions: {
+        ramasser: { label: "ramasser", tooltip: "Ramasse ce qui est sur la case d’Oka : silex, bois ou baies." },
+        allumer: { label: "allumer le feu", tooltip: "Sur un foyer : Oka frappe son silex contre une pierre, les étincelles enflamment le bois (un morceau brûle)." },
+        peindre: { label: "peindre la paroi", tooltip: "Peint un animal sur la paroi de la grotte, avec de la terre colorée." },
+      },
     },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
@@ -456,7 +508,7 @@ export default {
         crash: "Boum ! Le vaisseau a heurté un astéroïde ou une mine. Regarde où il était quand il s’est arrêté.",
         actionfail: "Il n’y a pas de cristal à ramasser sur cette case.",
         short: "Le vaisseau s’est arrêté avant d’atteindre le robot. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
-        targets: (left) => `Le robot est sauvé, mais il reste ${left} cristal${left > 1 ? "aux" : ""} à ramasser.`,
+        targets: (left) => `Le robot est sauvé, mais il reste ${left} crist${left > 1 ? "aux" : "al"} à ramasser.`,
       },
     },
     musique: {
@@ -728,7 +780,7 @@ export default {
         reset: "Le terrain est revenu au départ.",
         win: "Bravo, personne n’a marqué !",
         crash: "Aïe ! Farah a foncé dans le bord du terrain.",
-        actionfail: "Rien à tirer sur cette voie, ou le ballon n’est pas prêt : un seul tir par tour.",
+        actionfail: "Rien à tirer sur cette voie, ou la balle n’est pas prête : un seul tir par tour.",
         short: "Le match s’est arrêté trop tôt.",
         but: "But ! Un joueur de LaZYY a atteint le but.",
         sansballe: "Plus de balles ! Recharge avant de tirer.",
@@ -862,7 +914,7 @@ export default {
         ajouter: (n) => `Ajouter : ${n}`,
         composantsNb: "Composants",
         win: "Bravo, ton circuit fait exactement ce qu’il faut !",
-        winTexte: (n, best, parfait) => parfait ? `Réussi avec ${n} composants, le minimum !` : `Réussi avec ${n} composants. On peut le faire avec ${best} : sauras-tu trouver comment ?`,
+        winTexte: (n, best, parfait) => parfait ? `Réussi avec ${n} composant${n > 1 ? "s" : ""}, le minimum !` : `Réussi avec ${n} composants. On peut le faire avec ${best} : sauras-tu trouver comment ?`,
         libre: "Atelier libre : essaie tout ce que tu veux !",
         pret: "Ajoute des composants puis relie-les avec des fils.",
         reset: "Le circuit est revenu au départ.",
@@ -946,6 +998,162 @@ export default {
         targets: (left) => `Il en reste ${left}.`,
       },
     },
+    monnaie: {
+      titre: "La boutique de Lina",
+      accroche: "Paie le prix exact avec des pièces et des billets, en euros ou dans une autre monnaie, et découvre les centimes.",
+      notions: ["monnaie", "calcul", "conditions"],
+      page: {
+        eyebrow: "La boutique de Lina · Mission de code",
+        headline: "Programme Lina",
+        intro: "Assemble des blocs sous le drapeau vert : Lina ramasse des pièces dans la rue du marché et doit arriver au comptoir avec exactement le prix. Chaque monnaie se divise en pièces plus petites : 1 euro = 100 centimes, 1 dollar = 100 cents, 1 roupie = 100 paise, et 1 bitcoin = 100 millions de satoshis. Choisis ta monnaie en haut du dessin.",
+        canvasLabel: "La rue du marché : Lina, les pièces et les billets, et le comptoir avec ce qui est payé et le prix",
+      },
+      messages: {
+        running: "Lina suit ton programme…",
+        reset: "Lina est revenue au départ.",
+        win: "Bravo, le compte est bon !",
+        crash: "Aïe ! Lina s’est cognée contre un mur.",
+        actionfail: "Il n’y a pas de pièce à prendre sur cette case.",
+        short: "Lina s’est arrêtée avant le comptoir. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
+        targets: (left) => `Il reste ${left} chose${left > 1 ? "s" : ""} à faire.`,
+        trop: "Trop d’argent ! Le marchand veut le prix exact : Lina a pris une pièce de trop.",
+        pasassez: "Pas assez d’argent : il manque des pièces pour payer le prix.",
+        unite: "Ici, on ne paie qu’avec de petites pièces, qui valent moins d’une unité (moins de 1 €, de 1 $…).",
+      },
+      etiquettes: { prix: "Prix :", monnaie: "Monnaie" },
+      devises: {
+        EUR: { nom: "euro (€)", court: "c" },
+        USD: { nom: "dollar ($)", court: "¢" },
+        GBP: { nom: "livre sterling (£)", court: "p" },
+        INR: { nom: "roupie (₹)", court: "paise" },
+        RUB: { nom: "rouble (₽)", court: "kop." },
+        AED: { nom: "dirham (AED)", court: "fils" },
+        BTC: { nom: "bitcoin (₿)", court: "sat" },
+      },
+      code: {
+        appels: { avancer: "walk();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", prendre: "takeCoin();" },
+        arrivee: "atCounter()",
+        conditions: {
+          devant: "pathAhead()",
+          gauche: "pathLeft()",
+          droite: "pathRight()",
+          piece: "coinHere()",
+          rentre: "coinFits()",
+          centimes: "smallCoinHere()",
+          paye: "exactAmount()",
+        },
+      },
+    },
+    aimants: {
+      titre: "Le robot aimanté",
+      accroche: "Ferro attire le fer et l’acier, mais pas l’aluminium ni le bois. Et gare aux pôles : nord et sud s’attirent, deux pôles pareils se repoussent.",
+      notions: ["aimants", "conditions", "logique"],
+      page: {
+        eyebrow: "Le robot aimanté · Mission de code",
+        headline: "Programme Ferro",
+        intro: "Assemble des blocs sous le drapeau vert : Ferro ramasse avec son aimant les objets en fer ou en acier (clous, trombones), puis rejoint sa borne. Un aimant n’attire pas l’aluminium, le bois ni le plastique. Chaque aimant a deux pôles, nord (rouge) et sud (bleu) : deux pôles pareils se repoussent, deux pôles opposés s’attirent et se collent.",
+        canvasLabel: "Le chemin de Ferro : les objets, les aimants posés avec leur pôle, et la borne de recharge",
+      },
+      messages: {
+        running: "Ferro suit ton programme…",
+        reset: "Ferro est revenu au départ.",
+        win: "Bravo, Ferro a tout trié et rejoint sa borne !",
+        crash: "Aïe ! Ferro s’est cogné contre un mur.",
+        actionfail: "L’aimant n’attire rien ici : il n’attire que le fer et l’acier, pas l’aluminium, le bois ni le plastique.",
+        short: "Ferro s’est arrêté avant sa borne. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
+        targets: (left) => `Ferro est à sa borne, mais il reste ${left} objet${left > 1 ? "s" : ""} en fer à attirer.`,
+        colle: "Clac ! Les deux aimants se sont collés : des pôles opposés s’attirent. Retourne ton aimant avant d’avancer.",
+      },
+      poles: { N: "N", S: "S" },
+      code: {
+        appels: { avancer: "moveForward();", tourner_gauche: "turnLeft();", tourner_droite: "turnRight();", attirer: "attract();", retourner: "flipMagnet();" },
+        arrivee: "atStation()",
+        conditions: { devant: "pathAhead()", gauche: "pathLeft()", droite: "pathRight()", metal: "ironHere()", aimant: "magnetAhead()", oppose: "oppositePoleAhead()" },
+      },
+    },
+    squelettes: {
+      titre: "Le muséum des squelettes",
+      accroche: "Reconstruis le squelette d’un humain, d’un poisson, d’un singe, d’une tortue et d’un crabe : chacun a ses particularités.",
+      notions: ["le corps", "séquences", "boucles"],
+      page: {
+        eyebrow: "Le muséum des squelettes · Mission de code",
+        headline: "Assemble le squelette",
+        intro: "Pose les os dans l’ordre, de la tête vers la queue : les places vides sont en pointillés. Les vertèbres forment la colonne vertébrale. Le poisson a des nageoires et des arêtes, la queue du singe est faite de vertèbres, les côtes de la tortue sont soudées à sa carapace… et le crabe n’a aucun os : son squelette est à l’extérieur !",
+        canvasLabel: "La vitrine du muséum : le squelette à reconstruire, os par os",
+      },
+      messages: {
+        running: "Les os se mettent en place…",
+        reset: "La vitrine est de nouveau vide.",
+        win: "Bravo, le squelette est complet !",
+        crash: "—",
+        actionfail: "—",
+        short: "Le squelette n’est pas fini : il manque des os.",
+        targets: (left) => `Il manque encore ${left} os.`,
+        mauvais: "Ce n’est pas le bon os à cet endroit. Regarde la place en pointillés et l’os en rouge.",
+        entrop: "Un os de trop : cet animal n’en a pas d’autre ici.",
+        exo: "Le crabe n’a aucun os à l’intérieur ! Son squelette est dehors : c’est sa carapace dure (un exosquelette).",
+      },
+      animaux: { humain: "L’humain", poisson: "Le poisson", singe: "Le singe", chimpanze: "Le chimpanzé", tortue: "La tortue", crabe: "Le crabe" },
+      code: {
+        appels: {
+          crane: "addSkull();",
+          vertebre: "addVertebra();",
+          cote: "addRibs();",
+          bras: "addFrontLimb();",
+          jambe: "addHindLimb();",
+          nageoire: "addFin();",
+          carapace: "addShell();",
+          pince: "addClaw();",
+          patte: "addLeg();",
+        },
+        arrivee: "skeletonDone()",
+        conditions: {},
+      },
+    },
+    prehistoire: {
+      titre: "La tribu d’Oka",
+      accroche: "Vis à l’âge de pierre avec Oka : ramasse des silex, allume le feu, peins la grotte et prépare l’hiver.",
+      notions: ["préhistoire", "séquences", "variables"],
+      page: {
+        eyebrow: "La tribu d’Oka · Mission de code",
+        headline: "Programme Oka",
+        intro: "Il y a très longtemps, à l’âge de pierre, il n’y avait ni métal ni magasins. Assemble des blocs sous le drapeau vert : Oka ramasse des silex et du bois, allume le feu en frappant un silex contre une pierre (les étincelles enflamment le bois), peint des animaux sur les parois de la grotte, cueille des baies sans toucher aux champignons toxiques, puis rentre à la grotte.",
+        canvasLabel: "Le paysage d’Oka : silex, bois, baies, champignons, foyers, parois et la grotte",
+      },
+      messages: {
+        running: "Oka suit ton programme…",
+        reset: "Oka est revenu au départ.",
+        win: "Bravo, la tribu est fière d’Oka !",
+        crash: "Aïe ! Oka s’est cogné contre un rocher.",
+        actionfail: "Rien à faire ici. Pour le feu, il faut être sur un foyer avec un silex et du bois.",
+        short: "Oka s’est arrêté avant la grotte. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
+        targets: (left) => `Oka est à la grotte, mais il reste ${left} chose${left > 1 ? "s" : ""} à faire en chemin.`,
+        poison: "Stop ! Ce champignon est toxique : on ne le ramasse pas. Ne cueille que les baies.",
+        lourd: "C’est trop lourd ! Oka ne peut porter que 3 morceaux de bois : compte-les.",
+        froid: "Pas assez de bois pour l’hiver : il faut en rapporter 3 à la grotte.",
+      },
+      code: {
+        appels: {
+          avancer: "walk();",
+          tourner_gauche: "turnLeft();",
+          tourner_droite: "turnRight();",
+          ramasser: "pickUp();",
+          allumer: "lightFire();",
+          peindre: "paintWall();",
+        },
+        arrivee: "atCave()",
+        conditions: {
+          devant: "pathAhead()",
+          gauche: "pathLeft()",
+          droite: "pathRight()",
+          silex: "flintHere()",
+          bois: "woodHere()",
+          baies: "berriesHere()",
+          foyer: "hearthHere()",
+          paroi: "wallHere()",
+        },
+      },
+    },
   },
   // titre et consigne de chaque niveau
   niveaux: {
@@ -1005,12 +1213,12 @@ export default {
     },
     labo: {
       "01-tant-que": {
-        titre: "Répéter jusqu’à",
-        consigne: "Glisse le bloc « répéter jusqu’à », branche-lui le test « à l’arrivée » et mets « avancer » dedans. Le crabe marche jusqu’à la maison.",
+        titre: "Répéter jusqu’à ce que",
+        consigne: "Glisse le bloc « répéter jusqu’à ce que », branche-lui le test « à l’arrivée » et mets « avancer » dedans. Le crabe marche jusqu’à la maison.",
       },
       "02-si-sinon": {
         titre: "Si, sinon",
-        consigne: "Le chemin serpente. Dans une boucle « répéter jusqu’à l’arrivée », utilise « si chemin devant, avancer, sinon tourner à droite ».",
+        consigne: "Le chemin serpente. Dans une boucle « répéter jusqu’à ce que » avec « à l’arrivée », utilise « si chemin devant, avancer, sinon tourner à droite ».",
       },
       "03-repeter-n": {
         titre: "Répéter n fois",
@@ -1042,7 +1250,7 @@ export default {
       },
       "10-changer": {
         titre: "Changer une variable",
-        consigne: "Une nouvelle variable vaut 0 au départ. Utilise « ajouter à n » pour l’amener à 6, puis répète « avancer » n fois.",
+        consigne: "Une nouvelle variable vaut 0 au départ. Utilise « incrémenter n de » pour l’amener à 6, puis répète « avancer » n fois.",
       },
       "11-comparer": {
         titre: "Comparer",
@@ -1172,7 +1380,7 @@ export default {
       },
       "07-le-tourbillon-spatial": {
         titre: "Tourbillon spatial",
-        consigne: "Pas besoin de compter les cases : répète « si le chemin est devant, voler, sinon tourner à droite » jusqu’à l’amarrage.",
+        consigne: "Pas besoin de compter les cases : répète « si chemin devant, voler, sinon tourner à droite » jusqu’à l’amarrage.",
       },
       "08-champ-de-mines": {
         titre: "Champ de mines",
@@ -1242,7 +1450,7 @@ export default {
       },
       "04-la-boucle-trop-courte": {
         titre: "La boucle trop courte",
-        consigne: "Jim fait un tour de boucle de trop peu. Trouve quel nombre est faux, puis corrige-le.",
+        consigne: "Il manque un tour à la boucle de Jim. Trouve quel nombre est faux, puis corrige-le.",
       },
       "05-le-mauvais-virage": {
         titre: "Le mauvais virage",
@@ -1663,6 +1871,110 @@ export default {
         consigne: "Divi a échangé les notes dans le programme de John-Bot : les cases dorées et les cases normales sont à l’envers. Trouve le bug. Appuie sur « Programme de départ » pour le retrouver.",
       },
     },
+    monnaie: {
+      "01-cent-centimes": {
+        titre: "Cent centimes",
+        consigne: "Deux pièces de 50 centimes font 1 euro (et deux pièces de 50 cents font 1 dollar). Prends les deux pièces avec « prendre la pièce », puis va au comptoir.",
+      },
+      "02-cinq-pieces": { titre: "Cinq pièces", consigne: "Cinq pièces de 20 centimes, combien ça fait ? Prends-les toutes avec un « répéter », puis va au comptoir." },
+      "03-pas-trop": {
+        titre: "Pas une pièce de trop",
+        consigne: "Toutes les pièces ensemble dépassent le prix. Ne prends une pièce que si elle ne dépasse pas le prix : utilise « si la pièce ne dépasse pas le prix ».",
+      },
+      "04-le-compte-est-bon": {
+        titre: "Le compte est bon",
+        consigne: "Ramasse des pièces jusqu’à ce que le compte soit bon (« répéter jusqu’à ce que » avec « le compte est bon »), puis marche jusqu’au comptoir.",
+      },
+      "05-que-des-centimes": {
+        titre: "Que des petites pièces",
+        consigne: "Ce marchand n’accepte que les petites pièces, qui valent moins d’une unité : les centimes. Prends une pièce seulement si c’est une pièce de centimes ET qu’elle ne dépasse pas le prix.",
+      },
+      "06-trop-de-pieces": {
+        titre: "Trop de pièces",
+        consigne: "Le programme de Lina prend toutes les pièces, et le marchand refuse : c’est trop ! Trouve le bug pour payer juste le prix. Appuie sur « Programme de départ » pour le retrouver.",
+      },
+      "07-la-grande-rue": {
+        titre: "La grande rue",
+        consigne: "La rue tourne. Répète jusqu’au comptoir : prends la pièce si elle ne dépasse pas le prix, avance si le chemin est libre, sinon tourne à droite.",
+      },
+    },
+    aimants: {
+      "01-le-premier-clou": {
+        titre: "Le premier clou",
+        consigne: "Un clou en fer traîne sur le chemin. Avance jusqu’à lui, utilise « attirer l’objet », puis rejoins la borne.",
+      },
+      "02-les-trombones": { titre: "Les trombones", consigne: "Quatre trombones en acier, l’un après l’autre. L’acier est attiré comme le fer. Utilise « répéter »." },
+      "03-pas-tout-est-en-fer": {
+        titre: "Tout n’est pas en fer",
+        consigne: "La canette est en aluminium, la planche en bois, le bouchon en plastique : l’aimant ne les attire pas ! Attire seulement le fer et l’acier, avec « si fer ou acier ici ».",
+      },
+      "04-repousser": {
+        titre: "Repousser",
+        consigne: "Un aimant est posé sur le chemin, pôle sud vers Ferro. L’aimant de Ferro montre son pôle nord : nord et sud s’attirent, ils vont se coller ! Retourne d’abord ton aimant, car deux pôles pareils se repoussent.",
+      },
+      "05-nord-ou-sud": {
+        titre: "Nord ou sud ?",
+        consigne: "Des aimants nord et sud se suivent. Avant chaque pas, regarde : si le pôle devant est opposé au tien, retourne ton aimant. Chaque aimant sera repoussé.",
+      },
+      "06-le-grand-tri": {
+        titre: "Le grand tri",
+        consigne: "Des objets et des aimants, tout mélangés ! Répète jusqu’à la borne : attire le fer, retourne l’aimant si un pôle opposé est devant, puis avance.",
+      },
+      "07-l-aimant-a-l-envers": {
+        titre: "L’aimant à l’envers",
+        consigne: "Ferro se colle tout de suite au premier aimant : son programme regarde le pôle trop tard. Trouve le bug. Appuie sur « Programme de départ » pour le retrouver.",
+      },
+    },
+    squelettes: {
+      "01-l-humain": {
+        titre: "L’humain",
+        consigne: "Pose les os de la tête aux pieds : le crâne, trois vertèbres pour la colonne, les côtes, puis les deux bras et les deux jambes.",
+      },
+      "02-le-poisson": {
+        titre: "Le poisson",
+        consigne: "Un poisson n’a ni bras ni jambes : il a des nageoires. Après le crâne et une nageoire, sa colonne alterne six fois une vertèbre et des arêtes. Une nageoire finit la queue. Utilise « répéter ».",
+      },
+      "03-le-singe": {
+        titre: "Le singe",
+        consigne: "Le singe ressemble à l’humain, avec des bras plus longs. Et sa queue ? Elle est faite de vertèbres : six de plus au bout de la colonne !",
+      },
+      "04-la-tortue": {
+        titre: "La tortue",
+        consigne: "La tortue n’a pas de côtes séparées : elles sont soudées à sa carapace, avec la colonne. Pose le crâne, deux vertèbres du cou, la carapace, les quatre pattes, puis trois vertèbres pour la queue.",
+      },
+      "05-le-crabe": {
+        titre: "Le crabe",
+        consigne: "Le crabe n’a aucun os à l’intérieur : son squelette est à l’extérieur, c’est sa carapace dure. Pose la carapace, les deux pinces, puis ses huit pattes articulées.",
+      },
+      "06-le-chimpanze": {
+        titre: "Le chimpanzé",
+        consigne: "Ce programme construit un singe… mais le chimpanzé est un grand singe : il n’a pas de queue ! Trouve le bug. Appuie sur « Programme de départ » pour le retrouver.",
+      },
+    },
+    prehistoire: {
+      "01-le-premier-silex": {
+        titre: "Le premier silex",
+        consigne: "Le silex est une pierre très dure : en la taillant, la tribu fabrique des outils tranchants. Avance jusqu’au silex, ramasse-le, puis rentre à la grotte.",
+      },
+      "02-le-fagot": { titre: "Le fagot", consigne: "Quatre morceaux de bois pour le feu, l’un après l’autre. Utilise « répéter »." },
+      "03-le-feu": { titre: "Le feu", consigne: "Pour allumer le feu, il faut un silex et du bois. Ramasse-les, puis utilise « allumer le feu » sur le foyer." },
+      "04-la-grotte-peinte": {
+        titre: "La grotte peinte",
+        consigne: "Les humains de la préhistoire peignaient des animaux sur les parois des grottes, avec de la terre colorée. Peins les trois parois : le geste se répète.",
+      },
+      "05-la-cueillette": {
+        titre: "La cueillette",
+        consigne: "Des baies et des champignons sur le chemin. Attention, ces champignons sont toxiques ! Ne ramasse que les baies, avec « si baies ici ».",
+      },
+      "06-l-hiver": {
+        titre: "L’hiver",
+        consigne: "L’hiver arrive : rapporte 3 morceaux de bois à la grotte. Oka ne peut pas en porter plus, et le bois n’est pas toujours au même endroit. Compte-les avec une variable : ramasse seulement s’il y a du bois ici ET que tu en portes moins de 3.",
+      },
+      "07-le-feu-qui-ne-prend-pas": {
+        titre: "Le feu qui ne prend pas",
+        consigne: "Le feu ne s’allume pas : il manque quelque chose. Lance le programme, regarde ce qu’Oka porte, puis corrige-le. Appuie sur « Programme de départ » pour le retrouver.",
+      },
+    },
   },
   // parcours
   parcours: {
@@ -1693,6 +2005,10 @@ export default {
     "nouvelles-facons-de-coder": {
       titre: "Nouvelles façons de coder",
       description: "Pas seulement marcher : trier sur un tapis, réagir à chaque tour, se souvenir d’un jour à l’autre, tisser des motifs, partager un programme entre deux héros et jouer de la musique. Neuf mondes, neuf façons de réfléchir.",
+    },
+    "les-sciences": {
+      titre: "Les sciences en blocs",
+      description: "Des pièces et des centimes, des aimants, des squelettes d’animaux et la vie à l’âge de pierre : on découvre le monde en programmant.",
     },
   },
   // liens extérieurs de l'accueil

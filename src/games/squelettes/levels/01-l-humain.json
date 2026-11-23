@@ -1,0 +1,24 @@
+{
+  "blocs": [
+    "crane",
+    "vertebre",
+    "cote",
+    "bras",
+    "jambe"
+  ],
+  "meilleur": 9,
+  "parametres": {
+    "animal": "humain",
+    "os": [
+      "crane",
+      "vertebre",
+      "vertebre",
+      "vertebre",
+      "cote",
+      "bras",
+      "bras",
+      "jambe",
+      "jambe"
+    ]
+  }
+}

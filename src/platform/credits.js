@@ -64,5 +64,8 @@ export const CREDITS = [
     id: "bruitages", nom: "Animal and nature sounds", auteur: "Wikimedia Commons contributors", licence: "CC0, Public domain, CC BY 2.5 / 3.0 / 4.0",
     url: "https://commons.wikimedia.org", usage: "bruitages", fichiers: ECHANTILLONS_BRUITAGES,
   },
+  { id: "voix-fr", nom: "Voix française (Piper, siwis-medium)", auteur: "Base SIWIS, université d’Édimbourg", licence: "CC BY 4.0", url: "https://datashare.is.ed.ac.uk/handle/10283/2353", usage: "voix" },
+  { id: "voix-de", nom: "Voix allemande (Piper, thorsten-medium)", auteur: "Thorsten Müller (Thorsten-Voice)", licence: "CC0 1.0 (domaine public)", url: "https://github.com/thorstenMueller/Thorsten-Voice", usage: "voix" },
+  { id: "voix-en", nom: "Voix anglaise (Piper, ljspeech-medium)", auteur: "Keith Ito (LJ Speech)", licence: "Domaine public", url: "https://keithito.com/LJ-Speech-Dataset/", usage: "voix" },
   { id: "techeroes", nom: "TecHeroes", auteur: "techeroes gGmbH", licence: "©", url: "https://techeroes.de", usage: "personnages" },
 ];

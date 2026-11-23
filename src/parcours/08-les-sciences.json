@@ -1,0 +1,14 @@
+{
+  "etapes": [
+    {"jeu": "monnaie", "niveau": "01-cent-centimes", "notion": "sequence"},
+    {"jeu": "prehistoire", "niveau": "03-le-feu", "notion": "sequence"},
+    {"jeu": "squelettes", "niveau": "02-le-poisson", "notion": "boucle"},
+    {"jeu": "aimants", "niveau": "03-pas-tout-est-en-fer", "notion": "condition"},
+    {"jeu": "monnaie", "niveau": "03-pas-trop", "notion": "calcul"},
+    {"jeu": "squelettes", "niveau": "05-le-crabe", "notion": "boucle"},
+    {"jeu": "aimants", "niveau": "05-nord-ou-sud", "notion": "condition"},
+    {"jeu": "monnaie", "niveau": "05-que-des-centimes", "notion": "logique"},
+    {"jeu": "prehistoire", "niveau": "06-l-hiver", "notion": "variable"},
+    {"jeu": "squelettes", "niveau": "06-le-chimpanze", "notion": "debogage"}
+  ]
+}

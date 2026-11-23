@@ -1,23 +1,24 @@
-// Lecture à voix haute (synthèse vocale du navigateur) : les consignes et les résultats pour ceux qui ne lisent pas encore.
-// Marche sans internet quand le système a une voix de la langue ; sinon, silence (le jeu reste jouable avec les images).
+// Lecture à voix haute : fichiers audio générés à l'avance (src/voix/<langue>/<empreinte du texte>.mp3, voir tools/voix).
+// Pas de voix du navigateur (trop mauvaise) : une phrase sans fichier reste muette, le jeu reste jouable avec les images.
 import { audio } from "./audio.js";
+import { empreinte } from "./voix-hash.js";
 
-const CODES = { fr: "fr-FR", en: "en-US", de: "de-DE", hi: "hi-IN", ru: "ru-RU", ar: "ar-SA" };
+const FICHIERS = import.meta.glob("../voix/*/*.mp3", { eager: true, query: "?url", import: "default" });
+const url = (langue, texte) => FICHIERS[`../voix/${langue}/${empreinte(texte)}.mp3`];
+let lecteur = null;
 
-export const voixDisponible = () => typeof speechSynthesis !== "undefined" && typeof SpeechSynthesisUtterance !== "undefined";
+/** Vrai si la langue a au moins une phrase enregistrée. */
+export const voixDisponible = (langue) => typeof Audio !== "undefined" && Object.keys(FICHIERS).some((f) => f.startsWith(`../voix/${langue}/`));
 
-/** Lit le texte dans la langue donnée (remplace ce qui était en train d'être lu). Muet si le son est coupé. */
+/** Dit la phrase dans la langue donnée (remplace ce qui était en train d'être dit). Muet si le son est coupé ou si le fichier manque. */
 export function parler(texte, langue) {
-  if (!voixDisponible() || audio.muet || !texte) return;
-  try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(texte);
-    u.lang = CODES[langue] ?? langue;
-    u.rate = 0.9;
-    speechSynthesis.speak(u);
-  } catch { /* synthèse vocale indisponible */ }
+  taire();
+  const u = url(langue, texte);
+  if (!u || audio.muet) return;
+  try { lecteur = new Audio(u); lecteur.play().catch(() => {}); } catch { /* audio indisponible */ }
 }
 
 export function taire() {
-  try { if (voixDisponible()) speechSynthesis.cancel(); } catch { /* rien */ }
+  try { lecteur?.pause(); } catch { /* rien */ }
+  lecteur = null;
 }

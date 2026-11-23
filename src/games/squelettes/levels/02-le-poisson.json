@@ -1,0 +1,33 @@
+{
+  "blocs": [
+    "crane",
+    "vertebre",
+    "cote",
+    "nageoire",
+    "bras",
+    "jambe",
+    "repeter"
+  ],
+  "meilleur": 6,
+  "max": 7,
+  "parametres": {
+    "animal": "poisson",
+    "os": [
+      "crane",
+      "nageoire",
+      "vertebre",
+      "cote",
+      "vertebre",
+      "cote",
+      "vertebre",
+      "cote",
+      "vertebre",
+      "cote",
+      "vertebre",
+      "cote",
+      "vertebre",
+      "cote",
+      "nageoire"
+    ]
+  }
+}

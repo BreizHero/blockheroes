@@ -1,0 +1,8 @@
+{
+  "carte": ["###############", "#Lfeeeeee....B#", "###############"],
+  "direction": "est",
+  "blocs": ["avancer", "prendre", { "type": "controls_whileUntil", "fields": { "MODE": "UNTIL" } }, "condition_jeu", "jusqua"],
+  "meilleur": 6,
+  "max": 7,
+  "parametres": { "prix": 90 }
+}

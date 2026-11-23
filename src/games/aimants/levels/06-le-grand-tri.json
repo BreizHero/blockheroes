@@ -1,0 +1,7 @@
+{
+  "carte": ["###########", "#Rcn.os.tE#", "###########"],
+  "direction": "est",
+  "blocs": ["avancer", "attirer", "retourner", "jusqua", "si"],
+  "meilleur": 6,
+  "max": 7
+}

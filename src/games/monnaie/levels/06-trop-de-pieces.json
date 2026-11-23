@@ -1,0 +1,12 @@
+{
+  "carte": ["###########", "#LggfeedeB#", "###########"],
+  "direction": "est",
+  "blocs": ["avancer", "prendre", "repeter", "si"],
+  "meilleur": 5,
+  "max": 6,
+  "parametres": { "prix": 250 },
+  "depart": [
+    { "type": "repeter", "n": 7, "body": [{ "type": "avancer" }, { "type": "prendre" }] },
+    { "type": "avancer" }
+  ]
+}

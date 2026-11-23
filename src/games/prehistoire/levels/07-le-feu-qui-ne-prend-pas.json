@@ -1,0 +1,9 @@
+{
+  "carte": ["#######", "#OsbfG#", "#######"],
+  "direction": "est",
+  "blocs": ["avancer", "ramasser", "allumer"],
+  "meilleur": 7,
+  "depart": [
+    { "type": "avancer" }, { "type": "ramasser" }, { "type": "avancer" }, { "type": "avancer" }, { "type": "allumer" }, { "type": "avancer" }
+  ]
+}

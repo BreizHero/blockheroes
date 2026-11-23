@@ -1,0 +1,8 @@
+{
+  "carte": ["#########", "#L.e.g..#", "#######.#", "#B.f.e..#", "#########"],
+  "direction": "est",
+  "blocs": ["avancer", "tourner_gauche", "tourner_droite", "prendre", "jusqua", "si", "si_sinon"],
+  "meilleur": 6,
+  "max": 8,
+  "parametres": { "prix": 140 }
+}

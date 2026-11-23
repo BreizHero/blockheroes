@@ -1,0 +1,8 @@
+{
+  "carte": ["###########", "#LgfhefdeB#", "###########"],
+  "direction": "est",
+  "blocs": ["avancer", "prendre", "repeter", "controls_if", "logic_operation", "condition_jeu"],
+  "meilleur": 8,
+  "max": 9,
+  "parametres": { "prix": 100, "centimes": true }
+}

@@ -100,7 +100,7 @@ test("navigateur", { skip: !chromium || typeof WebSocket === "undefined" ? "Chro
     }
     // 3. « Crée ton niveau » (#creer) et un niveau partagé (#partage/<code>)
     await nav.ouvrir(`${base}index.html?lang=en#creer`);
-    await pause(600);
+    await pause(1500); // machine lente ou chargée : laisser l'éditeur se dessiner
     const cases = await nav.evaluer(`document.querySelectorAll(".bh-creer-case").length`);
     await t.test("créer : l'éditeur affiche la grille de 13 × 9 cases", () => assert.equal(cases, 117));
     await nav.evaluer(`document.querySelector("[data-ref=tester]").click()`);

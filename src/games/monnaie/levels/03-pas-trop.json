@@ -1,0 +1,8 @@
+{
+  "carte": ["##########", "#LgffeeeB#", "##########"],
+  "direction": "est",
+  "blocs": ["avancer", "prendre", "repeter", "si"],
+  "meilleur": 5,
+  "max": 6,
+  "parametres": { "prix": 170 }
+}

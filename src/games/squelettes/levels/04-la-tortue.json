@@ -1,0 +1,29 @@
+{
+  "blocs": [
+    "crane",
+    "vertebre",
+    "cote",
+    "carapace",
+    "bras",
+    "jambe",
+    "repeter"
+  ],
+  "meilleur": 10,
+  "max": 12,
+  "parametres": {
+    "animal": "tortue",
+    "os": [
+      "crane",
+      "vertebre",
+      "vertebre",
+      "carapace",
+      "bras",
+      "bras",
+      "jambe",
+      "jambe",
+      "vertebre",
+      "vertebre",
+      "vertebre"
+    ]
+  }
+}
