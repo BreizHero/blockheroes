@@ -384,6 +384,18 @@ export default {
         peindre: { label: "Wand bemalen", tooltip: "Malt ein Tier an die Höhlenwand, mit farbiger Erde." },
       },
     },
+    donjon: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "Tilo beibringen" },
+      avancer: "vorwärts gehen",
+      avancerAide: "Tilo geht ein Feld vorwärts.",
+      jusqua: "wiederhole bis zum Portal",
+      conditions: [["Weg voraus", "devant"], ["Weg links", "gauche"], ["Weg rechts", "droite"], ["Monster voraus", "monstre"], ["verschlossene Tür voraus", "porte"], ["Truhe hier", "coffre"], ["Hebel hier", "levier"]],
+      actions: {
+        ouvrir: { label: "öffnen", tooltip: "Öffnet die Truhe auf Tilos Feld (darin steckt ein Schlüssel) oder mit einem Schlüssel die Tür vor ihm." },
+        frapper: { label: "mit dem Schwert tippen", tooltip: "Tilo tippt das Monster vor sich mit seinem Holzschwert an: Das Monster läuft davon." },
+        activer: { label: "den Hebel ziehen", tooltip: "Auf einem Hebel: Zieht alle Gitter im Verlies hoch." },
+      },
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -1143,6 +1155,48 @@ export default {
           baies: "berriesHere()",
           foyer: "hearthHere()",
           paroi: "wallHere()",
+        },
+      },
+    },
+    donjon: {
+      titre: "Tilos Verlies",
+      accroche: "Erkunde mit Tilo dem Fuchs ein altes Verlies: Öffne Truhen, finde Schlüssel, verscheuche Monster und ziehe Hebel.",
+      notions: ["Abenteuer", "Bedingungen", "Funktionen"],
+      page: {
+        eyebrow: "Tilos Verlies · Code-Mission",
+        headline: "Programmiere Tilo",
+        intro: "Tilo, ein junger Fuchs und Entdecker, erkundet ein altes Verlies. Setze Blöcke unter die grüne Flagge: Tilo öffnet die Truhen (in jeder steckt ein Schlüssel), öffnet mit diesen Schlüsseln die Türen, verscheucht die Moosmonster mit seinem Holzschwert, zieht die Hebel, die die Gitter hochziehen, und verlässt das Verlies durch das Portal.",
+        canvasLabel: "Das Verlies: Tilo, die Truhen, die Türen, die Monster, der Hebel, die Gitter und das Portal",
+      },
+      messages: {
+        running: "Tilo folgt deinem Programm …",
+        reset: "Tilo ist wieder am Start.",
+        win: "Super, Tilo ist aus dem Verlies heraus!",
+        crash: "Autsch! Tilo ist gegen eine Wand, eine verschlossene Tür oder ein Gitter gestoßen.",
+        actionfail: "Hier gibt es nichts zu tun: Sieh nach, was auf Tilos Feld oder direkt vor ihm ist.",
+        short: "Tilo ist vor dem Portal stehen geblieben. Es fehlen Blöcke, oder sie stehen in der falschen Reihenfolge.",
+        targets: (left) => `Tilo ist am Portal, aber ${left === 1 ? "eine Truhe ist" : `${left} Truhen sind`} noch zu.`,
+        monstre: "Hoppla! Tilo ist auf ein Monster getreten. Tippe es zuerst mit dem Schwert an.",
+        sanscle: "Diese Tür ist verschlossen, und Tilo hat keinen Schlüssel: Öffne zuerst eine Truhe.",
+      },
+      code: {
+        appels: {
+          avancer: "walk();",
+          tourner_gauche: "turnLeft();",
+          tourner_droite: "turnRight();",
+          ouvrir: "open();",
+          frapper: "swingSword();",
+          activer: "pullLever();",
+        },
+        arrivee: "atPortal()",
+        conditions: {
+          devant: "pathAhead()",
+          gauche: "pathLeft()",
+          droite: "pathRight()",
+          monstre: "monsterAhead()",
+          porte: "lockedDoorAhead()",
+          coffre: "chestHere()",
+          levier: "leverHere()",
         },
       },
     },
@@ -1962,6 +2016,33 @@ export default {
       "07-le-feu-qui-ne-prend-pas": {
         titre: "Das Feuer will nicht brennen",
         consigne: "Das Feuer geht nicht an: Etwas fehlt. Starte das Programm, sieh dir an, was Oka trägt, und korrigiere es. Drücke „Startprogramm“, um es zurückzubekommen.",
+      },
+    },
+    donjon: {
+      "01-le-premier-coffre": {
+        titre: "Die erste Truhe",
+        consigne: "In jeder Truhe steckt ein Schlüssel. Geh zur Truhe und öffne sie, dann benutze „öffnen“ noch einmal vor der Tür: Der Schlüssel schließt sie auf. Danach ab zum Portal.",
+      },
+      "02-l-epee-de-bois": {
+        titre: "Das Holzschwert",
+        consigne: "Drei Moosmonster versperren den Gang. Tritt nicht auf sie: Tippe sie zuerst mit dem Schwert an („mit dem Schwert tippen“ zielt auf das Feld vor Tilo). Die Bewegung wiederholt sich.",
+      },
+      "03-le-levier": { titre: "Der Hebel", consigne: "Ein Gitter versperrt den Weg zum Portal. Zieh den Hebel, um es hochzuziehen, und nimm dann den richtigen Weg." },
+      "04-la-salle-aux-tresors": {
+        titre: "Die Schatzkammer",
+        consigne: "Truhen, aber nicht auf jeder Platte! Geh Feld für Feld und öffne nur, wenn dort eine Truhe steht: Benutze „falls“.",
+      },
+      "05-le-couloir-des-surprises": {
+        titre: "Der Gang der Überraschungen",
+        consigne: "Der Gang ändert sich bei jedem Versuch: Truhen, Türen und Monster sind nie am selben Ort. Ein einziges Programm muss überall funktionieren: Sieh bei jedem Schritt nach, was da ist, und reagiere.",
+      },
+      "06-le-geste-du-gardien": {
+        titre: "Der Griff des Wächters",
+        consigne: "Drei gleiche Räume: ein Monster, eine Truhe, eine Tür. Bring Tilo den Ablauf nur einmal bei (eine Funktion) und rufe ihn dann dreimal auf.",
+      },
+      "07-le-donjon-a-l-envers": {
+        titre: "Das verdrehte Verlies",
+        consigne: "Dieses Programm hat zwei Fehler: Tilo tritt auf das Monster und biegt dann in die falsche Richtung ab. Finde sie und korrigiere sie. Drücke „Startprogramm“, um es zurückzubekommen.",
       },
     },
   },

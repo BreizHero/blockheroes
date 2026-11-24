@@ -1,0 +1,11 @@
+{
+  "carte": ["#############", "#T.cDm.cD.mP#", "#############"],
+  "direction": "est",
+  "blocs": ["avancer", "ouvrir", "frapper", "jusqua", "si"],
+  "meilleur": 8,
+  "max": 9,
+  "variantes": [
+    { "carte": ["#############", "#T.m.cDcD..P#", "#############"] },
+    { "carte": ["#############", "#Tm.c.Dm.cDP#", "#############"] }
+  ]
+}

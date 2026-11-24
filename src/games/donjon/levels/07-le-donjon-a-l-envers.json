@@ -1,0 +1,15 @@
+{
+  "carte": ["########", "#TcDm.i#", "######.#", "#P.g...#", "########"],
+  "direction": "est",
+  "blocs": ["avancer", "tourner_gauche", "tourner_droite", "ouvrir", "frapper", "activer", "repeter"],
+  "meilleur": 14,
+  "max": 16,
+  "depart": [
+    { "type": "avancer" }, { "type": "ouvrir" }, { "type": "ouvrir" }, { "type": "avancer" },
+    { "type": "repeter", "n": 3, "body": [{ "type": "avancer" }] },
+    { "type": "activer" }, { "type": "tourner_gauche" },
+    { "type": "repeter", "n": 2, "body": [{ "type": "avancer" }] },
+    { "type": "tourner_droite" },
+    { "type": "repeter", "n": 5, "body": [{ "type": "avancer" }] }
+  ]
+}

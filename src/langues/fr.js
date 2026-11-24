@@ -383,6 +383,18 @@ export default {
         peindre: { label: "peindre la paroi", tooltip: "Peint un animal sur la paroi de la grotte, avec de la terre colorée." },
       },
     },
+    donjon: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "apprendre à Tilo" },
+      avancer: "avancer",
+      avancerAide: "Tilo avance d’une case.",
+      jusqua: "répéter jusqu’au portail",
+      conditions: [["chemin devant", "devant"], ["chemin à gauche", "gauche"], ["chemin à droite", "droite"], ["monstre devant", "monstre"], ["porte fermée devant", "porte"], ["coffre ici", "coffre"], ["levier ici", "levier"]],
+      actions: {
+        ouvrir: { label: "ouvrir", tooltip: "Ouvre le coffre de la case de Tilo (il cache une clé), ou la porte devant lui, avec une clé." },
+        frapper: { label: "frapper avec l’épée", tooltip: "Tilo touche le monstre devant lui avec son épée de bois : le monstre s’enfuit." },
+        activer: { label: "actionner le levier", tooltip: "Sur un levier : lève toutes les grilles du donjon." },
+      },
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -1151,6 +1163,48 @@ export default {
           baies: "berriesHere()",
           foyer: "hearthHere()",
           paroi: "wallHere()",
+        },
+      },
+    },
+    donjon: {
+      titre: "Le donjon de Tilo",
+      accroche: "Explore un vieux donjon avec Tilo le renard : ouvre les coffres, trouve les clés, chasse les monstres et actionne les leviers.",
+      notions: ["aventure", "conditions", "fonctions"],
+      page: {
+        eyebrow: "Le donjon de Tilo · Mission de code",
+        headline: "Programme Tilo",
+        intro: "Tilo, un jeune renard explorateur, visite un vieux donjon. Assemble des blocs sous le drapeau vert : Tilo ouvre les coffres (chacun cache une clé), ouvre les portes avec ces clés, chasse les monstres de mousse avec son épée de bois, actionne les leviers qui lèvent les grilles, puis sort par le portail.",
+        canvasLabel: "Le donjon : Tilo, les coffres, les portes, les monstres, le levier, les grilles et le portail",
+      },
+      messages: {
+        running: "Tilo suit ton programme…",
+        reset: "Tilo est revenu au départ.",
+        win: "Bravo, Tilo sort du donjon !",
+        crash: "Aïe ! Tilo s’est cogné contre un mur, une porte fermée ou une grille.",
+        actionfail: "Rien à faire ici : regarde ce qu’il y a sur la case de Tilo, ou juste devant lui.",
+        short: "Tilo s’est arrêté avant le portail. Il manque des blocs, ou ils ne sont pas dans le bon ordre.",
+        targets: (left) => `Tilo est au portail, mais il reste ${left} coffre${left > 1 ? "s" : ""} fermé${left > 1 ? "s" : ""}.`,
+        monstre: "Oups ! Tilo a marché sur un monstre. Touche-le d’abord avec l’épée.",
+        sanscle: "Cette porte est fermée à clé et Tilo n’a pas de clé : ouvre d’abord un coffre.",
+      },
+      code: {
+        appels: {
+          avancer: "walk();",
+          tourner_gauche: "turnLeft();",
+          tourner_droite: "turnRight();",
+          ouvrir: "open();",
+          frapper: "swingSword();",
+          activer: "pullLever();",
+        },
+        arrivee: "atPortal()",
+        conditions: {
+          devant: "pathAhead()",
+          gauche: "pathLeft()",
+          droite: "pathRight()",
+          monstre: "monsterAhead()",
+          porte: "lockedDoorAhead()",
+          coffre: "chestHere()",
+          levier: "leverHere()",
         },
       },
     },
@@ -1973,6 +2027,33 @@ export default {
       "07-le-feu-qui-ne-prend-pas": {
         titre: "Le feu qui ne prend pas",
         consigne: "Le feu ne s’allume pas : il manque quelque chose. Lance le programme, regarde ce qu’Oka porte, puis corrige-le. Appuie sur « Programme de départ » pour le retrouver.",
+      },
+    },
+    donjon: {
+      "01-le-premier-coffre": {
+        titre: "Le premier coffre",
+        consigne: "Chaque coffre cache une clé. Va sur le coffre et ouvre-le, puis utilise encore « ouvrir » face à la porte : la clé l’ouvre. Ensuite, file vers le portail.",
+      },
+      "02-l-epee-de-bois": {
+        titre: "L’épée de bois",
+        consigne: "Trois monstres de mousse bloquent le couloir. Ne leur marche pas dessus : touche-les d’abord avec l’épée (« frapper » vise la case devant Tilo). Le geste se répète.",
+      },
+      "03-le-levier": { titre: "Le levier", consigne: "Une grille ferme le passage vers le portail. Actionne le levier pour la lever, puis prends le bon chemin." },
+      "04-la-salle-aux-tresors": {
+        titre: "La salle aux trésors",
+        consigne: "Des coffres, mais pas sur toutes les dalles ! Avance case par case et n’ouvre que s’il y a un coffre : utilise « si ».",
+      },
+      "05-le-couloir-des-surprises": {
+        titre: "Le couloir des surprises",
+        consigne: "Le couloir change à chaque essai : coffres, portes et monstres ne sont jamais au même endroit. Un seul programme doit marcher partout : à chaque pas, regarde ce qu’il y a et réagis.",
+      },
+      "06-le-geste-du-gardien": {
+        titre: "Le geste du gardien",
+        consigne: "Trois salles pareilles : un monstre, un coffre, une porte. Apprends le geste à Tilo une seule fois (une fonction), puis appelle-le trois fois.",
+      },
+      "07-le-donjon-a-l-envers": {
+        titre: "Le donjon à l’envers",
+        consigne: "Ce programme a deux bugs : Tilo tombe sur le monstre, puis tourne du mauvais côté. Trouve-les et corrige-les. Appuie sur « Programme de départ » pour le retrouver.",
       },
     },
   },

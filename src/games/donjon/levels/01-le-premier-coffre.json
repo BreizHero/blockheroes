@@ -1,0 +1,6 @@
+{
+  "carte": ["#######", "#T.cDP#", "#######"],
+  "direction": "est",
+  "blocs": ["avancer", "ouvrir"],
+  "meilleur": 6
+}

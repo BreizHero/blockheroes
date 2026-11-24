@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 160">
+  <!-- Tilo, jeune renard explorateur : dessin original de BlockHeroes -->
+  <path d="M30 118 q-26 4 -24 -22 q12 12 26 8z" fill="#f28c38" stroke="#0b1f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M10 100 q4 6 12 7" fill="none" stroke="#fff4e6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M38 126 l-3 26 h10 l3 -26z" fill="#5b3a29" stroke="#0b1f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M56 126 l3 26 h10 l-3 -26z" fill="#5b3a29" stroke="#0b1f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M30 82 q20 -8 40 0 l4 46 q-24 8 -48 0z" fill="#3b6fd8" stroke="#0b1f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M30 84 l40 36" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/>
+  <rect x="58" y="108" width="16" height="14" rx="3" fill="#a0673a" stroke="#0b1f4a" stroke-width="2.5"/>
+  <path d="M34 78 q16 10 32 0 l-2 9 q-14 7 -28 0z" fill="#ffcb2e" stroke="#0b1f4a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M32 86 q-12 10 -12 24" fill="none" stroke="#0b1f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M32 86 q-12 10 -12 24" fill="none" stroke="#f28c38" stroke-width="5" stroke-linecap="round"/>
+  <path d="M68 86 q12 6 14 18" fill="none" stroke="#0b1f4a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M68 86 q12 6 14 18" fill="none" stroke="#f28c38" stroke-width="5" stroke-linecap="round"/>
+  <path d="M84 104 l10 -34" stroke="#0b1f4a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M84 104 l10 -34" stroke="#c9a36b" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M77 96 l14 4" stroke="#0b1f4a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M24 40 l-4 -26 l20 14z" fill="#f28c38" stroke="#0b1f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M76 40 l4 -26 l-20 14z" fill="#f28c38" stroke="#0b1f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M25 33 l-2 -12 l9 7z M75 33 l2 -12 l-9 7z" fill="#2a1a10"/>
+  <path d="M24 50 q0 -26 26 -26 q26 0 26 26 q0 14 -12 20 l-14 6 l-14 -6 q-12 -6 -12 -20z" fill="#f28c38" stroke="#0b1f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M30 58 q10 4 20 18 q10 -14 20 -18 q-4 12 -20 20 q-16 -8 -20 -20z" fill="#fff4e6"/>
+  <circle cx="40" cy="52" r="3.4" fill="#0b1f4a"/>
+  <circle cx="60" cy="52" r="3.4" fill="#0b1f4a"/>
+  <circle cx="41" cy="51" r="1" fill="#fff"/>
+  <circle cx="61" cy="51" r="1" fill="#fff"/>
+  <ellipse cx="50" cy="66" rx="4" ry="3" fill="#0b1f4a"/>
+</svg>

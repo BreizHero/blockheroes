@@ -378,6 +378,18 @@ export default {
         peindre: { label: "paint the wall", tooltip: "Paints an animal on the cave wall, with colored earth." },
       },
     },
+    donjon: {
+      officiels: { PROCEDURES_DEFNORETURN_TITLE: "teach Tilo" },
+      avancer: "move forward",
+      avancerAide: "Tilo moves one square forward.",
+      jusqua: "repeat until the portal",
+      conditions: [["path ahead", "devant"], ["path to the left", "gauche"], ["path to the right", "droite"], ["monster ahead", "monstre"], ["locked door ahead", "porte"], ["chest here", "coffre"], ["lever here", "levier"]],
+      actions: {
+        ouvrir: { label: "open", tooltip: "Opens the chest on Tilo’s square (it hides a key), or the door in front of him, with a key." },
+        frapper: { label: "swing the sword", tooltip: "Tilo taps the monster in front of him with his wooden sword: the monster runs away." },
+        activer: { label: "pull the lever", tooltip: "On a lever: raises every gate in the dungeon." },
+      },
+    },
   },
   // textes de chaque jeu (titre, libellés des blocs, noms des fonctions JavaScript, messages)
   jeux: {
@@ -1137,6 +1149,48 @@ export default {
           baies: "berriesHere()",
           foyer: "hearthHere()",
           paroi: "wallHere()",
+        },
+      },
+    },
+    donjon: {
+      titre: "Tilo’s Dungeon",
+      accroche: "Explore an old dungeon with Tilo the fox: open the chests, find the keys, chase off the monsters and pull the levers.",
+      notions: ["adventure", "conditions", "functions"],
+      page: {
+        eyebrow: "Tilo’s Dungeon · Coding mission",
+        headline: "Program Tilo",
+        intro: "Tilo, a young explorer fox, is visiting an old dungeon. Put blocks under the green flag: Tilo opens the chests (each one hides a key), opens the doors with those keys, chases off the moss monsters with his wooden sword, pulls the levers that raise the gates, then leaves through the portal.",
+        canvasLabel: "The dungeon: Tilo, the chests, the doors, the monsters, the lever, the gates and the portal",
+      },
+      messages: {
+        running: "Tilo is following your program…",
+        reset: "Tilo is back at the start.",
+        win: "Well done, Tilo is out of the dungeon!",
+        crash: "Ouch! Tilo bumped into a wall, a locked door or a gate.",
+        actionfail: "Nothing to do here: look at what is on Tilo’s square, or right in front of him.",
+        short: "Tilo stopped before the portal. Some blocks are missing, or they are in the wrong order.",
+        targets: (left) => `Tilo is at the portal, but ${left} chest${left > 1 ? "s are" : " is"} still closed.`,
+        monstre: "Oops! Tilo walked onto a monster. Tap it with the sword first.",
+        sanscle: "This door is locked and Tilo has no key: open a chest first.",
+      },
+      code: {
+        appels: {
+          avancer: "walk();",
+          tourner_gauche: "turnLeft();",
+          tourner_droite: "turnRight();",
+          ouvrir: "open();",
+          frapper: "swingSword();",
+          activer: "pullLever();",
+        },
+        arrivee: "atPortal()",
+        conditions: {
+          devant: "pathAhead()",
+          gauche: "pathLeft()",
+          droite: "pathRight()",
+          monstre: "monsterAhead()",
+          porte: "lockedDoorAhead()",
+          coffre: "chestHere()",
+          levier: "leverHere()",
         },
       },
     },
@@ -1956,6 +2010,30 @@ export default {
       "07-le-feu-qui-ne-prend-pas": {
         titre: "The fire won’t light",
         consigne: "The fire does not light: something is missing. Run the program, look at what Oka carries, then fix it. Press “Starting program” to get it back.",
+      },
+    },
+    donjon: {
+      "01-le-premier-coffre": {
+        titre: "The first chest",
+        consigne: "Every chest hides a key. Go to the chest and open it, then use “open” again facing the door: the key opens it. Then head for the portal.",
+      },
+      "02-l-epee-de-bois": {
+        titre: "The wooden sword",
+        consigne: "Three moss monsters block the corridor. Don’t walk onto them: tap them with the sword first (“swing the sword” aims at the square in front of Tilo). The move repeats.",
+      },
+      "03-le-levier": { titre: "The lever", consigne: "A gate blocks the way to the portal. Pull the lever to raise it, then take the right path." },
+      "04-la-salle-aux-tresors": { titre: "The treasure room", consigne: "Chests, but not on every tile! Move square by square and only open when there is a chest: use “if”." },
+      "05-le-couloir-des-surprises": {
+        titre: "The corridor of surprises",
+        consigne: "The corridor changes on every try: chests, doors and monsters are never in the same place. One program must work everywhere: at each step, look at what is there and react.",
+      },
+      "06-le-geste-du-gardien": {
+        titre: "The guardian’s move",
+        consigne: "Three identical rooms: a monster, a chest, a door. Teach Tilo the move only once (a function), then call it three times.",
+      },
+      "07-le-donjon-a-l-envers": {
+        titre: "The topsy-turvy dungeon",
+        consigne: "This program has two bugs: Tilo walks onto the monster, then turns the wrong way. Find them and fix them. Press “Starting program” to get it back.",
       },
     },
   },

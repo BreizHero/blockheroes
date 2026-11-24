@@ -1,0 +1,7 @@
+{
+  "carte": ["#############", "#TmcDmcDmcDP#", "#############"],
+  "direction": "est",
+  "blocs": ["avancer", "ouvrir", "frapper", "procedures_defnoreturn", "procedures_callnoreturn"],
+  "meilleur": 11,
+  "max": 13
+}

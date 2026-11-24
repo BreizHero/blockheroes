@@ -37,6 +37,7 @@ Neuf autres jeux changent de mécanique (le héros ne fait plus seulement un tra
 | Labo des circuits (7) | simulateur façon EveryCircuit : on place des composants (pile, résistance, LED, ampoule, interrupteur, buzzer, condensateur), on tire des fils, la simulation tourne en direct (loi d'Ohm, tension en couleur, courant en points, pannes) | électronique, loi d'Ohm |
 | Les jumeaux (4) | deux héros, le même programme à tour de rôle, plaques et portes | coopération, conditions |
 | Le robot chanteur (6) | blocs de son : jouer une mélodie en traversant la scène | son, boucles, conditions |
+| Le donjon de Tilo (7) | aventure en donjon (univers original, Tilo le renard) : coffres qui cachent une clé, portes, monstres de mousse à chasser avec l'épée, levier qui lève les grilles | séquences, boucles, conditions, fonctions, débogage |
 | Crée ton niveau (page `#creer`) | dessiner un labyrinthe, le résoudre, partager un lien `#partage/<code>` | création, tests |
 
 Quatre univers « sciences » font découvrir le monde en programmant (personnages et dessins originaux, `hero.svg` de chaque jeu) ; ils sont réunis dans le parcours « Les sciences en blocs » :
