@@ -1,0 +1,68 @@
+name: Build BlockHeroes
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blockheroes-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: npm ci --include=dev
+
+      - name: Build project
+        run: npm run build
+
+      - name: Publish build to deploy branch
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          test -f dist/index.html
+          target=$(mktemp -d)
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          remote=$(git ls-remote --heads origin refs/heads/deploy)
+
+          if [ -n "$remote" ]; then
+            git fetch --no-tags origin refs/heads/deploy
+            git worktree add --detach "$target" FETCH_HEAD
+            git -C "$target" rm -rf --ignore-unmatch .
+          else
+            git worktree add --detach "$target" HEAD
+            git -C "$target" switch --orphan deploy
+          fi
+
+          cp -a dist/. "$target/"
+          git -C "$target" add -f -A
+
+          if git -C "$target" diff --cached --quiet; then
+            exit 0
+          fi
+
+          git -C "$target" commit -m "Build ${GITHUB_SHA}"
+          commit=$(git -C "$target" rev-parse HEAD)
+          git push origin "$commit:refs/heads/deploy"
